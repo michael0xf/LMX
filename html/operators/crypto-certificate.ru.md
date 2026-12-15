@@ -68,7 +68,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0d14d1fdf19ffc4e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0d14d1fdf19ffc4e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crl_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L775)
 
@@ -97,7 +99,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c6bc1fc6a3b6ba75).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c6bc1fc6a3b6ba75"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crl_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L750)
 
@@ -141,7 +145,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f0c7221f1541f815).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f0c7221f1541f815"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse`](../../docs/core_catalog/bindings/crypto.lm2#L822)
 
@@ -178,7 +184,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46af47601ae07962).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_46af47601ae07962"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse_cn_inet_pton`](../../docs/core_catalog/bindings/crypto.lm2#L539)
 
@@ -206,7 +214,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_24251fc87af1a86b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_24251fc87af1a86b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L833)
 
@@ -238,7 +248,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0da59d2cf804a7f2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0da59d2cf804a7f2"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse_der_nocopy`](../../docs/core_catalog/bindings/crypto.lm2#L847)
 
@@ -268,7 +280,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_433306324dbb20ac).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_433306324dbb20ac"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L874)
 
@@ -301,7 +315,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_802123720bb77952).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_802123720bb77952"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L792)
 
@@ -330,7 +346,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e8c091efbdc9a5f5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e8c091efbdc9a5f5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_parse_path`](../../docs/core_catalog/bindings/crypto.lm2#L803)
 
@@ -350,7 +368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5420826c97e8cd42).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5420826c97e8cd42"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_csr_parse`](../../docs/core_catalog/bindings/crypto.lm2#L1025)
 
@@ -381,7 +401,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_92df9c82198c8ad1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_92df9c82198c8ad1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_csr_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L1034)
 
@@ -412,7 +434,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f6ffc56bfee9c539).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f6ffc56bfee9c539"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_csr_parse_der_with_ext_cb`](../../docs/core_catalog/bindings/crypto.lm2#L1054)
 
@@ -443,7 +467,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ba4458dff67d7ee).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5ba4458dff67d7ee"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_csr_parse_file`](../../docs/core_catalog/bindings/crypto.lm2#L1009)
 
@@ -472,7 +498,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2aab7b3a8197bbc1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_2aab7b3a8197bbc1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_der`](../../docs/core_catalog/bindings/crypto.lm2#L1262)
 
@@ -503,7 +531,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_14865bc8a9d3f1f7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_14865bc8a9d3f1f7"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1273)
 
@@ -530,7 +560,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0a5126e6e7f715b5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0a5126e6e7f715b5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_der`](../../docs/core_catalog/bindings/crypto.lm2#L1397)
 
@@ -561,7 +593,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9be479a90fcb0045).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9be479a90fcb0045"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_pem`](../../docs/core_catalog/bindings/crypto.lm2#L1408)
 
@@ -588,7 +622,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9d47edfdbcd379da).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9d47edfdbcd379da"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -643,7 +679,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f6819595785594db).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f6819595785594db"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-verification"></a>
 ## Проверка цепочки и подписи
@@ -674,7 +712,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_21b0539b97e3cbd4).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_21b0539b97e3cbd4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crl_info`](../../docs/core_catalog/bindings/crypto.lm2#L571)
 
@@ -701,7 +741,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f3bd39e26a9d82a4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f3bd39e26a9d82a4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crl_init`](../../docs/core_catalog/bindings/crypto.lm2#L1515)
 
@@ -726,7 +768,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1fc84afa09cee249).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1fc84afa09cee249"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_check_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L691)
 
@@ -753,7 +797,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0297778ad745001b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0297778ad745001b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_check_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L736)
 
@@ -782,7 +828,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_05e0434116dbfcfc).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_05e0434116dbfcfc"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_is_revoked`](../../docs/core_catalog/bindings/crypto.lm2#L720)
 
@@ -822,7 +870,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5eb58b4ce8e2f6d4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5eb58b4ce8e2f6d4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_verify`](../../docs/core_catalog/bindings/crypto.lm2#L995)
 
@@ -867,7 +917,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1b984ac7c7a573ad).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1b984ac7c7a573ad"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_verify_info`](../../docs/core_catalog/bindings/crypto.lm2#L625)
 
@@ -887,7 +939,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1027134d524bac1c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1027134d524bac1c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L964)
 
@@ -915,7 +969,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bf959222658cea2d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_bf959222658cea2d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_verify_with_ca_cb`](../../docs/core_catalog/bindings/crypto.lm2#L904)
 
@@ -942,7 +998,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_acd863fb984df0ea).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_acd863fb984df0ea"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_verify_with_profile`](../../docs/core_catalog/bindings/crypto.lm2#L933)
 
@@ -976,7 +1034,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b361e6572d506f7b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b361e6572d506f7b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-writing"></a>
 ## Создание и запись сертификатов
@@ -1018,7 +1078,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_51658d764a5b20e8).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_51658d764a5b20e8"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_free`](../../docs/core_catalog/bindings/crypto.lm2#L1618)
 
@@ -1036,7 +1098,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b57c28bc8a9f0654).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b57c28bc8a9f0654"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_free`](../../docs/core_catalog/bindings/crypto.lm2#L1634)
 
@@ -1054,7 +1118,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_129bd39656e7070d).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_129bd39656e7070d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Операции над рабочим состоянием
 
@@ -1103,7 +1169,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9f6b08930795f386).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9f6b08930795f386"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Подготовка и сброс состояния
 
@@ -1140,7 +1208,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_29b7bbdb871e3583).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_29b7bbdb871e3583"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1624)
 
@@ -1168,7 +1238,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b3bbf422f5ac1ae8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b3bbf422f5ac1ae8"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_init`](../../docs/core_catalog/bindings/crypto.lm2#L1640)
 
@@ -1195,7 +1267,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_746b5949d70f3de1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_746b5949d70f3de1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Настройки и обработчики
 
@@ -1228,7 +1302,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_03e6724b606f7383).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_03e6724b606f7383"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_basic_constraints`](../../docs/core_catalog/bindings/crypto.lm2#L1150)
 
@@ -1248,7 +1324,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3247c7e90639ebc3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3247c7e90639ebc3"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_ext_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1177)
 
@@ -1268,7 +1346,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c504870534cd20f1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c504870534cd20f1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1121)
 
@@ -1288,7 +1368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ee2b3155101d06dc).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ee2b3155101d06dc"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_issuer_key`](../../docs/core_catalog/bindings/crypto.lm2#L1217)
 
@@ -1306,7 +1388,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9b843348583e6a46).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9b843348583e6a46"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1301)
 
@@ -1326,7 +1410,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_948b26ce13043c87).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_948b26ce13043c87"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1162)
 
@@ -1344,7 +1430,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_476b90a269518701).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_476b90a269518701"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1287)
 
@@ -1364,7 +1452,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_534527cac3f2b72e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_534527cac3f2b72e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_serial`](../../docs/core_catalog/bindings/crypto.lm2#L1191)
 
@@ -1393,7 +1483,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_55fa5ddbe796efab).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_55fa5ddbe796efab"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_serial_raw`](../../docs/core_catalog/bindings/crypto.lm2#L1241)
 
@@ -1413,7 +1505,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d10d8293e34a0524).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d10d8293e34a0524"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_subject_key`](../../docs/core_catalog/bindings/crypto.lm2#L1224)
 
@@ -1431,7 +1525,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4495b8b088474909).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4495b8b088474909"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_subject_key_identifier`](../../docs/core_catalog/bindings/crypto.lm2#L1609)
 
@@ -1464,7 +1560,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ddab7ee83b58725f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ddab7ee83b58725f"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_validity`](../../docs/core_catalog/bindings/crypto.lm2#L1099)
 
@@ -1484,7 +1582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9b9e3543540394c6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9b9e3543540394c6"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_extension`](../../docs/core_catalog/bindings/crypto.lm2#L1338)
 
@@ -1504,7 +1604,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a97c6f41e8353990).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a97c6f41e8353990"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_key`](../../docs/core_catalog/bindings/crypto.lm2#L1376)
 
@@ -1522,7 +1624,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0933532e21e7f696).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0933532e21e7f696"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L1422)
 
@@ -1551,7 +1655,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9bc2077bfa830330).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9bc2077bfa830330"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L1350)
 
@@ -1569,7 +1675,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_70e7080c35764806).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_70e7080c35764806"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_ns_cert_type`](../../docs/core_catalog/bindings/crypto.lm2#L1435)
 
@@ -1589,7 +1697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cb91089e7589546b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cb91089e7589546b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -1620,7 +1730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ff5f2ca2b133055e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ff5f2ca2b133055e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1205)
 
@@ -1649,7 +1761,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_407dcc0b3988c4e7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_407dcc0b3988c4e7"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1083)
 
@@ -1669,7 +1783,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e1ea0f1e05ce5e0e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_e1ea0f1e05ce5e0e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_crt_set_version`](../../docs/core_catalog/bindings/crypto.lm2#L1134)
 
@@ -1700,7 +1816,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b62a65e226a8b98a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b62a65e226a8b98a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_subject_alternative_name`](../../docs/core_catalog/bindings/crypto.lm2#L1364)
 
@@ -1727,7 +1845,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cafe7e3533775b2d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cafe7e3533775b2d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509write_csr_set_subject_name`](../../docs/core_catalog/bindings/crypto.lm2#L1316)
 
@@ -1747,7 +1867,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_fe6f42099d19971a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_fe6f42099d19971a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-properties"></a>
 ## Поля, расширения и ресурсы
@@ -1779,7 +1901,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cbf9b5f159d97c14).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cbf9b5f159d97c14"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_get_ca_istrue`](../../docs/core_catalog/bindings/crypto.lm2#L1464)
 
@@ -1800,7 +1924,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6c78e4f53ccd0681).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6c78e4f53ccd0681"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_has_ext_type`](../../docs/core_catalog/bindings/crypto.lm2#L706)
 
@@ -1820,7 +1946,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_699000f2ea9b5340).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_699000f2ea9b5340"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_info`](../../docs/core_catalog/bindings/crypto.lm2#L589)
 
@@ -1847,7 +1975,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_309f97a65d8aeffd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_309f97a65d8aeffd"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_init`](../../docs/core_catalog/bindings/crypto.lm2#L1531)
 
@@ -1872,7 +2002,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b15720dcc292eb34).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b15720dcc292eb34"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L1542)
 
@@ -1890,7 +2022,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4db2f6af0d8766e5).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4db2f6af0d8766e5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_crt_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L1549)
 
@@ -1908,7 +2042,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_57086e73b16227bf).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_57086e73b16227bf"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_dn_get_next`](../../docs/core_catalog/bindings/crypto.lm2#L1577)
 
@@ -1935,7 +2071,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4ce3df3163a60619).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4ce3df3163a60619"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_dn_gets`](../../docs/core_catalog/bindings/crypto.lm2#L657)
 
@@ -1962,7 +2100,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6a1ea28e36e0ccf3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6a1ea28e36e0ccf3"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_free_subject_alt_name`](../../docs/core_catalog/bindings/crypto.lm2#L1588)
 
@@ -1980,7 +2120,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_15e87e1e93d600a1).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_15e87e1e93d600a1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_serial_gets`](../../docs/core_catalog/bindings/crypto.lm2#L641)
 
@@ -2007,7 +2149,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_27d7fb2f92d9ceea).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_27d7fb2f92d9ceea"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_string_to_names`](../../docs/core_catalog/bindings/crypto.lm2#L1451)
 
@@ -2034,7 +2178,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9e93f22eaaacad15).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9e93f22eaaacad15"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_time_cmp`](../../docs/core_catalog/bindings/crypto.lm2#L1488)
 
@@ -2055,7 +2201,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5fdf193c11a623cd).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_5fdf193c11a623cd"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_time_gmtime`](../../docs/core_catalog/bindings/crypto.lm2#L553)
 
@@ -2075,7 +2223,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a90eb9fb7a2677e7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a90eb9fb7a2677e7"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_time_is_future`](../../docs/core_catalog/bindings/crypto.lm2#L1476)
 
@@ -2103,7 +2253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2db30f68c895ef4f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_2db30f68c895ef4f"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\certificate\mbedtls_x509_time_is_past`](../../docs/core_catalog/bindings/crypto.lm2#L1499)
 
@@ -2144,6 +2296,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_101ccdbd31d66311).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: X.509](https://ru.wikipedia.org/wiki/X.509) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_101ccdbd31d66311"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

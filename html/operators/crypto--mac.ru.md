@@ -46,7 +46,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c0ba52ce84984f2c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_c0ba52ce84984f2c"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6596)
 
@@ -62,7 +64,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_26e022e0ce201d66).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_26e022e0ce201d66"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6646)
 
@@ -78,7 +82,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f957b926af37c02a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f957b926af37c02a"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8434)
 
@@ -94,7 +100,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e85cab647dfbc680).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_e85cab647dfbc680"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6308)
 
@@ -110,7 +118,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4bb59685766adba9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_4bb59685766adba9"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2478)
 
@@ -126,7 +136,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f6a07b9818f271c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7f6a07b9818f271c"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10622)
 
@@ -153,7 +165,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8ac0e16b86dc86be).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: AES (стандарт шифрования)](https://ru.wikipedia.org/wiki/AES_%28%D1%81%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82_%D1%88%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D1%8F%29) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_8ac0e16b86dc86be"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14697)
 
@@ -190,7 +204,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b2f92cea7a075354).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b2f92cea7a075354"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14725)
 
@@ -224,7 +240,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2568bde1fa3abe31).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_2568bde1fa3abe31"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12248)
 
@@ -256,7 +274,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d2e7a726cbf5b01).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3d2e7a726cbf5b01"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14850)
 
@@ -284,7 +304,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c189ed6174dc8454).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c189ed6174dc8454"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21866)
 
@@ -313,7 +335,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f06f5bab4ac9b320).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f06f5bab4ac9b320"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14637)
 
@@ -345,7 +369,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9eb517507d8b4c2a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9eb517507d8b4c2a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14601)
 
@@ -376,7 +402,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_527e85bc2a9c7fe6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_527e85bc2a9c7fe6"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10092)
 
@@ -419,7 +447,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf99d7e45cabf378).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cf99d7e45cabf378"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`crypto\psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22652)
 
@@ -475,7 +505,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f82cf22b2ca924a1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f82cf22b2ca924a1"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11390)
 
@@ -518,7 +550,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d47e92e105ed2d4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3d47e92e105ed2d4"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20832)
 
@@ -536,7 +570,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_36314240f19bb551).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_36314240f19bb551"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
 
@@ -592,7 +628,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1593997f40b2bd65).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1593997f40b2bd65"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11293)
 
@@ -631,7 +669,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c03a37f58005a0d3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c03a37f58005a0d3"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19548)
 
@@ -672,7 +712,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_20e39c52d33234c2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_20e39c52d33234c2"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19591)
 
@@ -725,7 +767,9 @@ MAC — проверяемый код подлинности сообщения,
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b0252a0d38180575).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_b0252a0d38180575"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 ### HMAC
 
@@ -754,7 +798,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_15608a5ff450979b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_15608a5ff450979b"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6601)
 
@@ -770,7 +816,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bb479689fe7f751f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_bb479689fe7f751f"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2644)
 
@@ -786,7 +834,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eefc3d4e6e8e138).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8eefc3d4e6e8e138"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2616)
 
@@ -802,7 +852,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5c57e05a076ff78e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5c57e05a076ff78e"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6606)
 
@@ -818,7 +870,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0e083b2c7e1c12b4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0e083b2c7e1c12b4"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8444)
 
@@ -834,7 +888,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af1b42114e9ab769).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_af1b42114e9ab769"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6611)
 
@@ -850,7 +906,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96b912fbd8710d7d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_96b912fbd8710d7d"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2631)
 
@@ -866,7 +924,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af8d29ede30e8ba5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_af8d29ede30e8ba5"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2449)
 
@@ -882,7 +942,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d46596dc5f5c23c9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d46596dc5f5c23c9"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4102)
 
@@ -898,7 +960,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_194eab06bed6c0fb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_194eab06bed6c0fb"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4112)
 
@@ -914,7 +978,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_154adb4b3bae77f3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_154adb4b3bae77f3"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6616)
 
@@ -930,7 +996,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_91dbbb81c5de9ef4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_91dbbb81c5de9ef4"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2688)
 
@@ -946,7 +1014,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d4274a469239859c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d4274a469239859c"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2659)
 
@@ -962,7 +1032,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eaaff07c0867f23).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_8eaaff07c0867f23"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6621)
 
@@ -978,7 +1050,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_035a9201a5bde98b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_035a9201a5bde98b"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8454)
 
@@ -994,7 +1068,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b8db7c5fdf895ec).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0b8db7c5fdf895ec"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6626)
 
@@ -1010,7 +1086,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_24b60472dcd94627).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_24b60472dcd94627"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2674)
 
@@ -1026,7 +1104,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6d401919d355cdf1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6d401919d355cdf1"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459)
 
@@ -1042,7 +1122,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ec45865cab411620).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ec45865cab411620"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6631)
 
@@ -1058,7 +1140,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a8f4657e08dbc7f9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a8f4657e08dbc7f9"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2731)
 
@@ -1074,7 +1158,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a896eb390c4b60af).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a896eb390c4b60af"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2703)
 
@@ -1090,7 +1176,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f4e15ae7dbe53b0c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f4e15ae7dbe53b0c"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6636)
 
@@ -1106,7 +1194,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_710cae41e80c3892).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_710cae41e80c3892"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8464)
 
@@ -1122,7 +1212,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0cf75ed2c27946a2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0cf75ed2c27946a2"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6641)
 
@@ -1138,7 +1230,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f57a9f719c7bf6bb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_f57a9f719c7bf6bb"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2718)
 
@@ -1154,7 +1248,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ccfb3e0fc234ed0f).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_ccfb3e0fc234ed0f"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2469)
 
@@ -1170,7 +1266,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5854a33ab64cf428).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5854a33ab64cf428"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22155)
 
@@ -1188,7 +1286,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_642521a4a248e004).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_642521a4a248e004"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22161)
 
@@ -1218,7 +1318,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9acee963d3abc690).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9acee963d3abc690"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11839)
 
@@ -1247,7 +1349,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_11ee9e8f76f7bb68).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_11ee9e8f76f7bb68"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11910)
 
@@ -1285,7 +1389,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7b10f9e2222587a8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_7b10f9e2222587a8"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16548)
 
@@ -1315,7 +1421,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6672c5538fe5ed9a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_6672c5538fe5ed9a"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16618)
 
@@ -1347,7 +1455,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52d7173a2eee6814).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_52d7173a2eee6814"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16590)
 
@@ -1369,7 +1479,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_622c34d0b93c5147).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_622c34d0b93c5147"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10134)
 
@@ -1404,7 +1516,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d7c399fec9194fc).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_3d7c399fec9194fc"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16630)
 
@@ -1431,7 +1545,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02abfda5a54db2d6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_02abfda5a54db2d6"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16571)
 
@@ -1459,7 +1575,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf65ad5013bf240c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_cf65ad5013bf240c"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16560)
 
@@ -1488,7 +1606,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c89cea180accd91d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c89cea180accd91d"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16529)
 
@@ -1517,7 +1637,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a3bc0eac37987444).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_a3bc0eac37987444"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16503)
 
@@ -1540,7 +1662,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_85b8bc38cef8c5fa).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_85b8bc38cef8c5fa"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16512)
 
@@ -1562,7 +1686,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8f65459252632033).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_8f65459252632033"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12646)
 
@@ -1592,7 +1718,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e22a7d0ca1d07b0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_4e22a7d0ca1d07b0"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16891)
 
@@ -1640,7 +1768,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9ee75deb1aa92996).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_9ee75deb1aa92996"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22232)
 
@@ -1689,7 +1819,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1dd67acf25fc10d3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_1dd67acf25fc10d3"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16809)
 
@@ -1737,7 +1869,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f11d89508e881d6d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_f11d89508e881d6d"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16785)
 
@@ -1787,7 +1921,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_38720656d901e7d3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_38720656d901e7d3"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
 
@@ -1807,7 +1943,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c070e91e68a2af3b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: HMAC](https://ru.wikipedia.org/wiki/HMAC) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_c070e91e68a2af3b"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 ### Poly1305 и одноразовые коды
 
@@ -1834,7 +1972,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3e0a08d902c238b9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3e0a08d902c238b9"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
 
@@ -1850,7 +1990,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0a742400fb68cc48).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0a742400fb68cc48"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3119)
 
@@ -1866,7 +2008,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_32d7ceed00ce6a7d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_32d7ceed00ce6a7d"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3092)
 
@@ -1882,7 +2026,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d6461aa8bc98b8aa).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_d6461aa8bc98b8aa"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
 
@@ -1898,7 +2044,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_31b504a35716f19b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_31b504a35716f19b"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8557)
 
@@ -1914,7 +2062,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_70e827b411095391).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_70e827b411095391"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4132)
 
@@ -1930,7 +2080,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6fba656353272e5c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_6fba656353272e5c"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
 
@@ -1946,7 +2098,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ac714b5a1391fe1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_3ac714b5a1391fe1"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3078)
 
@@ -1962,7 +2116,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a32bbdb92e5f34a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_5a32bbdb92e5f34a"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3049)
 
@@ -1978,7 +2134,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_33704822936188a7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_33704822936188a7"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
 
@@ -1994,7 +2152,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_46921b4e2afd74a5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_46921b4e2afd74a5"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8567)
 
@@ -2010,7 +2170,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_25cf44e617415305).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_25cf44e617415305"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
 
@@ -2026,7 +2188,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a10a8278da76c41).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_9a10a8278da76c41"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3064)
 
@@ -2042,7 +2206,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a68eb2f1f134d535).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_a68eb2f1f134d535"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2488)
 
@@ -2058,7 +2224,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_55b5aa61e2facc05).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_55b5aa61e2facc05"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6343)
 
@@ -2074,7 +2242,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96d99ddd863829df).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_96d99ddd863829df"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
 
@@ -2090,7 +2260,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7552414123145dd1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_7552414123145dd1"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3106)
 
@@ -2106,7 +2278,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_19ad26f4909f76bb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_19ad26f4909f76bb"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2498)
 
@@ -2122,7 +2296,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0d7a4634071b7538).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: NaCl (библиотека)](https://ru.wikipedia.org/wiki/NaCl_%28%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0%29) · [Репозиторий: libsodium](https://github.com/jedisct1/libsodium)
+  <a id="reading-method-capi_0d7a4634071b7538"></a>
+
+  [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
 - [`crypto\crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26173)
 
@@ -2151,7 +2327,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_e42d998e7a39d1a6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Исходник C: monocypher.h:284 (monocypher: crypto_poly1305)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-284) · [Адаптер LMX: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161)
+  <a id="reading-method-capi_e42d998e7a39d1a6"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25872)
 
@@ -2167,7 +2345,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_3d051ae3f26dc6ff).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Исходник C: monocypher.h:302 (monocypher: crypto_poly1305_final)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-302) · [Адаптер LMX: crypto.lm2:25865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25865)
+  <a id="reading-method-capi_3d051ae3f26dc6ff"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25845)
 
@@ -2183,7 +2363,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_b62de33bdd3f09f5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Исходник C: monocypher.h:299 (monocypher: crypto_poly1305_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-299) · [Адаптер LMX: crypto.lm2:25838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25838)
+  <a id="reading-method-capi_b62de33bdd3f09f5"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25860)
 
@@ -2199,7 +2381,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_1d5b01688ef6eb2c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: Криптография](https://ru.wikipedia.org/wiki/%D0%9A%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D1%8F) · [Исходник C: monocypher.h:300 (monocypher: crypto_poly1305_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-300) · [Адаптер LMX: crypto.lm2:25850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25850)
+  <a id="reading-method-capi_1d5b01688ef6eb2c"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17875)
 
@@ -2220,7 +2404,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_eef6f051b9d161c1).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_eef6f051b9d161c1"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22400)
 
@@ -2238,7 +2424,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c40006b117257cf).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0c40006b117257cf"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
 
@@ -2265,7 +2453,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_16f372a2e768825b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_16f372a2e768825b"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10600)
 
@@ -2293,7 +2483,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d2b29457685d772b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_d2b29457685d772b"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10176)
 
@@ -2328,7 +2520,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0595337b25e050f6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_0595337b25e050f6"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17842)
 
@@ -2356,7 +2550,9 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ebfd5a517c50cc22).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_ebfd5a517c50cc22"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 - [`crypto\mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17859)
 
@@ -2385,6 +2581,8 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_90682d3302d605bb).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: POLY1305-AES](https://ru.wikipedia.org/wiki/POLY1305-AES) · [Википедия: MbedTLS](https://ru.wikipedia.org/wiki/MbedTLS) · [Репозиторий: mbedtls](https://github.com/Mbed-TLS/mbedtls)
+  <a id="reading-method-capi_90682d3302d605bb"></a>
+
+  [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)

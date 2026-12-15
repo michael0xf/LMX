@@ -65,7 +65,7 @@ db\sql\postgresql_libpq\PQbackendPID(input_conn)
 
 Источник: [libpq-fe.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-416) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQbackendPID](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f8a2286951973cb0"></a>
@@ -95,7 +95,7 @@ db\sql\postgresql_libpq\PQbinaryTuples(input_res)
 
 Источник: [libpq-fe.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-591) · [Адаптер LMX: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQbinaryTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fa9c4e69f0a819e8"></a>
@@ -147,7 +147,7 @@ malloc/free часто не являются реентерабельными, �
 
 Источник: [fe-cancel.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-527) · [libpq-fe.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-392) · [Адаптер LMX: db.lm2:22044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22044) · [libpq-fe.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-393) · [Адаптер LMX: db.lm2:22044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22044)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_70eae5f8c63379e6"></a>
@@ -189,7 +189,7 @@ PQcancelBlocking
 
 Источник: [fe-cancel.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-183) · [libpq-fe.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-374) · [Адаптер LMX: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351) · [libpq-fe.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-375) · [Адаптер LMX: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelBlocking](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9f97df9e67db915e"></a>
@@ -232,7 +232,7 @@ PQcancelCreate
 
 Источник: [fe-cancel.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-58) · [libpq-fe.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-368) · [Адаптер LMX: db.lm2:23526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23526) · [libpq-fe.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-369) · [Адаптер LMX: db.lm2:23526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23526)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelCreate](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_c6fb27c4eff24317"></a>
@@ -271,7 +271,7 @@ db\sql\postgresql_libpq\PQcancelErrorMessage(input_cancelConn)
 
 Источник: [fe-cancel.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-318) · [libpq-fe.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-381) · [Адаптер LMX: db.lm2:23645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23645)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelErrorMessage](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_3e0829bd7543e63f"></a>
@@ -308,7 +308,7 @@ db\sql\postgresql_libpq\PQcancelFinish(input_cancelConn)
 
 Источник: [fe-cancel.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-347) · [libpq-fe.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-383) · [Адаптер LMX: db.lm2:23367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23367)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelFinish](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_8994332913ba2743"></a>
@@ -349,7 +349,7 @@ PQcancelPoll
 
 Источник: [fe-cancel.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-220) · [libpq-fe.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-377) · [Адаптер LMX: db.lm2:23341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23341) · [libpq-fe.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-378) · [Адаптер LMX: db.lm2:23341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23341)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelPoll](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_607ebb38b6676160"></a>
@@ -386,7 +386,7 @@ db\sql\postgresql_libpq\PQcancelReset(input_cancelConn)
 
 Источник: [fe-cancel.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-330) · [libpq-fe.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-382) · [Адаптер LMX: db.lm2:23367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23367)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelReset](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4968037a8dbc9cbd"></a>
@@ -425,7 +425,7 @@ db\sql\postgresql_libpq\PQcancelSocket(input_cancelConn)
 
 Источник: [fe-cancel.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-307) · [libpq-fe.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-380) · [Адаптер LMX: db.lm2:23635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23635)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelSocket](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fa5e0b3a6fa019d3"></a>
@@ -466,7 +466,7 @@ PQcancelStart
 
 Источник: [fe-cancel.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-197) · [libpq-fe.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-371) · [Адаптер LMX: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351) · [libpq-fe.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-372) · [Адаптер LMX: db.lm2:23351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23351)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelStart](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_977960365a229020"></a>
@@ -505,7 +505,7 @@ db\sql\postgresql_libpq\PQcancelStatus(input_cancelConn)
 
 Источник: [fe-cancel.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-296) · [libpq-fe.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-379) · [Адаптер LMX: db.lm2:23625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23625)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcancelStatus](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_e10be9994d432cd9"></a>
@@ -552,7 +552,7 @@ PQresultStatus() следует вызывать для проверки return 
 
 Источник: [fe-auth.c:1507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1507) · [libpq-fe.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-812) · [Адаптер LMX: db.lm2:22405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22405)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQchangePassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_90fbffab2fd99ea4"></a>
@@ -609,7 +609,7 @@ PQclear — освобождает memory, связанную с PGresult.
 
 Источник: [fe-exec.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-722) · [libpq-fe.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-622) · [Адаптер LMX: db.lm2:23605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23605) · [libpq-fe.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-623) · [Адаптер LMX: db.lm2:23605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23605) · [testlibpq.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclear](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_8dde6bdd53981b7c"></a>
@@ -639,7 +639,7 @@ db\sql\postgresql_libpq\PQclientEncoding(input_conn)
 
 Источник: [libpq-fe.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-421) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a0999f2735e6cf5f"></a>
@@ -679,7 +679,7 @@ db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
 
 Источник: [fe-exec.c:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2547) · [libpq-fe.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-618) · [Адаптер LMX: db.lm2:22281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22281)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7fb238ddd3fa4ec1"></a>
@@ -722,7 +722,7 @@ PQclosePrepared Закрыть ранее подготовленный опер�
 
 Источник: [fe-exec.c:2526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2526) · [libpq-fe.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-616) · [Адаптер LMX: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347) · [libpq-fe.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-617) · [Адаптер LMX: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_e34dd28f18bfbe2f"></a>
@@ -752,7 +752,7 @@ db\sql\postgresql_libpq\PQcmdStatus(input_res)
 
 Источник: [libpq-fe.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-600) · [Адаптер LMX: db.lm2:23589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23589)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcmdStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7847128c5218b21a"></a>
@@ -791,7 +791,7 @@ XXX: вероятно, это должно вернуть int.
 
 Источник: [fe-exec.c:3844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3844) · [libpq-fe.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-603) · [Адаптер LMX: db.lm2:23589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23589)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcmdTuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9a1e18835fd02f0a"></a>
@@ -835,7 +835,7 @@ PQconndefaults
 
 Источник: [fe-connect.c:2176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2176) · [libpq-fe.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-345) · [Адаптер LMX: db.lm2:23299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23299) · [libpq-fe.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-346) · [Адаптер LMX: db.lm2:23299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23299)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_40aedac9b316bbf2"></a>
@@ -887,7 +887,7 @@ o Если ваш сервер хочет использовать аутент�
 
 Источник: [fe-connect.c:2880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2880) · [libpq-fe.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-328) · [Адаптер LMX: db.lm2:23383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23383)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_eef84ccdc21c5c80"></a>
@@ -934,7 +934,7 @@ PQconnectStart
 
 Источник: [fe-connect.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-928) · [libpq-fe.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-324) · [Адаптер LMX: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800) · [libpq-fe.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-325) · [Адаптер LMX: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4b1e62b8ab47b6d0"></a>
@@ -981,7 +981,7 @@ db\sql\postgresql_libpq\PQconnectStartParams(input_keywords input_values input_e
 
 Источник: [fe-connect.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-847) · [libpq-fe.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-326) · [Адаптер LMX: db.lm2:21921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStartParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_2ddfc3605fd1818d"></a>
@@ -1053,7 +1053,7 @@ string conninfo представляет собой список разделе�
 
 Источник: [fe-connect.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-796) · [libpq-fe.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-330) · [Адаптер LMX: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800) · [libpq-fe.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-331) · [Адаптер LMX: db.lm2:21800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21800) · [testlibpq.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-41)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_c898e74dc9435a92"></a>
@@ -1107,7 +1107,7 @@ const char *values[] = {"value1", "value2", NULL}
 
 Источник: [fe-connect.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-742) · [libpq-fe.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-332) · [Адаптер LMX: db.lm2:21921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21921)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdbParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_c3a619e8250a7eeb"></a>
@@ -1137,7 +1137,7 @@ db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
 
 Источник: [libpq-fe.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-418) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_3567d8859dfc4107"></a>
@@ -1167,7 +1167,7 @@ db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
 
 Источник: [libpq-fe.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-420) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fd90d2e5a36024f0"></a>
@@ -1197,7 +1197,7 @@ db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
 
 Источник: [libpq-fe.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-419) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6cf3398d17f83664"></a>
@@ -1236,7 +1236,7 @@ db\sql\postgresql_libpq\PQconninfo(input_conn)
 
 Источник: [fe-connect.c:7417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7417) · [libpq-fe.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-351) · [Адаптер LMX: db.lm2:23557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23557) · [libpq-fe.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-352) · [Адаптер LMX: db.lm2:23557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23557)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_52121c86e83cf04b"></a>
@@ -1266,7 +1266,7 @@ db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
 
 Источник: [libpq-fe.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-354) · [Адаптер LMX: db.lm2:23615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23615) · [libpq-fe.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-355) · [Адаптер LMX: db.lm2:23615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23615)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_40dd27759e00f603"></a>
@@ -1313,7 +1313,7 @@ PQconninfoParse
 
 Источник: [fe-connect.c:6165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-6165) · [libpq-fe.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-348) · [Адаптер LMX: db.lm2:21970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21970) · [libpq-fe.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-349) · [Адаптер LMX: db.lm2:21970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21970)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 <a id="scenario-more_data_libpq_conninfo"></a>
 **Проверить параметры PostgreSQL без соединения**
@@ -1404,7 +1404,7 @@ db\sql\postgresql_libpq\PQconsumeInput(input_conn)
 
 Источник: [fe-exec.c:1995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1995) · [libpq-fe.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-534) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [testlibpq2.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-132)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconsumeInput](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_22661bdf1b8e0445"></a>
@@ -1457,7 +1457,7 @@ PG_COPYRES_NOTICEHOOKS — скопируйте перехватчики уве�
 
 Источник: [fe-exec.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-294) · [libpq-fe.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-637) · [Адаптер LMX: db.lm2:23170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23170)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQcopyResult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_800110ccae66107f"></a>
@@ -1496,7 +1496,7 @@ db\sql\postgresql_libpq\PQdb(input_conn)
 
 Источник: [fe-connect.c:7476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7476) · [libpq-fe.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-398) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741) · [libpq-fe.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-399) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fa7bfa6a51611c31"></a>
@@ -1528,7 +1528,7 @@ db\sql\postgresql_libpq\PQdefaultAuthDataHook(input_type input_conn input_data)
 
 Источник: [libpq-fe.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-817) · [Адаптер LMX: db.lm2:21894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21894)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1848d80ca12651af"></a>
@@ -1562,7 +1562,7 @@ db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size inp
 
 Источник: [fe-secure-openssl.c:1930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1930) · [libpq-fe.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-831) · [Адаптер LMX: db.lm2:23008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23008)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_32b4f45076d1bcd4"></a>
@@ -1603,7 +1603,7 @@ DECLARE CURSOR .
 
 Источник: [fe-exec.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2481) · [libpq-fe.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-612) · [Адаптер LMX: db.lm2:22281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22281)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdescribePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_3017c31eab3c2758"></a>
@@ -1647,7 +1647,7 @@ PQdescribePrepared Получить информацию о ранее подг�
 
 Источник: [fe-exec.c:2458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2458) · [libpq-fe.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-610) · [Адаптер LMX: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347) · [libpq-fe.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-611) · [Адаптер LMX: db.lm2:22347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22347)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdescribePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_edd8067cef09edd5"></a>
@@ -1682,7 +1682,7 @@ db\sql\postgresql_libpq\PQdisplayTuples(input_res input_fp input_fillAlign input
 
 Источник: [libpq-fe.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-668) · [Адаптер LMX: db.lm2:23219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23219) · [libpq-fe.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-671) · [Адаптер LMX: db.lm2:23219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23219) · [fe-print.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-608) · [fe-print.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-607) · [fe-print.c:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-606) · [fe-print.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-609)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_05556c4ba271a7d9"></a>
@@ -1722,7 +1722,7 @@ db\sql\postgresql_libpq\PQdsplen(input_s input_encoding)
 
 Источник: [fe-misc.c:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1415) · [libpq-fe.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-724) · [Адаптер LMX: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943) · [libpq-fe.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-725) · [Адаптер LMX: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_5023225378f32410"></a>
@@ -1762,7 +1762,7 @@ db\sql\postgresql_libpq\PQencryptPassword(input_passwd input_user)
 
 Источник: [fe-auth.c:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1356) · [libpq-fe.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-810) · [Адаптер LMX: db.lm2:21828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21828)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQencryptPassword](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1d7460c4d5ff70c6"></a>
@@ -1809,7 +1809,7 @@ return value представляет собой string malloc.  Клиент м
 
 Источник: [fe-auth.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-auth.c&lang=ru#line-1383) · [libpq-fe.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-811) · [Адаптер LMX: db.lm2:22419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22419)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQencryptPasswordConn](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a9b3bd3df47a365c"></a>
@@ -1848,7 +1848,7 @@ db\sql\postgresql_libpq\PQendcopy(input_conn)
 
 Источник: [fe-exec.c:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2953) · [libpq-fe.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-556) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQendcopy](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_ffdc75db7ebfe1a4"></a>
@@ -1897,7 +1897,7 @@ PQenterPipelineMode Переводит неактивное соединение
 
 Источник: [fe-exec.c:3053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3053) · [libpq-fe.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-536) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-537) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQenterPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_420d04f9146dce18"></a>
@@ -1934,7 +1934,7 @@ db\sql\postgresql_libpq\PQenv2encoding()
 
 Источник: [fe-misc.c:1425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1425) · [libpq-fe.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-727) · [Адаптер LMX: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269) · [libpq-fe.h:728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-728) · [Адаптер LMX: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_54127c46fd5b2190"></a>
@@ -1984,7 +1984,7 @@ db\sql\postgresql_libpq\PQerrorMessage(input_conn)
 
 Источник: [libpq-fe.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-414) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741) · [testlibpq.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-46)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQerrorMessage](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4801a5bb6dee5f76"></a>
@@ -2016,7 +2016,7 @@ db\sql\postgresql_libpq\PQescapeBytea(input_from input_from_length input_to_leng
 
 Источник: [libpq-fe.h:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-657) · [Адаптер LMX: db.lm2:21999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21999)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_2dcf6f0593c42d6d"></a>
@@ -2049,7 +2049,7 @@ db\sql\postgresql_libpq\PQescapeByteaConn(input_conn input_from input_from_lengt
 
 Источник: [libpq-fe.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-649) · [Адаптер LMX: db.lm2:22618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22618)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeByteaConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fb072368b8ed0801"></a>
@@ -2081,7 +2081,7 @@ db\sql\postgresql_libpq\PQescapeIdentifier(input_conn input_str input_len)
 
 Источник: [libpq-fe.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-648) · [Адаптер LMX: db.lm2:22597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22597)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeIdentifier](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_755f7e79098d9688"></a>
@@ -2113,7 +2113,7 @@ db\sql\postgresql_libpq\PQescapeLiteral(input_conn input_str input_len)
 
 Источник: [libpq-fe.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-647) · [Адаптер LMX: db.lm2:22597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22597)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeLiteral](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_cb809d9831100d05"></a>
@@ -2147,7 +2147,7 @@ db\sql\postgresql_libpq\PQescapeString(input_to input_from input_length)
 
 Источник: [libpq-fe.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-655) · [Адаптер LMX: db.lm2:22993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22993) · [libpq-fe.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-656) · [Адаптер LMX: db.lm2:22993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22993)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeString](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7a104d6b4d9c65ba"></a>
@@ -2183,7 +2183,7 @@ db\sql\postgresql_libpq\PQescapeStringConn(input_conn input_to input_from input_
 
 Источник: [libpq-fe.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-643) · [Адаптер LMX: db.lm2:22858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22858) · [libpq-fe.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-644) · [Адаптер LMX: db.lm2:22858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22858)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQescapeStringConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_d8646e2ff435cf8c"></a>
@@ -2247,7 +2247,7 @@ PQexec отправляет запрос на серверную часть и �
 
 Источник: [fe-exec.c:2267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2267) · [libpq-fe.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-485) · [Адаптер LMX: db.lm2:22314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22314) · [libpq-fe.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-486) · [Адаптер LMX: db.lm2:22314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22314) · [testlibpq.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-51)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexec](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7cca44c86807a073"></a>
@@ -2306,7 +2306,7 @@ db\sql\postgresql_libpq\PQexecParams(input_conn input_command input_nParams inpu
 
 Источник: [fe-exec.c:2288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2288) · [libpq-fe.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-487) · [Адаптер LMX: db.lm2:22570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22570) · [testlibpq3.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-169)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexecParams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_bb1789318fb9f97d"></a>
@@ -2344,7 +2344,7 @@ db\sql\postgresql_libpq\PQexecPrepared(input_conn input_stmtName input_nParams i
 
 Источник: [fe-exec.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2334) · [libpq-fe.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-498) · [Адаптер LMX: db.lm2:22519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22519)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexecPrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_70379624e079ade6"></a>
@@ -2385,7 +2385,7 @@ db\sql\postgresql_libpq\PQexitPipelineMode(input_conn)
 
 Источник: [fe-exec.c:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3093) · [libpq-fe.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-538) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQexitPipelineMode](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a917453df7ad9830"></a>
@@ -2416,7 +2416,7 @@ db\sql\postgresql_libpq\PQfformat(input_res input_field_num)
 
 Источник: [libpq-fe.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-596) · [Адаптер LMX: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfformat](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_135fd64ce24116bc"></a>
@@ -2473,7 +2473,7 @@ PQfinish: правильно закройте соединение с серве
 
 Источник: [fe-connect.c:5302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5302) · [libpq-fe.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-342) · [Адаптер LMX: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567) · [libpq-fe.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-343) · [Адаптер LMX: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567) · [testlibpq.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-16)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_52ce87fc84ba364c"></a>
@@ -2515,7 +2515,7 @@ argument conn может быть NULL, если процедуры обрабо
 
 Источник: [libpq-events.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-179) · [libpq-events.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-87) · [Адаптер LMX: db.lm2:22845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22845) · [libpq-events.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-88) · [Адаптер LMX: db.lm2:22845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22845)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfireResultCreateEvents](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_ce7407ccb78bc59e"></a>
@@ -2554,7 +2554,7 @@ db\sql\postgresql_libpq\PQflush(input_conn)
 
 Источник: [fe-exec.c:4029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4029) · [libpq-fe.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-566) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-567) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQflush](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_10e0f223877bcad8"></a>
@@ -2585,7 +2585,7 @@ db\sql\postgresql_libpq\PQfmod(input_res input_field_num)
 
 Источник: [libpq-fe.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-599) · [Адаптер LMX: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfmod](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1ed84f44e7849762"></a>
@@ -2638,7 +2638,7 @@ NULL при сбое связи.  conn->errorMessage будет установл
 
 Источник: [fe-exec.c:2975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2975) · [libpq-fe.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-569) · [Адаптер LMX: db.lm2:22795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22795) · [libpq-fe.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-573) · [Адаптер LMX: db.lm2:22795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22795) · [fe-exec.c:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2984) · [fe-exec.c:2978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2978) · [fe-exec.c:2979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2979) · [fe-exec.c:2986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2986) · [fe-exec.c:2980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2980) · [fe-exec.c:2982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2982) · [fe-exec.c:2981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2981)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfn](https://www.postgresql.org/docs/18/libpq-fastpath.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_19121871f8b2c522"></a>
@@ -2691,7 +2691,7 @@ db\sql\postgresql_libpq\PQfname(input_res input_field_num)
 
 Источник: [fe-exec.c:3594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3594) · [libpq-fe.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-592) · [Адаптер LMX: db.lm2:23135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23135) · [testlibpq.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-106)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfname](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4678cef32a8d0a90"></a>
@@ -2754,7 +2754,7 @@ db\sql\postgresql_libpq\PQfnumber(input_res input_field_name)
 
 Источник: [fe-exec.c:3608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3608) · [libpq-fe.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-593) · [Адаптер LMX: db.lm2:23076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23076) · [testlibpq3.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-69)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfnumber](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_36b664606c5510c8"></a>
@@ -2791,7 +2791,7 @@ PQfreeCancel: освободить structure отмены
 
 Источник: [fe-cancel.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-500) · [libpq-fe.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-389) · [Адаптер LMX: db.lm2:23331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23331) · [libpq-fe.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-390) · [Адаптер LMX: db.lm2:23331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23331)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfreeCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_0deeb3a8e58729c6"></a>
@@ -2850,7 +2850,7 @@ PQfreemem — безопасно освобождает выделенную mem
 
 Источник: [fe-exec.c:4056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4056) · [libpq-fe.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-625) · [Адаптер LMX: db.lm2:23321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23321) · [libpq-fe.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-626) · [Адаптер LMX: db.lm2:23321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23321) · [testlibpq2.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-138)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfreemem](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_60d272bf93404955"></a>
@@ -2881,7 +2881,7 @@ db\sql\postgresql_libpq\PQfsize(input_res input_field_num)
 
 Источник: [libpq-fe.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-598) · [Адаптер LMX: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfsize](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_ab2114117f8cbff1"></a>
@@ -2912,7 +2912,7 @@ db\sql\postgresql_libpq\PQftable(input_res input_field_num)
 
 Источник: [libpq-fe.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-594) · [Адаптер LMX: db.lm2:23089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23089)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftable](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_2c16cd2c65ad2d13"></a>
@@ -2943,7 +2943,7 @@ db\sql\postgresql_libpq\PQftablecol(input_res input_field_num)
 
 Источник: [libpq-fe.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-595) · [Адаптер LMX: db.lm2:23106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23106)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftablecol](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_14b0434ee9d70c48"></a>
@@ -2974,7 +2974,7 @@ db\sql\postgresql_libpq\PQftype(input_res input_field_num)
 
 Источник: [libpq-fe.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-597) · [Адаптер LMX: db.lm2:23089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23089)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQftype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_020b185303706717"></a>
@@ -3017,7 +3017,7 @@ int:
 
 Источник: [libpq-fe.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-412) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfullProtocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_264f89bca91ebd31"></a>
@@ -3045,7 +3045,7 @@ db\sql\postgresql_libpq\PQgetAuthDataHook()
 
 Источник: [libpq-fe.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-816) · [Адаптер LMX: db.lm2:23252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23252)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a1ffc3e6b9f7ebc7"></a>
@@ -3086,7 +3086,7 @@ PQgetCancel: получить structure PGcancel, соответствующую
 
 Источник: [fe-cancel.c:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-358) · [libpq-fe.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-386) · [Адаптер LMX: db.lm2:23516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23516) · [libpq-fe.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-387) · [Адаптер LMX: db.lm2:23516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23516)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_3454c7dc13dfc011"></a>
@@ -3128,7 +3128,7 @@ db\sql\postgresql_libpq\PQgetCopyData(input_conn input_buffer input_async)
 
 Источник: [fe-exec.c:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2822) · [libpq-fe.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-549) · [Адаптер LMX: db.lm2:22914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22914)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-RECEIVE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7d4abc4afccf6035"></a>
@@ -3167,7 +3167,7 @@ PQgetCurrentTimeUSec: получить текущее время с точнос
 
 Источник: [fe-misc.c:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1372) · [libpq-fe.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-715) · [Адаптер LMX: db.lm2:23290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23290) · [libpq-fe.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-716) · [Адаптер LMX: db.lm2:23290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23290)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetCurrentTimeUSec](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9b5cc8aa80d5d156"></a>
@@ -3206,7 +3206,7 @@ db\sql\postgresql_libpq\PQgetResult(input_conn)
 
 Источник: [fe-exec.c:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2067) · [libpq-fe.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-530) · [Адаптер LMX: db.lm2:23546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23546)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetResult](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1387c16ef3c109e8"></a>
@@ -3236,7 +3236,7 @@ db\sql\postgresql_libpq\PQgetSSLKeyPassHook_OpenSSL()
 
 Источник: [fe-secure.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-478) · [libpq-fe.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-829) · [Адаптер LMX: db.lm2:23260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7e52e6cdc3070775"></a>
@@ -3268,7 +3268,7 @@ db\sql\postgresql_libpq\PQgetgssctx(input_conn)
 
 Источник: [libpq-fe.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-443) · [Адаптер LMX: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499) · [libpq-fe.h:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-444) · [Адаптер LMX: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_90da7a1ea658bc17"></a>
@@ -3302,7 +3302,7 @@ db\sql\postgresql_libpq\PQgetisnull(input_res input_tup_num input_field_num)
 
 Источник: [fe-exec.c:3928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3928) · [libpq-fe.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-606) · [Адаптер LMX: db.lm2:23184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23184)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetisnull](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7901027b43865f89"></a>
@@ -3356,7 +3356,7 @@ db\sql\postgresql_libpq\PQgetlength(input_res input_tup_num input_field_num)
 
 Источник: [fe-exec.c:3914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3914) · [libpq-fe.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-605) · [Адаптер LMX: db.lm2:23184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23184) · [testlibpq3.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq3.c&lang=ru#line-100)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetlength](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1b0657429fc20bba"></a>
@@ -3406,7 +3406,7 @@ PQgetline считывает символы до `length`-1  (например, 
 
 Источник: [fe-exec.c:2847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2847) · [libpq-fe.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-551) · [Адаптер LMX: db.lm2:22896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22896) · [libpq-fe.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-552) · [Адаптер LMX: db.lm2:22896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22896)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_d9e4b02283e316a6"></a>
@@ -3456,7 +3456,7 @@ db\sql\postgresql_libpq\PQgetlineAsync(input_conn input_buffer input_bufsize)
 
 Источник: [fe-exec.c:2886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2886) · [libpq-fe.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-554) · [Адаптер LMX: db.lm2:22877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22877)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetlineAsync](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_65f9a6d1b0e37570"></a>
@@ -3488,7 +3488,7 @@ db\sql\postgresql_libpq\PQgetssl(input_conn)
 
 Источник: [libpq-fe.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-430) · [Адаптер LMX: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499) · [libpq-fe.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-432) · [Адаптер LMX: db.lm2:23499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23499)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetssl](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_71f5881f91148b30"></a>
@@ -3542,7 +3542,7 @@ db\sql\postgresql_libpq\PQgetvalue(input_res input_tup_num input_field_num)
 
 Источник: [fe-exec.c:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3902) · [libpq-fe.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-604) · [Адаптер LMX: db.lm2:23205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23205) · [testlibpq.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-113)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQgetvalue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_22504fbe18361486"></a>
@@ -3581,7 +3581,7 @@ db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
 
 Источник: [fe-secure-gssapi.c:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-gssapi.c&lang=ru#line-774) · [libpq-fe.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-440) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-441) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fa1a70c2384010a5"></a>
@@ -3611,7 +3611,7 @@ db\sql\postgresql_libpq\PQhost(input_conn)
 
 Источник: [libpq-fe.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-402) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f345c1bfb592b769"></a>
@@ -3641,7 +3641,7 @@ db\sql\postgresql_libpq\PQhostaddr(input_conn)
 
 Источник: [libpq-fe.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-403) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9a93daf5c6108986"></a>
@@ -3679,7 +3679,7 @@ db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
 
 Источник: [fe-secure.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-122) · [libpq-fe.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-437) · [Адаптер LMX: db.lm2:21865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21865) · [libpq-fe.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-438) · [Адаптер LMX: db.lm2:21865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21865)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6c1fe25e5e449290"></a>
@@ -3729,7 +3729,7 @@ if: settingsChanged
 
 Источник: [fe-secure.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-110) · [libpq-fe.h:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-434) · [Адаптер LMX: db.lm2:21856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21856) · [libpq-fe.h:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-435) · [Адаптер LMX: db.lm2:21856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21856)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinitSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_93f307338fee5218"></a>
@@ -3769,7 +3769,7 @@ db\sql\postgresql_libpq\PQinstanceData(input_conn input_proc)
 
 Источник: [libpq-events.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-117) · [libpq-events.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-78) · [Адаптер LMX: db.lm2:23024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23024) · [libpq-events.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-79) · [Адаптер LMX: db.lm2:23024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23024)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_eb9f0e6c4b851751"></a>
@@ -3808,7 +3808,7 @@ PQisBusy Возвращает true, если PQgetResult блокирует ож
 
 Источник: [fe-exec.c:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2042) · [libpq-fe.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-532) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-533) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a8465bd2557f87b1"></a>
@@ -3840,7 +3840,7 @@ db\sql\postgresql_libpq\PQisnonblocking(input_conn)
 
 Источник: [fe-exec.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4009) · [libpq-fe.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-560) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_552ba7505e6ffeff"></a>
@@ -3870,7 +3870,7 @@ db\sql\postgresql_libpq\PQisthreadsafe()
 
 Источник: [fe-exec.c:4021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4021) · [libpq-fe.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-561) · [Адаптер LMX: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisthreadsafe](https://www.postgresql.org/docs/18/libpq-threading.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_51a6709113661bd7"></a>
@@ -3907,7 +3907,7 @@ PQlibVersion: вернуть номер версии libpq.
 
 Источник: [fe-misc.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-61) · [libpq-fe.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-708) · [Адаптер LMX: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269) · [libpq-fe.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-709) · [Адаптер LMX: db.lm2:23269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQlibVersion](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_5efa0868403e3496"></a>
@@ -3950,7 +3950,7 @@ PQmakeEmptyPGresult возвращает вновь выделенный ини�
 
 Источник: [fe-exec.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-149) · [libpq-fe.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-635) · [Адаптер LMX: db.lm2:22059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22059) · [libpq-fe.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-636) · [Адаптер LMX: db.lm2:22059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22059)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQmakeEmptyPGresult](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_167abcbd36f69441"></a>
@@ -3990,7 +3990,7 @@ db\sql\postgresql_libpq\PQmblen(input_s input_encoding)
 
 Источник: [fe-misc.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1393) · [libpq-fe.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-718) · [Адаптер LMX: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943) · [libpq-fe.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-719) · [Адаптер LMX: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4f8444466ea33269"></a>
@@ -4030,7 +4030,7 @@ db\sql\postgresql_libpq\PQmblenBounded(input_s input_encoding)
 
 Источник: [fe-misc.c:1404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1404) · [libpq-fe.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-721) · [Адаптер LMX: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943) · [libpq-fe.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-722) · [Адаптер LMX: db.lm2:21943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21943)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_8d25bcfd3a33d199"></a>
@@ -4080,7 +4080,7 @@ db\sql\postgresql_libpq\PQnfields(input_res)
 
 Источник: [libpq-fe.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-590) · [Адаптер LMX: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813) · [testlibpq.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-104)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnfields](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1c54b57dc0028e9e"></a>
@@ -4157,7 +4157,7 @@ PQnotifies возвращает structure PGnotify* последнего аси�
 
 Источник: [fe-exec.c:2670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2670) · [libpq-fe.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-543) · [Адаптер LMX: db.lm2:23536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23536) · [libpq-fe.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-544) · [Адаптер LMX: db.lm2:23536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23536) · [testlibpq2.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-133)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnotifies](https://www.postgresql.org/docs/18/libpq-notify.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a14ba45879f8d0ca"></a>
@@ -4189,7 +4189,7 @@ db\sql\postgresql_libpq\PQnparams(input_res)
 
 Источник: [fe-exec.c:3942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3942) · [libpq-fe.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-607) · [Адаптер LMX: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQnparams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_71abeabd8e94a5cd"></a>
@@ -4239,7 +4239,7 @@ db\sql\postgresql_libpq\PQntuples(input_res)
 
 Источник: [libpq-fe.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-589) · [Адаптер LMX: db.lm2:23813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23813) · [testlibpq.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-110)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQntuples](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_b9e0d4879b63ac42"></a>
@@ -4278,7 +4278,7 @@ PQoidStatus — если последней командой был INSERT, ве
 
 Источник: [fe-exec.c:3790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3790) · [libpq-fe.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-601) · [Адаптер LMX: db.lm2:23838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23838)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoidStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1b8dba7f43977f57"></a>
@@ -4317,7 +4317,7 @@ PQoidValue — возможно, предпочтительная форма п�
 
 Источник: [fe-exec.c:3818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3818) · [libpq-fe.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-602) · [Адаптер LMX: db.lm2:23803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23803)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoidValue](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-NONSELECT) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_659cd3481e2a06ac"></a>
@@ -4347,7 +4347,7 @@ db\sql\postgresql_libpq\PQoptions(input_conn)
 
 Источник: [libpq-fe.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-406) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6a20c39eea6ac8ad"></a>
@@ -4378,7 +4378,7 @@ db\sql\postgresql_libpq\PQparameterStatus(input_conn input_paramName)
 
 Источник: [libpq-fe.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-409) · [Адаптер LMX: db.lm2:23037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23037)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQparameterStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_8b8b260757aca338"></a>
@@ -4411,7 +4411,7 @@ db\sql\postgresql_libpq\PQparamtype(input_res input_param_num)
 
 Источник: [fe-exec.c:3953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3953) · [libpq-fe.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-608) · [Адаптер LMX: db.lm2:23158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23158)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQparamtype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fe7ea39cdccb8474"></a>
@@ -4441,7 +4441,7 @@ db\sql\postgresql_libpq\PQpass(input_conn)
 
 Источник: [libpq-fe.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-401) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6e2d3baf67cf8618"></a>
@@ -4480,7 +4480,7 @@ db\sql\postgresql_libpq\PQping(input_conninfo)
 
 Источник: [fe-connect.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-830) · [libpq-fe.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-562) · [Адаптер LMX: db.lm2:21789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21789)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f7efc3a945203fa4"></a>
@@ -4521,7 +4521,7 @@ db\sql\postgresql_libpq\PQpingParams(input_keywords input_values input_expand_db
 
 Источник: [fe-connect.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-777) · [libpq-fe.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-563) · [Адаптер LMX: db.lm2:21908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21908)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpingParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a1726c6d25f486d3"></a>
@@ -4551,7 +4551,7 @@ db\sql\postgresql_libpq\PQpipelineStatus(input_conn)
 
 Источник: [libpq-fe.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-417) · [Адаптер LMX: db.lm2:23674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23674)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpipelineStatus](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6eba9f66de093279"></a>
@@ -4583,7 +4583,7 @@ db\sql\postgresql_libpq\PQpipelineSync(input_conn)
 
 Источник: [fe-exec.c:3298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3298) · [libpq-fe.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-539) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_608f8b8d54740278"></a>
@@ -4613,7 +4613,7 @@ db\sql\postgresql_libpq\PQport(input_conn)
 
 Источник: [libpq-fe.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-404) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_bc7928d0325a346f"></a>
@@ -4658,7 +4658,7 @@ db\sql\postgresql_libpq\PQprepare(input_conn input_stmtName input_query input_nP
 
 Источник: [fe-exec.c:2311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2311) · [libpq-fe.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-495) · [Адаптер LMX: db.lm2:22453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22453)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprepare](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_2014a73354f65f9c"></a>
@@ -4703,7 +4703,7 @@ PQprintOpt — это typedef (structure), содержащая различны
 
 Источник: [fe-print.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-55) · [libpq-fe.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-662) · [Адаптер LMX: db.lm2:22029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22029) · [libpq-fe.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-664) · [Адаптер LMX: db.lm2:22029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22029)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprint](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_de477fb6bc7fe76f"></a>
@@ -4735,7 +4735,7 @@ db\sql\postgresql_libpq\PQprintTuples(input_res input_fout input_PrintAttNames i
 
 Источник: [libpq-fe.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-678) · [Адаптер LMX: db.lm2:23238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23238) · [fe-print.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-704) · [fe-print.c:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-705) · [fe-print.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-706) · [fe-print.c:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-print.c&lang=ru#line-703)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1536917162c64970"></a>
@@ -4765,7 +4765,7 @@ db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
 
 Источник: [libpq-fe.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-411) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_dc07b41fde6a582f"></a>
@@ -4808,7 +4808,7 @@ PQputCopyData — отправка некоторых данных на серв
 
 Источник: [fe-exec.c:2705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2705) · [libpq-fe.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-546) · [Адаптер LMX: db.lm2:22472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472) · [libpq-fe.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-547) · [Адаптер LMX: db.lm2:22472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_d8bd8e97a94ab97e"></a>
@@ -4850,7 +4850,7 @@ db\sql\postgresql_libpq\PQputCopyEnd(input_conn input_errormsg)
 
 Источник: [fe-exec.c:2758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2758) · [libpq-fe.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-548) · [Адаптер LMX: db.lm2:22236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22236)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputCopyEnd](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_8c4e46202d2e9589"></a>
@@ -4890,7 +4890,7 @@ db\sql\postgresql_libpq\PQputline(input_conn input_string)
 
 Источник: [fe-exec.c:2926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2926) · [libpq-fe.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-553) · [Адаптер LMX: db.lm2:22366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22366)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_bb0dc4c26c535b9a"></a>
@@ -4924,7 +4924,7 @@ db\sql\postgresql_libpq\PQputnbytes(input_conn input_buffer input_nbytes)
 
 Источник: [fe-exec.c:2940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2940) · [libpq-fe.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-555) · [Адаптер LMX: db.lm2:22472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22472)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQputnbytes](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a6ab7031e747b0a8"></a>
@@ -4975,7 +4975,7 @@ argument passThrough представляет собой pointer на прило
 
 Источник: [libpq-events.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-21) · [libpq-events.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-71) · [Адаптер LMX: db.lm2:22140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22140) · [libpq-events.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-72) · [Адаптер LMX: db.lm2:22140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22140)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQregisterEventProc](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_972d55051d9c385c"></a>
@@ -5005,7 +5005,7 @@ db\sql\postgresql_libpq\PQregisterThreadLock(input_newhandler)
 
 Источник: [libpq-fe.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-470) · [Адаптер LMX: db.lm2:23310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23310)
 
-**По теме:** [DevDocs: Синхронизация и потоки C: по теме](https://devdocs.io/c/thread) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_24f9f58d02f19d73"></a>
@@ -5050,7 +5050,7 @@ PQrequestCancel: старая, не thread-safe function для запроса �
 
 Источник: [fe-cancel.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-cancel.c&lang=ru#line-739) · [libpq-fe.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-395) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-396) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQrequestCancel](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-DEPRECATED) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_531a7731b7f2a7e5"></a>
@@ -5080,7 +5080,7 @@ db\sql\postgresql_libpq\PQresStatus(input_status)
 
 Источник: [libpq-fe.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-583) · [Адаптер LMX: db.lm2:21759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21759)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_2a5e68a16c1c201c"></a>
@@ -5117,7 +5117,7 @@ PQreset: сбрасывает соединение с серверной час�
 
 Источник: [fe-connect.c:5316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5316) · [libpq-fe.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-365) · [Адаптер LMX: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567) · [libpq-fe.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-366) · [Адаптер LMX: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_c1e3bbf5e177a551"></a>
@@ -5149,7 +5149,7 @@ db\sql\postgresql_libpq\PQresetPoll(input_conn)
 
 Источник: [fe-connect.c:5367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5367) · [libpq-fe.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-363) · [Адаптер LMX: db.lm2:23383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23383)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_fb6b9afa7f627f9e"></a>
@@ -5189,7 +5189,7 @@ PQresetStart:
 
 Источник: [fe-connect.c:5347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5347) · [libpq-fe.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-361) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-362) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6599626b902f959a"></a>
@@ -5229,7 +5229,7 @@ db\sql\postgresql_libpq\PQresultAlloc(input_res input_nBytes)
 
 Источник: [fe-exec.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-537) · [libpq-fe.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-639) · [Адаптер LMX: db.lm2:22980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22980)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultAlloc](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_086dd6fd63d07323"></a>
@@ -5260,7 +5260,7 @@ db\sql\postgresql_libpq\PQresultErrorField(input_res input_fieldcode)
 
 Источник: [libpq-fe.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-588) · [Адаптер LMX: db.lm2:23147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23147)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultErrorField](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_d426753168b4a60d"></a>
@@ -5290,7 +5290,7 @@ db\sql\postgresql_libpq\PQresultErrorMessage(input_res)
 
 Источник: [libpq-fe.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-584) · [Адаптер LMX: db.lm2:23838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23838)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f33a274741a4c5ab"></a>
@@ -5330,7 +5330,7 @@ db\sql\postgresql_libpq\PQresultInstanceData(input_result input_proc)
 
 Источник: [libpq-events.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-161) · [libpq-events.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-84) · [Адаптер LMX: db.lm2:23049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23049) · [libpq-events.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-85) · [Адаптер LMX: db.lm2:23049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23049)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_0c74532658c20014"></a>
@@ -5374,7 +5374,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [fe-exec.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-664) · [libpq-fe.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-640) · [Адаптер LMX: db.lm2:23853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23853)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultMemorySize](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_25ba80f8b21d591c"></a>
@@ -5416,7 +5416,7 @@ db\sql\postgresql_libpq\PQresultSetInstanceData(input_result input_proc input_da
 
 Источник: [libpq-events.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-137) · [libpq-events.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-81) · [Адаптер LMX: db.lm2:22929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22929) · [libpq-events.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-82) · [Адаптер LMX: db.lm2:22929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22929)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultSetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7caee68362a66b3e"></a>
@@ -5475,7 +5475,7 @@ db\sql\postgresql_libpq\PQresultStatus(input_res)
 
 Источник: [fe-exec.c:3439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3439) · [libpq-fe.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-581) · [Адаптер LMX: db.lm2:23793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23793) · [libpq-fe.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-582) · [Адаптер LMX: db.lm2:23793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23793) · [testlibpq.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-53)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultStatus](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_db30008ed106c43f"></a>
@@ -5507,7 +5507,7 @@ db\sql\postgresql_libpq\PQresultVerboseErrorMessage(input_res input_verbosity in
 
 Источник: [libpq-fe.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-585) · [Адаптер LMX: db.lm2:23062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23062)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresultVerboseErrorMessage](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1574e6bb85dda079"></a>
@@ -5553,7 +5553,7 @@ int:
 
 Источник: [fe-exec.c:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2578) · [libpq-fe.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-620) · [Адаптер LMX: db.lm2:22260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_18d98ab5b962c8d6"></a>
@@ -5586,7 +5586,7 @@ db\sql\postgresql_libpq\PQsendClosePrepared(input_conn input_stmt)
 
 Источник: [fe-exec.c:2565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2565) · [libpq-fe.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-619) · [Адаптер LMX: db.lm2:22326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22326)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_5769a7bbf6a50c23"></a>
@@ -5632,7 +5632,7 @@ int:
 
 Источник: [fe-exec.c:2513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2513) · [libpq-fe.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-614) · [Адаптер LMX: db.lm2:22260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendDescribePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_45aaef07403f834e"></a>
@@ -5665,7 +5665,7 @@ db\sql\postgresql_libpq\PQsendDescribePrepared(input_conn input_stmt)
 
 Источник: [fe-exec.c:2500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-2500) · [libpq-fe.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-613) · [Адаптер LMX: db.lm2:22326](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22326)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendDescribePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_dc3d7031404d37d9"></a>
@@ -5697,7 +5697,7 @@ db\sql\postgresql_libpq\PQsendFlushRequest(input_conn)
 
 Источник: [fe-exec.c:3396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3396) · [libpq-fe.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-540) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendFlushRequest](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_500ec2cf085a9f76"></a>
@@ -5729,7 +5729,7 @@ db\sql\postgresql_libpq\PQsendPipelineSync(input_conn)
 
 Источник: [fe-exec.c:3308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3308) · [libpq-fe.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-541) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendPipelineSync](https://www.postgresql.org/docs/18/libpq-pipeline-mode.html#LIBPQ-PIPELINE-FUNCTIONS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f7b62e287666405b"></a>
@@ -5765,7 +5765,7 @@ db\sql\postgresql_libpq\PQsendPrepare(input_conn input_stmtName input_query inpu
 
 Источник: [fe-exec.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1545) · [libpq-fe.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-518) · [Адаптер LMX: db.lm2:22434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22434)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendPrepare](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_21d3c3e6b8fb80da"></a>
@@ -5820,7 +5820,7 @@ PQsendQuery Отправьте запрос, но не ждите его зав�
 
 Источник: [fe-exec.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1422) · [libpq-fe.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-506) · [Адаптер LMX: db.lm2:22300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22300) · [libpq-fe.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-509) · [Адаптер LMX: db.lm2:22300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22300)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQuery](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f666e02076d960fb"></a>
@@ -5859,7 +5859,7 @@ db\sql\postgresql_libpq\PQsendQueryParams(input_conn input_command input_nParams
 
 Источник: [fe-exec.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1504) · [libpq-fe.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-510) · [Адаптер LMX: db.lm2:22544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22544)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQueryParams](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_58f09a7b71f4a2ea"></a>
@@ -5897,7 +5897,7 @@ db\sql\postgresql_libpq\PQsendQueryPrepared(input_conn input_stmtName input_nPar
 
 Источник: [fe-exec.c:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1644) · [libpq-fe.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-521) · [Адаптер LMX: db.lm2:22495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22495)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Подготовленный запрос](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D0%B7%D0%B0%D0%BF%D1%80%D0%BE%D1%81) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendQueryPrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_49d20a699dab8821"></a>
@@ -5927,7 +5927,7 @@ db\sql\postgresql_libpq\PQserverVersion(input_conn)
 
 Источник: [libpq-fe.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-413) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4862c38c91fee26c"></a>
@@ -5955,7 +5955,7 @@ db\sql\postgresql_libpq\PQsetAuthDataHook(input_hook)
 
 Источник: [libpq-fe.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-815) · [Адаптер LMX: db.lm2:21769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21769)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetAuthDataHook](https://www.postgresql.org/docs/18/libpq-oauth.html#LIBPQ-OAUTH-AUTHDATA-HOOKS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_27d2dc7177d1c7fd"></a>
@@ -5988,7 +5988,7 @@ db\sql\postgresql_libpq\PQsetChunkedRowsMode(input_conn input_chunkSize)
 
 Источник: [fe-exec.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1978) · [libpq-fe.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-529) · [Адаптер LMX: db.lm2:22646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22646)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetChunkedRowsMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_c0ec5f7560a1f09c"></a>
@@ -6019,7 +6019,7 @@ db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
 
 Источник: [libpq-fe.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-422) · [Адаптер LMX: db.lm2:22225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22225)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_d6ef48a0451aaa70"></a>
@@ -6052,7 +6052,7 @@ db\sql\postgresql_libpq\PQsetErrorContextVisibility(input_conn input_show_contex
 
 Источник: [libpq-fe.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-449) · [Адаптер LMX: db.lm2:22127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22127) · [libpq-fe.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-450) · [Адаптер LMX: db.lm2:22127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22127)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetErrorContextVisibility](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_07be57f94f2e4840"></a>
@@ -6085,7 +6085,7 @@ db\sql\postgresql_libpq\PQsetErrorVerbosity(input_conn input_verbosity)
 
 Источник: [libpq-fe.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-446) · [Адаптер LMX: db.lm2:22172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22172) · [libpq-fe.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-447) · [Адаптер LMX: db.lm2:22172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22172)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetErrorVerbosity](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_dae8f0e0d686e8d4"></a>
@@ -6127,7 +6127,7 @@ db\sql\postgresql_libpq\PQsetInstanceData(input_conn input_proc input_data)
 
 Источник: [libpq-events.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.c&lang=ru#line-93) · [libpq-events.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-75) · [Адаптер LMX: db.lm2:22157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22157) · [libpq-events.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-events.h&lang=ru#line-76) · [Адаптер LMX: db.lm2:22157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22157)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetInstanceData](https://www.postgresql.org/docs/18/libpq-events.html#LIBPQ-EVENTS-FUNCS) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9d0efff01db42379"></a>
@@ -6159,7 +6159,7 @@ db\sql\postgresql_libpq\PQsetNoticeProcessor(input_conn input_proc input_arg)
 
 Источник: [libpq-fe.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-457) · [Адаптер LMX: db.lm2:22185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22185)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetNoticeProcessor](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7052b33d44523309"></a>
@@ -6193,7 +6193,7 @@ db\sql\postgresql_libpq\PQsetNoticeReceiver(input_conn input_proc input_arg)
 
 Источник: [libpq-fe.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-453) · [Адаптер LMX: db.lm2:22199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22199) · [libpq-fe.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-454) · [Адаптер LMX: db.lm2:22199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22199)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetNoticeReceiver](https://www.postgresql.org/docs/18/libpq-notice-processing.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7d50885762e6316c"></a>
@@ -6234,7 +6234,7 @@ db\sql\postgresql_libpq\PQsetResultAttrs(input_res input_numAttributes input_att
 
 Источник: [fe-exec.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-240) · [libpq-fe.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-638) · [Адаптер LMX: db.lm2:22964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22964)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQL](https://ru.wikipedia.org/wiki/SQL) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetResultAttrs](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_841abab3e29dbefb"></a>
@@ -6262,7 +6262,7 @@ db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
 
 Источник: [libpq-fe.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-830) · [Адаптер LMX: db.lm2:21779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21779)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_08731f9fe29d51bf"></a>
@@ -6294,7 +6294,7 @@ db\sql\postgresql_libpq\PQsetSingleRowMode(input_conn)
 
 Источник: [fe-exec.c:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-1961) · [libpq-fe.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-528) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSingleRowMode](https://www.postgresql.org/docs/18/libpq-single-row-mode.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1c5cd23286110e49"></a>
@@ -6332,7 +6332,7 @@ db\sql\postgresql_libpq\PQsetTraceFlags(input_conn input_flags)
 
 Источник: [fe-trace.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-62) · [libpq-fe.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-479) · [Адаптер LMX: db.lm2:22689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22689) · [libpq-fe.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-481) · [Адаптер LMX: db.lm2:22689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22689)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetTraceFlags](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_07cb86e3c1e643f5"></a>
@@ -6382,7 +6382,7 @@ db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions i
 
 Источник: [fe-connect.c:2218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-2218) · [libpq-fe.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-334) · [Адаптер LMX: db.lm2:21839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21839)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_e2ff0b29dce9a641"></a>
@@ -6424,7 +6424,7 @@ PQsetnonblocking:
 
 Источник: [fe-exec.c:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-3968) · [libpq-fe.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-558) · [Адаптер LMX: db.lm2:22634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22634) · [libpq-fe.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-559) · [Адаптер LMX: db.lm2:22634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22634)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetnonblocking](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a60a9700a3175403"></a>
@@ -6460,7 +6460,7 @@ db\sql\postgresql_libpq\PQsetvalue(input_res input_tup_num input_field_num input
 
 Источник: [fe-exec.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-445) · [libpq-fe.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-641) · [Адаптер LMX: db.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22944)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetvalue](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_0973d5d1bdfcd4a4"></a>
@@ -6512,7 +6512,7 @@ db\sql\postgresql_libpq\PQsocket(input_conn)
 
 Источник: [fe-connect.c:7660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7660) · [libpq-fe.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-415) · [Адаптер LMX: db.lm2:23683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23683) · [testlibpq2.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq2.c&lang=ru#line-117)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_7c0046fbe1bb1c37"></a>
@@ -6558,7 +6558,7 @@ timeout бесконечен, если end_time равен -1.  timeout прои
 
 Источник: [fe-misc.c:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-misc.c&lang=ru#line-1273) · [libpq-fe.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-711) · [Адаптер LMX: db.lm2:22013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22013) · [libpq-fe.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-712) · [Адаптер LMX: db.lm2:22013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22013)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_e13bce1f165db1d9"></a>
@@ -6589,7 +6589,7 @@ db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
 
 Источник: [libpq-fe.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-427) · [Адаптер LMX: db.lm2:22214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22214)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_168a90da81afb603"></a>
@@ -6619,7 +6619,7 @@ db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
 
 Источник: [libpq-fe.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-428) · [Адаптер LMX: db.lm2:23399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23399)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6437f8275ec19391"></a>
@@ -6651,7 +6651,7 @@ db\sql\postgresql_libpq\PQsslInUse(input_conn)
 
 Источник: [libpq-fe.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-424) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408) · [libpq-fe.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-425) · [Адаптер LMX: db.lm2:23408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23408)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_ebbc602c948bdeef"></a>
@@ -6682,7 +6682,7 @@ db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
 
 Источник: [libpq-fe.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-426) · [Адаптер LMX: db.lm2:22378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22378)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9b2050117e282cc1"></a>
@@ -6732,7 +6732,7 @@ db\sql\postgresql_libpq\PQstatus(input_conn)
 
 Источник: [libpq-fe.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-407) · [Адаптер LMX: db.lm2:23656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23656) · [testlibpq.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fpostgresql%2Fsrc%2Ftest%2Fexamples%2Ftestlibpq.c&lang=ru#line-44)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_9c441e6a6aa680d9"></a>
@@ -6770,7 +6770,7 @@ db\sql\postgresql_libpq\PQtrace(input_conn input_debug_port)
 
 Источник: [fe-trace.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-33) · [libpq-fe.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-472) · [Адаптер LMX: db.lm2:22833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22833) · [libpq-fe.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-473) · [Адаптер LMX: db.lm2:22833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22833)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_aaca8b2eac1f832c"></a>
@@ -6800,7 +6800,7 @@ db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
 
 Источник: [libpq-fe.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-408) · [Адаптер LMX: db.lm2:23665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23665)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Транзакция (информатика)](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B0%D0%BD%D0%B7%D0%B0%D0%BA%D1%86%D0%B8%D1%8F_%28%D0%B8%D0%BD%D1%84%D0%BE%D1%80%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtransactionStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_accd3a7c7c3ee010"></a>
@@ -6832,7 +6832,7 @@ db\sql\postgresql_libpq\PQtty(input_conn)
 
 Источник: [fe-connect.c:7560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7560) · [libpq-fe.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-405) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6336daac7f012c89"></a>
@@ -6873,7 +6873,7 @@ db\sql\postgresql_libpq\PQunescapeBytea(input_strtext input_retbuflen)
 
 Источник: [fe-exec.c:4618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-exec.c&lang=ru#line-4618) · [libpq-fe.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-652) · [Адаптер LMX: db.lm2:21984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21984)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQunescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_b020f1a8a3c32deb"></a>
@@ -6903,7 +6903,7 @@ db\sql\postgresql_libpq\PQuntrace(input_conn)
 
 Источник: [fe-trace.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-trace.c&lang=ru#line-47) · [libpq-fe.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-474) · [Адаптер LMX: db.lm2:23567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23567)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQuntrace](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_d1d4ae74e15e059b"></a>
@@ -6933,7 +6933,7 @@ db\sql\postgresql_libpq\PQuser(input_conn)
 
 Источник: [libpq-fe.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-400) · [Адаптер LMX: db.lm2:23741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-23741)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_b73d4797df732f6b"></a>
@@ -6973,7 +6973,7 @@ db\sql\postgresql_libpq\lo_close(input_conn input_fd)
 
 Источник: [fe-lobj.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-88) · [libpq-fe.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-690) · [Адаптер LMX: db.lm2:22658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22658)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_5d119dfa6bd9dafe"></a>
@@ -7013,7 +7013,7 @@ db\sql\postgresql_libpq\lo_creat(input_conn input_mode)
 
 Источник: [fe-lobj.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-429) · [libpq-fe.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-695) · [Адаптер LMX: db.lm2:22701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22701)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_be672b335b628e40"></a>
@@ -7053,7 +7053,7 @@ db\sql\postgresql_libpq\lo_create(input_conn input_lobjId)
 
 Источник: [fe-lobj.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-465) · [libpq-fe.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-696) · [Адаптер LMX: db.lm2:22072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22072)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_f215e8ad605065c6"></a>
@@ -7087,7 +7087,7 @@ db\sql\postgresql_libpq\lo_export(input_conn input_lobjId input_filename)
 
 Источник: [fe-lobj.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-742) · [libpq-fe.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-704) · [Адаптер LMX: db.lm2:22097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22097)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_1caf7baff5337260"></a>
@@ -7127,7 +7127,7 @@ db\sql\postgresql_libpq\lo_import(input_conn input_filename)
 
 Источник: [fe-lobj.c:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-617) · [libpq-fe.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-702) · [Адаптер LMX: db.lm2:22248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22248)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_6890e9f26bc40f9e"></a>
@@ -7168,7 +7168,7 @@ db\sql\postgresql_libpq\lo_import_with_oid(input_conn input_filename input_lobjI
 
 Источник: [fe-lobj.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-631) · [libpq-fe.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-703) · [Адаптер LMX: db.lm2:22390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22390)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_be303b7b603bdd67"></a>
@@ -7203,7 +7203,7 @@ db\sql\postgresql_libpq\lo_lseek(input_conn input_fd input_offset input_whence)
 
 Источник: [fe-lobj.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-339) · [libpq-fe.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-693) · [Адаптер LMX: db.lm2:22763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22763)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_cf15bec7a2e71bb0"></a>
@@ -7238,7 +7238,7 @@ db\sql\postgresql_libpq\lo_lseek64(input_conn input_fd input_offset input_whence
 
 Источник: [fe-lobj.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-380) · [libpq-fe.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-694) · [Адаптер LMX: db.lm2:22746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22746)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_e564f94d327dea04"></a>
@@ -7281,7 +7281,7 @@ lo_open открывает существующий большой object.
 
 Источник: [fe-lobj.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-49) · [libpq-fe.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-688) · [Адаптер LMX: db.lm2:22112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22112) · [libpq-fe.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-689) · [Адаптер LMX: db.lm2:22112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22112)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_20788dcc76eaf198"></a>
@@ -7324,7 +7324,7 @@ CALLER должен был выделить достаточно места дл
 
 Источник: [fe-lobj.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-236) · [libpq-fe.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-691) · [Адаптер LMX: db.lm2:22778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22778)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_41757a893ccf2860"></a>
@@ -7368,7 +7368,7 @@ int: observed := db\sql\postgresql_libpq\lo_tell(conn fd), matches := observed =
 
 Источник: [fe-lobj.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-510) · [libpq-fe.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-697) · [Адаптер LMX: db.lm2:22658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22658)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_94e9269a9d49e41e"></a>
@@ -7401,7 +7401,7 @@ db\sql\postgresql_libpq\lo_tell64(input_conn input_fd)
 
 Источник: [fe-lobj.c:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-543) · [libpq-fe.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-698) · [Адаптер LMX: db.lm2:22677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22677)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_b63d35d389fbf0a3"></a>
@@ -7442,7 +7442,7 @@ db\sql\postgresql_libpq\lo_truncate(input_conn input_fd input_len)
 
 Источник: [fe-lobj.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-123) · [libpq-fe.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-699) · [Адаптер LMX: db.lm2:22818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22818)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_4e08eab15b69b572"></a>
@@ -7483,7 +7483,7 @@ db\sql\postgresql_libpq\lo_truncate64(input_conn input_fd input_len)
 
 Источник: [fe-lobj.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-187) · [libpq-fe.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-700) · [Адаптер LMX: db.lm2:22731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22731)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_a2ba3fefd354c8f1"></a>
@@ -7516,7 +7516,7 @@ db\sql\postgresql_libpq\lo_unlink(input_conn input_lobjId)
 
 Источник: [fe-lobj.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-583) · [libpq-fe.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-701) · [Адаптер LMX: db.lm2:22084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22084)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_5ee0d41b18ff9158"></a>
@@ -7558,7 +7558,7 @@ db\sql\postgresql_libpq\lo_write(input_conn input_fd input_buf input_len)
 
 Источник: [fe-lobj.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-lobj.c&lang=ru#line-288) · [libpq-fe.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-692) · [Адаптер LMX: db.lm2:22714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-22714)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_b00b64568a124534"></a>
@@ -7599,7 +7599,7 @@ db\sql\postgresql_libpq\pg_char_to_encoding(input_name)
 
 Источник: [encnames.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Fcommon%2Fencnames.c&lang=ru#line-546) · [libpq-fe.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-819) · [Адаптер LMX: db.lm2:21818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21818) · [libpq-fe.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-821) · [Адаптер LMX: db.lm2:21818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21818)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_8efc0e1eb3dfa629"></a>
@@ -7629,7 +7629,7 @@ db\sql\postgresql_libpq\pg_encoding_to_char(input_encoding)
 
 Источник: [libpq-fe.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-822) · [Адаптер LMX: db.lm2:21884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21884)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 
 <a id="method-capi_3db551cead9666fa"></a>
@@ -7659,4 +7659,4 @@ db\sql\postgresql_libpq\pg_valid_server_encoding_id(input_encoding)
 
 Источник: [libpq-fe.h:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Flibpq-fe.h&lang=ru#line-823) · [Адаптер LMX: db.lm2:21875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-21875)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+[По теме: Как SQL queries, indexes и transactions организуют базу данных](../../../../html/read.html?doc=html/reading/sql.ru.md&lang=ru)

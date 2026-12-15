@@ -108,7 +108,7 @@ net\curl\curl_easy_cleanup(input_curl)
 
 Источник: [easy.c:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-879) · [easy.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-44) · [Адаптер LMX: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099) · [http-post.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-59)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_cleanup](https://curl.se/libcurl/c/curl_easy_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_beaf9af516f52561"></a>
@@ -152,7 +152,7 @@ curl_easy_duphandle() — это внешний интерфейс, позвол
 
 Источник: [easy.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-997) · [easy.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-61) · [Адаптер LMX: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3063) · [easy.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-73) · [Адаптер LMX: net.lm2:3063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3063)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_duphandle](https://curl.se/libcurl/c/curl_easy_duphandle.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d906f296f48c763b"></a>
@@ -198,7 +198,7 @@ net\curl\curl_easy_escape(input_curl input_string input_length)
 
 Источник: [escape.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-153) · [curl.h:2719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2719) · [Адаптер LMX: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2560) · [curl.h:2728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2728) · [Адаптер LMX: net.lm2:2560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2560)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_escape](https://curl.se/libcurl/c/curl_easy_escape.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_64e04b4d26bae66b"></a>
@@ -260,7 +260,7 @@ CURL_EXTERN CURLcode curl_easy_getinfo ( CURL * curl , CURLINFO info , ... )
 
 Источник: [easy.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-46) · [Описание LMX: base_curl.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-193) · [easy.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-59) · [Описание LMX: base_curl.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-193) · [progressfunc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fprogressfunc.c&lang=ru#line-50)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_getinfo](https://curl.se/libcurl/c/curl_easy_getinfo.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_041bb469d3981de5"></a>
@@ -302,7 +302,7 @@ connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_71867c21a4060fd2"></a>
@@ -344,7 +344,7 @@ readable :int (status = 0 && chain != 0)
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_5bd8bd198bc578b7"></a>
@@ -388,7 +388,7 @@ if: hasCookies
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_7b203014f78d8912"></a>
@@ -430,7 +430,7 @@ canRead :int (status = 0 && finalUrl != 0)
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_cf6f10ba3fefb776"></a>
@@ -472,7 +472,7 @@ notFound :int (status = 0 && response = 404)
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_46f10466f2814998"></a>
@@ -514,7 +514,7 @@ completeLength :int (status = 0 && bytes = 4096)
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_1c543750085015d0"></a>
@@ -556,7 +556,7 @@ hasInfo :int (status = 0 && session != 0)
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_24ad6ec9182dd704"></a>
@@ -598,7 +598,7 @@ slow :int (status = 0 && seconds > 0.25)
 
 **Реализация C** [easy.c:902 (curl_easy_getinfo)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-902)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d0c2ec1b38c6544e"></a>
@@ -655,7 +655,7 @@ net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin inp
 
 Источник: [headers.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-55) · [header.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-58) · [Адаптер LMX: net.lm2:2592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2592) · [headerapi.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-65)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_header](https://curl.se/libcurl/c/curl_easy_header.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_bb3a1e7def17c747"></a>
@@ -705,7 +705,7 @@ net\curl\curl_easy_init()
 
 Источник: [easy.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-364) · [easy.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-41) · [Адаптер LMX: net.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2997) · [http-post.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-43)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_init](https://curl.se/libcurl/c/curl_easy_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2a234657cd441322"></a>
@@ -760,7 +760,7 @@ net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 
 Источник: [headers.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=ru#line-217) · [header.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fheader.h&lang=ru#line-65) · [Адаптер LMX: net.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2734) · [headerapi.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fheaderapi.c&lang=ru#line-74)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_nextheader](https://curl.se/libcurl/c/curl_easy_nextheader.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d83f346608fa9c1c"></a>
@@ -790,7 +790,7 @@ net\curl\curl_easy_option_by_id(input_id)
 
 Источник: [options.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-62) · [Адаптер LMX: net.lm2:2099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2099)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_id](https://curl.se/libcurl/c/curl_easy_option_by_id.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_aaf3d553857445ad"></a>
@@ -820,7 +820,7 @@ net\curl\curl_easy_option_by_name(input_name)
 
 Источник: [options.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-59) · [Адаптер LMX: net.lm2:2140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2140)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_by_name](https://curl.se/libcurl/c/curl_easy_option_by_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_3631c6d89d8fbb87"></a>
@@ -852,7 +852,7 @@ net\curl\curl_easy_option_next(input_prev)
 
 Источник: [easygetopt.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=ru#line-64) · [options.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Foptions.h&lang=ru#line-65) · [Адаптер LMX: net.lm2:3190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3190)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_option_next](https://curl.se/libcurl/c/curl_easy_option_next.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_ab559074f9c3151d"></a>
@@ -902,7 +902,7 @@ curl_easy_pause() позволяет приложению приостанавл
 
 Источник: [easy.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1181) · [curl.h:3273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3273) · [Адаптер LMX: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2653) · [curl.h:3282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3282) · [Адаптер LMX: net.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2653)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_pause](https://curl.se/libcurl/c/curl_easy_pause.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_e6f36bbff10761af"></a>
@@ -954,7 +954,7 @@ net\curl\curl_easy_perform(input_curl)
 
 Источник: [easy.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-845) · [easy.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-43) · [Адаптер LMX: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3073) · [http-post.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-52)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_perform](https://curl.se/libcurl/c/curl_easy_perform.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_92223f22e4fb4985"></a>
@@ -998,7 +998,7 @@ net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 
 Источник: [easy.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-88) · [Адаптер LMX: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2666) · [easy.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-96) · [Адаптер LMX: net.lm2:2666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2666)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_recv](https://curl.se/libcurl/c/curl_easy_recv.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_3a658951007c2916"></a>
@@ -1041,7 +1041,7 @@ curl_easy_reset() — это внешний интерфейс, который �
 
 Источник: [easy.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1138) · [easy.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-75) · [Адаптер LMX: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099) · [easy.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-86) · [Адаптер LMX: net.lm2:3099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3099)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_reset](https://curl.se/libcurl/c/curl_easy_reset.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b9ff88788ecc8aaf"></a>
@@ -1087,7 +1087,7 @@ net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 
 Источник: [easy.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1367) · [easy.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-99) · [Адаптер LMX: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2615) · [easy.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-107) · [Адаптер LMX: net.lm2:2615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2615)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_send](https://curl.se/libcurl/c/curl_easy_send.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_0aa67a0801ca23dc"></a>
@@ -1137,7 +1137,7 @@ if(curl) {
 
 Источник: [easy.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-42) · [Описание LMX: base_curl.lmx:206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-206) · [http-post.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-47)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_setopt](https://curl.se/libcurl/c/curl_easy_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2586e6260bf390c4"></a>
@@ -1178,7 +1178,7 @@ filterReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_62f13ac2eff6708f"></a>
@@ -1219,7 +1219,7 @@ finishReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_e42afc6b152f409e"></a>
@@ -1260,7 +1260,7 @@ closeReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_92b588d04ba30ab4"></a>
@@ -1301,7 +1301,7 @@ unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_1faa1ea1b41eda07"></a>
@@ -1342,7 +1342,7 @@ targetSet :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_dddcfdf81bdd6edd"></a>
@@ -1383,7 +1383,7 @@ traceReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2c770dc064774799"></a>
@@ -1425,7 +1425,7 @@ attached :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d1a8d3c433beab28"></a>
@@ -1466,7 +1466,7 @@ matcherReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_e183e38a563c16a1"></a>
@@ -1507,7 +1507,7 @@ readerReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_42f6fb76f9a66ed1"></a>
@@ -1548,7 +1548,7 @@ writerReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_cd8c5be376c57fe5"></a>
@@ -1589,7 +1589,7 @@ attached :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_ad73eb4bd142e7b3"></a>
@@ -1630,7 +1630,7 @@ attached :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_cb22c5eb1211a1a3"></a>
@@ -1672,7 +1672,7 @@ sizeSet :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b62388d25c4691ec"></a>
@@ -1713,7 +1713,7 @@ receiverReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_eb3aaa15c7b77d2b"></a>
@@ -1754,7 +1754,7 @@ controlReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_7c8e58db67765ab8"></a>
@@ -1795,7 +1795,7 @@ attached :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b9f3ab5aa48bb728"></a>
@@ -1836,7 +1836,7 @@ openerReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_df65aac35b6dd71d"></a>
@@ -1877,7 +1877,7 @@ bodySet :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_851ec29a8dbf6da2"></a>
@@ -1918,7 +1918,7 @@ checkReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_f8c099c40fe319ba"></a>
@@ -1959,7 +1959,7 @@ progressReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_a84a3d416eff9faa"></a>
@@ -2000,7 +2000,7 @@ readerReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_bb21757badaa54e4"></a>
@@ -2041,7 +2041,7 @@ clockReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_f66d72a3126c2e4c"></a>
@@ -2082,7 +2082,7 @@ seekReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_02e8c04c6270368e"></a>
@@ -2123,7 +2123,7 @@ sharedDns :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_fff172a9e68896d7"></a>
@@ -2164,7 +2164,7 @@ setupReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_1655242d77493420"></a>
@@ -2205,7 +2205,7 @@ checkReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_cba389d5d1d9133d"></a>
@@ -2246,7 +2246,7 @@ comparisonReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_20bddeea57719574"></a>
@@ -2287,7 +2287,7 @@ setupReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_a73dcead24380559"></a>
@@ -2328,7 +2328,7 @@ logSelected :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_4abbf7a853f41760"></a>
@@ -2369,7 +2369,7 @@ accepted :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_4917216838ac4ff3"></a>
@@ -2411,7 +2411,7 @@ configured :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_fc270ae18b6eaf82"></a>
@@ -2452,7 +2452,7 @@ trailerReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_979a7bf098201461"></a>
@@ -2494,7 +2494,7 @@ if: status = 0
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_39d6a2a49c67622e"></a>
@@ -2535,7 +2535,7 @@ status :net\curl\CURLcode net\curl\curl_easy_setopt_writedata(easy, @received)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_f3bffa7b9a42dd97"></a>
@@ -2576,7 +2576,7 @@ receiverReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_7dc95a54224e822a"></a>
@@ -2617,7 +2617,7 @@ progressReady :int (status = 0)
 
 **Реализация C** [setopt.c:2932 (curl_easy_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fsetopt.c&lang=ru#line-2932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_fbe67489847645ac"></a>
@@ -2660,7 +2660,7 @@ function curl_easy_ssls_export перебирает все сеансы SSL, х�
 
 Источник: [curl.h:3322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3322) · [Адаптер LMX: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2703) · [curl.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3332) · [Адаптер LMX: net.lm2:2703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2703)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_ssls_export](https://curl.se/libcurl/c/curl_easy_ssls_export.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b214fdcd95bfb5d9"></a>
@@ -2706,7 +2706,7 @@ function curl_easy_ssls_import добавляет ранее экспортир�
 
 Источник: [curl.h:3293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3293) · [Адаптер LMX: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2539) · [curl.h:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3301) · [Адаптер LMX: net.lm2:2539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2539)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_ssls_import](https://curl.se/libcurl/c/curl_easy_ssls_import.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2f7fae68b63fb233"></a>
@@ -2779,7 +2779,7 @@ function curl_easy_strerror можно использовать для прео�
 
 Источник: [curl.h:3251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3251) · [Адаптер LMX: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2088) · [curl.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3260) · [Адаптер LMX: net.lm2:2088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2088) · [http-post.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-56)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_strerror](https://curl.se/libcurl/c/curl_easy_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_31b6df92ceabde26"></a>
@@ -2829,7 +2829,7 @@ net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outleng
 
 Источник: [escape.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-305) · [curl.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2736) · [Адаптер LMX: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2575) · [curl.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2747) · [Адаптер LMX: net.lm2:2575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2575)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_unescape](https://curl.se/libcurl/c/curl_easy_unescape.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_e4c4e2223f807aab"></a>
@@ -2872,7 +2872,7 @@ net\curl\curl_easy_upkeep(input_curl)
 
 Источник: [easy.c:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-1393) · [easy.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-110) · [Адаптер LMX: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3073) · [easy.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Feasy.h&lang=ru#line-117) · [Адаптер LMX: net.lm2:3073](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3073)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_easy_upkeep](https://curl.se/libcurl/c/curl_easy_upkeep.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_da64c0f3926c796e"></a>
@@ -2912,7 +2912,7 @@ net\curl\curl_escape(input_string input_length)
 
 Источник: [escape.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-35) · [curl.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2732) · [Адаптер LMX: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208) · [curl.h:2733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2733) · [Адаптер LMX: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_escape](https://curl.se/libcurl/c/curl_escape.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d7429ac70a754f82"></a>
@@ -2940,7 +2940,7 @@ CURL_EXTERN CURLFORMcode CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_init()" ) c
 
 Источник: [curl.h:2662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2662) · [Описание LMX: base_curl.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-216)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formadd](https://curl.se/libcurl/c/curl_formadd.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_ca5c02049f0b8508"></a>
@@ -2966,7 +2966,7 @@ CURL_EXTERN void CURL_DEPRECATED ( 7.56 . 0 , "Use curl_mime_free()" ) curl_form
 
 Источник: [formdata.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-667) · [curl.h:2698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2698) · [Описание LMX: base_curl.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-217)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formfree](https://curl.se/libcurl/c/curl_formfree.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_5d96da4dee86cf7b"></a>
@@ -2994,7 +2994,7 @@ CURL_EXTERN int CURL_DEPRECATED ( 7.56 . 0 , "" ) curl_formget ( struct curl_htt
 
 Источник: [formdata.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fformdata.c&lang=ru#line-626) · [curl.h:2688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2688) · [Описание LMX: base_curl.lmx:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-218)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_formget](https://curl.se/libcurl/c/curl_formget.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_570104005b07b024"></a>
@@ -3048,7 +3048,7 @@ if: releasePending
 
 Источник: [escape.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-336) · [curl.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2756) · [Адаптер LMX: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3053) · [curl.h:2764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2764) · [Адаптер LMX: net.lm2:3053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3053)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_free](https://curl.se/libcurl/c/curl_free.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_025e62202beef778"></a>
@@ -3090,7 +3090,7 @@ net\curl\curl_getdate(input_p input_unused)
 
 Источник: [curl.h:2890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2890) · [Адаптер LMX: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2228) · [curl.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2899) · [Адаптер LMX: net.lm2:2228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2228)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_getdate](https://curl.se/libcurl/c/curl_getdate.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_c02ce1a818ab347d"></a>
@@ -3131,7 +3131,7 @@ net\curl\curl_getenv(input_variable)
 
 Источник: [curl.h:2700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2700) · [Адаптер LMX: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2160) · [curl.h:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2708) · [Адаптер LMX: net.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2160)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_getenv](https://curl.se/libcurl/c/curl_getenv.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_393d7668044fb391"></a>
@@ -3185,7 +3185,7 @@ curl_global_cleanup() глобально очищает завиток.
 
 Источник: [easy.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-286) · [curl.h:2799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2799) · [Адаптер LMX: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3043) · [curl.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2807) · [Адаптер LMX: net.lm2:3043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3043) · [http-post.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-61)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_cleanup](https://curl.se/libcurl/c/curl_global_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_0f3b55fc07f96b64"></a>
@@ -3250,7 +3250,7 @@ curl_global_init()  глобально инициализирует Curl с уч
 
 Источник: [easy.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-229) · [curl.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2766) · [Адаптер LMX: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2171) · [curl.h:2777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2777) · [Адаптер LMX: net.lm2:2171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2171) · [http-post.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttp-post.c&lang=ru#line-38)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_init](https://curl.se/libcurl/c/curl_global_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_963668ef3b257294"></a>
@@ -3298,7 +3298,7 @@ curl_global_init_mem() глобально инициализирует Curl, а 
 
 Источник: [easy.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-245) · [curl.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2779) · [Адаптер LMX: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2295) · [curl.h:2792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2792) · [Адаптер LMX: net.lm2:2295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2295)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_init_mem](https://curl.se/libcurl/c/curl_global_init_mem.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_a4f0df4269109bcd"></a>
@@ -3332,7 +3332,7 @@ net\curl\curl_global_sslset(input_id input_name input_avail)
 
 Источник: [easy.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-347) · [curl.h:2867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2867) · [Адаптер LMX: net.lm2:2280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2280)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TLS](https://ru.wikipedia.org/wiki/TLS) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_sslset](https://curl.se/libcurl/c/curl_global_sslset.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как SSH и TLS проверяют identity и защищают обмен](../../../../html/read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 
 <a id="method-capi_9b1e58ae188d4e29"></a>
@@ -3377,7 +3377,7 @@ curl_global_trace()  глобально инициализирует веден�
 
 Источник: [easy.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=ru#line-327) · [curl.h:2809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2809) · [Адаптер LMX: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2130) · [curl.h:2820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2820) · [Адаптер LMX: net.lm2:2130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2130)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_global_trace](https://curl.se/libcurl/c/curl_global_trace.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_c617cd188add3188"></a>
@@ -3406,7 +3406,7 @@ CURL_EXTERN char * curl_maprintf ( const char * format , ... ) CURL_TEMP_PRINTF 
 
 Источник: [mprintf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-74) · [Описание LMX: base_curl.lmx:234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-234)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_maprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_edabcf503cdc9b8e"></a>
@@ -3436,7 +3436,7 @@ CURL_EXTERN int curl_mfprintf ( FILE * fd , const char * format , ... ) CURL_TEM
 
 Источник: [mprintf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-58) · [Описание LMX: base_curl.lmx:235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-235)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_9b1e48e1140819a7"></a>
@@ -3479,7 +3479,7 @@ net\curl\curl_mime_addpart(input_mime)
 
 Источник: [mime.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1277) · [curl.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2482) · [Адаптер LMX: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3201) · [curl.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2490) · [Адаптер LMX: net.lm2:3201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3201)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_addpart](https://curl.se/libcurl/c/curl_mime_addpart.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_6cc3058b3d13ee35"></a>
@@ -3524,7 +3524,7 @@ net\curl\curl_mime_data(input_part input_data input_datasize)
 
 Источник: [mime.c:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1336) · [curl.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2530) · [Адаптер LMX: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2891) · [curl.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2537) · [Адаптер LMX: net.lm2:2891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2891)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_data](https://curl.se/libcurl/c/curl_mime_data.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_91ae41d0baab0760"></a>
@@ -3572,7 +3572,7 @@ net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfu
 
 Источник: [mime.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1478) · [curl.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2550) · [Адаптер LMX: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2907) · [curl.h:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2557) · [Адаптер LMX: net.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2907)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_data_cb](https://curl.se/libcurl/c/curl_mime_data_cb.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_930fa55d6f440a7f"></a>
@@ -3616,7 +3616,7 @@ net\curl\curl_mime_encoder(input_part input_encoding)
 
 Источник: [mime.c:1437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1437) · [curl.h:2520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2520) · [Адаптер LMX: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2830) · [curl.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2527) · [Адаптер LMX: net.lm2:2830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2830)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_encoder](https://curl.se/libcurl/c/curl_mime_encoder.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_09ee675dbb504652"></a>
@@ -3660,7 +3660,7 @@ net\curl\curl_mime_filedata(input_part input_filename)
 
 Источник: [mime.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1363) · [curl.h:2540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2540) · [Адаптер LMX: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843) · [curl.h:2547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2547) · [Адаптер LMX: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_filedata](https://curl.se/libcurl/c/curl_mime_filedata.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_702a710aae35a2f4"></a>
@@ -3720,7 +3720,7 @@ ReadCurlMimeFilename:
 
 Источник: [mime.c:1319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1319) · [curl.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2501) · [Адаптер LMX: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843) · [curl.h:2508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2508) · [Адаптер LMX: net.lm2:2843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2843)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_filename](https://curl.se/libcurl/c/curl_mime_filename.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b481787d032f339a"></a>
@@ -3761,7 +3761,7 @@ net\curl\curl_mime_free(input_mime)
 
 Источник: [mime.c:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1093) · [curl.h:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2473) · [Адаптер LMX: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3211) · [curl.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2480) · [Адаптер LMX: net.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3211)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_free](https://curl.se/libcurl/c/curl_mime_free.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_830f31febd312f8f"></a>
@@ -3806,7 +3806,7 @@ net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
 
 Источник: [mime.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1460) · [curl.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2573) · [Адаптер LMX: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2944) · [curl.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2580) · [Адаптер LMX: net.lm2:2944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2944)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_headers](https://curl.se/libcurl/c/curl_mime_headers.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_3632f1ce8af6a479"></a>
@@ -3849,7 +3849,7 @@ Mime не скомпилирован: определите заглушки дл
 
 Источник: [mime.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-2233) · [curl.h:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2463) · [Адаптер LMX: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3114) · [curl.h:2471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2471) · [Адаптер LMX: net.lm2:3114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3114)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_init](https://curl.se/libcurl/c/curl_mime_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_e64a5792f2125256"></a>
@@ -3893,7 +3893,7 @@ net\curl\curl_mime_name(input_part input_name)
 
 Источник: [mime.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1302) · [curl.h:2492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2492) · [Адаптер LMX: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2877) · [curl.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2499) · [Адаптер LMX: net.lm2:2877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2877)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_name](https://curl.se/libcurl/c/curl_mime_name.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_af47510b16345f1c"></a>
@@ -3935,7 +3935,7 @@ net\curl\curl_mime_subparts(input_part input_subparts)
 
 Источник: [curl.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2564) · [Адаптер LMX: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2930) · [curl.h:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2571) · [Адаптер LMX: net.lm2:2930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2930)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_subparts](https://curl.se/libcurl/c/curl_mime_subparts.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_09eb18e37e6575a5"></a>
@@ -3979,7 +3979,7 @@ net\curl\curl_mime_type(input_part input_mimetype)
 
 Источник: [mime.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmime.c&lang=ru#line-1411) · [curl.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2511) · [Адаптер LMX: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2864) · [curl.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2518) · [Адаптер LMX: net.lm2:2864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2864)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mime_type](https://curl.se/libcurl/c/curl_mime_type.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_861cfc914dec0395"></a>
@@ -4008,7 +4008,7 @@ CURL_EXTERN int curl_mprintf ( const char * format , ... ) CURL_TEMP_PRINTF ( 1 
 
 Источник: [mprintf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-56) · [Описание LMX: base_curl.lmx:248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-248)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_6e51b34b7b5738b3"></a>
@@ -4039,7 +4039,7 @@ CURL_EXTERN int curl_msnprintf ( char * buffer , size_t maxlength , const char *
 
 Источник: [mprintf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-62) · [Описание LMX: base_curl.lmx:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-249)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_msnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_33c81082a283eab3"></a>
@@ -4069,7 +4069,7 @@ CURL_EXTERN int curl_msprintf ( char * buffer , const char * format , ... ) CURL
 
 Источник: [mprintf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-60) · [Описание LMX: base_curl.lmx:250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-250)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_msprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_6221abd410beecac"></a>
@@ -4129,7 +4129,7 @@ net\curl\curl_multi_add_handle(input_m input_curl)
 
 Источник: [multi.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-128) · [Адаптер LMX: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-135) · [Адаптер LMX: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi-single.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-59)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_add_handle](https://curl.se/libcurl/c/curl_multi_add_handle.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_cb05bf14aa944f2f"></a>
@@ -4170,7 +4170,7 @@ net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
 
 Источник: [multi.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-441) · [Адаптер LMX: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2348) · [multi.h:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-450) · [Адаптер LMX: net.lm2:2348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2348)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_assign](https://curl.se/libcurl/c/curl_multi_assign.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2b628589caaae459"></a>
@@ -4229,7 +4229,7 @@ net\curl\curl_multi_cleanup(input_m)
 
 Источник: [multi.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-219) · [Адаптер LMX: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125) · [multi.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-229) · [Адаптер LMX: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125) · [multi-single.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-78)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_cleanup](https://curl.se/libcurl/c/curl_multi_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_6894d80b99b9bf51"></a>
@@ -4272,7 +4272,7 @@ net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc
 
 Источник: [multi.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-148) · [Адаптер LMX: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2386) · [multi.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-157) · [Адаптер LMX: net.lm2:2386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2386)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_fdset](https://curl.se/libcurl/c/curl_multi_fdset.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_8a04cab82b5f6cf5"></a>
@@ -4323,7 +4323,7 @@ hasAddress :int (address != 0)
 
 Источник: [multi.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-453) · [Адаптер LMX: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3143) · [multi.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-463) · [Адаптер LMX: net.lm2:3143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3143)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_get_handles](https://curl.se/libcurl/c/curl_multi_get_handles.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_76cacf19caab702f"></a>
@@ -4364,7 +4364,7 @@ net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
 
 Источник: [multi.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-485) · [Адаптер LMX: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2316) · [multi.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-492) · [Адаптер LMX: net.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2316)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_get_offt](https://curl.se/libcurl/c/curl_multi_get_offt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_4f4cb555673f7a53"></a>
@@ -4421,7 +4421,7 @@ curl_multi_info_read()
 
 Источник: [multi.c:3087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3087) · [multi.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-231) · [Адаптер LMX: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2407) · [multi.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-259) · [Адаптер LMX: net.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2407)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_info_read](https://curl.se/libcurl/c/curl_multi_info_read.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_75f95689eb694736"></a>
@@ -4478,7 +4478,7 @@ net\curl\curl_multi_init()
 
 Источник: [multi.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-119) · [Адаптер LMX: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3007) · [multi.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-126) · [Адаптер LMX: net.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3007) · [multi-single.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-55)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_init](https://curl.se/libcurl/c/curl_multi_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_cbe9e8522921dcf7"></a>
@@ -4509,7 +4509,7 @@ net\curl\curl_multi_notify_disable(input_m input_notification)
 
 Источник: [multi.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-551) · [Адаптер LMX: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2503)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_notify_disable](https://curl.se/libcurl/c/curl_multi_notify_disable.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_c0f53e28574d6bb9"></a>
@@ -4540,7 +4540,7 @@ net\curl\curl_multi_notify_enable(input_m input_notification)
 
 Источник: [multi.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-554) · [Адаптер LMX: net.lm2:2503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2503)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_notify_enable](https://curl.se/libcurl/c/curl_multi_notify_enable.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_eaefb387b512de84"></a>
@@ -4600,7 +4600,7 @@ net\curl\curl_multi_perform(input_m input_running_handles)
 
 Источник: [multi.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-200) · [Адаптер LMX: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2421) · [multi.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-216) · [Адаптер LMX: net.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2421) · [multi-single.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-62)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_perform](https://curl.se/libcurl/c/curl_multi_perform.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d0627e579b718477"></a>
@@ -4663,7 +4663,7 @@ net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_
 
 Источник: [multi.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-177) · [Адаптер LMX: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470) · [multi.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-185) · [Адаптер LMX: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470) · [multi-single.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-66)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_poll](https://curl.se/libcurl/c/curl_multi_poll.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_834406933edd29b2"></a>
@@ -4723,7 +4723,7 @@ net\curl\curl_multi_remove_handle(input_m input_curl)
 
 Источник: [multi.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-138) · [Адаптер LMX: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-145) · [Адаптер LMX: net.lm2:2364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2364) · [multi-single.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fmulti-single.c&lang=ru#line-76)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_remove_handle](https://curl.se/libcurl/c/curl_multi_remove_handle.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_e68ae901e3f85f95"></a>
@@ -4762,7 +4762,7 @@ CURL_EXTERN CURLMcode curl_multi_setopt ( CURLM * m , CURLMoption option , ... )
 
 Источник: [multi.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-431) · [Описание LMX: base_curl.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-264) · [multi.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-438) · [Описание LMX: base_curl.lmx:264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-264)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_setopt](https://curl.se/libcurl/c/curl_multi_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_190857a67dbf4492"></a>
@@ -4803,7 +4803,7 @@ status :net\curl\CURLMcode net\curl\curl_multi_setopt_content_length_penalty_siz
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_0df37b342782d84a"></a>
@@ -4845,7 +4845,7 @@ configured :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_ff9b392e35f0d885"></a>
@@ -4886,7 +4886,7 @@ notifierReady :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_64fb6b4273df88e3"></a>
@@ -4927,7 +4927,7 @@ accepted :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_c0d61211967ca896"></a>
@@ -4968,7 +4968,7 @@ pushReady :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_6d10a95f27f1aaf7"></a>
@@ -5009,7 +5009,7 @@ contextSet :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_ee648cfb5e74f23a"></a>
@@ -5050,7 +5050,7 @@ watcherReady :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_43d9c9c1dd3b5942"></a>
@@ -5091,7 +5091,7 @@ installed :int (status = 0)
 
 **Реализация C** [multi.c:3330 (curl_multi_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3330)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_dcd9e803d8780000"></a>
@@ -5119,7 +5119,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 Источник: [multi.c:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=ru#line-3461) · [multi.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-317) · [Описание LMX: base_curl.lmx:266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-266)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket](https://curl.se/libcurl/c/curl_multi_socket.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_522636ed3c383508"></a>
@@ -5152,7 +5152,7 @@ net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running
 
 Источник: [multi.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:2332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2332)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket_action](https://curl.se/libcurl/c/curl_multi_socket_action.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2f751f4889c267db"></a>
@@ -5177,7 +5177,7 @@ CURL_EXTERN CURLMcode CURL_DEPRECATED ( 7.19 . 5 , "Use curl_multi_socket_action
 
 Источник: [multi.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-325) · [Описание LMX: base_curl.lmx:269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_socket_all](https://curl.se/libcurl/c/curl_multi_socket_all.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_27f1032fcae3c447"></a>
@@ -5216,7 +5216,7 @@ net\curl\curl_multi_strerror(input_error)
 
 Источник: [multi.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-262) · [Адаптер LMX: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2053) · [multi.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-271) · [Адаптер LMX: net.lm2:2053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2053)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_strerror](https://curl.se/libcurl/c/curl_multi_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_5ce1f93c1fee37d8"></a>
@@ -5256,7 +5256,7 @@ net\curl\curl_multi_timeout(input_m input_timeout_ms)
 
 Источник: [multi.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2436) · [multi.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-343) · [Адаптер LMX: net.lm2:2436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2436)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_timeout](https://curl.se/libcurl/c/curl_multi_timeout.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_ba9e42482d3e61cd"></a>
@@ -5299,7 +5299,7 @@ net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_
 
 Источник: [multi.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-163) · [Адаптер LMX: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470) · [multi.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-171) · [Адаптер LMX: net.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2470)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_wait](https://curl.se/libcurl/c/curl_multi_wait.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b5834e5ab3ef66e6"></a>
@@ -5342,7 +5342,7 @@ net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 
 Источник: [multi.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-522) · [Адаптер LMX: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2451) · [multi.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-531) · [Адаптер LMX: net.lm2:2451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2451)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_waitfds](https://curl.se/libcurl/c/curl_multi_waitfds.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_469c91b150b07d33"></a>
@@ -5381,7 +5381,7 @@ net\curl\curl_multi_wakeup(input_m)
 
 Источник: [multi.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-191) · [Адаптер LMX: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125) · [multi.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-198) · [Адаптер LMX: net.lm2:3125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3125)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_multi_wakeup](https://curl.se/libcurl/c/curl_multi_wakeup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b6cb9c4558a62f17"></a>
@@ -5412,7 +5412,7 @@ net\curl\curl_mvaprintf(input_format input_args)
 
 Источник: [mprintf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-76) · [Адаптер LMX: net.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2253)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvaprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_2c55277186ea4d38"></a>
@@ -5444,7 +5444,7 @@ net\curl\curl_mvfprintf(input_fd input_format input_args)
 
 Источник: [mprintf.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-67) · [Адаптер LMX: net.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2752)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvfprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b47b652328fdee2b"></a>
@@ -5475,7 +5475,7 @@ net\curl\curl_mvprintf(input_format input_args)
 
 Источник: [mprintf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-65) · [Адаптер LMX: net.lm2:2242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2242)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d2cc9e88a0d69e8e"></a>
@@ -5508,7 +5508,7 @@ net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 
 Источник: [mprintf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-71) · [Адаптер LMX: net.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2795)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvsnprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_57feed99c313c3b5"></a>
@@ -5540,7 +5540,7 @@ net\curl\curl_mvsprintf(input_buffer input_format input_args)
 
 Источник: [mprintf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmprintf.h&lang=ru#line-69) · [Адаптер LMX: net.lm2:2781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2781)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_mvsprintf](https://curl.se/libcurl/c/curl_mprintf.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_3f88402d7ade763e"></a>
@@ -5573,7 +5573,7 @@ net\curl\curl_pushheader_byname(input_h input_name)
 
 Источник: [http2.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=ru#line-693) · [multi.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-513) · [Адаптер LMX: net.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2960)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_byname](https://curl.se/libcurl/c/curl_pushheader_byname.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_51bbd504ea7aa380"></a>
@@ -5616,7 +5616,7 @@ hasAddress :int (address != 0)
 
 Источник: [multi.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fmulti.h&lang=ru#line-511) · [Адаптер LMX: net.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2973)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_pushheader_bynum](https://curl.se/libcurl/c/curl_pushheader_bynum.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_688125b227f6fc79"></a>
@@ -5646,7 +5646,7 @@ net\curl\curl_share_cleanup(input_sh)
 
 Источник: [curl.h:3111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3111) · [Адаптер LMX: net.lm2:3155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3155)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_cleanup](https://curl.se/libcurl/c/curl_share_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d160282d49209f43"></a>
@@ -5674,7 +5674,7 @@ net\curl\curl_share_init()
 
 Источник: [curl.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3109) · [Адаптер LMX: net.lm2:3017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3017)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_init](https://curl.se/libcurl/c/curl_share_init.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_81698f100422a8a8"></a>
@@ -5704,7 +5704,7 @@ CURL_EXTERN CURLSHcode curl_share_setopt ( CURLSH * sh , CURLSHoption option , .
 
 Источник: [curl.h:3110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3110) · [Описание LMX: base_curl.lmx:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbase_curl.lmx&lang=ru#line-294)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_setopt](https://curl.se/libcurl/c/curl_share_setopt.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_1696662a194137b0"></a>
@@ -5757,7 +5757,7 @@ function curl_share_strerror можно использовать для прео
 
 Источник: [curl.h:3262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3262) · [Адаптер LMX: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2065) · [curl.h:3271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3271) · [Адаптер LMX: net.lm2:2065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2065)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_share_strerror](https://curl.se/libcurl/c/curl_share_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_77ed6ee7f7815598"></a>
@@ -5822,7 +5822,7 @@ curl_slist_append() добавляет string в связанный список
 
 Источник: [slist.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-78) · [curl.h:2870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2870) · [Адаптер LMX: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2985) · [curl.h:2878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2878) · [Адаптер LMX: net.lm2:2985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2985) · [httpcustomheader.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-45)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_slist_append](https://curl.se/libcurl/c/curl_slist_append.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_92dbb5fb8e17cde2"></a>
@@ -5880,7 +5880,7 @@ net\curl\curl_slist_free_all(input_list)
 
 Источник: [slist.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fslist.c&lang=ru#line-123) · [curl.h:2881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2881) · [Адаптер LMX: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3221) · [curl.h:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2888) · [Адаптер LMX: net.lm2:3221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3221) · [httpcustomheader.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fhttpcustomheader.c&lang=ru#line-73)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_slist_free_all](https://curl.se/libcurl/c/curl_slist_free_all.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_24a6fc47304e058f"></a>
@@ -5920,7 +5920,7 @@ net\curl\curl_strequal(input_s1 input_s2)
 
 Источник: [strequal.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-75) · [curl.h:2451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2451) · [Адаптер LMX: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2149) · [curl.h:2453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2453) · [Адаптер LMX: net.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2149)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_strequal](https://curl.se/libcurl/c/curl_strequal.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_fbbdc53a0aa06eeb"></a>
@@ -5954,7 +5954,7 @@ net\curl\curl_strnequal(input_s1 input_s2 input_n)
 
 Источник: [strequal.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=ru#line-86) · [curl.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2454) · [Адаптер LMX: net.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2194)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_strnequal](https://curl.se/libcurl/c/curl_strnequal.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_9c8f34182d0750e1"></a>
@@ -5994,7 +5994,7 @@ net\curl\curl_unescape(input_string input_length)
 
 Источник: [escape.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fescape.c&lang=ru#line-41) · [curl.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2752) · [Адаптер LMX: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208) · [curl.h:2753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2753) · [Адаптер LMX: net.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2208)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_unescape](https://curl.se/libcurl/c/curl_unescape.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_c6d8a63c6aafabe5"></a>
@@ -6044,7 +6044,7 @@ net\curl\curl_url()
 
 Источник: [urlapi.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-110) · [Адаптер LMX: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3025) · [urlapi.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-114) · [Адаптер LMX: net.lm2:3025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3025) · [urlapi.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-46)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url](https://curl.se/libcurl/c/curl_url.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 <a id="scenario-more_systems_curl_url_parts"></a>
 **Изменить путь URL с правильным экранированием**
@@ -6126,7 +6126,7 @@ net\curl\curl_url_cleanup(input_u)
 
 Источник: [urlapi.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-116) · [Адаптер LMX: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3166) · [urlapi.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-121) · [Адаптер LMX: net.lm2:3166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3166) · [urlapi.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-73)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_cleanup](https://curl.se/libcurl/c/curl_url_cleanup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_d77164632747734a"></a>
@@ -6158,7 +6158,7 @@ net\curl\curl_url_dup(input_in)
 
 Источник: [urlapi.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-123) · [Адаптер LMX: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3177) · [urlapi.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-127) · [Адаптер LMX: net.lm2:3177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3177)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_dup](https://curl.se/libcurl/c/curl_url_dup.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_9361f87c1683fde4"></a>
@@ -6193,7 +6193,7 @@ net\curl\curl_url_get(input_u input_what input_part input_flags)
 
 Источник: [urlapi.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-129) · [Адаптер LMX: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2811) · [urlapi.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-134) · [Адаптер LMX: net.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2811)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_get](https://curl.se/libcurl/c/curl_url_get.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_f5e5d0ca05df4fe6"></a>
@@ -6248,7 +6248,7 @@ net\curl\curl_url_set(input_u input_what input_part input_flags)
 
 Источник: [urlapi.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-137) · [Адаптер LMX: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2521) · [urlapi.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-142) · [Адаптер LMX: net.lm2:2521](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2521) · [urlapi.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-47)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_set](https://curl.se/libcurl/c/curl_url_set.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_f8fddac1b197a527"></a>
@@ -6300,7 +6300,7 @@ net\curl\curl_url_strerror(input_error)
 
 Источник: [urlapi.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-145) · [Адаптер LMX: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2076) · [urlapi.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Furlapi.h&lang=ru#line-150) · [Адаптер LMX: net.lm2:2076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2076) · [urlapi.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Furlapi.c&lang=ru#line-51)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: HTTP](https://ru.wikipedia.org/wiki/HTTP) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_url_strerror](https://curl.se/libcurl/c/curl_url_strerror.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_73b66e32017748d9"></a>
@@ -6343,7 +6343,7 @@ curl_version() возвращает pointer на статический buffer.
 
 Источник: [version.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fversion.c&lang=ru#line-130) · [curl.h:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2710) · [Адаптер LMX: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034) · [curl.h:2717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-2717) · [Адаптер LMX: net.lm2:3034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3034)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_version](https://curl.se/libcurl/c/curl_version.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_8de366afb6fc7876"></a>
@@ -6396,7 +6396,7 @@ hasAddress :int (address != 0)
 
 Источник: [curl.h:3241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3241) · [Адаптер LMX: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2109) · [curl.h:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fcurl.h&lang=ru#line-3249) · [Адаптер LMX: net.lm2:2109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2109)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_version_info](https://curl.se/libcurl/c/curl_version_info.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_c968663621a573d8"></a>
@@ -6440,7 +6440,7 @@ hasAddress :int (address != 0)
 
 Источник: [websockets.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-88) · [Адаптер LMX: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3089) · [websockets.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-92) · [Адаптер LMX: net.lm2:3089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3089)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_meta](https://curl.se/libcurl/c/curl_ws_meta.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_7269e28ba48a2bf5"></a>
@@ -6485,7 +6485,7 @@ net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_meta
 
 Источник: [websockets.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-47) · [Адаптер LMX: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2683) · [websockets.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-55) · [Адаптер LMX: net.lm2:2683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2683)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_recv](https://curl.se/libcurl/c/curl_ws_recv.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_bf206ba5de51853b"></a>
@@ -6531,7 +6531,7 @@ net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_
 
 Источник: [websockets.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-62) · [Адаптер LMX: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2632) · [websockets.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-70) · [Адаптер LMX: net.lm2:2632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2632)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_send](https://curl.se/libcurl/c/curl_ws_send.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_9583a41df0c18242"></a>
@@ -6575,7 +6575,7 @@ net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 
 Источник: [websockets.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-75) · [Адаптер LMX: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2719) · [websockets.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fwebsockets.h&lang=ru#line-84) · [Адаптер LMX: net.lm2:2719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2719)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Документация: curl_ws_start_frame](https://curl.se/libcurl/c/curl_ws_start_frame.html) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_0163eb10f6af60f4"></a>
@@ -6606,7 +6606,7 @@ net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Источник: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-29) · [Адаптер LMX: net.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2766)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_91398fd9669fc0ef"></a>
@@ -6657,7 +6657,7 @@ net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 
 Источник: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-30) · [Адаптер LMX: net.lm2:2265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2265) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=ru#line-62)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_1899621977d001ce"></a>
@@ -6686,7 +6686,7 @@ net\curl\strcasecmp(input_arg1 input_arg2)
 
 Источник: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-32) · [Адаптер LMX: net.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2120)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)
 
 
 <a id="method-capi_b62ca0d2b02e9f8c"></a>
@@ -6716,4 +6716,4 @@ net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 
 Источник: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=ru#line-33) · [Адаптер LMX: net.lm2:2182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-2182)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: CURL](https://ru.wikipedia.org/wiki/CURL) · [Репозиторий: curl](https://github.com/curl/curl)
+[По теме: Как HTTP clients и servers обмениваются requests и responses](../../../../html/read.html?doc=html/reading/http.ru.md&lang=ru)

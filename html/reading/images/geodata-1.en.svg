@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">A shape linked to a record</title>
+<desc id="description">An identifier connects a spatial shape to its descriptive record.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">A shape linked to a record</tspan>
+</text>
+<line x1="256" y1="265" x2="345.22" y2="265" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="571" y1="225.033" x2="650.22" y2="195.163" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="571" y1="303.23" x2="650.22" y2="331.801" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="48" y="223" width="204" height="84" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="150" y="272.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="150" dy="0">Geometry</tspan>
+</text>
+<rect x="363" y="223" width="204" height="84" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="465" y="272.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="465" dy="0">ID</tspan>
+</text>
+<rect x="668" y="108" width="204" height="84" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="770" y="157.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="770" dy="0">Name</tspan>
+</text>
+<rect x="668" y="333" width="204" height="84" rx="15" fill="#ad94ef" stroke="#24324a" stroke-width="5"/>
+<text x="770" y="382.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="770" dy="0">Attributes</tspan>
+</text>
+</g>
+</svg>

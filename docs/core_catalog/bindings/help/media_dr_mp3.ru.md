@@ -79,7 +79,7 @@ audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPo
 
 Источник: [dr_mp3.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-544) · [Адаптер LMX: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2512) · [dr_mp3.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-552) · [Адаптер LMX: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2512)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:552 (dr_mp3: drmp3_bind_seek_table)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-552) · [Адаптер LMX: audio.lm2:2512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2512)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_02b6cd57bf5d28c2"></a>
@@ -123,7 +123,7 @@ pSeekpoint count — это pointer на uint32, содержащий колич
 
 Источник: [dr_mp3.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-533) · [Адаптер LMX: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2574) · [dr_mp3.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-542) · [Адаптер LMX: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2574)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:542 (dr_mp3: drmp3_calculate_seek_points)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-542) · [Адаптер LMX: audio.lm2:2574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2574)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_dca02f86a9ac18f9"></a>
@@ -154,7 +154,7 @@ audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 
 Источник: [dr_mp3.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-578) · [Адаптер LMX: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2367) · [dr_mp3.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-581) · [Адаптер LMX: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2367)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:581 (dr_mp3: drmp3_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-581) · [Адаптер LMX: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2367)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_5b23779478a1ccfb"></a>
@@ -195,7 +195,7 @@ audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount i
 
 Источник: [dr_mp3.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-525) · [Адаптер LMX: audio.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2591) · [dr_mp3.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-531) · [Адаптер LMX: audio.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2591)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:531 (dr_mp3: drmp3_get_mp3_and_pcm_frame_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-531) · [Адаптер LMX: audio.lm2:2591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2591)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_3af2fcdadc405762"></a>
@@ -242,7 +242,7 @@ ReadDrmp3GetMp3FrameCount:
 
 Источник: [dr_mp3.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-519) · [Адаптер LMX: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2649) · [dr_mp3.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-523) · [Адаптер LMX: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2649)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:523 (dr_mp3: drmp3_get_mp3_frame_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-523) · [Адаптер LMX: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2649)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_d184673810071299"></a>
@@ -274,7 +274,7 @@ audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 
 Источник: [dr_mp3.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-513) · [Адаптер LMX: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2649) · [dr_mp3.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-517) · [Адаптер LMX: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2649)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:517 (dr_mp3: drmp3_get_pcm_frame_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-517) · [Адаптер LMX: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2649)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_e085bfdfad662f72"></a>
@@ -328,7 +328,7 @@ pUserData [in, необязательно] pointer на данные, опред
 
 Источник: [dr_mp3.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-445) · [Адаптер LMX: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2488) · [dr_mp3.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-459) · [Адаптер LMX: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2488)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:459 (dr_mp3: drmp3_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-459) · [Адаптер LMX: audio.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2488)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_4e5b4cd0e49f2b71"></a>
@@ -360,7 +360,7 @@ audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbac
 
 Источник: [dr_mp3.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-483) · [Адаптер LMX: audio.lm2:2400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2400)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:483 (dr_mp3: drmp3_init_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-483) · [Адаптер LMX: audio.lm2:2400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2400)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_e2badf4fd026a58a"></a>
@@ -392,7 +392,7 @@ audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallb
 
 Источник: [dr_mp3.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-484) · [Адаптер LMX: audio.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2473)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:484 (dr_mp3: drmp3_init_file_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-484) · [Адаптер LMX: audio.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2473)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_3c59bd94c51fe71e"></a>
@@ -435,7 +435,7 @@ audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMe
 
 Источник: [dr_mp3.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-473) · [Адаптер LMX: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2380) · [dr_mp3.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-480) · [Адаптер LMX: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2380)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:480 (dr_mp3: drmp3_init_file_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-480) · [Адаптер LMX: audio.lm2:2380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2380)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_f2e026c539af0c54"></a>
@@ -469,7 +469,7 @@ audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_on
 
 Источник: [dr_mp3.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-481) · [Адаптер LMX: audio.lm2:2454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2454)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:481 (dr_mp3: drmp3_init_file_with_metadata_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-481) · [Адаптер LMX: audio.lm2:2454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2454)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_71510c3f6821670c"></a>
@@ -502,7 +502,7 @@ audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllo
 
 Источник: [dr_mp3.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-470) · [Адаптер LMX: audio.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2437)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:470 (dr_mp3: drmp3_init_memory)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-470) · [Адаптер LMX: audio.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2437)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_dbbf5f7627f74072"></a>
@@ -548,7 +548,7 @@ buffer должен содержать содержимое всего файл�
 
 Источник: [dr_mp3.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-461) · [Адаптер LMX: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2415) · [dr_mp3.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-469) · [Адаптер LMX: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2415)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:469 (dr_mp3: drmp3_init_memory_with_metadata)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-469) · [Адаптер LMX: audio.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2415)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_72b8288581f542a9"></a>
@@ -581,7 +581,7 @@ audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 
 Источник: [dr_mp3.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-573) · [Адаптер LMX: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2626) · [dr_mp3.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-576) · [Адаптер LMX: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2626)
 
-**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:576 (dr_mp3: drmp3_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-576) · [Адаптер LMX: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2626)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_a73287fd983ed9d4"></a>
@@ -628,7 +628,7 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_
 
 Источник: [dr_mp3.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-555) · [Адаптер LMX: audio.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2343) · [dr_mp3.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-562) · [Адаптер LMX: audio.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2343)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:562 (dr_mp3: drmp3_open_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-562) · [Адаптер LMX: audio.lm2:2343](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2343)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_467d2b60e547912c"></a>
@@ -664,7 +664,7 @@ audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_
 
 Источник: [dr_mp3.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-563) · [Адаптер LMX: audio.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2321)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:563 (dr_mp3: drmp3_open_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-563) · [Адаптер LMX: audio.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2321)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_3b890ca4e6169b3e"></a>
@@ -697,7 +697,7 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfi
 
 Источник: [dr_mp3.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-569) · [Адаптер LMX: audio.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2253)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:569 (dr_mp3: drmp3_open_file_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-569) · [Адаптер LMX: audio.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2253)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_fb5ea65dcbaa74b6"></a>
@@ -730,7 +730,7 @@ audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfi
 
 Источник: [dr_mp3.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-570) · [Адаптер LMX: audio.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2237)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:570 (dr_mp3: drmp3_open_file_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-570) · [Адаптер LMX: audio.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2237)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_96123dd58c6e46f8"></a>
@@ -764,7 +764,7 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSiz
 
 Источник: [dr_mp3.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-565) · [Адаптер LMX: audio.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2302)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:565 (dr_mp3: drmp3_open_memory_and_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-565) · [Адаптер LMX: audio.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2302)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_6f5de296d84f8864"></a>
@@ -798,7 +798,7 @@ audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSiz
 
 Источник: [dr_mp3.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-566) · [Адаптер LMX: audio.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2284)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:566 (dr_mp3: drmp3_open_memory_and_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-566) · [Адаптер LMX: audio.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2284)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_fceecda4040169b4"></a>
@@ -839,7 +839,7 @@ audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBuff
 
 Источник: [dr_mp3.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-492) · [Адаптер LMX: audio.lm2:2558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2558) · [dr_mp3.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-497) · [Адаптер LMX: audio.lm2:2558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2558)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:497 (dr_mp3: drmp3_read_pcm_frames_f32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-497) · [Адаптер LMX: audio.lm2:2558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2558)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_3ebdcf0c906fed1a"></a>
@@ -880,7 +880,7 @@ audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBuff
 
 Источник: [dr_mp3.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-499) · [Адаптер LMX: audio.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2542) · [dr_mp3.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-504) · [Адаптер LMX: audio.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2542)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:504 (dr_mp3: drmp3_read_pcm_frames_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-504) · [Адаптер LMX: audio.lm2:2542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2542)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_1b35f3dee35d54f1"></a>
@@ -920,7 +920,7 @@ audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 
 Источник: [dr_mp3.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-506) · [Адаптер LMX: audio.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2528) · [dr_mp3.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-511) · [Адаптер LMX: audio.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2528)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:511 (dr_mp3: drmp3_seek_to_pcm_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-511) · [Адаптер LMX: audio.lm2:2528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2528)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 
 <a id="method-capi_a101fa4df106c49e"></a>
@@ -950,7 +950,7 @@ audio\dr_mp3\drmp3_uninit(input_pMP3)
 
 Источник: [dr_mp3.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-487) · [Адаптер LMX: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2668) · [dr_mp3.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-490) · [Адаптер LMX: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2668)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:490 (dr_mp3: drmp3_uninit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-490) · [Адаптер LMX: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2668)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_9d5683221e476793"></a>
@@ -982,7 +982,7 @@ audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 
 Источник: [dr_mp3.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-238) · [Адаптер LMX: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2678) · [dr_mp3.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-241) · [Адаптер LMX: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2678)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:241 (dr_mp3: drmp3_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-241) · [Адаптер LMX: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2678)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_03e76879a2152b91"></a>
@@ -1010,7 +1010,7 @@ audio\dr_mp3\drmp3_version_string()
 
 Источник: [dr_mp3.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-242) · [Адаптер LMX: audio.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2639)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:242 (dr_mp3: drmp3_version_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-242) · [Адаптер LMX: audio.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2639)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_decf731eafcbadf0"></a>
@@ -1046,7 +1046,7 @@ audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm
 
 Источник: [dr_mp3.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-308) · [Адаптер LMX: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2606) · [dr_mp3.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-309) · [Адаптер LMX: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2606)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:309 (dr_mp3: drmp3dec_decode_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-309) · [Адаптер LMX: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2606)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
 
 <a id="method-capi_bca8f284b0f812cd"></a>
@@ -1078,7 +1078,7 @@ audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 Источник: [dr_mp3.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-311) · [Адаптер LMX: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2270) · [dr_mp3.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-312) · [Адаптер LMX: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2270)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:312 (dr_mp3: drmp3dec_f32_to_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-312) · [Адаптер LMX: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2270)
+[По теме: Как digital audio превращает звук в samples, channels и buffers](../../../../html/read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 <a id="scenario-more_systems_mp3_pcm_quantize"></a>
 **Перевести звуковые отсчёты в 16-битный PCM**
@@ -1133,4 +1133,4 @@ audio\dr_mp3\drmp3dec_init(input_dec)
 
 Источник: [dr_mp3.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-305) · [Адаптер LMX: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2690) · [dr_mp3.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-306) · [Адаптер LMX: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2690)
 
-**По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MP3](https://ru.wikipedia.org/wiki/MP3) · [Исходник C: dr_mp3.h:306 (dr_mp3: drmp3dec_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=ru#line-306) · [Адаптер LMX: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2690)
+[По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)

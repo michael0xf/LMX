@@ -67,7 +67,7 @@ number\bigint\imath\MP_ALLOC(input_Z)
 
 Source: [imath.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-67) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:67 (imath: MP_ALLOC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-67) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6c029f92d5d97c0f"></a>
@@ -99,7 +99,7 @@ number\bigint\imath\MP_DENOM_P(input_Q)
 
 Source: [imrat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-46) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204) · [imrat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-47) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:47 (imath: MP_DENOM_P)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-47) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_cf43fab1583f7689"></a>
@@ -129,7 +129,7 @@ number\bigint\imath\MP_DIGITS(input_Z)
 
 Source: [imath.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-66) · [LMX adapter: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-808) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-808)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:66 (imath: MP_DIGITS)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-66) · [LMX adapter: number.lm2:808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-808)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2066ad8a01c5a038"></a>
@@ -161,7 +161,7 @@ number\bigint\imath\MP_NUMER_P(input_Q)
 
 Source: [imrat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-43) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204) · [imrat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-44) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:44 (imath: MP_NUMER_P)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-44) · [LMX adapter: number.lm2:1204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0241d12befccdc4d"></a>
@@ -191,7 +191,7 @@ number\bigint\imath\MP_SIGN(input_Z)
 
 Source: [imath.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-69) · [LMX adapter: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-782) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-782)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:69 (imath: MP_SIGN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-69) · [LMX adapter: number.lm2:782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-782)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_8259ec6d432ff155"></a>
@@ -221,7 +221,7 @@ number\bigint\imath\MP_USED(input_Z)
 
 Source: [imath.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-68) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:68 (imath: MP_USED)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-68) · [LMX adapter: number.lm2:792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_61613ec43d1f13c1"></a>
@@ -253,7 +253,7 @@ number\bigint\imath\mp_error_string(input_res)
 
 Source: [imath.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-414) · [LMX adapter: number.lm2:1405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1405) · [imath.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-417) · [LMX adapter: number.lm2:1405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1405)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:417 (imath: mp_error_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-417) · [LMX adapter: number.lm2:1405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1405)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_31a805f6f25f2a2e"></a>
@@ -286,7 +286,7 @@ number\bigint\imath\mp_int_abs(input_a input_c)
 
 Source: [imath.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-159) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-160) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:160 (imath: mp_int_abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-160) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_8c73713c543b2e41"></a>
@@ -320,7 +320,7 @@ number\bigint\imath\mp_int_add(input_a input_b input_c)
 
 Source: [imath.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-165) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-166) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:166 (imath: mp_int_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-166) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6c32e66a4cd2e18c"></a>
@@ -354,7 +354,7 @@ number\bigint\imath\mp_int_add_value(input_a input_value input_c)
 
 Source: [imath.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-168) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167) · [imath.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-169) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:169 (imath: mp_int_add_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-169) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5d2ffadd6783e2b3"></a>
@@ -384,7 +384,7 @@ number\bigint\imath\mp_int_alloc()
 
 Source: [imath.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-117) · [LMX adapter: number.lm2:1435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1435) · [imath.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-119) · [LMX adapter: number.lm2:1435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1435)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:119 (imath: mp_int_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-119) · [LMX adapter: number.lm2:1435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1435)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4d775b35e5bd191f"></a>
@@ -431,7 +431,7 @@ Calling `run` yields a `mp_size` value that another method of the same input typ
 
 Source: [imath.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-391) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135) · [imath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-392) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:392 (imath: mp_int_binary_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-392) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f6555e5f00705415"></a>
@@ -461,7 +461,7 @@ number\bigint\imath\mp_int_clear(input_z)
 
 Source: [imath.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-142) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178) · [imath.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-143) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:143 (imath: mp_int_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-143) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_28ef9e3874b200d0"></a>
@@ -494,7 +494,7 @@ number\bigint\imath\mp_int_compare(input_a input_b)
 
 Source: [imath.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-232) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838) · [imath.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-233) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:233 (imath: mp_int_compare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-233) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_58741ae668a8c73a"></a>
@@ -527,7 +527,7 @@ number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
 
 Source: [imath.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-235) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838) · [imath.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-237) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:237 (imath: mp_int_compare_unsigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-237) · [LMX adapter: number.lm2:838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-838)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ed591dcb02fc1dd1"></a>
@@ -560,7 +560,7 @@ number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
 
 Source: [imath.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-245) · [LMX adapter: number.lm2:307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-307) · [imath.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-246) · [LMX adapter: number.lm2:307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-307) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-307)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:246 (imath: mp_int_compare_uvalue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-246) · [LMX adapter: number.lm2:307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-307)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_49f432690079a7f5"></a>
@@ -593,7 +593,7 @@ number\bigint\imath\mp_int_compare_value(input_z input_v)
 
 Source: [imath.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-242) · [LMX adapter: number.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-137) · [imath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-243) · [LMX adapter: number.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-137) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-137)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:243 (imath: mp_int_compare_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-243) · [LMX adapter: number.lm2:137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-137)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c005a5e48cc4df6e"></a>
@@ -625,7 +625,7 @@ number\bigint\imath\mp_int_compare_zero(input_z)
 
 Source: [imath.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-239) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106) · [imath.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-240) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:240 (imath: mp_int_compare_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-240) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d243b2a5a275e3e0"></a>
@@ -658,7 +658,7 @@ number\bigint\imath\mp_int_copy(input_a input_c)
 
 Source: [imath.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-149) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-151) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:151 (imath: mp_int_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-151) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_4035b2b0b90684c3"></a>
@@ -705,7 +705,7 @@ Calling `run` yields a `mp_size` value that another method of the same input typ
 
 Source: [imath.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-368) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135) · [imath.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-369) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:369 (imath: mp_int_count_bits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-369) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c4a5d88c5d657b33"></a>
@@ -748,7 +748,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [imath.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-90) · [LMX adapter: number.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417) · [imath.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-94) · [LMX adapter: number.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:94 (imath: mp_int_default_precision)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-94) · [LMX adapter: number.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_31417285b56fcab7"></a>
@@ -791,7 +791,7 @@ point to the same value.
 
 Source: [imath.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-189) · [LMX adapter: number.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-969) · [imath.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-195) · [LMX adapter: number.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-969) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-969)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:195 (imath: mp_int_div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-195) · [LMX adapter: number.lm2:969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-969)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3f3907bcb31b2ee0"></a>
@@ -826,7 +826,7 @@ number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
 
 Source: [imath.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-202) · [LMX adapter: number.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231) · [imath.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-206) · [LMX adapter: number.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:206 (imath: mp_int_div_pow2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-206) · [LMX adapter: number.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-231)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_226aaceb3fbbdfe0"></a>
@@ -861,7 +861,7 @@ number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
 
 Source: [imath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-197) · [LMX adapter: number.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-271) · [imath.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-200) · [LMX adapter: number.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-271) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-271)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:200 (imath: mp_int_div_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-200) · [LMX adapter: number.lm2:271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-271)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_931e35ff38e82c55"></a>
@@ -908,7 +908,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [imath.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-248) · [LMX adapter: number.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-103) · [imath.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-249) · [LMX adapter: number.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-103) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-103)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:249 (imath: mp_int_divisible_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-249) · [LMX adapter: number.lm2:103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-103)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0cd46d6c9fb571c6"></a>
@@ -956,7 +956,7 @@ satisfying c = ax + by.
 
 Source: [imath.c:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1171) · [imath.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-291) · [LMX adapter: number.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-931) · [imath.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-296) · [LMX adapter: number.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-931) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-931)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:296 (imath: mp_int_egcd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-296) · [LMX adapter: number.lm2:931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-931)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f662a9524940e68c"></a>
@@ -990,7 +990,7 @@ number\bigint\imath\mp_int_expt(input_a input_b input_c)
 
 Source: [imath.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-213) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203) · [imath.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-215) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:215 (imath: mp_int_expt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-215) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c1beb035c3b8a404"></a>
@@ -1024,7 +1024,7 @@ number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
 
 Source: [imath.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-221) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-223) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:223 (imath: mp_int_expt_full)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-223) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3797a1aa9e1d36b9"></a>
@@ -1058,7 +1058,7 @@ number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
 
 Source: [imath.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-217) · [LMX adapter: number.lm2:767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-767) · [imath.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-219) · [LMX adapter: number.lm2:767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-767) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-767)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:219 (imath: mp_int_expt_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-219) · [LMX adapter: number.lm2:767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-767)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e364ac30c62b8c42"></a>
@@ -1093,7 +1093,7 @@ number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
 
 Source: [imath.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-255) · [LMX adapter: number.lm2:951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-951) · [imath.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-257) · [LMX adapter: number.lm2:951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-951) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-951)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:257 (imath: mp_int_exptmod)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-257) · [LMX adapter: number.lm2:951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-951)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b2ba632e27016e7a"></a>
@@ -1128,7 +1128,7 @@ number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
 
 Source: [imath.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-263) · [LMX adapter: number.lm2:748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-748) · [imath.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-265) · [LMX adapter: number.lm2:748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-748) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-748)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:265 (imath: mp_int_exptmod_bvalue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-265) · [LMX adapter: number.lm2:748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-748)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1310bc4b8815a33e"></a>
@@ -1163,7 +1163,7 @@ number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
 
 Source: [imath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-259) · [LMX adapter: number.lm2:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-251) · [imath.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-261) · [LMX adapter: number.lm2:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-251) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-251)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:261 (imath: mp_int_exptmod_evalue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-261) · [LMX adapter: number.lm2:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-251)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_fea09f096e2b1d49"></a>
@@ -1206,7 +1206,7 @@ It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
 Source: [imath.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-267) · [LMX adapter: number.lm2:818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-818) · [imath.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-272) · [LMX adapter: number.lm2:818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-818) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-818)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:272 (imath: mp_int_exptmod_known)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-272) · [LMX adapter: number.lm2:818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-818)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1c6d156e5ad62687"></a>
@@ -1236,7 +1236,7 @@ number\bigint\imath\mp_int_free(input_z)
 
 Source: [imath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-145) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178) · [imath.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-147) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:147 (imath: mp_int_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-147) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f23ac49ce2bca728"></a>
@@ -1280,7 +1280,7 @@ Binary GCD algorithm due to Josef Stein, 1961
 
 Source: [imath.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1113) · [imath.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-285) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-289) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Greatest common divisor](https://en.wikipedia.org/wiki/Greatest_common_divisor) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:289 (imath: mp_int_gcd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-289) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9cd02ab70e1ad721"></a>
@@ -1312,7 +1312,7 @@ number\bigint\imath\mp_int_init(input_z)
 
 Source: [imath.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-113) · [LMX adapter: number.lm2:1124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1124) · [imath.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-115) · [LMX adapter: number.lm2:1124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1124) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1124)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:115 (imath: mp_int_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-115) · [LMX adapter: number.lm2:1124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1124)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_70ec603aec211b81"></a>
@@ -1345,7 +1345,7 @@ number\bigint\imath\mp_int_init_copy(input_z input_old)
 
 Source: [imath.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-126) · [LMX adapter: number.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1092) · [imath.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-128) · [LMX adapter: number.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1092) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1092)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:128 (imath: mp_int_init_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-128) · [LMX adapter: number.lm2:1092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1092)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_59bd4bcdd34f3bda"></a>
@@ -1378,7 +1378,7 @@ number\bigint\imath\mp_int_init_size(input_z input_prec)
 
 Source: [imath.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-121) · [LMX adapter: number.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17) · [imath.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-124) · [LMX adapter: number.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:124 (imath: mp_int_init_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-124) · [LMX adapter: number.lm2:17](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5508fc498619a890"></a>
@@ -1411,7 +1411,7 @@ number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
 
 Source: [imath.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-133) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320) · [imath.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-134) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:134 (imath: mp_int_init_uvalue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-134) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b56e9ea04452b660"></a>
@@ -1444,7 +1444,7 @@ number\bigint\imath\mp_int_init_value(input_z input_value)
 
 Source: [imath.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-130) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116) · [imath.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-131) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:131 (imath: mp_int_init_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-131) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_bfef9b59978f030f"></a>
@@ -1486,7 +1486,7 @@ It returns `MP_UNDEF` if the inverse does not exist, or `MP_RANGE` if `a ==
 
 Source: [imath.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-278) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050) · [imath.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-283) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular multiplicative inverse](https://en.wikipedia.org/wiki/Modular_multiplicative_inverse) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:283 (imath: mp_int_invmod)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-283) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c2a6fddac5e7cdd7"></a>
@@ -1518,7 +1518,7 @@ number\bigint\imath\mp_int_is_even(input_z)
 
 Source: [imath.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-110) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160) · [imath.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-111) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:111 (imath: mp_int_is_even)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-111) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_dfac7ebaa3ab30bf"></a>
@@ -1564,7 +1564,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [imath.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-107) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160) · [imath.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-108) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:108 (imath: mp_int_is_odd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-108) · [LMX adapter: number.lm2:1160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c6478bccac6c5fc4"></a>
@@ -1596,7 +1596,7 @@ number\bigint\imath\mp_int_is_pow2(input_z)
 
 Source: [imath.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-251) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106) · [imath.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-253) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:253 (imath: mp_int_is_pow2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-253) · [LMX adapter: number.lm2:1106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1106)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_24fc9dc031de6058"></a>
@@ -1638,7 +1638,7 @@ and `b` are both zero.
 
 Source: [imath.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-298) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-302) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Least common multiple](https://en.wikipedia.org/wiki/Least_common_multiple) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:302 (imath: mp_int_lcm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-302) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f872e5d5283e216b"></a>
@@ -1672,7 +1672,7 @@ number\bigint\imath\mp_int_mod(input_a input_m input_c)
 
 Source: [imath.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-208) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050) · [imath.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-211) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:211 (imath: mp_int_mod)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-211) · [LMX adapter: number.lm2:1050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1050)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_17ed5bf29462926b"></a>
@@ -1706,7 +1706,7 @@ number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
 
 Source: [imath.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-225) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-291) · [imath.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-228) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-291) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Modular arithmetic](https://en.wikipedia.org/wiki/Modular_arithmetic) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:228 (imath: mp_int_mod_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-228) · [LMX adapter: number.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-291)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d66396d4601772dd"></a>
@@ -1740,7 +1740,7 @@ number\bigint\imath\mp_int_mul(input_a input_b input_c)
 
 Source: [imath.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-177) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-178) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:178 (imath: mp_int_mul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-178) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e60f0ab22992d195"></a>
@@ -1774,7 +1774,7 @@ number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
 
 Source: [imath.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-183) · [LMX adapter: number.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151) · [imath.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-184) · [LMX adapter: number.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:184 (imath: mp_int_mul_pow2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-184) · [LMX adapter: number.lm2:151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-151)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_8d09e862e98daecd"></a>
@@ -1808,7 +1808,7 @@ number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
 
 Source: [imath.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-180) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167) · [imath.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-181) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:181 (imath: mp_int_mul_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-181) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b52ac918d1653fb7"></a>
@@ -1838,7 +1838,7 @@ number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
 
 Source: [imath.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-96) · [LMX adapter: number.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417) · [imath.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-99) · [LMX adapter: number.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:99 (imath: mp_int_multiply_threshold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-99) · [LMX adapter: number.lm2:1417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1417)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_ba2bc2199161c812"></a>
@@ -1871,7 +1871,7 @@ number\bigint\imath\mp_int_neg(input_a input_c)
 
 Source: [imath.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-162) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-163) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:163 (imath: mp_int_neg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-163) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d847595ac8c9ac00"></a>
@@ -1905,7 +1905,7 @@ number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
 
 Source: [imath.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-386) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372) · [imath.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-389) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:389 (imath: mp_int_read_binary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-389) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d6d75c8af1de6e1a"></a>
@@ -1957,7 +1957,7 @@ Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 Source: [imath.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-350) · [LMX adapter: number.lm2:64](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-64) · [imath.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-366) · [LMX adapter: number.lm2:64](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-64) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:64](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-64)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:366 (imath: mp_int_read_cstring)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-366) · [LMX adapter: number.lm2:64](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-64)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_84623b25606c0555"></a>
@@ -2007,7 +2007,7 @@ Read zero-terminated string into z
 
 Source: [imath.c:1466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1466) · [imath.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-335) · [LMX adapter: number.lm2:46](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-46) · [imath.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-348) · [LMX adapter: number.lm2:46](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-46) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:46](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-46)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:348 (imath: mp_int_read_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-348) · [LMX adapter: number.lm2:46](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-46)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_0ed53a411b8f7a17"></a>
@@ -2041,7 +2041,7 @@ number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
 
 Source: [imath.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-405) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372) · [imath.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-408) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:408 (imath: mp_int_read_unsigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-408) · [LMX adapter: number.lm2:372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-372)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9bfc475f99818b9b"></a>
@@ -2074,7 +2074,7 @@ number\bigint\imath\mp_int_redux_const(input_m input_c)
 
 Source: [imath.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-274) · [LMX adapter: number.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1078) · [imath.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-276) · [LMX adapter: number.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1078) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1078)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:276 (imath: mp_int_redux_const)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-276) · [LMX adapter: number.lm2:1078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1078)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d4756115fe9df6f5"></a>
@@ -2117,7 +2117,7 @@ modified by M. J. Fromberger.
 
 Source: [imath.c:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1306) · [imath.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-304) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203) · [imath.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-307) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:307 (imath: mp_int_root)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-307) · [LMX adapter: number.lm2:203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-203)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f9108b91d68b06c1"></a>
@@ -2150,7 +2150,7 @@ number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
 
 Source: [imath.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-139) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320) · [imath.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-140) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:140 (imath: mp_int_set_uvalue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-140) · [LMX adapter: number.lm2:320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-320)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2717fa8493ff6241"></a>
@@ -2183,7 +2183,7 @@ number\bigint\imath\mp_int_set_value(input_z input_value)
 
 Source: [imath.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-136) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116) · [imath.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-137) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:137 (imath: mp_int_set_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-137) · [LMX adapter: number.lm2:116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-116)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b82de3fe9268837b"></a>
@@ -2216,7 +2216,7 @@ number\bigint\imath\mp_int_sqr(input_a input_c)
 
 Source: [imath.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-186) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-187) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:187 (imath: mp_int_sqr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-187) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_329d8178587c8d73"></a>
@@ -2265,7 +2265,7 @@ Calling `run` yields a `mp_result` value that another method of the same input t
 
 Source: [imath.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-309) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-312) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
 
-**Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:312 (imath: mp_int_sqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-312) · [LMX adapter: number.lm2:987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-987)
+[Explore: How powers, roots and trigonometry connect numerical quantities](../../../../html/read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 
 <a id="method-capi_b80bee1c7d2efbfd"></a>
@@ -2298,7 +2298,7 @@ number\bigint\imath\mp_int_string_len(input_z input_radix)
 
 Source: [imath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-330) · [LMX adapter: number.lm2:31](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-31) · [imath.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-333) · [LMX adapter: number.lm2:31](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-31) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:31](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-31)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:333 (imath: mp_int_string_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-333) · [LMX adapter: number.lm2:31](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-31)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e6f519e77770ae96"></a>
@@ -2332,7 +2332,7 @@ number\bigint\imath\mp_int_sub(input_a input_b input_c)
 
 Source: [imath.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-171) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-172) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:172 (imath: mp_int_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-172) · [LMX adapter: number.lm2:861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-861)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d3be7e16a782a2e5"></a>
@@ -2366,7 +2366,7 @@ number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
 
 Source: [imath.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-174) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167) · [imath.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-175) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:175 (imath: mp_int_sub_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-175) · [LMX adapter: number.lm2:167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-167)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_eb88df08dc4c6244"></a>
@@ -2397,7 +2397,7 @@ number\bigint\imath\mp_int_swap(input_a input_c)
 
 Source: [imath.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-153) · [LMX adapter: number.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1038) · [imath.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-154) · [LMX adapter: number.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1038) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1038)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:154 (imath: mp_int_swap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-154) · [LMX adapter: number.lm2:1038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1038)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_286a280fb38ca646"></a>
@@ -2445,7 +2445,7 @@ accounted for by the `mp_int_binary_len()` function.
 
 Source: [imath.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-371) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398) · [imath.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-384) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:384 (imath: mp_int_to_binary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-384) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_473f2adc8e8f2f24"></a>
@@ -2478,7 +2478,7 @@ number\bigint\imath\mp_int_to_int(input_z input_out)
 
 Source: [imath.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-314) · [LMX adapter: number.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-342) · [imath.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-316) · [LMX adapter: number.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-342) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-342)
 
-**Further reading:** [DevDocs: Numeric conversions (related C reference)](https://devdocs.io/c/language/conversion) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:316 (imath: mp_int_to_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-316) · [LMX adapter: number.lm2:342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-342)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_68fcae8ec425509c"></a>
@@ -2521,7 +2521,7 @@ Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
 Source: [imath.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-322) · [LMX adapter: number.lm2:84](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-84) · [imath.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-328) · [LMX adapter: number.lm2:84](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-84) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:84](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-84)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:328 (imath: mp_int_to_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-328) · [LMX adapter: number.lm2:84](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-84)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_369b5a6d6e82f4f4"></a>
@@ -2554,7 +2554,7 @@ number\bigint\imath\mp_int_to_uint(input_z input_out)
 
 Source: [imath.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-318) · [LMX adapter: number.lm2:357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-357) · [imath.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-320) · [LMX adapter: number.lm2:357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-357) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-357)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:320 (imath: mp_int_to_uint)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-320) · [LMX adapter: number.lm2:357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-357)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_46528c690621ca17"></a>
@@ -2596,7 +2596,7 @@ most significant to least significant (network byte ordering).
 
 Source: [imath.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-394) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398) · [imath.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-403) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:403 (imath: mp_int_to_unsigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-403) · [LMX adapter: number.lm2:398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-398)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c824387efddb610e"></a>
@@ -2628,7 +2628,7 @@ number\bigint\imath\mp_int_unsigned_len(input_z)
 
 Source: [imath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-410) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135) · [imath.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-412) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:412 (imath: mp_int_unsigned_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-412) · [LMX adapter: number.lm2:1135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1135)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b795f89fa70a50ac"></a>
@@ -2658,7 +2658,7 @@ number\bigint\imath\mp_int_zero(input_z)
 
 Source: [imath.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-156) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178) · [imath.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-157) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imath.h:157 (imath: mp_int_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-157) · [LMX adapter: number.lm2:1178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1178)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f07f86521bc86108"></a>
@@ -2691,7 +2691,7 @@ number\bigint\imath\mp_rat_abs(input_a input_c)
 
 Source: [imrat.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-128) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-129) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:129 (imath: mp_rat_abs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-129) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c4eb05351ba24690"></a>
@@ -2725,7 +2725,7 @@ number\bigint\imath\mp_rat_add(input_a input_b input_c)
 
 Source: [imrat.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-138) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-139) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:139 (imath: mp_rat_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-139) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="scenario-more_science_exact_fraction_sum"></a>
 **Adding exact fractions**
@@ -2793,7 +2793,7 @@ number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
 
 Source: [imrat.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-151) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-152) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:152 (imath: mp_rat_add_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-152) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6f86228b28f84d07"></a>
@@ -2823,7 +2823,7 @@ number\bigint\imath\mp_rat_alloc()
 
 Source: [imrat.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-61) · [LMX adapter: number.lm2:1445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1445) · [imrat.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-63) · [LMX adapter: number.lm2:1445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1445)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:63 (imath: mp_rat_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-63) · [LMX adapter: number.lm2:1445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1445)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_30bff19178cfebf1"></a>
@@ -2853,7 +2853,7 @@ number\bigint\imath\mp_rat_clear(input_r)
 
 Source: [imrat.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-98) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382) · [imrat.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-99) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:99 (imath: mp_rat_clear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-99) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6f1c6f444a15142b"></a>
@@ -2886,7 +2886,7 @@ number\bigint\imath\mp_rat_compare(input_a input_b)
 
 Source: [imrat.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-177) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220) · [imrat.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-178) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:178 (imath: mp_rat_compare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-178) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_24fed9fa4d24941e"></a>
@@ -2919,7 +2919,7 @@ number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
 
 Source: [imrat.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-180) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220) · [imrat.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-182) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:182 (imath: mp_rat_compare_unsigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-182) · [LMX adapter: number.lm2:1220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1220)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a1086fd046ebdd7c"></a>
@@ -2953,7 +2953,7 @@ number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
 
 Source: [imrat.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-187) · [LMX adapter: number.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-704) · [imrat.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-189) · [LMX adapter: number.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-704) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-704)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:189 (imath: mp_rat_compare_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-189) · [LMX adapter: number.lm2:704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-704)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2cd1b46b20b44186"></a>
@@ -2985,7 +2985,7 @@ number\bigint\imath\mp_rat_compare_zero(input_r)
 
 Source: [imrat.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-184) · [LMX adapter: number.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1320) · [imrat.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-185) · [LMX adapter: number.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1320) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1320)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:185 (imath: mp_rat_compare_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-185) · [LMX adapter: number.lm2:1320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1320)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_7a4fc3b0b31d2e1c"></a>
@@ -3018,7 +3018,7 @@ number\bigint\imath\mp_rat_copy(input_a input_c)
 
 Source: [imrat.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-120) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-123) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:123 (imath: mp_rat_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-123) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_936f8596980e70a6"></a>
@@ -3052,7 +3052,7 @@ number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
 
 Source: [imrat.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-240) · [LMX adapter: number.lm2:619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-619) · [imrat.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-243) · [LMX adapter: number.lm2:619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-619) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-619)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:243 (imath: mp_rat_decimal_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-243) · [LMX adapter: number.lm2:619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-619)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_895d13f9d2c85fec"></a>
@@ -3095,7 +3095,7 @@ If `fpart` is NULL, the fractional part is discarded.
 
 Source: [imrat.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-168) · [LMX adapter: number.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-509) · [imrat.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-175) · [LMX adapter: number.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-509) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-509) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-509)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:175 (imath: mp_rat_decompose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-175) · [LMX adapter: number.lm2:509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-509)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b8554b551bafdefc"></a>
@@ -3128,7 +3128,7 @@ number\bigint\imath\mp_rat_denom(input_r input_z)
 
 Source: [imrat.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-111) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428) · [imrat.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-112) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:112 (imath: mp_rat_denom)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-112) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_da4c46ca09d72adc"></a>
@@ -3160,7 +3160,7 @@ number\bigint\imath\mp_rat_denom_ref(input_r)
 
 Source: [imrat.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-114) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330) · [imrat.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-115) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:115 (imath: mp_rat_denom_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-115) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_2b90c0fcb939a8b5"></a>
@@ -3194,7 +3194,7 @@ number\bigint\imath\mp_rat_div(input_a input_b input_c)
 
 Source: [imrat.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-147) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-149) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:149 (imath: mp_rat_div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-149) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_7756f6525637e8ac"></a>
@@ -3228,7 +3228,7 @@ number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
 
 Source: [imrat.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-160) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-162) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:162 (imath: mp_rat_div_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-162) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6f728d6bf0d2ed23"></a>
@@ -3262,7 +3262,7 @@ number\bigint\imath\mp_rat_expt(input_a input_b input_c)
 
 Source: [imrat.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-164) · [LMX adapter: number.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-675) · [imrat.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-166) · [LMX adapter: number.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-675) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-675)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:166 (imath: mp_rat_expt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-166) · [LMX adapter: number.lm2:675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-675)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3b6f7a46509d55ae"></a>
@@ -3292,7 +3292,7 @@ number\bigint\imath\mp_rat_free(input_r)
 
 Source: [imrat.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-101) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382) · [imrat.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-103) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:103 (imath: mp_rat_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-103) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_207f48dc405c5b5b"></a>
@@ -3324,7 +3324,7 @@ number\bigint\imath\mp_rat_init(input_r)
 
 Source: [imrat.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-57) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346) · [imrat.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-59) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:59 (imath: mp_rat_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-59) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b8a62edcae53a666"></a>
@@ -3357,7 +3357,7 @@ number\bigint\imath\mp_rat_init_copy(input_r input_old)
 
 Source: [imrat.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-78) · [LMX adapter: number.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1308) · [imrat.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-80) · [LMX adapter: number.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1308) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1308)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:80 (imath: mp_rat_init_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-80) · [LMX adapter: number.lm2:1308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1308)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_99022c396b0b89b3"></a>
@@ -3416,7 +3416,7 @@ the nearest word size.
 
 Source: [imrat.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-71) · [LMX adapter: number.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-605) · [imrat.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-76) · [LMX adapter: number.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-605) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-605)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:76 (imath: mp_rat_init_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-76) · [LMX adapter: number.lm2:605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-605)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_18774102c75c9d7c"></a>
@@ -3448,7 +3448,7 @@ number\bigint\imath\mp_rat_is_integer(input_r)
 
 Source: [imrat.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-191) · [LMX adapter: number.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1372) · [imrat.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-192) · [LMX adapter: number.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1372) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1372)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:192 (imath: mp_rat_is_integer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-192) · [LMX adapter: number.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1372)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a803704972e074a1"></a>
@@ -3482,7 +3482,7 @@ number\bigint\imath\mp_rat_mul(input_a input_b input_c)
 
 Source: [imrat.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-144) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-145) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:145 (imath: mp_rat_mul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-145) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9105874e25186fd0"></a>
@@ -3516,7 +3516,7 @@ number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
 
 Source: [imrat.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-157) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-158) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:158 (imath: mp_rat_mul_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-158) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_00a85e93572b2406"></a>
@@ -3549,7 +3549,7 @@ number\bigint\imath\mp_rat_neg(input_a input_c)
 
 Source: [imrat.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-131) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-132) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:132 (imath: mp_rat_neg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-132) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_e08e388871cc6a1d"></a>
@@ -3582,7 +3582,7 @@ number\bigint\imath\mp_rat_numer(input_r input_z)
 
 Source: [imrat.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-105) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428) · [imrat.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-106) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:106 (imath: mp_rat_numer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-106) · [LMX adapter: number.lm2:428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-428)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_34578fcb3935d52c"></a>
@@ -3629,7 +3629,7 @@ Calling `run` yields a `mp_int` value that another method of the same input type
 
 Source: [imrat.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-108) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330) · [imrat.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-109) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:109 (imath: mp_rat_numer_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-109) · [LMX adapter: number.lm2:1330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1330)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6324c619a1c48b7e"></a>
@@ -3664,7 +3664,7 @@ number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end
 
 Source: [imrat.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-277) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565) · [imrat.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-282) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:282 (imath: mp_rat_read_cdecimal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-282) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_f1a0b5ecc56967b4"></a>
@@ -3699,7 +3699,7 @@ number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
 
 Source: [imrat.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-250) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565) · [imrat.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-255) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:255 (imath: mp_rat_read_cstring)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-255) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b693b785233c4072"></a>
@@ -3733,7 +3733,7 @@ number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
 
 Source: [imrat.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-272) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540) · [imrat.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-275) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:275 (imath: mp_rat_read_decimal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-275) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_5e217f5e6e1ed70a"></a>
@@ -3767,7 +3767,7 @@ number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
 
 Source: [imrat.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-245) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540) · [imrat.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-248) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:248 (imath: mp_rat_read_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-248) · [LMX adapter: number.lm2:540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-540)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_c21089cb931a2c21"></a>
@@ -3820,7 +3820,7 @@ This function will accept either a/b notation or decimal notation.
 
 Source: [imrat.c:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-697) · [imrat.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-258) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565) · [imrat.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-269) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:269 (imath: mp_rat_read_ustring)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-269) · [LMX adapter: number.lm2:565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-565)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_093edffecb5608ac"></a>
@@ -3853,7 +3853,7 @@ number\bigint\imath\mp_rat_recip(input_a input_c)
 
 Source: [imrat.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-134) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-136) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:136 (imath: mp_rat_recip)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-136) · [LMX adapter: number.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1275)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6729cd18774009a5"></a>
@@ -3908,7 +3908,7 @@ sign of the value is carried by the numerator.
 
 Source: [imrat.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-65) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346) · [imrat.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-69) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:69 (imath: mp_rat_reduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-69) · [LMX adapter: number.lm2:1346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1346)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_1c8f971181dceefa"></a>
@@ -3951,7 +3951,7 @@ If `denom` is NULL, the value of `r` is set to `numer` / 1.
 
 Source: [imrat.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-82) · [LMX adapter: number.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-450) · [imrat.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-88) · [LMX adapter: number.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-450) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-450) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-450)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:88 (imath: mp_rat_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-88) · [LMX adapter: number.lm2:450](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-450)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_3b166587f8914a12"></a>
@@ -3985,7 +3985,7 @@ number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
 
 Source: [imrat.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-94) · [LMX adapter: number.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-718) · [imrat.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-96) · [LMX adapter: number.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-718) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-718)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:96 (imath: mp_rat_set_uvalue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-96) · [LMX adapter: number.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-718)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_bb4bf10c19d0be68"></a>
@@ -4019,7 +4019,7 @@ number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
 
 Source: [imrat.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-90) · [LMX adapter: number.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-690) · [imrat.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-92) · [LMX adapter: number.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-690) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-690)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:92 (imath: mp_rat_set_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-92) · [LMX adapter: number.lm2:690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-690)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_a4bd8d6caacebd86"></a>
@@ -4051,7 +4051,7 @@ number\bigint\imath\mp_rat_sign(input_r)
 
 Source: [imrat.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-117) · [LMX adapter: number.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1362) · [imrat.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-118) · [LMX adapter: number.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1362) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1362)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:118 (imath: mp_rat_sign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-118) · [LMX adapter: number.lm2:1362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1362)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_399cc43d1c10239e"></a>
@@ -4084,7 +4084,7 @@ number\bigint\imath\mp_rat_string_len(input_r input_radix)
 
 Source: [imrat.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-235) · [LMX adapter: number.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-526) · [imrat.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-238) · [LMX adapter: number.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-526) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-526)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:238 (imath: mp_rat_string_len)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-238) · [LMX adapter: number.lm2:526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-526)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_9c2acb0d119e956d"></a>
@@ -4118,7 +4118,7 @@ number\bigint\imath\mp_rat_sub(input_a input_b input_c)
 
 Source: [imrat.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-141) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-142) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:142 (imath: mp_rat_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-142) · [LMX adapter: number.lm2:1239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1239)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_46f5bce4b1b8dd63"></a>
@@ -4152,7 +4152,7 @@ number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
 
 Source: [imrat.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-154) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-155) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467) · [imath.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-45) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:155 (imath: mp_rat_sub_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-155) · [LMX adapter: number.lm2:467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-467)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_d9b61b5273142beb"></a>
@@ -4216,7 +4216,7 @@ Example:  12.005 to 2dp becomes 12.01, but
 
 Source: [imrat.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-205) · [LMX adapter: number.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-634) · [imrat.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-232) · [LMX adapter: number.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-634) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-634)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:232 (imath: mp_rat_to_decimal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-232) · [LMX adapter: number.lm2:634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-634)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_70ad8bb14b39f78a"></a>
@@ -4250,7 +4250,7 @@ number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
 
 Source: [imrat.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-194) · [LMX adapter: number.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-733) · [imrat.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-197) · [LMX adapter: number.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-733) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-733)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:197 (imath: mp_rat_to_ints)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-197) · [LMX adapter: number.lm2:733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-733)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_b1d2133d4906fdef"></a>
@@ -4285,7 +4285,7 @@ number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
 
 Source: [imrat.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-199) · [LMX adapter: number.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-656) · [imrat.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-203) · [LMX adapter: number.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-656) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-656)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:203 (imath: mp_rat_to_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-203) · [LMX adapter: number.lm2:656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-656)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 
 <a id="method-capi_6b770423b24a6e73"></a>
@@ -4328,4 +4328,4 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [imrat.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-125) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382) · [imrat.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-126) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382) · [imrat.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-39) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: imrat.h:126 (imath: mp_rat_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-126) · [LMX adapter: number.lm2:1382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1382)
+[Explore: How large integers and modular arithmetic extend machine-word calculations](../../../../html/read.html?doc=html/reading/big-integers.en.md&lang=en)

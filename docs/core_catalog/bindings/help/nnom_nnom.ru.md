@@ -70,7 +70,7 @@ ml\nnom\Activation(input_act)
 
 Источник: [nnom_layers.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-90) · [Адаптер LMX: ml.lm2:6136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136) · [nnom_activation.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:6136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:73 (nnom: Activation)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:6136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6136)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_bd3ce125abd069a8"></a>
@@ -100,7 +100,7 @@ ml\nnom\Add(input_oshift)
 
 Источник: [nnom_matrix.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_96aa3375eee406f5"></a>
@@ -132,7 +132,7 @@ ml\nnom\AdvReLU(input_alpha input_max input_threshold)
 
 Источник: [nnom_activation.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3951)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_activation.h:76 (nnom: AdvReLU)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:3951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3951)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f4a4d356e5c989d2"></a>
@@ -164,7 +164,7 @@ ml\nnom\AvgPool(input_k input_s input_pad_type)
 
 Источник: [nnom_avgpool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_879a6f3c3a9ac4b5"></a>
@@ -192,7 +192,7 @@ ml\nnom\BaseLayer()
 
 Источник: [nnom_baselayer.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cd38bc96115c1273"></a>
@@ -236,7 +236,7 @@ hasAddress :int (address != 0)
 
 Источник: [nnom_concat.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=ru#line-30) · [nnom_concat.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:4051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4051)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d1bac98886729aeb"></a>
@@ -281,7 +281,7 @@ ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w inpu
 
 Источник: [nnom_conv2d.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-105) · [nnom_layers.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-105) · [Адаптер LMX: ml.lm2:5699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699) · [nnom_conv2d.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:5699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d017fa14440f2d0e"></a>
@@ -319,7 +319,7 @@ ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w
 
 Источник: [nnom_layers.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-110) · [Адаптер LMX: ml.lm2:5699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699) · [nnom_conv2d_trans.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:5699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5699)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_774afaf17e7441c2"></a>
@@ -351,7 +351,7 @@ ml\nnom\Cropping(input_pad)
 
 Источник: [nnom_cropping.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=ru#line-30) · [nnom_cropping.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:5790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5790)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_84f445aaa4dd0370"></a>
@@ -389,7 +389,7 @@ ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_
 
 Источник: [nnom_layers.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-114) · [Адаптер LMX: ml.lm2:5731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5731) · [nnom_dw_conv2d.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:5731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5731)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b5a683238367e985"></a>
@@ -423,7 +423,7 @@ ml\nnom\Dense(input_output_unit input_w input_b)
 
 Источник: [nnom_layers.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-118) · [Адаптер LMX: ml.lm2:5671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5671) · [nnom_dense.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:5671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5671)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_51337c7719d132d8"></a>
@@ -451,7 +451,7 @@ ml\nnom\Flatten()
 
 Источник: [nnom_flatten.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_52283d103261f5b5"></a>
@@ -479,7 +479,7 @@ ml\nnom\GlobalAvgPool()
 
 Источник: [nnom_global_pool.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e7bdd389c54ea719"></a>
@@ -507,7 +507,7 @@ ml\nnom\GlobalMaxPool()
 
 Источник: [nnom_global_pool.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f5a472fcb20d0c81"></a>
@@ -535,7 +535,7 @@ ml\nnom\GlobalSumPool()
 
 Источник: [nnom_global_pool.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b3305d4318f040dc"></a>
@@ -575,7 +575,7 @@ ml\nnom\Input(input_input_shape input_p_buf)
 
 Источник: [nnom_layers.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-70) · [Адаптер LMX: ml.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4186) · [nnom_input.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4186)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_777da4b86c1089c7"></a>
@@ -617,7 +617,7 @@ TODO: расширено до нескольких слоев IO.
 
 Источник: [nnom_lambda.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lambda.c&lang=ru#line-34) · [nnom_layers.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-122) · [Адаптер LMX: ml.lm2:4062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062) · [nnom_layers.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-123) · [Адаптер LMX: ml.lm2:4062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062) · [nnom_layers.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-124) · [Адаптер LMX: ml.lm2:4062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062) · [nnom_layers.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-125) · [Адаптер LMX: ml.lm2:4062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062) · [nnom_layers.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-123) · [Адаптер LMX: ml.lm2:4062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4062)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f0c6fb462b668c3f"></a>
@@ -647,7 +647,7 @@ ml\nnom\LeakyReLU(input_alpha)
 
 Источник: [nnom_activation.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:3971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3971)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_activation.h:75 (nnom: LeakyReLU)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:3971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3971)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e883d751f3e36176"></a>
@@ -681,7 +681,7 @@ ml\nnom\MaxPool(input_k input_s input_pad_type)
 
 Источник: [nnom_layers.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158) · [nnom_maxpool.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_74ff5ca3067b0c2e"></a>
@@ -711,7 +711,7 @@ ml\nnom\Mult(input_oshift)
 
 Источник: [nnom_matrix.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7b968485d5f1165c"></a>
@@ -742,7 +742,7 @@ ml\nnom\Output(input_output_shape input_p_buf)
 
 Источник: [nnom_output.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:4198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4198)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_81822521dc0bb300"></a>
@@ -770,7 +770,7 @@ ml\nnom\ReLU()
 
 Источник: [nnom_activation.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_activation.h:74 (nnom: ReLU)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_631bb4434c300d55"></a>
@@ -800,7 +800,7 @@ ml\nnom\Sigmoid(input_dec_bit)
 
 Источник: [nnom_activation.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:77 (nnom: Sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_46c5bc5403c19c25"></a>
@@ -828,7 +828,7 @@ ml\nnom\Softmax()
 
 Источник: [nnom_softmax.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5815)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_462830a70a9a29d8"></a>
@@ -858,7 +858,7 @@ ml\nnom\Sub(input_oshift)
 
 Источник: [nnom_matrix.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:3992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3992)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_65ea572fc88567fb"></a>
@@ -890,7 +890,7 @@ ml\nnom\SumPool(input_k input_s input_pad_type)
 
 Источник: [nnom_sumpool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4158)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_af9166d408ecf37e"></a>
@@ -920,7 +920,7 @@ ml\nnom\TanH(input_dec_bit)
 
 Источник: [nnom_activation.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:78 (nnom: TanH)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4036)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_26eaaf041b5be505"></a>
@@ -959,7 +959,7 @@ ml\nnom\UpSample(input_kernel)
 
 Источник: [nnom_upsample.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-30) · [nnom_layers.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:5779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5779) · [nnom_upsample.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:5779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5779)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_40274caf359f8e2e"></a>
@@ -991,7 +991,7 @@ ml\nnom\ZeroPadding(input_pad)
 
 Источник: [nnom_zero_padding.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=ru#line-30) · [nnom_zero_padding.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:5790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5790)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ffc3592989af783c"></a>
@@ -1023,7 +1023,7 @@ ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 
 Источник: [nnom_activation.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:3980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3980)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_activation.h:83 (nnom: act_adv_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:3980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3980)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3df1ce437298ca0d"></a>
@@ -1053,7 +1053,7 @@ ml\nnom\act_delete(input_act)
 
 Источник: [nnom_activation.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-65) · [Адаптер LMX: ml.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147) · [nnom_activation.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:66 (nnom: act_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6147)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3a6ee1d1e020d8f3"></a>
@@ -1105,7 +1105,7 @@ matches :int (observed = expected)
 
 Источник: [nnom_activation.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-363) · [nnom_activation.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:4231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4231) · [nnom_activation.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-90) · [Адаптер LMX: ml.lm2:4231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4231)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:90 (nnom: act_get_dec_bit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-90) · [Адаптер LMX: ml.lm2:4231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4231)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5779c65283fd1d8d"></a>
@@ -1135,7 +1135,7 @@ ml\nnom\act_hard_sigmoid(input_dec_bit)
 
 Источник: [nnom_activation.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-87) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:87 (nnom: act_hard_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-87) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e78f1ca0ec9f4899"></a>
@@ -1165,7 +1165,7 @@ ml\nnom\act_hard_tanh(input_dec_bit)
 
 Источник: [nnom_activation.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:86 (nnom: act_hard_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_070df2774fa92636"></a>
@@ -1195,7 +1195,7 @@ ml\nnom\act_leaky_relu(input_alpha)
 
 Источник: [nnom_activation.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-82) · [Адаптер LMX: ml.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3962)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_activation.h:82 (nnom: act_leaky_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-82) · [Адаптер LMX: ml.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-3962)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_50ec4b260ac8d5fc"></a>
@@ -1225,7 +1225,7 @@ ml\nnom\act_relu()
 
 Источник: [nnom_layers.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-180) · [Адаптер LMX: ml.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806) · [nnom_activation.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-81) · [Адаптер LMX: ml.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_activation.h:81 (nnom: act_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-81) · [Адаптер LMX: ml.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5806)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a2a55bc5bae98281"></a>
@@ -1255,7 +1255,7 @@ ml\nnom\act_sigmoid(input_dec_bit)
 
 Источник: [nnom_activation.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:85 (nnom: act_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_43e77e2491ef2a2c"></a>
@@ -1285,7 +1285,7 @@ ml\nnom\act_tanh(input_dec_bit)
 
 Источник: [nnom_activation.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-84) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:84 (nnom: act_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-84) · [Адаптер LMX: ml.lm2:4012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4012)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_13f3e328c1d7bf1b"></a>
@@ -1325,7 +1325,7 @@ ml\nnom\act_tensor_run(input_act input_tensor)
 
 Источник: [nnom_activation.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-382) · [nnom_activation.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-68) · [Адаптер LMX: ml.lm2:5190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5190) · [nnom_activation.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:5190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5190)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:69 (nnom: act_tensor_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:5190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5190)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b56458dbcd3aa42c"></a>
@@ -1369,7 +1369,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [nnom_activation.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=ru#line-123) · [nnom_activation.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-63) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:63 (nnom: activation_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-63) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_914f42324f2871c1"></a>
@@ -1401,7 +1401,7 @@ ml\nnom\activation_run(input_layer)
 
 Источник: [nnom_activation.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-61) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_activation.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-62) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_activation.h:62 (nnom: activation_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_activation.h&lang=ru#line-62) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cd9e5d4fa18598d3"></a>
@@ -1431,7 +1431,7 @@ ml\nnom\add_run(input_layer)
 
 Источник: [nnom_matrix.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_198fe1634901afc1"></a>
@@ -1475,7 +1475,7 @@ hasAddress :int (address != 0)
 
 Источник: [nnom_matrix.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021) · [nnom_matrix.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b315f5ec8287d934"></a>
@@ -1505,7 +1505,7 @@ ml\nnom\avgpool_build(input_layer)
 
 Источник: [nnom_layers.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-143) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b4b6b3f2cea7c431"></a>
@@ -1535,7 +1535,7 @@ ml\nnom\avgpool_run(input_layer)
 
 Источник: [nnom_avgpool.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a7f1d37a6e29cf51"></a>
@@ -1567,7 +1567,7 @@ ml\nnom\avgpool_s(input_config)
 
 Источник: [nnom_avgpool.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_avgpool.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_700b76a322c16251"></a>
@@ -1593,7 +1593,7 @@ nnom_status_t avgpooling_build ( nnom_layer_t * layer )
 
 Источник: [nnom_avgpool.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-34) · [Описание LMX: nnom_nnom.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=ru#line-118) · [nnom_avgpool.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_avgpool.h&lang=ru#line-35) · [Описание LMX: nnom_nnom.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=ru#line-118)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_85e99524301a214e"></a>
@@ -1632,7 +1632,7 @@ ml\nnom\baselayer_s(input_config)
 
 Источник: [nnom_baselayer.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-22) · [nnom_baselayer.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:5998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5998) · [nnom_baselayer.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:5998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5998)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_0a0a3d75f0798008"></a>
@@ -1665,7 +1665,7 @@ ml\nnom\border(input_top input_bottom input_left input_right)
 
 Источник: [nnom_layers.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6693)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b59815fbe3f89038"></a>
@@ -1709,7 +1709,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [nnom.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-401) · [Адаптер LMX: ml.lm2:6706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706) · [nnom.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-402) · [Адаптер LMX: ml.lm2:6706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:402 (nnom: check_model_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-402) · [Адаптер LMX: ml.lm2:6706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6706)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_53abb74e81bf1a55"></a>
@@ -1741,7 +1741,7 @@ ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 
 Источник: [nnom_tensor.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-225) · [nnom_tensor.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:4210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4e8eafbeb45ef2ef"></a>
@@ -1773,7 +1773,7 @@ ml\nnom\concat_build(input_layer)
 
 Источник: [nnom_concat.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_concat.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3577cf86ce9b28dc"></a>
@@ -1803,7 +1803,7 @@ ml\nnom\concat_run(input_layer)
 
 Источник: [nnom_concat.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ad8643fc0145c62b"></a>
@@ -1835,7 +1835,7 @@ ml\nnom\concat_s(input_config)
 
 Источник: [nnom_concat.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:5873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5873) · [nnom_concat.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_concat.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:5873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5873)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_bc35a819feb51921"></a>
@@ -1865,7 +1865,7 @@ ml\nnom\conv2d_build(input_layer)
 
 Источник: [nnom_conv2d.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-68) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ca165b49f3865489"></a>
@@ -1907,7 +1907,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [nnom_conv2d.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a93424a245a88ca6"></a>
@@ -1939,7 +1939,7 @@ ml\nnom\conv2d_run(input_layer)
 
 Источник: [nnom_conv2d.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_conv2d.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_0d261bbe71c3ffac"></a>
@@ -1990,7 +1990,7 @@ hasAddress :int (address != 0)
 
 Источник: [nnom_conv2d.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-28) · [nnom_conv2d.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_conv2d.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:5884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_8bd5c8a849d86c56"></a>
@@ -2020,7 +2020,7 @@ ml\nnom\conv2d_trans_build(input_layer)
 
 Источник: [nnom_conv2d_trans.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5c9a262844cf3f2e"></a>
@@ -2052,7 +2052,7 @@ ml\nnom\conv2d_trans_run(input_layer)
 
 Источник: [nnom_conv2d_trans.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_conv2d_trans.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_9bd9e56452ec791a"></a>
@@ -2084,7 +2084,7 @@ ml\nnom\conv2d_trans_s(input_config)
 
 Источник: [nnom_conv2d_trans.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:5884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_conv2d_trans.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:5884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_032f6e5c78f77aff"></a>
@@ -2140,7 +2140,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [nnom_conv2d.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=ru#line-181) · [nnom_conv2d.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-71) · [Адаптер LMX: ml.lm2:5752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752) · [nnom_conv2d.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d.h&lang=ru#line-72) · [Адаптер LMX: ml.lm2:5752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5effbaa04c5f3e97"></a>
@@ -2184,7 +2184,7 @@ https://github.com/tensorflow/tensorflow/blob/2b96f3662bd776e277f86997659e61046b
 
 Источник: [nnom_conv2d_trans.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=ru#line-49) · [nnom_conv2d_trans.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752) · [nnom_conv2d_trans.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_conv2d_trans.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5752)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_15131f2ec5ae3064"></a>
@@ -2216,7 +2216,7 @@ ml\nnom\cropping_build(input_layer)
 
 Источник: [nnom_cropping.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_cropping.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b65e910468dec551"></a>
@@ -2246,7 +2246,7 @@ ml\nnom\cropping_run(input_layer)
 
 Источник: [nnom_cropping.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ab820ce61400cb08"></a>
@@ -2278,7 +2278,7 @@ ml\nnom\cropping_s(input_config)
 
 Источник: [nnom_cropping.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5910) · [nnom_cropping.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_cropping.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5910)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ec892534d84d7f2d"></a>
@@ -2318,7 +2318,7 @@ ml\nnom\default_build(input_layer)
 
 Источник: [nnom_baselayer.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-61) · [nnom_baselayer.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-31) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_baselayer.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ed2c8d1a532ba749"></a>
@@ -2350,7 +2350,7 @@ ml\nnom\default_run(input_layer)
 
 Источник: [nnom_baselayer.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=ru#line-82) · [nnom_baselayer.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_baselayer.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f90f53dae7d87561"></a>
@@ -2378,7 +2378,7 @@ ml\nnom\delete_tensor(input_t)
 
 Источник: [nnom_tensor.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-24) · [Адаптер LMX: ml.lm2:6635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6635)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_261d3653ea76cab2"></a>
@@ -2408,7 +2408,7 @@ ml\nnom\dense_build(input_layer)
 
 Источник: [nnom_dense.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_20b4e6c59593f34b"></a>
@@ -2452,7 +2452,7 @@ matched :int (observed = expectedStatus)
 
 Источник: [nnom_dense.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_dense.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d88ace2fc91d6e4e"></a>
@@ -2482,7 +2482,7 @@ ml\nnom\dense_run(input_layer)
 
 Источник: [nnom_dense.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_17718a848611767f"></a>
@@ -2514,7 +2514,7 @@ ml\nnom\dense_s(input_config)
 
 Источник: [nnom_dense.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:5922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5922) · [nnom_dense.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dense.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:5922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5922)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_2a1530d01bb3eea1"></a>
@@ -2545,7 +2545,7 @@ ml\nnom\dilation(input_h input_w)
 
 Источник: [nnom_layers.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-31) · [Адаптер LMX: ml.lm2:6644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_6b140c4bff2eac4a"></a>
@@ -2577,7 +2577,7 @@ ml\nnom\dw_conv2d_build(input_layer)
 
 Источник: [nnom_dw_conv2d.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-31) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_dw_conv2d.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_627b5df4b8d7471a"></a>
@@ -2607,7 +2607,7 @@ ml\nnom\dw_conv2d_run(input_layer)
 
 Источник: [nnom_dw_conv2d.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_107c8e98a8918a2e"></a>
@@ -2639,7 +2639,7 @@ ml\nnom\dw_conv2d_s(input_config)
 
 Источник: [nnom_dw_conv2d.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:5884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884) · [nnom_dw_conv2d.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_dw_conv2d.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:5884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5884)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ec8152a0fb950fe3"></a>
@@ -2671,7 +2671,7 @@ ml\nnom\flatten_build(input_layer)
 
 Источник: [nnom_flatten.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_flatten.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_18270a31582363bd"></a>
@@ -2701,7 +2701,7 @@ ml\nnom\flatten_run(input_layer)
 
 Источник: [nnom_flatten.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_8fd626948dd258df"></a>
@@ -2733,7 +2733,7 @@ ml\nnom\flatten_s(input_config)
 
 Источник: [nnom_flatten.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5933) · [nnom_flatten.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_flatten.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5933)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5913414ae700843a"></a>
@@ -2763,7 +2763,7 @@ ml\nnom\global_avgpool_s(input_config)
 
 Источник: [nnom_global_pool.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:5945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d037d947e3ca8563"></a>
@@ -2795,7 +2795,7 @@ ml\nnom\global_maxpool_s(input_config)
 
 Источник: [nnom_global_pool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:5945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945) · [nnom_global_pool.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-41) · [Адаптер LMX: ml.lm2:5945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_905a1895b075a791"></a>
@@ -2827,7 +2827,7 @@ ml\nnom\global_pool_build(input_layer)
 
 Источник: [nnom_global_pool.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_global_pool.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_916786ad1381f1d6"></a>
@@ -2857,7 +2857,7 @@ ml\nnom\global_sumpool_s(input_config)
 
 Источник: [nnom_global_pool.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_global_pool.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:5945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5945)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cead04f548dd7a16"></a>
@@ -2889,7 +2889,7 @@ ml\nnom\gru_cell_build(input_cell)
 
 Источник: [nnom_gru_cell.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=ru#line-58) · [nnom_gru_cell.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4d6be1710260f93d"></a>
@@ -2919,7 +2919,7 @@ ml\nnom\gru_cell_free(input_cell)
 
 Источник: [nnom_gru_cell.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f6c4ee06d263f9bf"></a>
@@ -2949,7 +2949,7 @@ ml\nnom\gru_cell_run(input_cell)
 
 Источник: [nnom_gru_cell.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_2b8e9b65e34516af"></a>
@@ -2993,7 +2993,7 @@ hasAddress :int (address != 0)
 
 Источник: [nnom_gru_cell.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:5969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5969) · [nnom_gru_cell.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_gru_cell.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:5969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5969)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_2509e8fcef52db6d"></a>
@@ -3032,7 +3032,7 @@ ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 
 Источник: [nnom_tensor.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-207) · [nnom_tensor.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:4210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210) · [nnom_tensor.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:4210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4210)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_eada87de9c55a63c"></a>
@@ -3064,7 +3064,7 @@ ml\nnom\input_build(input_layer)
 
 Источник: [nnom_input.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_input.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_365637df43c4e0d0"></a>
@@ -3096,7 +3096,7 @@ ml\nnom\input_run(input_layer)
 
 Источник: [nnom_layers.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-151) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_input.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_797ff6c24f1b6fac"></a>
@@ -3128,7 +3128,7 @@ ml\nnom\input_s(input_config)
 
 Источник: [nnom_input.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981) · [nnom_input.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_input.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_bb2833491776c71f"></a>
@@ -3160,7 +3160,7 @@ ml\nnom\io_add_aux(input_targeted_io)
 
 Источник: [nnom_layers.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-67) · [nnom_layers.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6179) · [nnom_layers.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6179)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5b1bb39781799f1d"></a>
@@ -3193,7 +3193,7 @@ ml\nnom\io_init(input_owner_layer input_io)
 
 Источник: [nnom_layers.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=ru#line-59) · [nnom_layers.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:4258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4258)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_1556cf05071b30c1"></a>
@@ -3224,7 +3224,7 @@ ml\nnom\kernel(input_h input_w)
 
 Источник: [nnom_layers.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-29) · [Адаптер LMX: ml.lm2:6644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e6e93ebbba0b6e9a"></a>
@@ -3257,7 +3257,7 @@ ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 
 Источник: [nnom_local_q15.c:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1581) · [nnom_local.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-886) · [Адаптер LMX: ml.lm2:5444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5444) · [nnom_local.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-887) · [Адаптер LMX: ml.lm2:5444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5444)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:887 (nnom: local_1_minor_z_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-887) · [Адаптер LMX: ml.lm2:5444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5444)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_35ce1457cd6db1f8"></a>
@@ -3291,7 +3291,7 @@ ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 Источник: [nnom_local.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-873) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408) · [nnom_local.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-874) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:874 (nnom: local_add_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-874) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_25f0f68781d0f970"></a>
@@ -3325,7 +3325,7 @@ ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 Источник: [nnom_local.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-424) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-425) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:425 (nnom: local_add_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-425) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5662552879bc013e"></a>
@@ -3359,7 +3359,7 @@ ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_thres
 
 Источник: [nnom_local_q15.c:1422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1422) · [nnom_local.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-894) · [Адаптер LMX: ml.lm2:5377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5377)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_local.h:894 (nnom: local_adv_relu_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-894) · [Адаптер LMX: ml.lm2:5377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5377)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d6b156f6fa4bf2d5"></a>
@@ -3393,7 +3393,7 @@ ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input
 
 Источник: [nnom_local.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1518) · [nnom_local.h:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-405) · [Адаптер LMX: ml.lm2:5550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5550) · [nnom_local.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-407) · [Адаптер LMX: ml.lm2:5550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5550)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_local.h:407 (nnom: local_adv_relu_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-407) · [Адаптер LMX: ml.lm2:5550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5550)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_1bed58d69db1baf4"></a>
@@ -3435,7 +3435,7 @@ ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-556) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-546) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-544) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-545) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-553) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-554) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-547) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-548) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-555) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-549) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-550) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-551) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-552) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:543 (nnom: local_avepool_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-543) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5752fc759755568a"></a>
@@ -3477,7 +3477,7 @@ ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-540) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-530) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-528) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-529) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-537) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-538) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-531) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-532) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-539) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-533) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-534) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-535) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-536) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:527 (nnom: local_avepool_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-527) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f1fee081f3f8de6d"></a>
@@ -3519,7 +3519,7 @@ ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 Источник: [nnom_local.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-96) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-86) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-84) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-93) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-94) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-87) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-88) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-95) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-89) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-90) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-91) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-92) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:83 (nnom: local_avepool_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_fa7b98d5cce8863b"></a>
@@ -3563,7 +3563,7 @@ ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 Источник: [nnom_local.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-64) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-80) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-70) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-68) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-71) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-72) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736) · [nnom_local.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-76) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:67 (nnom: local_avepool_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:4736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4736)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d856c336749a3fe6"></a>
@@ -3612,7 +3612,7 @@ ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_d
 
 Источник: [nnom_local.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-692) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-707) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-710) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-711) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-695) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-697) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-704) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-705) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-693) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-694) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-708) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-709) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-698) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-699) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-700) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-701) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-702) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-703) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119) · [nnom_local.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-696) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:692 (nnom: local_conv_trans_HWC_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-692) · [Адаптер LMX: ml.lm2:4119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4119)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a270b6ea6a5b79aa"></a>
@@ -3661,7 +3661,7 @@ ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_di
 
 Источник: [nnom_local.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-233) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-248) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-251) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-252) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-236) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-238) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-245) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-246) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-234) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-235) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-249) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-250) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-239) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-240) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-241) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-242) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-243) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-244) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080) · [nnom_local.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-237) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:233 (nnom: local_conv_trans_HWC_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-233) · [Адаптер LMX: ml.lm2:4080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4080)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cfda8a7e6afdaeb4"></a>
@@ -3711,7 +3711,7 @@ ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 
 Источник: [nnom_local.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-685) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-682) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-688) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-689) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-670) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-672) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-679) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-680) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-668) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-669) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-686) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-687) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-673) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-674) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-683) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-675) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-676) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-684) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-677) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-678) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-671) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:667 (nnom: local_convolve_CHW_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-667) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_efe2b540a0a51020"></a>
@@ -3761,7 +3761,7 @@ ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 
 Источник: [nnom_local.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-226) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-223) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-229) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-230) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-211) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-213) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-220) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-221) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-209) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-210) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-227) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-228) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-214) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-215) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-224) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-216) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-217) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-225) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-218) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-219) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-212) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:208 (nnom: local_convolve_CHW_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-208) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_aae3cce675cf2043"></a>
@@ -3811,7 +3811,7 @@ ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim
 
 Источник: [nnom_local.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-661) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-658) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-664) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-665) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-646) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-648) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-655) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-656) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-644) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-645) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-662) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-663) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-649) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-650) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-659) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-651) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-652) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-660) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-653) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-654) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-647) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:643 (nnom: local_convolve_HWC_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-643) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7a70ab1e9c57dd75"></a>
@@ -3861,7 +3861,7 @@ ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_
 
 Источник: [nnom_local.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-201) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-198) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-204) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-205) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-186) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-188) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-195) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-196) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-184) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-185) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-202) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-203) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-189) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-190) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-199) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-191) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-192) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-200) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-193) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-194) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-187) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:183 (nnom: local_convolve_HWC_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-183) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5567691e640b7c7b"></a>
@@ -3899,7 +3899,7 @@ ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 
 Источник: [nnom_local.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-808) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-803) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-801) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-802) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-809) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-805) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-806) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-807) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-804) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:800 (nnom: local_cropping_CHW_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-800) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_662a5b23e56c19ef"></a>
@@ -3937,7 +3937,7 @@ ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-349) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-344) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-342) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-343) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-350) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-346) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-347) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-348) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-345) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:341 (nnom: local_cropping_CHW_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-341) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_766c3d1b6c398061"></a>
@@ -3975,7 +3975,7 @@ ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y i
 
 Источник: [nnom_local.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-796) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-791) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-789) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-790) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-797) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-793) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-794) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-795) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-792) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:788 (nnom: local_cropping_HWC_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-788) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a69114c43f0fb0a3"></a>
@@ -4013,7 +4013,7 @@ ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-337) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-332) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-330) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-331) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-338) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-334) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-335) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-336) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-333) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:329 (nnom: local_cropping_HWC_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-329) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d2897f108f255f7e"></a>
@@ -4063,7 +4063,7 @@ ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_i
 
 Источник: [nnom_local.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-757) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-754) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-760) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-761) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-742) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-744) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-751) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-752) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-740) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-741) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-758) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-759) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-745) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-746) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-755) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-747) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-748) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-756) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-749) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-750) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-743) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:739 (nnom: local_depthwise_separable_conv_CHW_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-739) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7fc4c3d2e3704bf6"></a>
@@ -4113,7 +4113,7 @@ ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im
 
 Источник: [nnom_local.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-298) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-295) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-301) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-302) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-283) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-285) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-292) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-293) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-281) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-282) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-299) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-300) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-286) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-287) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-296) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-288) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-289) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-297) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-290) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-291) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-284) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:280 (nnom: local_depthwise_separable_conv_CHW_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-280) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_21748bc3c4387762"></a>
@@ -4163,7 +4163,7 @@ ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_i
 
 Источник: [nnom_local.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-732) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-729) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-735) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-736) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-717) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-719) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-726) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-727) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-715) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-716) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-733) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-734) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-720) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-721) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-730) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-722) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-723) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-731) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-724) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-725) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520) · [nnom_local.h:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-718) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:714 (nnom: local_depthwise_separable_conv_HWC_q15_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-714) · [Адаптер LMX: ml.lm2:4520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4520)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f7c0467fd2f7dc53"></a>
@@ -4213,7 +4213,7 @@ ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im
 
 Источник: [nnom_local.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-273) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-270) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-276) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-277) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-258) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-260) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-267) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-268) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-256) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-257) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-274) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-275) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-261) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-262) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-271) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-263) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-264) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-272) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-265) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-266) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970) · [nnom_local.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-259) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:255 (nnom: local_depthwise_separable_conv_HWC_q7_nonsquare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-255) · [Адаптер LMX: ml.lm2:4970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4970)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_133c764da66c1ea2"></a>
@@ -4246,7 +4246,7 @@ ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_ou
 
 Источник: [nnom_local.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-813) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-815) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-816) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-817) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-814) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658) · [nnom_local.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-813) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:813 (nnom: local_dot_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-813) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d189fe571d39b18f"></a>
@@ -4279,7 +4279,7 @@ ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows inpu
 
 Источник: [nnom_local.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-820) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:820 (nnom: local_dot_q15_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-820) · [Адаптер LMX: ml.lm2:4658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4658)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e465bd1f2dd310f1"></a>
@@ -4312,7 +4312,7 @@ ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out
 
 Источник: [nnom_local.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-383) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-384) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-385) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-382) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:381 (nnom: local_dot_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_0066e4d819140266"></a>
@@ -4347,7 +4347,7 @@ ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input
 
 Источник: [nnom_local.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-372) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-374) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-376) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-377) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-378) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-375) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105) · [nnom_local.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-374) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:374 (nnom: local_dot_q7_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-374) · [Адаптер LMX: ml.lm2:5105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5105)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_8afbdfa0d3fbb5bd"></a>
@@ -4385,7 +4385,7 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec inp
 
 Источник: [nnom_local.h:827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-827) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-830) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-834) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-832) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-833) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-835) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-831) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-837) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.h:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-830) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1118)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:830 (nnom: local_fully_connected_mat_q7_vec_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-830) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_68d40c0480e847a0"></a>
@@ -4421,7 +4421,7 @@ ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec
 
 Источник: [nnom_local.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-842) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1118)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:842 (nnom: local_fully_connected_mat_q7_vec_q15_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-842) · [Адаптер LMX: ml.lm2:4684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4684)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_2a6f974d7f1c7032"></a>
@@ -4457,7 +4457,7 @@ ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_ro
 
 Источник: [nnom_local.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-363) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-367) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-365) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-366) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-368) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-364) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-369) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-363) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1118)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:363 (nnom: local_fully_connected_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-363) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 <a id="scenario-more_science_quantized_dense_relu"></a>
 **Квантованный слой и ReLU**
@@ -4522,7 +4522,7 @@ ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_o
 
 Источник: [nnom_local.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-353) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-357) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-355) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-356) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-358) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-354) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-359) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-353) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133) · [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1264) · [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1138) · [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1236) · [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1118)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:353 (nnom: local_fully_connected_q7_opt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-353) · [Адаптер LMX: ml.lm2:5133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5133)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f4e2f9cb4d15b702"></a>
@@ -4554,7 +4554,7 @@ ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 
 Источник: [nnom_local_q15.c:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1333) · [nnom_local.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-890) · [Адаптер LMX: ml.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:890 (nnom: local_hard_sigmoid_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-890) · [Адаптер LMX: ml.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_dcf8fd45aefc8217"></a>
@@ -4586,7 +4586,7 @@ ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 
 Источник: [nnom_local.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1359) · [nnom_local.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-409) · [Адаптер LMX: ml.lm2:5628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628) · [nnom_local.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-413) · [Адаптер LMX: ml.lm2:5628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:413 (nnom: local_hard_sigmoid_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-413) · [Адаптер LMX: ml.lm2:5628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_78619ad717deac22"></a>
@@ -4618,7 +4618,7 @@ ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 
 Источник: [nnom_local_q15.c:1357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1357) · [nnom_local.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-891) · [Адаптер LMX: ml.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:891 (nnom: local_hard_tanh_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-891) · [Адаптер LMX: ml.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5470)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cfb7cef443388be2"></a>
@@ -4650,7 +4650,7 @@ ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 
 Источник: [nnom_local.c:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1383) · [nnom_local.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-415) · [Адаптер LMX: ml.lm2:5628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628) · [nnom_local.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-419) · [Адаптер LMX: ml.lm2:5628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:419 (nnom: local_hard_tanh_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-419) · [Адаптер LMX: ml.lm2:5628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5628)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b2ed661f65366bdc"></a>
@@ -4682,7 +4682,7 @@ ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 
 Источник: [nnom_local_q15.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1408) · [nnom_local.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-893) · [Адаптер LMX: ml.lm2:5394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5394)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_local.h:893 (nnom: local_leaky_relu_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-893) · [Адаптер LMX: ml.lm2:5394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5394)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_dc063375ee6308c8"></a>
@@ -4721,7 +4721,7 @@ ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 
 Источник: [nnom_local.c:1504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1504) · [nnom_local.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-402) · [Адаптер LMX: ml.lm2:5566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5566) · [nnom_local.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-403) · [Адаптер LMX: ml.lm2:5566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5566)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_local.h:403 (nnom: local_leaky_relu_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-403) · [Адаптер LMX: ml.lm2:5566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5566)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_408d82f162886641"></a>
@@ -4762,7 +4762,7 @@ ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-586) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-577) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-575) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-576) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-584) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-585) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-578) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-579) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-580) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-581) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-582) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-583) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:574 (nnom: local_maxpool_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-574) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f443cabe83bb9114"></a>
@@ -4803,7 +4803,7 @@ ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-571) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-562) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-560) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-561) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:569](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-569) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-570) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-563) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-564) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-565) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-566) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-567) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408) · [nnom_local.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-568) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:559 (nnom: local_maxpool_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-559) · [Адаптер LMX: ml.lm2:4408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4408)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4ffc1ce146e3a577"></a>
@@ -4844,7 +4844,7 @@ ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 Источник: [nnom_local.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-127) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-118) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-116) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-117) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-125) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-126) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-119) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-120) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-121) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-122) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-123) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-124) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:115 (nnom: local_maxpool_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-115) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4adb7d56989960f2"></a>
@@ -4887,7 +4887,7 @@ ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 Источник: [nnom_local.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-99) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-112) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-103) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-101) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-102) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-110) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-111) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-104) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-105) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-106) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-107) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-108) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-109) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:100 (nnom: local_maxpool_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-100) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ab994b9a68ea22f5"></a>
@@ -4921,7 +4921,7 @@ ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_
 
 Источник: [nnom_local_q15.c:1480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1480) · [nnom_local.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-871) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:871 (nnom: local_mult_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-871) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_12671a65615b7f43"></a>
@@ -4955,7 +4955,7 @@ ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 Источник: [nnom_local.c:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1536) · [nnom_local.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-421) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-422) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:422 (nnom: local_mult_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-422) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_c3de18ac2dffebc1"></a>
@@ -4989,7 +4989,7 @@ ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size inpu
 
 Источник: [nnom_local.h:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-852) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339) · [nnom_local.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-853) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:853 (nnom: local_multiple_add_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-853) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e400495a2f4b932d"></a>
@@ -5023,7 +5023,7 @@ ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input
 
 Источник: [nnom_local.h:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-430) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512) · [nnom_local.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-431) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:431 (nnom: local_multiple_add_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-431) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7b41d6f7cb8a8d1a"></a>
@@ -5055,7 +5055,7 @@ ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size inp
 
 Источник: [nnom_local.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-859) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:859 (nnom: local_multiple_mult_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-859) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_26ca8bca21f5b1b0"></a>
@@ -5087,7 +5087,7 @@ ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size inpu
 
 Источник: [nnom_local.h:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-437) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:437 (nnom: local_multiple_mult_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-437) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a95edd4ff8d33653"></a>
@@ -5119,7 +5119,7 @@ ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size inpu
 
 Источник: [nnom_local.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-865) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:865 (nnom: local_multiple_sub_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-865) · [Адаптер LMX: ml.lm2:5339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5339)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5a6a737658dea3b3"></a>
@@ -5151,7 +5151,7 @@ ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input
 
 Источник: [nnom_local.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-443) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:443 (nnom: local_multiple_sub_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-443) · [Адаптер LMX: ml.lm2:5512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5512)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_af565c87001dd118"></a>
@@ -5191,7 +5191,7 @@ ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 
 Источник: [nnom_local.c:1679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-1679) · [nnom_local.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-883) · [Адаптер LMX: ml.lm2:4721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4721) · [nnom_local.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-884) · [Адаптер LMX: ml.lm2:4721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4721)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:884 (nnom: local_q15_to_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-884) · [Адаптер LMX: ml.lm2:4721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4721)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_909686fa87dd70c8"></a>
@@ -5221,7 +5221,7 @@ ml\nnom\local_q7_to_q15(input_src input_des input_size)
 
 Источник: [nnom_local.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-881) · [Адаптер LMX: ml.lm2:5169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:881 (nnom: local_q7_to_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-881) · [Адаптер LMX: ml.lm2:5169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_6a90022faed36907"></a>
@@ -5253,7 +5253,7 @@ ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 
 Источник: [nnom_local.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-879) · [Адаптер LMX: ml.lm2:5169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169) · [nnom_local.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-880) · [Адаптер LMX: ml.lm2:5169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:880 (nnom: local_q7_to_q15_no_shift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-880) · [Адаптер LMX: ml.lm2:5169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5169)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4ead1e2c9459960c"></a>
@@ -5282,7 +5282,7 @@ ml\nnom\local_relu_q15(input_data input_size)
 
 Источник: [nnom_local.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-892) · [Адаптер LMX: ml.lm2:5459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5459)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_local.h:892 (nnom: local_relu_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-892) · [Адаптер LMX: ml.lm2:5459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5459)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b200530f3662577b"></a>
@@ -5313,7 +5313,7 @@ ml\nnom\local_relu_q7(input_data input_size)
 
 Источник: [nnom_local.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-399) · [Адаптер LMX: ml.lm2:5616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616) · [nnom_local.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-400) · [Адаптер LMX: ml.lm2:5616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Rectified linear unit (англ.)](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Функция активации](https://ru.wikipedia.org/wiki/%D0%A4%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F_%D0%B0%D0%BA%D1%82%D0%B8%D0%B2%D0%B0%D1%86%D0%B8%D0%B8) · [Исходник C: nnom_local.h:400 (nnom: local_relu_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-400) · [Адаптер LMX: ml.lm2:5616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5616)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_65b0a0ed56fddd45"></a>
@@ -5343,7 +5343,7 @@ ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
 
 Источник: [nnom_local.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-895) · [Адаптер LMX: ml.lm2:5492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:895 (nnom: local_sigmoid_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-895) · [Адаптер LMX: ml.lm2:5492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_adc607277fd0289a"></a>
@@ -5375,7 +5375,7 @@ ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
 
 Источник: [nnom_local.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-393) · [Адаптер LMX: ml.lm2:5649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649) · [nnom_local.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-394) · [Адаптер LMX: ml.lm2:5649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Сигмоида](https://ru.wikipedia.org/wiki/%D0%A1%D0%B8%D0%B3%D0%BC%D0%BE%D0%B8%D0%B4%D0%B0) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:394 (nnom: local_sigmoid_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-394) · [Адаптер LMX: ml.lm2:5649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_542cee777b1c4e32"></a>
@@ -5407,7 +5407,7 @@ ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 
 Источник: [nnom_local_q15.c:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=ru#line-1275) · [nnom_local.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-889) · [Адаптер LMX: ml.lm2:4642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4642)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:889 (nnom: local_softmax_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-889) · [Адаптер LMX: ml.lm2:4642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4642)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_c02dcdd3d953a14c"></a>
@@ -5437,7 +5437,7 @@ ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 
 Источник: [nnom_local.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-391) · [Адаптер LMX: ml.lm2:5092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5092)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:391 (nnom: local_softmax_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-391) · [Адаптер LMX: ml.lm2:5092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5092)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_194e08b040fb2252"></a>
@@ -5471,7 +5471,7 @@ ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_b
 
 Источник: [nnom_local.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-876) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408) · [nnom_local.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-877) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:877 (nnom: local_sub_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-877) · [Адаптер LMX: ml.lm2:5408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5408)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_8674fc489d694411"></a>
@@ -5505,7 +5505,7 @@ ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_bl
 
 Источник: [nnom_local.h:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-427) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580) · [nnom_local.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-428) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:428 (nnom: local_sub_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-428) · [Адаптер LMX: ml.lm2:5580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5580)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_40b437190c6ce622"></a>
@@ -5547,7 +5547,7 @@ ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-618) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-608) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-606) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-607) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-615) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-616) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-609) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-610) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-617) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-611) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-612) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-613) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-614) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:605 (nnom: local_sumpool_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-605) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7a90846fde5fd2d4"></a>
@@ -5589,7 +5589,7 @@ ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y in
 
 Источник: [nnom_local.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-602) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-592) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-590) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-591) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-599) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-600) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-593) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-594) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-601) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-595) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-596) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-597) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284) · [nnom_local.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-598) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:589 (nnom: local_sumpool_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-589) · [Адаптер LMX: ml.lm2:4284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4284)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_fc4cd25a95722229"></a>
@@ -5630,7 +5630,7 @@ ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 Источник: [nnom_local.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-157) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-148) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-146) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-147) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-155) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-156) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-149) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-150) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-151) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-152) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-153) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-154) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:145 (nnom: local_sumpool_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-145) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b060a1ac8c5c4e8b"></a>
@@ -5671,7 +5671,7 @@ ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y inp
 
 Источник: [nnom_local.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-142) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-133) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-131) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-132) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-140) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-141) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-134) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-135) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-136) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-137) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-138) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783) · [nnom_local.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-139) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:130 (nnom: local_sumpool_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-130) · [Адаптер LMX: ml.lm2:4783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4783)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_847018e101398e20"></a>
@@ -5701,7 +5701,7 @@ ml\nnom\local_tanh_q15(input_data input_size input_int_width)
 
 Источник: [nnom_local.h:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-896) · [Адаптер LMX: ml.lm2:5492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:896 (nnom: local_tanh_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-896) · [Адаптер LMX: ml.lm2:5492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5492)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_06fc2f1eed57e910"></a>
@@ -5733,7 +5733,7 @@ ml\nnom\local_tanh_q7(input_data input_size input_int_width)
 
 Источник: [nnom_local.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-396) · [Адаптер LMX: ml.lm2:5649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649) · [nnom_local.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-397) · [Адаптер LMX: ml.lm2:5649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:397 (nnom: local_tanh_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-397) · [Адаптер LMX: ml.lm2:5649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5649)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5175b80c9264e0ba"></a>
@@ -5770,7 +5770,7 @@ ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 Источник: [nnom_local.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-640) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-635) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-633) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-634) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-638) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-639) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-636) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-637) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:632 (nnom: local_up_sampling_q15_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-632) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cf06dbd33f931166"></a>
@@ -5807,7 +5807,7 @@ ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 Источник: [nnom_local.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-629) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-624) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-622) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-623) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-627) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-628) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-625) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371) · [nnom_local.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-626) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:621 (nnom: local_up_sampling_q15_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-621) · [Адаптер LMX: ml.lm2:4371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4371)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b8aac59256ded00d"></a>
@@ -5844,7 +5844,7 @@ ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y
 
 Источник: [nnom_local.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-395) · [nnom_local.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-175) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-173) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-174) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-178) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-179) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-176) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-177) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:172 (nnom: local_up_sampling_q7_CHW)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-172) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_681bd15372495969"></a>
@@ -5896,7 +5896,7 @@ if: hasItem
 
 Источник: [nnom_local.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-160) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-161) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-161) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=ru#line-363) · [nnom_local.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-164) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-162) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-163) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-167) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-168) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-165) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866) · [nnom_local.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-166) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:161 (nnom: local_up_sampling_q7_HWC)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-161) · [Адаптер LMX: ml.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4866)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_e5f9854b4ca84c6a"></a>
@@ -5934,7 +5934,7 @@ ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 
 Источник: [nnom_local.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-784) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-779) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-777) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-778) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-785) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-781) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-782) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-783) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-780) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:776 (nnom: local_zero_padding_CHW_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-776) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4c50973bce36f336"></a>
@@ -5972,7 +5972,7 @@ ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 Источник: [nnom_local.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-325) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-320) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-318) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-319) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-326) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-322) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-323) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-324) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-321) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:317 (nnom: local_zero_padding_CHW_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-317) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_443afb356b10bdfc"></a>
@@ -6010,7 +6010,7 @@ ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in
 
 Источник: [nnom_local.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-772) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-767) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-765) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-766) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-773) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-769) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-770) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-771) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453) · [nnom_local.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-768) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:764 (nnom: local_zero_padding_HWC_q15)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-764) · [Адаптер LMX: ml.lm2:4453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4453)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_630f6b16dab37e85"></a>
@@ -6048,7 +6048,7 @@ ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_
 
 Источник: [nnom_local.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-313) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-308) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-306) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-307) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-314) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-310) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-311) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-312) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903) · [nnom_local.h:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-309) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom_local.h:305 (nnom: local_zero_padding_HWC_q7)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_local.h&lang=ru#line-305) · [Адаптер LMX: ml.lm2:4903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4903)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f44b3b92028ee8aa"></a>
@@ -6078,7 +6078,7 @@ ml\nnom\lstm_cell_free(input_cell)
 
 Источник: [nnom_lstm_cell.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_bce640b5ca2ea43a"></a>
@@ -6110,7 +6110,7 @@ ml\nnom\lstm_cell_q7_q15_build(input_cell)
 
 Источник: [nnom_lstm_cell.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-86) · [nnom_lstm_cell.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-57) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_44b0f0afab157e7f"></a>
@@ -6142,7 +6142,7 @@ ml\nnom\lstm_cell_q7_q15_run(input_cell)
 
 Источник: [nnom_lstm_cell.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-118) · [nnom_lstm_cell.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-58) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_235e70255d7117bf"></a>
@@ -6182,7 +6182,7 @@ unit = форма вывода, type активации
 
 Источник: [nnom_lstm_cell.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=ru#line-27) · [nnom_lstm_cell.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6009) · [nnom_lstm_cell.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_lstm_cell.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:6009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6009)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Долгая краткосрочная память](https://ru.wikipedia.org/wiki/%D0%94%D0%BE%D0%BB%D0%B3%D0%B0%D1%8F_%D0%BA%D1%80%D0%B0%D1%82%D0%BA%D0%BE%D1%81%D1%80%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D1%8C) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a220b2beb5d5ba6c"></a>
@@ -6214,7 +6214,7 @@ ml\nnom\maxpool_build(input_layer)
 
 Источник: [nnom_maxpool.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_maxpool.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-52) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a5a2f23e1621dee7"></a>
@@ -6244,7 +6244,7 @@ ml\nnom\maxpool_run(input_layer)
 
 Источник: [nnom_maxpool.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_0b65c94c7823725a"></a>
@@ -6276,7 +6276,7 @@ ml\nnom\maxpool_s(input_config)
 
 Источник: [nnom_maxpool.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-55) · [Адаптер LMX: ml.lm2:6042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_maxpool.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_maxpool.h&lang=ru#line-56) · [Адаптер LMX: ml.lm2:6042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Pooling layer (англ.)](https://en.wikipedia.org/wiki/Pooling_layer) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Википедия: Свёрточная нейронная сеть](https://ru.wikipedia.org/wiki/%D0%A1%D0%B2%D1%91%D1%80%D1%82%D0%BE%D1%87%D0%BD%D0%B0%D1%8F_%D0%BD%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_6f9957fd5ab7ac5b"></a>
@@ -6318,7 +6318,7 @@ compiler можно использовать как для последоват�
 
 Источник: [nnom.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-920) · [nnom.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-395) · [Адаптер LMX: ml.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5238) · [nnom.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-396) · [Адаптер LMX: ml.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5238)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:396 (nnom: model_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-396) · [Адаптер LMX: ml.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5238)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4189e7286b35f95d"></a>
@@ -6348,7 +6348,7 @@ ml\nnom\model_delete(input_m)
 
 Источник: [nnom.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-399) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465) · [nnom.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-400) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:400 (nnom: model_delete)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-400) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_1c37a8f442aa98db"></a>
@@ -6378,7 +6378,7 @@ ml\nnom\model_delete_callback(input_m)
 
 Источник: [nnom.c:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1085) · [nnom.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-408) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465) · [nnom.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-409) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:409 (nnom: model_delete_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-409) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4af639a35d49546d"></a>
@@ -6406,7 +6406,7 @@ ml\nnom\model_io_format(input_m)
 
 Источник: [nnom_utils.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-85) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_bfc2dba0cdc0c6c2"></a>
@@ -6445,7 +6445,7 @@ ml\nnom\model_run(input_m)
 
 Источник: [nnom.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1069) · [nnom.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-397) · [Адаптер LMX: ml.lm2:6449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449) · [nnom.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-398) · [Адаптер LMX: ml.lm2:6449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:398 (nnom: model_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-398) · [Адаптер LMX: ml.lm2:6449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cfe9fa3a0141f2d4"></a>
@@ -6485,7 +6485,7 @@ callback, вызываемый после завершения вычислен�
 
 Источник: [nnom.c:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-1075) · [nnom.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-404) · [Адаптер LMX: ml.lm2:5204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5204) · [nnom.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-407) · [Адаптер LMX: ml.lm2:5204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5204)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:407 (nnom: model_set_callback)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-407) · [Адаптер LMX: ml.lm2:5204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5204)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_32bbf2f276fc0b62"></a>
@@ -6513,7 +6513,7 @@ ml\nnom\model_stat(input_m)
 
 Источник: [nnom_utils.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-83) · [Адаптер LMX: ml.lm2:6465](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6465)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a827a95ea21df106"></a>
@@ -6543,7 +6543,7 @@ ml\nnom\mult_run(input_layer)
 
 Источник: [nnom_matrix.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ed91d9abe44bc978"></a>
@@ -6573,7 +6573,7 @@ ml\nnom\mult_s(input_config)
 
 Источник: [nnom_matrix.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-54) · [Адаптер LMX: ml.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_498bf0d217341b38"></a>
@@ -6612,7 +6612,7 @@ ml\nnom\new_model(input_m)
 
 Источник: [nnom.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-270) · [nnom.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-390) · [Адаптер LMX: ml.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6439) · [nnom.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-392) · [Адаптер LMX: ml.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6439)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:392 (nnom: new_model)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-392) · [Адаптер LMX: ml.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6439)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a64702b7b31e4b9e"></a>
@@ -6646,7 +6646,7 @@ ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
 
 Источник: [nnom_tensor.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-52) · [nnom_tensor.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-25) · [Адаптер LMX: ml.lm2:4244](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4244)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b0bda159d97e663a"></a>
@@ -6679,7 +6679,7 @@ ml\nnom\nnom_alignto(input_value input_alignment)
 
 Источник: [nnom.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-379) · [Адаптер LMX: ml.lm2:5686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686) · [nnom.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-380) · [Адаптер LMX: ml.lm2:5686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:380 (nnom: nnom_alignto)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-380) · [Адаптер LMX: ml.lm2:5686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5686)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_0f1704c0b0e1a48c"></a>
@@ -6707,7 +6707,7 @@ ml\nnom\nnom_free(input_p)
 
 Источник: [nnom.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-337) · [Адаптер LMX: ml.lm2:5864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5864)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:337 (nnom: nnom_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-337) · [Адаптер LMX: ml.lm2:5864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5864)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_eccb218bda9e84a6"></a>
@@ -6739,7 +6739,7 @@ ml\nnom\nnom_hook_length(input_hook)
 
 Источник: [nnom.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-470) · [nnom.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-382) · [Адаптер LMX: ml.lm2:6158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6158)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:382 (nnom: nnom_hook_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-382) · [Адаптер LMX: ml.lm2:6158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6158)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7a49946b58b65c95"></a>
@@ -6783,7 +6783,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [nnom.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-456) · [nnom.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6169)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:381 (nnom: nnom_io_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-381) · [Адаптер LMX: ml.lm2:6169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6169)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_cf61a397c316f11c"></a>
@@ -6813,7 +6813,7 @@ ml\nnom\nnom_malloc(input_size)
 
 Источник: [nnom.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-336) · [Адаптер LMX: ml.lm2:6678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
 
-**По теме:** [DevDocs: malloc (связанная операция C)](https://devdocs.io/c/memory/malloc) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:336 (nnom: nnom_malloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-336) · [Адаптер LMX: ml.lm2:6678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3074294852097c20"></a>
@@ -6845,7 +6845,7 @@ ml\nnom\nnom_mem(input_size)
 
 Источник: [nnom.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-384) · [Адаптер LMX: ml.lm2:6678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678) · [nnom.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-385) · [Адаптер LMX: ml.lm2:6678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:385 (nnom: nnom_mem)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-385) · [Адаптер LMX: ml.lm2:6678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6678)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_efba9a4bb5a511cf"></a>
@@ -6875,7 +6875,7 @@ ml\nnom\nnom_mem_stat()
 
 Источник: [nnom.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-387) · [Адаптер LMX: ml.lm2:5853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853) · [nnom.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-388) · [Адаптер LMX: ml.lm2:5853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:388 (nnom: nnom_mem_stat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-388) · [Адаптер LMX: ml.lm2:5853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5853)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_9bb8b97fe73956c4"></a>
@@ -6918,7 +6918,7 @@ ml\nnom\nnom_predict(input_m input_label input_prob)
 
 Источник: [nnom_utils.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-256) · [nnom_utils.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:5252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5252) · [nnom_utils.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-81) · [Адаптер LMX: ml.lm2:5252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5252)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_6f2c772ed5a15183"></a>
@@ -6949,7 +6949,7 @@ ml\nnom\nnom_set_static_buf(input_buf input_size)
 
 Источник: [nnom.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-333) · [Адаптер LMX: ml.lm2:4272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272) · [nnom.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-335) · [Адаптер LMX: ml.lm2:4272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:335 (nnom: nnom_set_static_buf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-335) · [Адаптер LMX: ml.lm2:4272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-4272)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_f75e4129521a3dce"></a>
@@ -6975,7 +6975,7 @@ nnom_status_t output_build ( nnom_layer_t * layer )
 
 Источник: [nnom_output.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-31) · [Описание LMX: nnom_nnom.lmx:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=ru#line-278) · [nnom_output.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-32) · [Описание LMX: nnom_nnom.lmx:278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=ru#line-278)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a9a3ade886a2bd94"></a>
@@ -7005,7 +7005,7 @@ ml\nnom\output_run(input_layer)
 
 Источник: [nnom_output.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ecbc3275ff6b24d8"></a>
@@ -7037,7 +7037,7 @@ ml\nnom\output_s(input_config)
 
 Источник: [nnom_output.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981) · [nnom_output.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_output.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5981)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b25a2c00478f9bf8"></a>
@@ -7072,7 +7072,7 @@ ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top
 
 Источник: [nnom_utils.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-60) · [nnom_utils.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:5220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5220) · [nnom_utils.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-51) · [Адаптер LMX: ml.lm2:5220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5220)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_212adfbffe9e46c0"></a>
@@ -7102,7 +7102,7 @@ ml\nnom\prediction_delete(input_pre)
 
 Источник: [nnom_utils.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-63) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-64) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3089477e869b9d37"></a>
@@ -7132,7 +7132,7 @@ ml\nnom\prediction_end(input_pre)
 
 Источник: [nnom_utils.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-60) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-61) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_184b12dbf19edc84"></a>
@@ -7162,7 +7162,7 @@ ml\nnom\prediction_matrix(input_pre)
 
 Источник: [nnom_utils.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-66) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-67) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_9d79686e9c412ecd"></a>
@@ -7197,7 +7197,7 @@ ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob
 
 Источник: [nnom_utils.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-84) · [nnom_utils.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-58) · [Адаптер LMX: ml.lm2:5267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5267)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_046bd9d5bc5d9112"></a>
@@ -7227,7 +7227,7 @@ ml\nnom\prediction_summary(input_pre)
 
 Источник: [nnom_utils.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-226) · [nnom_utils.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-72) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-73) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ab902d08ea3043b2"></a>
@@ -7264,7 +7264,7 @@ ml\nnom\prediction_top_k(input_pre)
 
 Источник: [nnom_utils.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=ru#line-208) · [nnom_utils.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-69) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491) · [nnom_utils.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_utils.h&lang=ru#line-70) · [Адаптер LMX: ml.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6491)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_520f62a5e1aca955"></a>
@@ -7294,7 +7294,7 @@ ml\nnom\reshape_build(input_layer)
 
 Источник: [nnom_reshape.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_c71e432e90c94d8a"></a>
@@ -7318,7 +7318,7 @@ nnom_status_t reshape_free ( nnom_layer_t * layer )
 
 Источник: [nnom_reshape.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-47) · [Описание LMX: nnom_nnom.lmx:289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnnom_nnom.lmx&lang=ru#line-289)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ee4259afcffc6d5c"></a>
@@ -7350,7 +7350,7 @@ ml\nnom\reshape_run(input_layer)
 
 Источник: [nnom_reshape.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_reshape.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-45) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_be97084b8b6e6f7e"></a>
@@ -7382,7 +7382,7 @@ ml\nnom\reshape_s(input_config)
 
 Источник: [nnom_reshape.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-49) · [Адаптер LMX: ml.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6065) · [nnom_reshape.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_reshape.h&lang=ru#line-50) · [Адаптер LMX: ml.lm2:6065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6065)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5fe943347f07293d"></a>
@@ -7412,7 +7412,7 @@ ml\nnom\rnn_build(input_layer)
 
 Источник: [nnom_rnn.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5db5e62420f1d8c5"></a>
@@ -7442,7 +7442,7 @@ ml\nnom\rnn_free(input_layer)
 
 Источник: [nnom_rnn.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_9a63beb3031bf751"></a>
@@ -7472,7 +7472,7 @@ ml\nnom\rnn_run(input_layer)
 
 Источник: [nnom_rnn.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3f3e7ecf1eef7dd3"></a>
@@ -7512,7 +7512,7 @@ RNN
 
 Источник: [nnom_rnn.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=ru#line-26) · [nnom_rnn.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-74) · [Адаптер LMX: ml.lm2:5286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5286) · [nnom_rnn.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_rnn.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:5286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5286)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_faa7662c5e79e3f4"></a>
@@ -7551,7 +7551,7 @@ ml\nnom\sequencial_compile(input_m)
 
 Источник: [nnom.c:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=ru#line-997) · [nnom.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-393) · [Адаптер LMX: ml.lm2:6449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449) · [nnom.h:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-394) · [Адаптер LMX: ml.lm2:6449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Исходник C: nnom.h:394 (nnom: sequencial_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom.h&lang=ru#line-394) · [Адаптер LMX: ml.lm2:6449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6449)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_273b1942fcbf1f15"></a>
@@ -7600,7 +7600,7 @@ ReadShape:
 
 Источник: [nnom_layers.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-27) · [Адаптер LMX: ml.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6666) · [nnom_layers.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6666)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_dc6db9b05e593795"></a>
@@ -7632,7 +7632,7 @@ ml\nnom\shape_size(input_s)
 
 Источник: [nnom_layers.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6125) · [nnom_layers.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6125)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7fcc9a41c9868f98"></a>
@@ -7664,7 +7664,7 @@ ml\nnom\simple_cell_build(input_cell)
 
 Источник: [nnom_simple_cell.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-62) · [nnom_simple_cell.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-78) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b71ac992b3b2e8f9"></a>
@@ -7694,7 +7694,7 @@ ml\nnom\simple_cell_free(input_cell)
 
 Источник: [nnom_simple_cell.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-77) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_dc6075cbe9470eea"></a>
@@ -7737,7 +7737,7 @@ new_state = [вывод], если гнездо.is_sequence(составляет
 
 Источник: [nnom_simple_cell.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-100) · [nnom_simple_cell.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-79) · [Адаптер LMX: ml.lm2:6530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6530)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a159e879889e6ce9"></a>
@@ -7778,7 +7778,7 @@ SimpleCell
 
 Источник: [nnom_simple_cell.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=ru#line-27) · [nnom_simple_cell.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-71) · [Адаптер LMX: ml.lm2:6077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6077) · [nnom_simple_cell.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_simple_cell.h&lang=ru#line-75) · [Адаптер LMX: ml.lm2:6077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6077)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_8769ba6aa8761aae"></a>
@@ -7808,7 +7808,7 @@ ml\nnom\softmax_build(input_layer)
 
 Источник: [nnom_softmax.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a726d091757f257c"></a>
@@ -7840,7 +7840,7 @@ ml\nnom\softmax_run(input_layer)
 
 Источник: [nnom_softmax.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_softmax.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_894971cd637f7729"></a>
@@ -7884,7 +7884,7 @@ hasAddress :int (address != 0)
 
 Источник: [nnom_softmax.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6089) · [nnom_softmax.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_softmax.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:6089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6089)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Многопеременная логистическая функция](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%BB%D0%BE%D0%B3%D0%B8%D1%81%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_6eac59a1f4032499"></a>
@@ -7930,7 +7930,7 @@ ReadStride:
 
 Источник: [nnom_layers.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_layers.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:6644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6644)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_554a1cd4c69ddf83"></a>
@@ -7960,7 +7960,7 @@ ml\nnom\sub_run(input_layer)
 
 Источник: [nnom_matrix.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_a134d4333d7a7cac"></a>
@@ -7990,7 +7990,7 @@ ml\nnom\sub_s(input_config)
 
 Источник: [nnom_matrix.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_matrix.h&lang=ru#line-53) · [Адаптер LMX: ml.lm2:6021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6021)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d48fceb1a8b718ef"></a>
@@ -8022,7 +8022,7 @@ ml\nnom\sumpool_build(input_layer)
 
 Источник: [nnom_sumpool.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_sumpool.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_fdc32026d48dbc88"></a>
@@ -8054,7 +8054,7 @@ ml\nnom\sumpool_run(input_layer)
 
 Источник: [nnom_sumpool.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=ru#line-72) · [nnom_sumpool.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-36) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_9ef586fe6bf43d25"></a>
@@ -8086,7 +8086,7 @@ ml\nnom\sumpool_s(input_config)
 
 Источник: [nnom_sumpool.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-38) · [Адаптер LMX: ml.lm2:6042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042) · [nnom_sumpool.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_sumpool.h&lang=ru#line-39) · [Адаптер LMX: ml.lm2:6042](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6042)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_ab0516d24f265c71"></a>
@@ -8124,7 +8124,7 @@ ml\nnom\tensor_chw2hwc_q7(input_des input_src)
 
 Источник: [nnom_tensor.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-181) · [nnom_tensor.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598) · [nnom_tensor.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-44) · [Адаптер LMX: ml.lm2:6598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_b0639746a6f726cf"></a>
@@ -8157,7 +8157,7 @@ ml\nnom\tensor_cpy_attr(input_des input_src)
 
 Источник: [nnom_tensor.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-134) · [nnom_tensor.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-32) · [Адаптер LMX: ml.lm2:6585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6585)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_fb33e38e53a95107"></a>
@@ -8187,7 +8187,7 @@ ml\nnom\tensor_get_num_channel(input_t)
 
 Источник: [nnom_tensor.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-33) · [Адаптер LMX: ml.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_3c3cc09a99052b75"></a>
@@ -8225,7 +8225,7 @@ ml\nnom\tensor_hwc2chw_q7(input_des input_src)
 
 Источник: [nnom_tensor.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-160) · [nnom_tensor.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-37) · [Адаптер LMX: ml.lm2:6598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598) · [nnom_tensor.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-40) · [Адаптер LMX: ml.lm2:6598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6598)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_4038f098f9a3f9d1"></a>
@@ -8262,7 +8262,7 @@ ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_d
 
 Источник: [nnom_tensor.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-109) · [nnom_tensor.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-30) · [Адаптер LMX: ml.lm2:5319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5319)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_de13283095be87dd"></a>
@@ -8299,7 +8299,7 @@ ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num
 
 Источник: [nnom_tensor.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-91) · [nnom_tensor.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-26) · [Адаптер LMX: ml.lm2:5299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5299) · [nnom_tensor.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-28) · [Адаптер LMX: ml.lm2:5299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-5299)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_5cf3220627d37216"></a>
@@ -8343,7 +8343,7 @@ atLeast16 :int (measured >= 16)
 
 Источник: [nnom_tensor.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=ru#line-21) · [nnom_tensor.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-34) · [Адаптер LMX: ml.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_79ed823b5f4e47dd"></a>
@@ -8373,7 +8373,7 @@ ml\nnom\tensor_size_byte(input_t)
 
 Источник: [nnom_tensor.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Fnnom_tensor.h&lang=ru#line-35) · [Адаптер LMX: ml.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6615)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Tensor (machine learning) (англ.)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_1046bf3cd132517e"></a>
@@ -8405,7 +8405,7 @@ ml\nnom\upsample_build(input_layer)
 
 Источник: [nnom_upsample.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_upsample.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_43c8894fda28ba9b"></a>
@@ -8437,7 +8437,7 @@ ml\nnom\upsample_run(input_layer)
 
 Источник: [nnom_upsample.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=ru#line-87) · [nnom_upsample.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_c07555b84e2f3e15"></a>
@@ -8469,7 +8469,7 @@ ml\nnom\upsample_s(input_config)
 
 Источник: [nnom_upsample.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6101) · [nnom_upsample.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_upsample.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:6101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6101)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_d461d5fe332ab85e"></a>
@@ -8501,7 +8501,7 @@ ml\nnom\zero_padding_build(input_layer)
 
 Источник: [nnom_zero_padding.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-46) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191) · [nnom_zero_padding.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-47) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_aef3c1c3d0d1164b"></a>
@@ -8531,7 +8531,7 @@ ml\nnom\zero_padding_run(input_layer)
 
 Источник: [nnom_zero_padding.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-48) · [Адаптер LMX: ml.lm2:6191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6191)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
 
 <a id="method-capi_7f33310a0587c26f"></a>
@@ -8563,4 +8563,4 @@ ml\nnom\zeropadding_s(input_config)
 
 Источник: [nnom_zero_padding.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-42) · [Адаптер LMX: ml.lm2:6113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6113) · [nnom_zero_padding.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Finc%2Flayers%2Fnnom_zero_padding.h&lang=ru#line-43) · [Адаптер LMX: ml.lm2:6113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-6113)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Нейронная сеть](https://ru.wikipedia.org/wiki/%D0%9D%D0%B5%D0%B9%D1%80%D0%BE%D0%BD%D0%BD%D0%B0%D1%8F_%D1%81%D0%B5%D1%82%D1%8C) · [Репозиторий: nnom](https://github.com/majianjia/nnom)
+[По теме: Как tensors, layers и learning формируют neural-network predictions](../../../../html/read.html?doc=html/reading/neural-networks.ru.md&lang=ru)

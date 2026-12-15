@@ -72,7 +72,7 @@ os\path\tinydir\tinydir_close(input_dir)
 
 Source: [tinydir.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-242) · [LMX adapter: os.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6507) · [random_access_sample.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:242 (tinydir: tinydir_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-242) · [LMX adapter: os.lm2:6507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6507)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_e12a950a0a52ddda"></a>
@@ -123,7 +123,7 @@ os\path\tinydir\tinydir_file_open(input_file input_path)
 
 Source: [tinydir.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-254) · [LMX adapter: os.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6485) · [file_open_sample.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Ffile_open_sample.c&lang=en#line-12)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:254 (tinydir: tinydir_file_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-254) · [LMX adapter: os.lm2:6485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6485)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 <a id="scenario-more_systems_tinydir_file"></a>
 **Read the name and extension of an existing file**
@@ -202,7 +202,7 @@ os\path\tinydir\tinydir_next(input_dir)
 
 Source: [tinydir.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-245) · [LMX adapter: os.lm2:6498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6498) · [iterate_sample.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-29)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:245 (tinydir: tinydir_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-245) · [LMX adapter: os.lm2:6498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6498)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_a1cfc64ca51a6dae"></a>
@@ -255,7 +255,7 @@ os\path\tinydir\tinydir_open(input_dir input_path)
 
 Source: [tinydir.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-235) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454) · [tinydir.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-238) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454) · [iterate_sample.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-7)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:238 (tinydir: tinydir_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-238) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_01d45144eb37c616"></a>
@@ -306,7 +306,7 @@ os\path\tinydir\tinydir_open_sorted(input_dir input_path)
 
 Source: [tinydir.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-240) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454) · [random_access_sample.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-8)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:240 (tinydir: tinydir_open_sorted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-240) · [LMX adapter: os.lm2:6454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6454)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_816347a61128c803"></a>
@@ -337,7 +337,7 @@ os\path\tinydir\tinydir_open_subdir_n(input_dir input_i)
 
 Source: [tinydir.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-251) · [LMX adapter: os.lm2:6473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6473)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:251 (tinydir: tinydir_open_subdir_n)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-251) · [LMX adapter: os.lm2:6473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6473)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_9bd92f3e865d3c91"></a>
@@ -388,7 +388,7 @@ os\path\tinydir\tinydir_readfile(input_dir input_file)
 
 Source: [tinydir.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-247) · [LMX adapter: os.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6424) · [iterate_sample.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Fiterate_sample.c&lang=en#line-16)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:247 (tinydir: tinydir_readfile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-247) · [LMX adapter: os.lm2:6424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6424)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 
 <a id="method-capi_07a7326bf829b13b"></a>
@@ -440,4 +440,4 @@ os\path\tinydir\tinydir_readfile_n(input_dir input_file input_i)
 
 Source: [tinydir.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-249) · [LMX adapter: os.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6438) · [random_access_sample.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Ftinydir%2Fsamples%2Frandom_access_sample.c&lang=en#line-17)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [C source: tinydir.h:249 (tinydir: tinydir_readfile_n)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinydir%2Ftinydir.h&lang=en#line-249) · [LMX adapter: os.lm2:6438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-6438)
+[Explore: How files, directories and storage media preserve program data](../../../../html/read.html?doc=html/reading/files-paths.en.md&lang=en)

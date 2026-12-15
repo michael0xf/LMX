@@ -40,7 +40,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f964c6f06adf350).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_6f964c6f06adf350"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNewTextWriter`](../../docs/core_catalog/bindings/document.lm2#L116465)
 
@@ -69,7 +71,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a366f744942abbe8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a366f744942abbe8"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNewTextWriterDoc`](../../docs/core_catalog/bindings/document.lm2#L108048)
 
@@ -89,7 +93,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_322d9762552e0acb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_322d9762552e0acb"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNewTextWriterFilename`](../../docs/core_catalog/bindings/document.lm2#L106137)
 
@@ -121,7 +127,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f300d6ea54c56519).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f300d6ea54c56519"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNewTextWriterMemory`](../../docs/core_catalog/bindings/document.lm2#L108417)
 
@@ -137,7 +145,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f440a3c1dcc377db).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f440a3c1dcc377db"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNewTextWriterPushParser`](../../docs/core_catalog/bindings/document.lm2#L111191)
 
@@ -153,7 +163,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9e86eef5c6dd226d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9e86eef5c6dd226d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNewTextWriterTree`](../../docs/core_catalog/bindings/document.lm2#L109638)
 
@@ -173,7 +185,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12b9cc3105653c08).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_12b9cc3105653c08"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterClose`](../../docs/core_catalog/bindings/document.lm2#L117632)
 
@@ -200,7 +214,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bf1b107c2a55d00c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bf1b107c2a55d00c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterEndAttribute`](../../docs/core_catalog/bindings/document.lm2#L117639)
 
@@ -220,7 +236,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a7b219363f4f15c0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a7b219363f4f15c0"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterEndCDATA`](../../docs/core_catalog/bindings/document.lm2#L117646)
 
@@ -240,7 +258,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_efff81943ea33e80).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_efff81943ea33e80"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterEndComment`](../../docs/core_catalog/bindings/document.lm2#L117653)
 
@@ -260,7 +280,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4d72d942b01a0c37).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4d72d942b01a0c37"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterEndDocument`](../../docs/core_catalog/bindings/document.lm2#L117688)
 
@@ -280,7 +302,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2aa374913e5915f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c2aa374913e5915f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterEndElement`](../../docs/core_catalog/bindings/document.lm2#L117695)
 
@@ -300,7 +324,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dbcd6bd04f5d285b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_dbcd6bd04f5d285b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterEndPI`](../../docs/core_catalog/bindings/document.lm2#L117702)
 
@@ -320,7 +346,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1c1cfc730847821d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1c1cfc730847821d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterFlush`](../../docs/core_catalog/bindings/document.lm2#L117709)
 
@@ -347,7 +375,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4dd08a59b906a586).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4dd08a59b906a586"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterFullEndElement`](../../docs/core_catalog/bindings/document.lm2#L117716)
 
@@ -367,7 +397,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cf5620fb7538f0fd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_cf5620fb7538f0fd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterSetIndent`](../../docs/core_catalog/bindings/document.lm2#L113094)
 
@@ -394,7 +426,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dba8415bb8a9a184).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_dba8415bb8a9a184"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L113274)
 
@@ -414,7 +448,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e7400c859c4f0b15).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e7400c859c4f0b15"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterSetQuoteChar`](../../docs/core_catalog/bindings/document.lm2#L113599)
 
@@ -434,7 +470,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c76b122887941fe7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c76b122887941fe7"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartAttribute`](../../docs/core_catalog/bindings/document.lm2#L113237)
 
@@ -461,7 +499,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c4c1b9751481adc7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c4c1b9751481adc7"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113560)
 
@@ -481,7 +521,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_51d6c54f1f9dc74c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_51d6c54f1f9dc74c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartCDATA`](../../docs/core_catalog/bindings/document.lm2#L117723)
 
@@ -508,7 +550,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_445775d7c72902ae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_445775d7c72902ae"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartComment`](../../docs/core_catalog/bindings/document.lm2#L117730)
 
@@ -535,7 +579,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_42df5c5263484510).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_42df5c5263484510"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartDocument`](../../docs/core_catalog/bindings/document.lm2#L113008)
 
@@ -562,7 +608,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_6f1ad92701837bd4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_6f1ad92701837bd4"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartElement`](../../docs/core_catalog/bindings/document.lm2#L113261)
 
@@ -589,7 +637,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d70c0ea22e04b775).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d70c0ea22e04b775"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartElementNS`](../../docs/core_catalog/bindings/document.lm2#L113570)
 
@@ -609,7 +659,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8ec99a7302cd4bec).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8ec99a7302cd4bec"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterStartPI`](../../docs/core_catalog/bindings/document.lm2#L113287)
 
@@ -636,7 +688,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_70f43218b35103d1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_70f43218b35103d1"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteAttribute`](../../docs/core_catalog/bindings/document.lm2#L113383)
 
@@ -656,7 +710,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_12394be7de5ff0c8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_12394be7de5ff0c8"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113508)
 
@@ -676,7 +732,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bd79abee99e49b98).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bd79abee99e49b98"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteBase64`](../../docs/core_catalog/bindings/document.lm2#L113027)
 
@@ -701,7 +759,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0409ee84414de91d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_0409ee84414de91d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteBinHex`](../../docs/core_catalog/bindings/document.lm2#L113037)
 
@@ -721,7 +781,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_60469bf6ec859a17).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_60469bf6ec859a17"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteCDATA`](../../docs/core_catalog/bindings/document.lm2#L113200)
 
@@ -741,7 +803,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_08e95ffd135b1431).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_08e95ffd135b1431"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteComment`](../../docs/core_catalog/bindings/document.lm2#L113208)
 
@@ -761,7 +825,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f4f947d61970eda).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2f4f947d61970eda"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteElement`](../../docs/core_catalog/bindings/document.lm2#L113410)
 
@@ -781,7 +847,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2a47cbc874f0db43).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2a47cbc874f0db43"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteElementNS`](../../docs/core_catalog/bindings/document.lm2#L113519)
 
@@ -801,7 +869,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e5c0476d3b338007).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e5c0476d3b338007"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatAttribute`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4209693626ab5d74)
 
@@ -815,7 +885,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4209693626ab5d74).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4209693626ab5d74"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatAttributeNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076)
 
@@ -827,7 +899,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4bb53c15b801076).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f4bb53c15b801076"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatCDATA`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f810a9ca559ef992)
 
@@ -841,7 +915,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f810a9ca559ef992).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f810a9ca559ef992"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatComment`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70)
 
@@ -853,7 +929,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c2766b5505befa70).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c2766b5505befa70"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d643f76b34902ffc)
 
@@ -867,7 +945,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d643f76b34902ffc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d643f76b34902ffc"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatElementNS`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f)
 
@@ -879,7 +959,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b81ec6489c863e6f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b81ec6489c863e6f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatPI`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081eaaf6ea14dce5)
 
@@ -893,7 +975,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_081eaaf6ea14dce5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_081eaaf6ea14dce5"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatRaw`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f85729d097a805b)
 
@@ -907,7 +991,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f85729d097a805b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2f85729d097a805b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteFormatString`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c)
 
@@ -919,7 +1005,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d658fc9a698e6d2c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d658fc9a698e6d2c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWritePI`](../../docs/core_catalog/bindings/document.lm2#L113424)
 
@@ -939,7 +1027,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ed5c3f84f146df1e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ed5c3f84f146df1e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteRaw`](../../docs/core_catalog/bindings/document.lm2#L113216)
 
@@ -959,7 +1049,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_001db19dfc4ffded).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_001db19dfc4ffded"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteRawLen`](../../docs/core_catalog/bindings/document.lm2#L113368)
 
@@ -979,7 +1071,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_384f8b7fd1dd37dc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_384f8b7fd1dd37dc"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteString`](../../docs/core_catalog/bindings/document.lm2#L113224)
 
@@ -999,7 +1093,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_eb5942106a8fce7c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_eb5942106a8fce7c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatAttribute`](../../docs/core_catalog/bindings/document.lm2#L113305)
 
@@ -1019,7 +1115,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c0612086db41bb0d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c0612086db41bb0d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatAttributeNS`](../../docs/core_catalog/bindings/document.lm2#L113463)
 
@@ -1039,7 +1137,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_21c51a6288be8c15).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_21c51a6288be8c15"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatCDATA`](../../docs/core_catalog/bindings/document.lm2#L113053)
 
@@ -1059,7 +1159,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34ad78704ab11f1b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_34ad78704ab11f1b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatComment`](../../docs/core_catalog/bindings/document.lm2#L113062)
 
@@ -1079,7 +1181,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_154ae328099b0bc9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_154ae328099b0bc9"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatElement`](../../docs/core_catalog/bindings/document.lm2#L113335)
 
@@ -1099,7 +1203,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1716460a78ed5bd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f1716460a78ed5bd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatElementNS`](../../docs/core_catalog/bindings/document.lm2#L113475)
 
@@ -1119,7 +1225,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_85f6b6be13e9579e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_85f6b6be13e9579e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatPI`](../../docs/core_catalog/bindings/document.lm2#L113352)
 
@@ -1139,7 +1247,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a417bac402a16d81).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a417bac402a16d81"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatRaw`](../../docs/core_catalog/bindings/document.lm2#L113071)
 
@@ -1159,7 +1269,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4b35e4024f4f4262).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4b35e4024f4f4262"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlTextWriterWriteVFormatString`](../../docs/core_catalog/bindings/document.lm2#L113080)
 
@@ -1179,7 +1291,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_99312b0b5c0d0b41).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_99312b0b5c0d0b41"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 ### Canonical representation
 
@@ -1206,7 +1320,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b99d2abfcb89f538).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b99d2abfcb89f538"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlC14NDocSave`](../../docs/core_catalog/bindings/document.lm2#L109570)
 
@@ -1226,7 +1342,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ef50975a63be125a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_ef50975a63be125a"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlC14NDocSaveTo`](../../docs/core_catalog/bindings/document.lm2#L109622)
 
@@ -1259,7 +1377,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_dea37c9eaf9b2cb1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_dea37c9eaf9b2cb1"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlC14NExecute`](../../docs/core_catalog/bindings/document.lm2#L109875)
 
@@ -1279,7 +1399,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1298cc12afd044f4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Canonical XML](https://en.wikipedia.org/wiki/Canonical_XML) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1298cc12afd044f4"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 ### Saving trees and dumping nodes
 
@@ -1318,7 +1440,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5a4ac688324c4399).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5a4ac688324c4399"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlBufferDump`](../../docs/core_catalog/bindings/document.lm2#L106691)
 
@@ -1338,7 +1462,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_569cdf7d61562147).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_569cdf7d61562147"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpAttr`](../../docs/core_catalog/bindings/document.lm2#L106669)
 
@@ -1356,7 +1482,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_62fe382e38060088).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_62fe382e38060088"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpAttrList`](../../docs/core_catalog/bindings/document.lm2#L106677)
 
@@ -1374,7 +1502,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1281cf3974d1b511).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1281cf3974d1b511"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpDocument`](../../docs/core_catalog/bindings/document.lm2#L106744)
 
@@ -1392,7 +1522,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5804733e2d982c49).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5804733e2d982c49"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpDocumentHead`](../../docs/core_catalog/bindings/document.lm2#L106751)
 
@@ -1410,7 +1542,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8499191bfa6a5041).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8499191bfa6a5041"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpNode`](../../docs/core_catalog/bindings/document.lm2#L106814)
 
@@ -1428,7 +1562,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0ca8cca5ccff6143).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_0ca8cca5ccff6143"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpNodeList`](../../docs/core_catalog/bindings/document.lm2#L106822)
 
@@ -1446,7 +1582,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10fd7f3a7f3b55bb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_10fd7f3a7f3b55bb"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpOneNode`](../../docs/core_catalog/bindings/document.lm2#L106830)
 
@@ -1464,7 +1602,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d326aa55083b7c46).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d326aa55083b7c46"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDebugDumpString`](../../docs/core_catalog/bindings/document.lm2#L106655)
 
@@ -1489,7 +1629,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9278adc48fe1e69e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9278adc48fe1e69e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDocDump`](../../docs/core_catalog/bindings/document.lm2#L106719)
 
@@ -1517,7 +1659,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_10457cc8f1ff0594).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_10457cc8f1ff0594"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDocDumpFormatMemory`](../../docs/core_catalog/bindings/document.lm2#L109435)
 
@@ -1543,7 +1687,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_55568629a1123f38).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_55568629a1123f38"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDocDumpFormatMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109419)
 
@@ -1576,7 +1722,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b92e08624b4ddde3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b92e08624b4ddde3"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDocDumpMemory`](../../docs/core_catalog/bindings/document.lm2#L109385)
 
@@ -1594,7 +1742,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_222a2d00e72756f3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_222a2d00e72756f3"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDocDumpMemoryEnc`](../../docs/core_catalog/bindings/document.lm2#L109401)
 
@@ -1612,7 +1762,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b5c48b4fa67bf984).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b5c48b4fa67bf984"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlDocFormatDump`](../../docs/core_catalog/bindings/document.lm2#L106774)
 
@@ -1643,7 +1795,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_aa5faef366f0e075).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_aa5faef366f0e075"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlElemDump`](../../docs/core_catalog/bindings/document.lm2#L106788)
 
@@ -1669,7 +1823,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a9268995096e8c44).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a9268995096e8c44"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlMemoryDump`](../../docs/core_catalog/bindings/document.lm2#L114394)
 
@@ -1692,7 +1848,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d20656f54fc31940).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d20656f54fc31940"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNodeDump`](../../docs/core_catalog/bindings/document.lm2#L108563)
 
@@ -1726,7 +1884,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1031107e374fdf2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f1031107e374fdf2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlNodeDumpOutput`](../../docs/core_catalog/bindings/document.lm2#L111065)
 
@@ -1756,7 +1916,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e0753e9d235098bf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e0753e9d235098bf"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveClose`](../../docs/core_catalog/bindings/document.lm2#L117170)
 
@@ -1776,7 +1938,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c841f1c4e5deccbd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c841f1c4e5deccbd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveDoc`](../../docs/core_catalog/bindings/document.lm2#L112450)
 
@@ -1805,7 +1969,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0860dfe99e9ce1f8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_0860dfe99e9ce1f8"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFile`](../../docs/core_catalog/bindings/document.lm2#L106322)
 
@@ -1825,7 +1991,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_e417947c678b84e7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_e417947c678b84e7"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106338)
 
@@ -1845,7 +2013,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1f7221852e4dbe1f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_1f7221852e4dbe1f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFileTo`](../../docs/core_catalog/bindings/document.lm2#L111028)
 
@@ -1872,7 +2042,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b8fcfc7bcf1b268e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b8fcfc7bcf1b268e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFinish`](../../docs/core_catalog/bindings/document.lm2#L117189)
 
@@ -1899,7 +2071,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_9cbd0f4e2ef75c21).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_9cbd0f4e2ef75c21"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFlush`](../../docs/core_catalog/bindings/document.lm2#L117177)
 
@@ -1919,7 +2093,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b2ad0aba5e8f3dd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2b2ad0aba5e8f3dd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFormatFile`](../../docs/core_catalog/bindings/document.lm2#L106373)
 
@@ -1939,7 +2115,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_bed783019d5354bf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_bed783019d5354bf"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFormatFileEnc`](../../docs/core_catalog/bindings/document.lm2#L106357)
 
@@ -1971,7 +2149,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a8d941351233f38e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a8d941351233f38e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveFormatFileTo`](../../docs/core_catalog/bindings/document.lm2#L111046)
 
@@ -2006,7 +2186,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f1e1acc8ab5f5dda).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f1e1acc8ab5f5dda"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveSetAttrEscape`](../../docs/core_catalog/bindings/document.lm2#L112476)
 
@@ -2022,7 +2204,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_415120cae7ab856c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_415120cae7ab856c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveSetEscape`](../../docs/core_catalog/bindings/document.lm2#L112484)
 
@@ -2049,7 +2233,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_93d699c67bc6b0e0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_93d699c67bc6b0e0"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveSetIndentString`](../../docs/core_catalog/bindings/document.lm2#L112436)
 
@@ -2076,7 +2262,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_180810aff79fbe27).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_180810aff79fbe27"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveToBuffer`](../../docs/core_catalog/bindings/document.lm2#L108405)
 
@@ -2107,7 +2295,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8b07baa831618539).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8b07baa831618539"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveToFd`](../../docs/core_catalog/bindings/document.lm2#L106562)
 
@@ -2138,7 +2328,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_52656886fb11136a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_52656886fb11136a"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveToFilename`](../../docs/core_catalog/bindings/document.lm2#L105912)
 
@@ -2181,7 +2373,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_a38d72ab1a75df72).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_a38d72ab1a75df72"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveToIO`](../../docs/core_catalog/bindings/document.lm2#L114278)
 
@@ -2212,7 +2406,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_37b5b089d6a2777c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_37b5b089d6a2777c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveTree`](../../docs/core_catalog/bindings/document.lm2#L112464)
 
@@ -2239,7 +2435,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_261239023c73e34b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_261239023c73e34b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlSaveUri`](../../docs/core_catalog/bindings/document.lm2#L117751)
 
@@ -2259,7 +2457,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cb287e5237da073a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Uniform Resource Identifier](https://en.wikipedia.org/wiki/Uniform_Resource_Identifier) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_cb287e5237da073a"></a>
+
+  [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 ### Output buffers and handlers
 
@@ -2293,7 +2493,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_73b04a39def6ae26).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_73b04a39def6ae26"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlCleanupOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114609)
 
@@ -2319,7 +2521,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_f4e97c1d4329d480).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_f4e97c1d4329d480"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferClose`](../../docs/core_catalog/bindings/document.lm2#L116436)
 
@@ -2340,7 +2544,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_db934eeb98f96844).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_db934eeb98f96844"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferCreateBuffer`](../../docs/core_catalog/bindings/document.lm2#L108529)
 
@@ -2367,7 +2573,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_7f75335fb3259095).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_7f75335fb3259095"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106576)
 
@@ -2394,7 +2602,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_fded63219b9b0f2c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_fded63219b9b0f2c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106705)
 
@@ -2421,7 +2631,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d854bcf78f18bcfe).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d854bcf78f18bcfe"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106308)
 
@@ -2437,7 +2649,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_34743bbdecfaf56c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_34743bbdecfaf56c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L117998)
 
@@ -2457,7 +2671,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_4ea57ec8c5cc7171).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_4ea57ec8c5cc7171"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114296)
 
@@ -2484,7 +2700,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_3ca4fc0a24c76870).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_3ca4fc0a24c76870"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferFlush`](../../docs/core_catalog/bindings/document.lm2#L116443)
 
@@ -2504,7 +2722,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_13b82fdb17174b15).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_13b82fdb17174b15"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferGetContent`](../../docs/core_catalog/bindings/document.lm2#L116454)
 
@@ -2531,7 +2751,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_36fa4478a7f839b4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_36fa4478a7f839b4"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferGetSize`](../../docs/core_catalog/bindings/document.lm2#L116476)
 
@@ -2563,7 +2785,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_b0acfb2bbc0c99d1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_b0acfb2bbc0c99d1"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferWrite`](../../docs/core_catalog/bindings/document.lm2#L110994)
 
@@ -2584,7 +2808,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2f6d0793594d4e3a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_2f6d0793594d4e3a"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferWriteEscape`](../../docs/core_catalog/bindings/document.lm2#L111012)
 
@@ -2605,7 +2831,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4fc24572133ff98).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d4fc24572133ff98"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlOutputBufferWriteString`](../../docs/core_catalog/bindings/document.lm2#L110977)
 
@@ -2626,7 +2854,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_8817d99457424eef).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_8817d99457424eef"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlPopOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114468)
 
@@ -2646,7 +2876,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_597b58c48751e0e5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_597b58c48751e0e5"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlRegisterDefaultOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114645)
 
@@ -2664,7 +2896,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_5c6005aa2e9838ad).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_5c6005aa2e9838ad"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlRegisterOutputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114258)
 
@@ -2684,7 +2918,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d4f6ddc2648ac69f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d4f6ddc2648ac69f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlThrDefIndentTreeOutput`](../../docs/core_catalog/bindings/document.lm2#L105739)
 
@@ -2712,7 +2948,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_0364f717beb39877).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_0364f717beb39877"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlThrDefOutputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118009)
 
@@ -2740,7 +2978,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_c482a96539f60f02).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_c482a96539f60f02"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlThrDefSaveNoEmptyTags`](../../docs/core_catalog/bindings/document.lm2#L105772)
 
@@ -2767,7 +3007,9 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_618b0caaca492424).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_618b0caaca492424"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\xml\xmlThrDefTreeIndentString`](../../docs/core_catalog/bindings/document.lm2#L105644)
 
@@ -2794,6 +3036,8 @@ A writer opens and closes elements in sequence and writes attributes and text. S
 
   [Full method reference](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_d5698732d6328ba6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Libxml2](https://en.wikipedia.org/wiki/Libxml2) · [Repository: libxml2](https://gitlab.gnome.org/GNOME/libxml2)
+  <a id="reading-method-capi_d5698732d6328ba6"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [XML documents](document-xml.en.md)

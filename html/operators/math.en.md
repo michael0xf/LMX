@@ -132,7 +132,9 @@ SqrtExampleClient:
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e6aa6da07e327a33).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e6aa6da07e327a33"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
@@ -199,7 +201,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ed9461aaa7f3b238).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_copysign](https://wiki.libsdl.org/SDL3/SDL_copysign) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ed9461aaa7f3b238"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
 
@@ -241,7 +245,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1034248652ff335d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_copysignf](https://wiki.libsdl.org/SDL3/SDL_copysignf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1034248652ff335d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
 
@@ -272,7 +278,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_afb5d42bf1013bce).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isinf](https://wiki.libsdl.org/SDL3/SDL_isinf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_afb5d42bf1013bce"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
 
@@ -303,7 +311,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ac31f8a0580bfdb9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isinff](https://wiki.libsdl.org/SDL3/SDL_isinff) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ac31f8a0580bfdb9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
 
@@ -349,7 +359,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_44585ec9065a82ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isnan](https://wiki.libsdl.org/SDL3/SDL_isnan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_44585ec9065a82ba"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
 
@@ -380,7 +392,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_436f4a655c5e9282).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_isnanf](https://wiki.libsdl.org/SDL3/SDL_isnanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_436f4a655c5e9282"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
 
@@ -411,7 +425,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_df723c3806466f09).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_df723c3806466f09"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
 
@@ -427,7 +443,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fb1d2f31c3d08586).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fb1d2f31c3d08586"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
 
@@ -443,7 +461,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_48b8519ef3f82eda).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_48b8519ef3f82eda"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="purpose-arithmetic"></a>
 ## Arithmetic
@@ -497,7 +517,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5fb4d4a0b7cbe300).
 
-  **Further reading:** [DevDocs: abs (related C operation)](https://devdocs.io/c/numeric/math/abs) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_abs](https://wiki.libsdl.org/SDL3/SDL_abs) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5fb4d4a0b7cbe300"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
 
@@ -550,7 +572,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e6199f465e4bc162).
 
-  **Further reading:** [DevDocs: fabs (related C operation)](https://devdocs.io/c/numeric/math/fabs) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fabs](https://wiki.libsdl.org/SDL3/SDL_fabs) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e6199f465e4bc162"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
 
@@ -588,7 +612,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_db8f72160ab1d118).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fabsf](https://wiki.libsdl.org/SDL3/SDL_fabsf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_db8f72160ab1d118"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
 
@@ -649,7 +675,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_611bc1b2246ea11b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fmod](https://wiki.libsdl.org/SDL3/SDL_fmod) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_611bc1b2246ea11b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
 
@@ -695,7 +723,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_967f83e3c689939f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_fmodf](https://wiki.libsdl.org/SDL3/SDL_fmodf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_967f83e3c689939f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
 
@@ -731,7 +761,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e8bcaf8eb46d4bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_modf](https://wiki.libsdl.org/SDL3/SDL_modf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8e8bcaf8eb46d4bb"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
 
@@ -767,7 +799,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_261d3eec35aceebd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_modff](https://wiki.libsdl.org/SDL3/SDL_modff) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_261d3eec35aceebd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
 
@@ -783,7 +817,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2603c5b1ed9f2fc2).
 
-  **Further reading:** [DevDocs: fabs (related C operation)](https://devdocs.io/c/numeric/math/fabs) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2603c5b1ed9f2fc2"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
 
@@ -799,7 +835,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_be93f7badc87f7dd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_be93f7badc87f7dd"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
 
@@ -815,7 +853,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_58112c544d8114ce).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_58112c544d8114ce"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
@@ -839,7 +879,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_611d815c6d5a9e84).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_611d815c6d5a9e84"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
 
@@ -855,7 +897,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_7a9c6b5ec7388ce2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_7a9c6b5ec7388ce2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
 
@@ -871,7 +915,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_81358cc9833f4734).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_81358cc9833f4734"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
 
@@ -887,7 +933,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_deabe52783243778).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_deabe52783243778"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
 
@@ -903,7 +951,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_d2948e57fe591eb2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_d2948e57fe591eb2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
 
@@ -919,7 +969,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_23d06dff8a7bf394).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_23d06dff8a7bf394"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
 
@@ -935,7 +987,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_b72175bf5ca4bcf3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_b72175bf5ca4bcf3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
@@ -951,7 +1005,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_5988ffbe970a835a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_5988ffbe970a835a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
 
@@ -967,7 +1023,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_50165eb495cd789e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_50165eb495cd789e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
 
@@ -983,7 +1041,9 @@ Comparison establishes the order of values; classification checks properties suc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_8d958d9728488890).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_8d958d9728488890"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="example-capi_611d815c6d5a9e84"></a>
 ### LMX example · `lmx_ea_abs`
@@ -1060,7 +1120,9 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_26e10e247ede6e87).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasExactlyOneBitSet32](https://wiki.libsdl.org/SDL3/SDL_HasExactlyOneBitSet32) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_26e10e247ede6e87"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
 
@@ -1096,7 +1158,9 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_df7ad6531c06b3bc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_MostSignificantBitIndex32](https://wiki.libsdl.org/SDL3/SDL_MostSignificantBitIndex32) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_df7ad6531c06b3bc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
 
@@ -1112,7 +1176,9 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_f11f474f4e7dff2e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_f11f474f4e7dff2e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
 
@@ -1128,7 +1194,9 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_2d108501493de904).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_2d108501493de904"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
 
@@ -1144,7 +1212,9 @@ The absolute value is 17. A point at 17 has the same distance.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.md#method-capi_e92da7a5a91c5453).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [Repository: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_e92da7a5a91c5453"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
@@ -1214,7 +1284,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_917272fa6c63ad0c).
 
-  **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ceil](https://wiki.libsdl.org/SDL3/SDL_ceil) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_917272fa6c63ad0c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
 
@@ -1259,7 +1331,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_faf8650655693c2e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ceilf](https://wiki.libsdl.org/SDL3/SDL_ceilf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_faf8650655693c2e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
 
@@ -1319,7 +1393,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9f89a07fda81d6d).
 
-  **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_floor](https://wiki.libsdl.org/SDL3/SDL_floor) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b9f89a07fda81d6d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
 
@@ -1364,7 +1440,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5b112b4894c72a85).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_floorf](https://wiki.libsdl.org/SDL3/SDL_floorf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5b112b4894c72a85"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
 
@@ -1410,7 +1488,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_29c63771af579090).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_lround](https://wiki.libsdl.org/SDL3/SDL_lround) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_29c63771af579090"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
 
@@ -1456,7 +1536,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dbbb5349e84ecf1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_lroundf](https://wiki.libsdl.org/SDL3/SDL_lroundf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6dbbb5349e84ecf1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\round`](../../docs/core_catalog/bindings/math.lm2#L36739)
 
@@ -1517,7 +1599,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0647afa0df71da8).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_round](https://wiki.libsdl.org/SDL3/SDL_round) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b0647afa0df71da8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
 
@@ -1563,7 +1647,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8fcd70bc14a5757).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_roundf](https://wiki.libsdl.org/SDL3/SDL_roundf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d8fcd70bc14a5757"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
 
@@ -1620,7 +1706,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93f288959ec9b25e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_scalbn](https://wiki.libsdl.org/SDL3/SDL_scalbn) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_93f288959ec9b25e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
 
@@ -1661,7 +1749,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2d49cf4bb74b9998).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_scalbnf](https://wiki.libsdl.org/SDL3/SDL_scalbnf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2d49cf4bb74b9998"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
 
@@ -1722,7 +1812,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eddaa15f2df2010e).
 
-  **Further reading:** [DevDocs: trunc (related C operation)](https://devdocs.io/c/numeric/math/trunc) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_trunc](https://wiki.libsdl.org/SDL3/SDL_trunc) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_eddaa15f2df2010e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
 
@@ -1768,7 +1860,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e3da1f4c6885b59d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_truncf](https://wiki.libsdl.org/SDL3/SDL_truncf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e3da1f4c6885b59d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
 
@@ -1784,7 +1878,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_33f193c05b17ea37).
 
-  **Further reading:** [DevDocs: ceil (related C operation)](https://devdocs.io/c/numeric/math/ceil) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_33f193c05b17ea37"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
 
@@ -1800,7 +1896,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4865d2fab3cdfd57).
 
-  **Further reading:** [DevDocs: floor (related C operation)](https://devdocs.io/c/numeric/math/floor) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4865d2fab3cdfd57"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
 
@@ -1816,7 +1914,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_0fe0ddce9b8a55e6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_0fe0ddce9b8a55e6"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
 
@@ -1848,7 +1948,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_5a478906bb005183).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_5a478906bb005183"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
 
@@ -1864,7 +1966,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3290dcc3350c1ec6).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3290dcc3350c1ec6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="purpose-trigonometry"></a>
 ## Trigonometric functions
@@ -1935,7 +2039,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee6b6391b1d342b7).
 
-  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_acos](https://wiki.libsdl.org/SDL3/SDL_acos) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ee6b6391b1d342b7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
 
@@ -1982,7 +2088,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_17363e900b48ad1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_acosf](https://wiki.libsdl.org/SDL3/SDL_acosf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_17363e900b48ad1f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
 
@@ -2044,7 +2152,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff02207003697789).
 
-  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_asin](https://wiki.libsdl.org/SDL3/SDL_asin) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ff02207003697789"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
 
@@ -2091,7 +2201,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e628fb9435d7ed95).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_asinf](https://wiki.libsdl.org/SDL3/SDL_asinf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e628fb9435d7ed95"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
 
@@ -2157,7 +2269,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8373998da5266bba).
 
-  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atan](https://wiki.libsdl.org/SDL3/SDL_atan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8373998da5266bba"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
 
@@ -2223,7 +2337,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7c1b6e066586510d).
 
-  **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atan2](https://wiki.libsdl.org/SDL3/SDL_atan2) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7c1b6e066586510d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
 
@@ -2274,7 +2390,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9df00d4294977000).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atan2f](https://wiki.libsdl.org/SDL3/SDL_atan2f) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9df00d4294977000"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
 
@@ -2323,7 +2441,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0d7cca72ee289d82).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_atanf](https://wiki.libsdl.org/SDL3/SDL_atanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0d7cca72ee289d82"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
 
@@ -2379,7 +2499,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_05ceb9666eb3abe4).
 
-  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_cos](https://wiki.libsdl.org/SDL3/SDL_cos) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_05ceb9666eb3abe4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
 
@@ -2424,7 +2546,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8fe87ea73a1263b8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_cosf](https://wiki.libsdl.org/SDL3/SDL_cosf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8fe87ea73a1263b8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
 
@@ -2469,7 +2593,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b173df46fb211d1f).
 
-  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sin](https://wiki.libsdl.org/SDL3/SDL_sin) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b173df46fb211d1f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
 
@@ -2514,7 +2640,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d7b4214873e771f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sinf](https://wiki.libsdl.org/SDL3/SDL_sinf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d7b4214873e771f1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
 
@@ -2561,7 +2689,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_256735740e1c4b47).
 
-  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_tan](https://wiki.libsdl.org/SDL3/SDL_tan) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_256735740e1c4b47"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
 
@@ -2608,7 +2738,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6c20da37238de5b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_tanf](https://wiki.libsdl.org/SDL3/SDL_tanf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6c20da37238de5b1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
 
@@ -2624,7 +2756,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_d0f76abc823ccaa5).
 
-  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_d0f76abc823ccaa5"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
 
@@ -2640,7 +2774,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_35a9f3429093c77c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_35a9f3429093c77c"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
 
@@ -2656,7 +2792,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_23f162730a07fe23).
 
-  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_23f162730a07fe23"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
 
@@ -2672,7 +2810,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4145cc15c4127cb7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4145cc15c4127cb7"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
 
@@ -2688,7 +2828,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a40fe436376db8ab).
 
-  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a40fe436376db8ab"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
 
@@ -2704,7 +2846,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_24adec162d878b0d).
 
-  **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_24adec162d878b0d"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
 
@@ -2720,7 +2864,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_978f960de1e59f21).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_978f960de1e59f21"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
 
@@ -2736,7 +2882,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_103ea02e017b27e8).
 
-  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_103ea02e017b27e8"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
 
@@ -2767,7 +2915,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3b1a44b875dcf302).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3b1a44b875dcf302"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
 
@@ -2783,7 +2933,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_762e6f1f1531a4a1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_762e6f1f1531a4a1"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
 
@@ -2799,7 +2951,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_800edf20ab65f556).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_800edf20ab65f556"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L291)
 
@@ -2815,7 +2969,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_20613088699937fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_20613088699937fa"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
 
@@ -2831,7 +2987,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ac1e6f999e920703).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ac1e6f999e920703"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
 
@@ -2862,7 +3020,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_20a89ab2d387434d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_20a89ab2d387434d"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L186)
 
@@ -2896,7 +3056,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b34f901217b6203d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b34f901217b6203d"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
 
@@ -2912,7 +3074,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_094c01a96c8b3ba0).
 
-  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_094c01a96c8b3ba0"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
 
@@ -2943,7 +3107,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e5fb67267e74e3fb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e5fb67267e74e3fb"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
 
@@ -2959,7 +3125,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e158425d03ad201f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e158425d03ad201f"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
 
@@ -2975,7 +3143,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3ae68267f3453f3f).
 
-  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3ae68267f3453f3f"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
 
@@ -3006,7 +3176,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7997c922227d0171).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7997c922227d0171"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
 
@@ -3022,7 +3194,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3f7b99dcac384602).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3f7b99dcac384602"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
@@ -3097,7 +3271,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1a35528d0998d0fe).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_exp](https://wiki.libsdl.org/SDL3/SDL_exp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1a35528d0998d0fe"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
 
@@ -3146,7 +3322,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_662b52111ee7bb69).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_expf](https://wiki.libsdl.org/SDL3/SDL_expf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_662b52111ee7bb69"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\log`](../../docs/core_catalog/bindings/math.lm2#L36725)
 
@@ -3208,7 +3386,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_825ccdf3542c4810).
 
-  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_log](https://wiki.libsdl.org/SDL3/SDL_log) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_825ccdf3542c4810"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
 
@@ -3255,7 +3435,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_eb6c2e16ee969c36).
 
-  **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_log10](https://wiki.libsdl.org/SDL3/SDL_log10) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_eb6c2e16ee969c36"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
 
@@ -3302,7 +3484,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_517d3d24100297d0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_log10f](https://wiki.libsdl.org/SDL3/SDL_log10f) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_517d3d24100297d0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
 
@@ -3348,7 +3532,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_80a7b2204e2fa6c8).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_logf](https://wiki.libsdl.org/SDL3/SDL_logf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_80a7b2204e2fa6c8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
 
@@ -3411,7 +3597,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9cb8ccd0e102ae).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_pow](https://wiki.libsdl.org/SDL3/SDL_pow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5c9cb8ccd0e102ae"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
 
@@ -3459,7 +3647,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_cb339d9740740de7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_powf](https://wiki.libsdl.org/SDL3/SDL_powf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_cb339d9740740de7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
 
@@ -3492,7 +3682,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8e49291e35864a44).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_size_add_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_add_check_overflow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8e49291e35864a44"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
 
@@ -3510,7 +3702,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcd709730f631ad8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dcd709730f631ad8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
 
@@ -3543,7 +3737,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9b3c71e9704cbe86).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_size_mul_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_mul_check_overflow) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9b3c71e9704cbe86"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
 
@@ -3561,7 +3757,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0cdbe3944ea49f52).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0cdbe3944ea49f52"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
 
@@ -3612,7 +3810,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7cd9ed001749fd0e).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sqrt](https://wiki.libsdl.org/SDL3/SDL_sqrt) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7cd9ed001749fd0e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
 
@@ -3655,7 +3855,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_187058960e793da9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_sqrtf](https://wiki.libsdl.org/SDL3/SDL_sqrtf) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_187058960e793da9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L671)
 
@@ -3671,7 +3873,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4471672649e43562).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4471672649e43562"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L78)
 
@@ -3702,7 +3906,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3d4cb6851988156f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3d4cb6851988156f"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
 
@@ -3733,7 +3939,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_86d2aa733a3ead84).
 
-  **Further reading:** [DevDocs: cbrt (related C operation)](https://devdocs.io/c/numeric/math/cbrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_86d2aa733a3ead84"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L301)
 
@@ -3757,7 +3965,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_24f08cafb8396540).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_24f08cafb8396540"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
 
@@ -3773,7 +3983,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2244a9b566f386bc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2244a9b566f386bc"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
 
@@ -3789,7 +4001,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3a27dd670e4aa6a9).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3a27dd670e4aa6a9"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
 
@@ -3820,7 +4034,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_97202826a3bde671).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_97202826a3bde671"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
 
@@ -3851,7 +4067,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c88e9af4ff5e26f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c88e9af4ff5e26f6"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
 
@@ -3867,7 +4085,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_967acf6696dc27a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_967acf6696dc27a8"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
 
@@ -3883,7 +4103,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_0bbde0c5eb7d50c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_0bbde0c5eb7d50c6"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
 
@@ -3914,7 +4136,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_6bf54a6c5d8fab87).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_6bf54a6c5d8fab87"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-gamma-factorial"></a>
   **Counting permutations with the gamma function**
@@ -3955,7 +4179,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c15fae9fbbe95bd2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c15fae9fbbe95bd2"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
 
@@ -3971,7 +4197,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_50287f84c7eb321c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_50287f84c7eb321c"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
 
@@ -3987,7 +4215,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2ab82dd99bb7d232).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2ab82dd99bb7d232"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L341)
 
@@ -4003,7 +4233,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7b69cf027ab912fc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7b69cf027ab912fc"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
 
@@ -4019,7 +4251,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_59ef14d2fa826279).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_59ef14d2fa826279"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L351)
 
@@ -4035,7 +4269,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b394033154b56874).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b394033154b56874"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
 
@@ -4051,7 +4287,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f40f329e00ddff66).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_f40f329e00ddff66"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L143)
 
@@ -4067,7 +4305,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ed9f71827176b4eb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ed9f71827176b4eb"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
 
@@ -4083,7 +4323,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ff5664c65ac90418).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ff5664c65ac90418"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
@@ -4099,7 +4341,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_30214e8682b4a6d1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_30214e8682b4a6d1"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L215)
 
@@ -4115,7 +4359,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4c2d3f6dc47dd96f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4c2d3f6dc47dd96f"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L361)
 
@@ -4131,7 +4377,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_616cc384f435c862).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_616cc384f435c862"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-bessel-radial-node"></a>
   **The first node of a radial profile**
@@ -4172,7 +4420,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fde57f70be327a65).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fde57f70be327a65"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L779)
 
@@ -4188,7 +4438,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_017328047092df67).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_017328047092df67"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L196)
 
@@ -4204,7 +4456,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fbe34eb57b8fec77).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fbe34eb57b8fec77"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L371)
 
@@ -4220,7 +4474,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8a8f219dc59e0f23).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8a8f219dc59e0f23"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
 
@@ -4236,7 +4492,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7783b2f99901ada6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7783b2f99901ada6"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L381)
 
@@ -4252,7 +4510,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_082329147ff27dab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_082329147ff27dab"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
 
@@ -4268,7 +4528,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fe3606bfbf803200).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fe3606bfbf803200"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L757)
 
@@ -4284,7 +4546,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1f8627eb51453e62).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_1f8627eb51453e62"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
 
@@ -4300,7 +4564,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c9fb036b4deff8fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c9fb036b4deff8fa"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
 
@@ -4316,7 +4582,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_80a79e8e9c782b07).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_80a79e8e9c782b07"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
 
@@ -4332,7 +4600,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b3a357fa97b30a34).
 
-  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b3a357fa97b30a34"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
 
@@ -4363,7 +4633,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_edf5bff2e4c2e8d0).
 
-  **Further reading:** [DevDocs: log10 (related C operation)](https://devdocs.io/c/numeric/math/log10) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_edf5bff2e4c2e8d0"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
 
@@ -4379,7 +4651,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ac06760dd65e0edb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ac06760dd65e0edb"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-small-relative-change"></a>
   **A small relative change without cancellation**
@@ -4436,7 +4710,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8e816e1b7f7cfe00).
 
-  **Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8e816e1b7f7cfe00"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
 
@@ -4452,7 +4728,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3887f01ee3306290).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3887f01ee3306290"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
 
@@ -4468,7 +4746,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e6847b79377ea5d9).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e6847b79377ea5d9"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L599)
 
@@ -4500,7 +4780,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_3e15da4c096424a9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3e15da4c096424a9"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L416)
 
@@ -4516,7 +4798,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9c1524978f2145f9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_9c1524978f2145f9"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
 
@@ -4547,7 +4831,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ea061486af6a4996).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ea061486af6a4996"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
 
@@ -4563,7 +4849,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b682b2a0c3c3a97c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b682b2a0c3c3a97c"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L461)
 
@@ -4579,7 +4867,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_85e7ada6e657044e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_85e7ada6e657044e"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L466)
 
@@ -4595,7 +4885,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_978dd0d6fe5fa5f7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_978dd0d6fe5fa5f7"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L785)
 
@@ -4611,7 +4903,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a8eb03180ce9191b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a8eb03180ce9191b"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
@@ -4627,7 +4921,9 @@ Floor, ceiling, nearest rounding and truncation select different integers. The r
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8c7bbe4f67ddc74f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8c7bbe4f67ddc74f"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="example-capi_7cd9ed001749fd0e"></a>
 ### LMX example · `SDL_sqrt`
@@ -4713,7 +5009,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c97bb84f7b8a882e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c97bb84f7b8a882e"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
 
@@ -4729,7 +5027,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4b1dc55e36f737b4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4b1dc55e36f737b4"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
 
@@ -4745,7 +5045,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_039f19eaace562ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_039f19eaace562ba"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
 
@@ -4761,7 +5063,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1891ff982e551417).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_1891ff982e551417"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L981)
 
@@ -4777,7 +5081,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a4023a9b571e4acf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a4023a9b571e4acf"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
 
@@ -4793,7 +5099,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8db993ade65f90c8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8db993ade65f90c8"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L993)
 
@@ -4809,7 +5117,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_780145de0f7f77a2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_780145de0f7f77a2"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
 
@@ -4825,7 +5135,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9d6ff6c332ef7299).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_9d6ff6c332ef7299"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
 
@@ -4841,7 +5153,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_9f23fa66d705619d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_9f23fa66d705619d"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
 
@@ -4857,7 +5171,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f4edcf6aa4e1abbb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_f4edcf6aa4e1abbb"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
 
@@ -4873,7 +5189,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_21d837b2e725e75e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_21d837b2e725e75e"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
 
@@ -4889,7 +5207,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_849cbfc54ee1a1ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_849cbfc54ee1a1ad"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
 
@@ -4905,7 +5225,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_64ce623adcbb719c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_64ce623adcbb719c"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
 
@@ -4921,7 +5243,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_1bd2a7b9cb6cd14d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_1bd2a7b9cb6cd14d"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
 
@@ -4937,7 +5261,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b0d7f99d1ecf9620).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b0d7f99d1ecf9620"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
 
@@ -4953,7 +5279,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4a7215282768c204).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4a7215282768c204"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
 
@@ -4969,7 +5297,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_38193f032414c977).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_38193f032414c977"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
 
@@ -4985,7 +5315,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2cdb10261f5d1854).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2cdb10261f5d1854"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
 
@@ -5001,7 +5333,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_27e9f2e9c2935760).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_27e9f2e9c2935760"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
 
@@ -5017,7 +5351,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_87b33880182eb270).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_87b33880182eb270"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
 
@@ -5033,7 +5369,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_fa5883bd46bf232c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fa5883bd46bf232c"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L941)
 
@@ -5049,7 +5387,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_476aee6ffab92ca6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_476aee6ffab92ca6"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
 
@@ -5065,7 +5405,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a0e696bf7526bb41).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a0e696bf7526bb41"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
 
@@ -5081,7 +5423,9 @@ Complex operations process real and imaginary parts together. Magnitude returns 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_d851703cf6a9eb23).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Hyperbolic functions](https://en.wikipedia.org/wiki/Hyperbolic_functions) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_d851703cf6a9eb23"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-polynomials"></a>
 ## Polynomial evaluation
@@ -5108,7 +5452,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_66074631b0733a60).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_66074631b0733a60"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
 
@@ -5137,7 +5483,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a055bd6490b30c33).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a055bd6490b30c33"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
 
@@ -5153,7 +5501,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_36c7d9582c3b9667).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_36c7d9582c3b9667"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-calibration-polynomial"></a>
   **A sensor calibration polynomial**
@@ -5201,7 +5551,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_944098d887a1b712).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_944098d887a1b712"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-binomial-inspection"></a>
   **The probability of accepting a batch**
@@ -5242,7 +5594,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_cade60fb8ada0294).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_cade60fb8ada0294"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
 
@@ -5258,7 +5612,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b89a6ce7ab3a785c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b89a6ce7ab3a785c"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
 
@@ -5274,7 +5630,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_97ca91320d4524d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_97ca91320d4524d0"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
 
@@ -5290,7 +5648,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_4b624741c193ecc4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4b624741c193ecc4"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
 
@@ -5306,7 +5666,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7bd4717bd33137aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7bd4717bd33137aa"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
 
@@ -5322,7 +5684,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_604d86165337f9ca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_604d86165337f9ca"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L901)
 
@@ -5338,7 +5702,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_abc34594e0e81356).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_abc34594e0e81356"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
 
@@ -5354,7 +5720,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_c453e31f54c0feda).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c453e31f54c0feda"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
 
@@ -5370,7 +5738,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_996fbef5919c8956).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_996fbef5919c8956"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
 
@@ -5386,7 +5756,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_dcae7805832092b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_dcae7805832092b5"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
@@ -5402,7 +5774,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_41ebe945bc9f9968).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_41ebe945bc9f9968"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
 
@@ -5418,7 +5792,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_566a23eb87d7595d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_566a23eb87d7595d"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
 
@@ -5434,7 +5810,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_8d0c572c6f8a0a5f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8d0c572c6f8a0a5f"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
 
@@ -5450,7 +5828,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_352d21b2df962a7b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_352d21b2df962a7b"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
 
@@ -5466,7 +5846,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_ea507ad91d925964).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ea507ad91d925964"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
 
@@ -5482,7 +5864,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_7807d590b7e6205e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7807d590b7e6205e"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
 
@@ -5498,7 +5882,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b073c73baa3ee385).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b073c73baa3ee385"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
 
@@ -5529,7 +5915,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_b6c2d7ef91645c69).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b6c2d7ef91645c69"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-normal-tolerance"></a>
   **Measurements within tolerance**
@@ -5584,7 +5972,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_f95e398fdfa64a9a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_f95e398fdfa64a9a"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-normal-quantile"></a>
   **A cutoff for the highest five percent**
@@ -5625,7 +6015,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_16fdb4ea79d2f459).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_16fdb4ea79d2f459"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
 
@@ -5641,7 +6033,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_091c70c14424b659).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_091c70c14424b659"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
   <a id="scenario-cephes-poisson-capacity"></a>
   **The probability of exceeding capacity**
@@ -5682,7 +6076,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a5ad1332305dd793).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a5ad1332305dd793"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
 
@@ -5698,7 +6094,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_a81ee6f87fe5c0a3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a81ee6f87fe5c0a3"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
 
@@ -5714,7 +6112,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_63f7fc0bed4fb38b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_63f7fc0bed4fb38b"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
 
@@ -5730,7 +6130,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_bf6f05ddc57f5e64).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_bf6f05ddc57f5e64"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 - [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
 
@@ -5746,7 +6148,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_e26c6f443f5d18d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e26c6f443f5d18d0"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="purpose-noise"></a>
 ## Procedural noise
@@ -5772,7 +6176,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_f1c35c9c4e3f33b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_f1c35c9c4e3f33b4"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 - [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
 
@@ -5788,7 +6194,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_43db81fc6c524cbf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_43db81fc6c524cbf"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 - [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
 
@@ -5804,7 +6212,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_31e77bc04acc5963).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_31e77bc04acc5963"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 - [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
 
@@ -5820,7 +6230,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_1ce1760ce1111811).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_1ce1760ce1111811"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 - [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
 
@@ -5836,7 +6248,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_83d6ee6775c718ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_83d6ee6775c718ed"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 - [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
 
@@ -5852,7 +6266,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_6193233e15f55521).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_6193233e15f55521"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 - [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
 
@@ -5881,7 +6297,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8740dbae905613df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Perlin noise](https://en.wikipedia.org/wiki/Perlin_noise) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_8740dbae905613df"></a>
+
+  [Explore: How random and low-discrepancy sequences explore possible outcomes](../read.html?doc=html/reading/random-sampling.en.md&lang=en)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -5913,7 +6331,9 @@ Supply coefficients in the order expected by the chosen evaluator. Evaluating a 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cephes.md#method-capi_2a187df77e099022).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Special functions](https://en.wikipedia.org/wiki/Special_functions) · [Repository: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2a187df77e099022"></a>
+
+  [Explore: Why numerical work needs special functions and where they appear](../read.html?doc=html/reading/special-functions.en.md&lang=en)
 
 <a id="base-operators"></a>
 ## Basic mathematical operators

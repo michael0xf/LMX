@@ -84,7 +84,7 @@ document\json\netcdf\NCJaddstring(input_json input_sort input_s)
 
 Источник: [ncjson.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:65559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65559) · [ncjson.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:65559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65559)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_661e470e6a3e732d"></a>
@@ -117,7 +117,7 @@ document\json\netcdf\NCJappend(input_object input_value)
 
 Источник: [ncjson.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1052) · [ncjson.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:65744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65744) · [ncjson.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:65744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65744)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_da1d17e1f998d296"></a>
@@ -157,7 +157,7 @@ document\json\netcdf\NCJappendint(input_object input_n)
 
 Источник: [ncjson.c:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1088) · [ncjson.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:65588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65588) · [ncjson.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-108) · [Адаптер LMX: document.lm2:65588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65588)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7068552461a41a37"></a>
@@ -191,7 +191,7 @@ document\json\netcdf\NCJappendstring(input_object input_sort input_s)
 
 Источник: [ncjson.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1069) · [ncjson.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:65573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65573) · [ncjson.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-105) · [Адаптер LMX: document.lm2:65573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65573)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cbd23dda9812a0d9"></a>
@@ -224,7 +224,7 @@ document\json\netcdf\NCJclone(input_json input_clonep)
 
 Источник: [ncjson.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-125) · [Адаптер LMX: document.lm2:65646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65646) · [ncjson.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:65646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65646)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9c5f6c395dde1360"></a>
@@ -265,7 +265,7 @@ document\json\netcdf\NCJcvt(input_value input_outsort input_output)
 
 Источник: [ncjson.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-729) · [ncjson.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:65629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65629) · [ncjson.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:65629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65629)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4c6c927347fc31d1"></a>
@@ -299,7 +299,7 @@ document\json\netcdf\NCJdictget(input_dict input_key input_valuep)
 
 Источник: [ncjson.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:65614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65614) · [ncjson.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-90) · [Адаптер LMX: document.lm2:65614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65614)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fa8736fb2695f30a"></a>
@@ -332,7 +332,7 @@ document\json\netcdf\NCJdictlookup(input_dict input_key)
 
 Источник: [ncjson.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-647) · [ncjson.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:65601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65601) · [ncjson.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:65601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65601)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_454e151352c9664b"></a>
@@ -362,7 +362,7 @@ document\json\netcdf\NCJdictsort(input_jdict)
 
 Источник: [ncjson.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-136) · [Адаптер LMX: document.lm2:65725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65725) · [ncjson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:65725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65725)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_73f88ac109857adb"></a>
@@ -394,7 +394,7 @@ document\json\netcdf\NCJdump(input_json input_flags input_arg3)
 
 Источник: [ncjson.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-130) · [Адаптер LMX: document.lm2:65675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65675) · [ncjson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:65675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65675) · [ncjson.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1301)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c3fae8addd96309b"></a>
@@ -436,7 +436,7 @@ document\json\netcdf\NCJinsert(input_object input_key input_jvalue)
 
 Источник: [ncjson.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-973) · [ncjson.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:65530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65530) · [ncjson.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-111) · [Адаптер LMX: document.lm2:65530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65530)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_423059d24ca92e9a"></a>
@@ -477,7 +477,7 @@ document\json\netcdf\NCJinsertint(input_object input_key input_n)
 
 Источник: [ncjson.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1031) · [ncjson.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-119) · [Адаптер LMX: document.lm2:65515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65515) · [ncjson.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-120) · [Адаптер LMX: document.lm2:65515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65515)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9e6b722a66fac293"></a>
@@ -518,7 +518,7 @@ document\json\netcdf\NCJinsertstring(input_object input_key input_value)
 
 Источник: [ncjson.c:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1014) · [ncjson.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-113) · [Адаптер LMX: document.lm2:65501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65501) · [ncjson.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:65501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65501)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_226285a09c93e559"></a>
@@ -558,7 +558,7 @@ function сборки
 
 Источник: [ncjson.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-566) · [ncjson.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:65471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65471) · [ncjson.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-81) · [Адаптер LMX: document.lm2:65471](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65471)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4839f8bbb92435c6"></a>
@@ -592,7 +592,7 @@ document\json\netcdf\NCJnewstring(input_sort input_value input_jsonp)
 
 Источник: [ncjson.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:65456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65456) · [ncjson.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-84) · [Адаптер LMX: document.lm2:65456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65456)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7f3f63a2957bff6d"></a>
@@ -627,7 +627,7 @@ document\json\netcdf\NCJnewstringn(input_sort input_len input_value input_jsonp)
 
 Источник: [ncjson.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:65484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65484) · [ncjson.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-87) · [Адаптер LMX: document.lm2:65484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65484)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e847800ca78f9c91"></a>
@@ -669,7 +669,7 @@ document\json\netcdf\NCJoverwrite(input_object input_key input_value)
 
 Источник: [ncjson.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1104) · [ncjson.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-116) · [Адаптер LMX: document.lm2:65544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65544) · [ncjson.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-117) · [Адаптер LMX: document.lm2:65544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65544)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c9bf49a1a6b15e60"></a>
@@ -703,7 +703,7 @@ document\json\netcdf\NCJparse(input_text input_flags input_jsonp)
 
 Источник: [ncjson.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:65441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65441) · [ncjson.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:65441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65441)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_528ac750b599817b"></a>
@@ -738,7 +738,7 @@ document\json\netcdf\NCJparsen(input_len input_text input_flags input_jsonp)
 
 Источник: [ncjson.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-74) · [Адаптер LMX: document.lm2:65708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65708) · [ncjson.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:65708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65708)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_09723d711859db97"></a>
@@ -781,7 +781,7 @@ if: hasItem
 
 Источник: [ncjson.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:65734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65734) · [ncjson.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:65734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65734)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_efe9d103c1218070"></a>
@@ -814,7 +814,7 @@ document\json\netcdf\NCJtotext(input_json input_flags)
 
 Источник: [ncjson.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:65660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65660) · [ncjson.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:65660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65660)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_63f397ee83c8f1ab"></a>
@@ -848,7 +848,7 @@ document\json\netcdf\NCJunparse(input_json input_flags input_textp)
 
 Источник: [ncjson.c:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncjson.c&lang=ru#line-1140) · [ncjson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:65691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65691) · [ncjson.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncjson.h&lang=ru#line-123) · [Адаптер LMX: document.lm2:65691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-65691)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_feeadc2aedcec297"></a>
@@ -881,7 +881,7 @@ document\netcdf\netcdf\NC_NOOP_inq_filter_avail(input_ncid input_id)
 
 Источник: [dnotnc4.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-147) · [netcdf_dispatch.h.in:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-194) · [Адаптер LMX: document.lm2:77151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77151)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_855542a0a7d4e68e"></a>
@@ -916,7 +916,7 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_ids(input_ncid input_varid input_n
 
 Источник: [dnotnc4.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-110) · [netcdf_dispatch.h.in:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-192) · [Адаптер LMX: document.lm2:75490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75490)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1b166bce154036a1"></a>
@@ -952,7 +952,7 @@ document\netcdf\netcdf\NC_NOOP_inq_var_filter_info(input_ncid input_varid input_
 
 Источник: [dnotnc4.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-128) · [netcdf_dispatch.h.in:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-193) · [Адаптер LMX: document.lm2:75657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75657)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_89dd6b64e108e650"></a>
@@ -998,7 +998,7 @@ document\netcdf\netcdf\NC_NOTNC3_get_varm(input_ncid input_varid input_start inp
 
 Источник: [dnotnc3.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=ru#line-12) · [netcdf_dispatch.h.in:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-240) · [Адаптер LMX: document.lm2:73071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73071) · [netcdf_dispatch.h.in:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-243) · [Адаптер LMX: document.lm2:73071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73071)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e4bdd0f8ad60c9ba"></a>
@@ -1050,7 +1050,7 @@ int:
 
 Источник: [dnotnc3.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc3.c&lang=ru#line-35) · [netcdf_dispatch.h.in:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-246) · [Адаптер LMX: document.lm2:72866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72866)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c0529f17f8dc8680"></a>
@@ -1085,7 +1085,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 i
 
 Источник: [dnotnc4.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-195) · [netcdf_dispatch.h.in:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-198) · [Адаптер LMX: document.lm2:77051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77051)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e38cdd833fbfd494"></a>
@@ -1120,7 +1120,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input
 
 Источник: [dnotnc4.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-331) · [netcdf_dispatch.h.in:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-209) · [Адаптер LMX: document.lm2:75861](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75861)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_44b1de52e0b98cd2"></a>
@@ -1154,7 +1154,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_grp(input_arg1 input_arg2 input_arg3)
 
 Источник: [dnotnc4.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-164) · [netcdf_dispatch.h.in:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-196) · [Адаптер LMX: document.lm2:70778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70778)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cbdfc65f3d5e527c"></a>
@@ -1189,7 +1189,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 inp
 
 Источник: [dnotnc4.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-295) · [netcdf_dispatch.h.in:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-213) · [Адаптер LMX: document.lm2:77051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77051) · [dnotnc4.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-307)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f6e0e3f51e5678df"></a>
@@ -1224,7 +1224,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_chunking(input_arg1 input_arg2 input_ar
 
 Источник: [dnotnc4.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-515) · [netcdf_dispatch.h.in:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-216) · [Адаптер LMX: document.lm2:74705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74705)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_72097f93d3f1d6c9"></a>
@@ -1260,7 +1260,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_deflate(input_arg1 input_arg2 input_arg
 
 Источник: [dnotnc4.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-480) · [netcdf_dispatch.h.in:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-214) · [Адаптер LMX: document.lm2:69705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69705)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_53ac984006016a4b"></a>
@@ -1294,7 +1294,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_endian(input_arg1 input_arg2 input_arg3
 
 Источник: [dnotnc4.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-533) · [netcdf_dispatch.h.in:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-217) · [Адаптер LMX: document.lm2:69660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69660)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b7ad7bba2cd8b6f9"></a>
@@ -1337,7 +1337,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_filter(input_arg1 input_arg2 input_arg3
 
 Источник: [dnotnc4.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-57) · [netcdf_dispatch.h.in:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-186) · [Адаптер LMX: document.lm2:75701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75701) · [netcdf_dispatch.h.in:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-188) · [Адаптер LMX: document.lm2:75701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75701)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_72b8729ee81e3a99"></a>
@@ -1371,7 +1371,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_fletcher32(input_arg1 input_arg2 input_
 
 Источник: [dnotnc4.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-499) · [netcdf_dispatch.h.in:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-215) · [Адаптер LMX: document.lm2:69660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69660)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4c844d6239b7445c"></a>
@@ -1406,7 +1406,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_var_quantize(input_arg1 input_arg2 input_ar
 
 Источник: [dnotnc4.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-22) · [netcdf_dispatch.h.in:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-232) · [Адаптер LMX: document.lm2:69691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69691)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_52277822afabf028"></a>
@@ -1441,7 +1441,7 @@ document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typei
 
 Источник: [dnotnc4.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-313) · [netcdf_dispatch.h.in:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-206) · [Адаптер LMX: document.lm2:70739](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70739)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dd43b7680f3ed37a"></a>
@@ -1477,7 +1477,7 @@ document\netcdf\netcdf\NC_NOTNC4_get_var_chunk_cache(input_arg1 input_arg2 input
 
 Источник: [dnotnc4.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-461) · [netcdf_dispatch.h.in:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-219) · [Адаптер LMX: document.lm2:75449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75449)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e0c5f9110dca339a"></a>
@@ -1526,7 +1526,7 @@ int:
 
 Источник: [dnotnc4.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-423) · [netcdf_dispatch.h.in:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-208) · [Адаптер LMX: document.lm2:74668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74668)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3ec35f1c12418fed"></a>
@@ -1565,7 +1565,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_
 
 Источник: [dnotnc4.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-253) · [netcdf_dispatch.h.in:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-203) · [Адаптер LMX: document.lm2:76121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76121) · [dnotnc4.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ea5393407a92a016"></a>
@@ -1600,7 +1600,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 i
 
 Источник: [dnotnc4.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-276) · [netcdf_dispatch.h.in:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-205) · [Адаптер LMX: document.lm2:75825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75825)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_af37fe006abf7a3c"></a>
@@ -1635,7 +1635,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_dimids(input_arg1 input_arg2 input_arg3 inp
 
 Источник: [dnotnc4.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-675) · [netcdf_dispatch.h.in:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-228) · [Адаптер LMX: document.lm2:76873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76873)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_297595b3a5ff39cf"></a>
@@ -1670,7 +1670,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3
 
 Источник: [dnotnc4.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-350) · [netcdf_dispatch.h.in:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-212) · [Адаптер LMX: document.lm2:76249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76249)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b856df72b2e345ec"></a>
@@ -1706,7 +1706,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg
 
 Источник: [dnotnc4.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-367) · [netcdf_dispatch.h.in:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-211) · [Адаптер LMX: document.lm2:76081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76081)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_05d74f994fee11ac"></a>
@@ -1740,7 +1740,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_full_ncid(input_arg1 input_arg2 input_a
 
 Источник: [dnotnc4.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-643) · [netcdf_dispatch.h.in:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-226) · [Адаптер LMX: document.lm2:70778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70778)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_aedc5d43267e906f"></a>
@@ -1773,7 +1773,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grp_parent(input_arg1 input_arg2)
 
 Источник: [dnotnc4.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-628) · [netcdf_dispatch.h.in:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-225) · [Адаптер LMX: document.lm2:76639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76639)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1f280f2b70f77a9d"></a>
@@ -1806,7 +1806,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname(input_arg1 input_arg2)
 
 Источник: [dnotnc4.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-597) · [netcdf_dispatch.h.in:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-223) · [Адаптер LMX: document.lm2:76598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76598)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f45c5427ba04ff01"></a>
@@ -1840,7 +1840,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grpname_full(input_arg1 input_arg2 input_ar
 
 Источник: [dnotnc4.c:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-612) · [netcdf_dispatch.h.in:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-224) · [Адаптер LMX: document.lm2:77005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77005)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7810f125bc9826db"></a>
@@ -1874,7 +1874,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_grps(input_arg1 input_arg2 input_arg3)
 
 Источник: [dnotnc4.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-581) · [netcdf_dispatch.h.in:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-222) · [Адаптер LMX: document.lm2:76762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76762)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2cc33b6dc1943f53"></a>
@@ -1908,7 +1908,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_ncid(input_arg1 input_arg2 input_arg3)
 
 Источник: [dnotnc4.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-565) · [netcdf_dispatch.h.in:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-221) · [Адаптер LMX: document.lm2:70778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70778)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5c41036cbd5a3589"></a>
@@ -1942,7 +1942,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
 
 Источник: [dnotnc4.c:729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-729) · [netcdf_dispatch.h.in:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-202) · [Адаптер LMX: document.lm2:70909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70909)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_70f063beb029a845"></a>
@@ -1976,7 +1976,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
 
 Источник: [dnotnc4.c:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-692) · [netcdf_dispatch.h.in:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-229) · [Адаптер LMX: document.lm2:76762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76762)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_014567aa24d74df8"></a>
@@ -2014,7 +2014,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 
 
 Источник: [dnotnc4.c:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-708) · [netcdf_dispatch.h.in:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-230) · [Адаптер LMX: document.lm2:76439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76439)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f0a90662feade137"></a>
@@ -2049,7 +2049,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_ids(input_ncid input_varid input
 
 Источник: [dnotnc4.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-75) · [netcdf_dispatch.h.in:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-190) · [Адаптер LMX: document.lm2:75490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75490)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7121ac3c167f796c"></a>
@@ -2085,7 +2085,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_filter_info(input_ncid input_varid inpu
 
 Источник: [dnotnc4.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-92) · [netcdf_dispatch.h.in:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-191) · [Адаптер LMX: document.lm2:75657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75657)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_44e006f847da6eb3"></a>
@@ -2120,7 +2120,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_var_quantize(input_arg1 input_arg2 input_ar
 
 Источник: [dnotnc4.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-39) · [netcdf_dispatch.h.in:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-233) · [Адаптер LMX: document.lm2:75188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75188)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_869a5ee4046bb2bc"></a>
@@ -2154,7 +2154,7 @@ document\netcdf\netcdf\NC_NOTNC4_inq_varids(input_arg1 input_arg2 input_arg3)
 
 Источник: [dnotnc4.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-659) · [netcdf_dispatch.h.in:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-227) · [Адаптер LMX: document.lm2:76762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76762)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_09aedf363e5a516b"></a>
@@ -2190,7 +2190,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 inp
 
 Источник: [netcdf_dispatch.h.in:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-200) · [Адаптер LMX: document.lm2:75943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75943) · [dnotnc4.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-246)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1f5fa5bd082cc381"></a>
@@ -2226,7 +2226,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg
 
 Источник: [dnotnc4.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-212) · [netcdf_dispatch.h.in:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-199) · [Адаптер LMX: document.lm2:75900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75900) · [dnotnc4.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-225)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_904759afdb0b14f5"></a>
@@ -2261,7 +2261,7 @@ document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 in
 
 Источник: [dnotnc4.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-386) · [netcdf_dispatch.h.in:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-210) · [Адаптер LMX: document.lm2:75786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75786)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_75c2c788e1ed3430"></a>
@@ -2297,7 +2297,7 @@ document\netcdf\netcdf\NC_NOTNC4_put_vlen_element(input_arg1 input_arg2 input_ar
 
 Источник: [dnotnc4.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-404) · [netcdf_dispatch.h.in:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-207) · [Адаптер LMX: document.lm2:74862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74862)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_480f0ae1e09540e4"></a>
@@ -2330,7 +2330,7 @@ document\netcdf\netcdf\NC_NOTNC4_rename_grp(input_arg1 input_arg2)
 
 Источник: [dnotnc4.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-180) · [netcdf_dispatch.h.in:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-197) · [Адаптер LMX: document.lm2:70583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70583)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_653cf386f607aa5f"></a>
@@ -2366,7 +2366,7 @@ document\netcdf\netcdf\NC_NOTNC4_set_var_chunk_cache(input_arg1 input_arg2 input
 
 Источник: [dnotnc4.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-442) · [netcdf_dispatch.h.in:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-218) · [Адаптер LMX: document.lm2:75617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75617)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1239948be6926fa9"></a>
@@ -2400,7 +2400,7 @@ document\netcdf\netcdf\NC_NOTNC4_var_par_access(input_arg1 input_arg2 input_arg3
 
 Источник: [dnotnc4.c:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-549) · [netcdf_dispatch.h.in:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-220) · [Адаптер LMX: document.lm2:69660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69660)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9d3ee5b5091df00f"></a>
@@ -2436,7 +2436,7 @@ document\netcdf\netcdf\NC_RO__enddef(input_ncid input_h_minfree input_v_align in
 
 Источник: [dreadonly.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-204) · [netcdf_dispatch.h.in:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-167) · [Адаптер LMX: document.lm2:77122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77122)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_76348b0f03daed75"></a>
@@ -2482,7 +2482,7 @@ document\netcdf\netcdf\NC_RO_create(input_path input_cmode input_initialsz input
 
 Источник: [dreadonly.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-237) · [netcdf_dispatch.h.in:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-161) · [Адаптер LMX: document.lm2:70358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70358) · [netcdf_dispatch.h.in:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-163) · [Адаптер LMX: document.lm2:70358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70358)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9447a924fe72ca1d"></a>
@@ -2517,7 +2517,7 @@ document\netcdf\netcdf\NC_RO_def_dim(input_ncid input_name input_len input_idp)
 
 Источник: [dreadonly.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-67) · [netcdf_dispatch.h.in:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-182) · [Адаптер LMX: document.lm2:70941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70941)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a9ce9e32baddc26f"></a>
@@ -2554,7 +2554,7 @@ document\netcdf\netcdf\NC_RO_def_var(input_ncid input_name input_xtype input_ndi
 
 Источник: [dreadonly.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-100) · [netcdf_dispatch.h.in:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-176) · [Адаптер LMX: document.lm2:70695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70695)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_349173e1120e5b38"></a>
@@ -2589,7 +2589,7 @@ document\netcdf\netcdf\NC_RO_def_var_fill(input_arg1 input_arg2 input_arg3 input
 
 Источник: [dreadonly.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-121) · [netcdf_dispatch.h.in:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-170) · [Адаптер LMX: document.lm2:74750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74750)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5e6c2d94647a7e11"></a>
@@ -2623,7 +2623,7 @@ document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
 
 Источник: [dreadonly.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-30) · [netcdf_dispatch.h.in:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-173) · [Адаптер LMX: document.lm2:71009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71009)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_959176b3a72a5430"></a>
@@ -2661,7 +2661,7 @@ document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_dat
 
 Источник: [dreadonly.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-46) · [netcdf_dispatch.h.in:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-174) · [Адаптер LMX: document.lm2:71459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71459) · [dreadonly.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-61)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2a9b435e0f2014c0"></a>
@@ -2696,7 +2696,7 @@ document\netcdf\netcdf\NC_RO_put_vara(input_ncid input_varid input_start input_c
 
 Источник: [netcdf_dispatch.h.in:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-179) · [Адаптер LMX: document.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73946) · [dreadonly.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-168)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9a52372ebf3f8af0"></a>
@@ -2728,7 +2728,7 @@ document\netcdf\netcdf\NC_RO_redef(input_ncid)
 
 Источник: [dreadonly.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-190) · [netcdf_dispatch.h.in:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-166) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4e6bf0e50a261b9a"></a>
@@ -2763,7 +2763,7 @@ document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_
 
 Источник: [dreadonly.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-13) · [netcdf_dispatch.h.in:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-171) · [Адаптер LMX: document.lm2:71091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71091)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_507b30d7d43f08ce"></a>
@@ -2797,7 +2797,7 @@ document\netcdf\netcdf\NC_RO_rename_dim(input_ncid input_dimid input_name)
 
 Источник: [dreadonly.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-84) · [netcdf_dispatch.h.in:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-183) · [Адаптер LMX: document.lm2:70974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70974)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7eb0ebe92b787783"></a>
@@ -2831,7 +2831,7 @@ document\netcdf\netcdf\NC_RO_rename_var(input_ncid input_varid input_name)
 
 Источник: [dreadonly.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-138) · [netcdf_dispatch.h.in:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-178) · [Адаптер LMX: document.lm2:71023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71023)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_358e8a32148ae5e7"></a>
@@ -2865,7 +2865,7 @@ document\netcdf\netcdf\NC_RO_set_fill(input_ncid input_fillmode input_old_modep)
 
 Источник: [dreadonly.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-174) · [netcdf_dispatch.h.in:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-184) · [Адаптер LMX: document.lm2:75048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75048)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_887618405f44f786"></a>
@@ -2908,7 +2908,7 @@ int: observed := document\netcdf\netcdf\NC_RO_sync(ncid), matches := observed = 
 
 Источник: [dreadonly.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-223) · [netcdf_dispatch.h.in:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_dispatch.h.in&lang=ru#line-169) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3f15c36ca4a938b3"></a>
@@ -2976,7 +2976,7 @@ document\netcdf\netcdf\nc__create(input_path input_cmode input_initialsz input_c
 
 Источник: [dfile.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-433) · [netcdf.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-649) · [Адаптер LMX: document.lm2:70452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70452)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_eaf33541d77a35cb"></a>
@@ -3022,7 +3022,7 @@ document\netcdf\netcdf\nc__create_mp(input_path input_cmode input_initialsz inpu
 
 Источник: [dfile.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-553) · [netcdf.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1963) · [Адаптер LMX: document.lm2:70384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70384) · [netcdf.h:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1973) · [Адаптер LMX: document.lm2:70384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70384)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6c066dc0d275b99a"></a>
@@ -3072,7 +3072,7 @@ document\netcdf\netcdf\nc__enddef(input_ncid input_h_minfree input_v_align input
 
 Источник: [dfile.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1066) · [netcdf.h:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1051) · [Адаптер LMX: document.lm2:77122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77122) · [netcdf.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1053) · [Адаптер LMX: document.lm2:77122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77122)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_99ad0d15b4ed6f15"></a>
@@ -3111,7 +3111,7 @@ document\netcdf\netcdf\nc__open(input_path input_mode input_chunksizehintp input
 
 Источник: [dfile.c:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-699) · [netcdf.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-656) · [Адаптер LMX: document.lm2:70329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70329)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_362da34bf8e407c2"></a>
@@ -3154,7 +3154,7 @@ document\netcdf\netcdf\nc__open_mp(input_path input_mode input_basepe input_chun
 
 Источник: [dfile.c:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-885) · [netcdf.h:1977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1977) · [Адаптер LMX: document.lm2:70188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70188)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ec7e4b862b136104"></a>
@@ -3209,7 +3209,7 @@ document\netcdf\netcdf\nc_abort(input_ncid)
 
 Источник: [dfile.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1233) · [netcdf.h:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1063) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3f0e83a88e0a1a8b"></a>
@@ -3238,7 +3238,7 @@ EXTERNL void nc_advise ( const char * cdf_routine_name , int err , const char * 
 
 Источник: [netcdf.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2032) · [Описание LMX: scientific_formats_netcdf.lmx:260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=ru#line-260) · [dv2i.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-461) · [dv2i.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-462)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f1bbc81e42c605ea"></a>
@@ -3293,7 +3293,7 @@ document\netcdf\netcdf\nc_close(input_ncid)
 
 Источник: [dfile.c:1289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1289) · [netcdf.h:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1066) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d08bc35e06f48d4e"></a>
@@ -3355,7 +3355,7 @@ document\netcdf\netcdf\nc_close_memio(input_ncid input_info)
 
 Источник: [dfile.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1346) · [netcdf_mem.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:76580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76580) · [netcdf_mem.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:76580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76580)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_432dc4b2bdbb89f9"></a>
@@ -3400,7 +3400,7 @@ document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input
 
 Источник: [dcopy.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-565) · [netcdf.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1135) · [Адаптер LMX: document.lm2:71132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71132)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_478c57de784adbac"></a>
@@ -3446,7 +3446,7 @@ document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_
 
 Источник: [dinstance.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-157) · [netcdf.h:1883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1883) · [Адаптер LMX: document.lm2:75999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75999) · [netcdf.h:1896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1896) · [Адаптер LMX: document.lm2:75999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75999)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_80febe0712c8e96a"></a>
@@ -3480,7 +3480,7 @@ document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory in
 
 Источник: [dinstance.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-211) · [netcdf.h:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1897) · [Адаптер LMX: document.lm2:76020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76020)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d82a0b4864b355a5"></a>
@@ -3525,7 +3525,7 @@ document\netcdf\netcdf\nc_copy_var(input_ncid_in input_varid input_ncid_out)
 
 Источник: [dcopy.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcopy.c&lang=ru#line-253) · [netcdf.h:1271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1271) · [Адаптер LMX: document.lm2:69838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69838)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1e904b975530482c"></a>
@@ -3611,7 +3611,7 @@ document\netcdf\netcdf\nc_create(input_path input_cmode input_ncidp)
 
 Источник: [dfile.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-234) · [netcdf.h:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:70229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70229)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8a6d7bbdb15dd32f"></a>
@@ -3668,7 +3668,7 @@ document\netcdf\netcdf\nc_create_mem(input_path input_mode input_initialsize inp
 
 Источник: [dfile.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-507) · [netcdf_mem.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-36) · [Адаптер LMX: document.lm2:70432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70432)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1308e124b309749a"></a>
@@ -3764,7 +3764,7 @@ nc_create_par_example Пример
 
 Источник: [dparallel.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-14) · [netcdf_par.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:70088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70088) · [netcdf_par.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-36) · [Адаптер LMX: document.lm2:70088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70088)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3b49cefdf0a58c00"></a>
@@ -3814,7 +3814,7 @@ document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm i
 
 Источник: [dparallel.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-399) · [netcdf_par.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:70142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70142)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fb1b34b00856f485"></a>
@@ -3888,7 +3888,7 @@ nc_def_compound_example Пример
 
 Источник: [dcompound.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-14) · [netcdf.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-730) · [Адаптер LMX: document.lm2:77079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77079) · [netcdf.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-732) · [Адаптер LMX: document.lm2:77079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77079)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8e5e7d16ab9e1475"></a>
@@ -3958,7 +3958,7 @@ nc_def_dim_example Пример
 
 Источник: [ddim.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-67) · [netcdf.h:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1095) · [Адаптер LMX: document.lm2:70941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70941) · [netcdf.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1098) · [Адаптер LMX: document.lm2:70941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70941)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7fb5e3d705f4c8e8"></a>
@@ -4002,7 +4002,7 @@ document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input
 
 Источник: [denum.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-13) · [netcdf.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-854) · [Адаптер LMX: document.lm2:75878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75878) · [netcdf.h:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-857) · [Адаптер LMX: document.lm2:75878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75878)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b7baa4439793bca6"></a>
@@ -4068,7 +4068,7 @@ nc_def_grp_example Пример
 
 Источник: [dgroup.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-253) · [netcdf.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-720) · [Адаптер LMX: document.lm2:70891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70891) · [netcdf.h:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-722) · [Адаптер LMX: document.lm2:70891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70891)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_69e2a39e28bf605e"></a>
@@ -4112,7 +4112,7 @@ document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtyp
 
 Источник: [dopaque.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=ru#line-13) · [netcdf.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-888) · [Адаптер LMX: document.lm2:77101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77101) · [netcdf.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-890) · [Адаптер LMX: document.lm2:77101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77101)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4419b7bcba0a89ef"></a>
@@ -4159,7 +4159,7 @@ API. . Как только эти function предоставлены и ука�
 
 Источник: [dfile.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-136) · [netcdf.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-627) · [Адаптер LMX: document.lm2:76564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76564)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d37cf70c99e74823"></a>
@@ -4249,7 +4249,7 @@ nc_def_var_example Пример
 
 Источник: [dvar.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-141) · [netcdf.h:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1239) · [Адаптер LMX: document.lm2:70695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70695) · [netcdf.h:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1242) · [Адаптер LMX: document.lm2:70695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70695)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b09f7ce46d6e96a3"></a>
@@ -4293,7 +4293,7 @@ document\netcdf\netcdf\nc_def_var_blosc(input_ncid input_varid input_subcompress
 
 Источник: [dfilter.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-374) · [netcdf_filter.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:75738](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75738)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9ead0530927b2205"></a>
@@ -4336,7 +4336,7 @@ document\netcdf\netcdf\nc_def_var_bzip2(input_ncid input_varid input_level)
 
 Источник: [dfilter.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-224) · [netcdf_filter.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69900) · [netcdf_filter.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69900)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_00e531642dc6ec99"></a>
@@ -4442,7 +4442,7 @@ nc_def_var_chunking_example Пример
 
 Источник: [dvar.c:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-620) · [netcdf.h:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-987) · [Адаптер LMX: document.lm2:74720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74720) · [netcdf.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-990) · [Адаптер LMX: document.lm2:74720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74720)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4c58eea15c9cc8d5"></a>
@@ -4565,7 +4565,7 @@ nc_def_var_deflate_example Пример
 
 Источник: [dvar.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-326) · [netcdf.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-959) · [Адаптер LMX: document.lm2:69985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69985) · [netcdf.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-962) · [Адаптер LMX: document.lm2:69985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69985)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8c239c93b87a15a8"></a>
@@ -4648,7 +4648,7 @@ nc_def_var_endian_example Пример
 
 Источник: [dvar.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-741) · [netcdf.h:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1005) · [Адаптер LMX: document.lm2:69865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69865) · [netcdf.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1007) · [Адаптер LMX: document.lm2:69865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69865)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_362115b1a5bbb586"></a>
@@ -4736,7 +4736,7 @@ nc_def_var_fill_example Пример
 
 Источник: [dvar.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-229) · [netcdf.h:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-996) · [Адаптер LMX: document.lm2:74765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74765) · [netcdf.h:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-999) · [Адаптер LMX: document.lm2:74765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74765)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c1bf7a7826c9acf8"></a>
@@ -4782,7 +4782,7 @@ document\netcdf\netcdf\nc_def_var_filter(input_ncid input_varid input_id input_n
 
 Источник: [dfilter.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-108) · [netcdf.h:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1013) · [Адаптер LMX: document.lm2:75719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75719) · [netcdf.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1015) · [Адаптер LMX: document.lm2:75719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75719)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e621a9a185d11660"></a>
@@ -4836,7 +4836,7 @@ document\netcdf\netcdf\nc_def_var_fletcher32(input_ncid input_varid input_fletch
 
 Источник: [dvar.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-574) · [netcdf.h:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-978) · [Адаптер LMX: document.lm2:69884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69884) · [netcdf.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-981) · [Адаптер LMX: document.lm2:69884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69884)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_161b8e5f04a4fa21"></a>
@@ -4914,7 +4914,7 @@ document\netcdf\netcdf\nc_def_var_quantize(input_ncid input_varid input_quantize
 
 Источник: [dvar.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-471) · [netcdf.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-949) · [Адаптер LMX: document.lm2:69962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69962) · [netcdf.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-953) · [Адаптер LMX: document.lm2:69962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69962)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_40c8e1c80552f50c"></a>
@@ -4976,7 +4976,7 @@ document\netcdf\netcdf\nc_def_var_szip(input_ncid input_varid input_options_mask
 
 Источник: [dvar.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-818) · [netcdf.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-970) · [Адаптер LMX: document.lm2:69926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69926) · [netcdf.h:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-971) · [Адаптер LMX: document.lm2:69926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69926)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_eb7561ffadab822d"></a>
@@ -5019,7 +5019,7 @@ document\netcdf\netcdf\nc_def_var_zstandard(input_ncid input_varid input_level)
 
 Источник: [dfilter.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-293) · [netcdf_filter.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69900) · [netcdf_filter.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-107) · [Адаптер LMX: document.lm2:69900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69900)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ed142449a1d2aa02"></a>
@@ -5063,7 +5063,7 @@ document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input
 
 Источник: [dvlen.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-66) · [netcdf.h:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-820) · [Адаптер LMX: document.lm2:70756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70756) · [netcdf.h:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-822) · [Адаптер LMX: document.lm2:70756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70756)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8b2d1b01827551b1"></a>
@@ -5135,7 +5135,7 @@ function nc_del_att() удаляет атрибут netCDF из открытог
 
 Источник: [datt.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=ru#line-122) · [netcdf.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1141) · [Адаптер LMX: document.lm2:71023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71023)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_86c302af97ea08fa"></a>
@@ -5167,7 +5167,7 @@ document\netcdf\netcdf\nc_delete(input_path)
 
 Источник: [netcdf.h:1959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1959) · [Адаптер LMX: document.lm2:69649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69649) · [netcdf.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1961) · [Адаптер LMX: document.lm2:69649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69649)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5ca74d61fabe8e7b"></a>
@@ -5202,7 +5202,7 @@ document\netcdf\netcdf\nc_delete_mp(input_path input_basepe)
 
 Источник: [nc3internal.c:1648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc%2Fnc3internal.c&lang=ru#line-1648) · [netcdf.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1981) · [Адаптер LMX: document.lm2:70050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70050)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b14bd5db968bd059"></a>
@@ -5255,7 +5255,7 @@ document\netcdf\netcdf\nc_enddef(input_ncid)
 
 Источник: [dfile.c:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1001) · [netcdf.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1057) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9a4e5a4e9ba3f22d"></a>
@@ -5281,7 +5281,7 @@ EXTERNL int nc_filter_path_query ( int id )
 
 Источник: [netcdf_filter.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-113) · [Описание LMX: scientific_formats_netcdf.lmx:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=ru#line-294) · [netcdf_filter.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-114) · [Описание LMX: scientific_formats_netcdf.lmx:294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=ru#line-294)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_bcea38f8f8aa2765"></a>
@@ -5327,7 +5327,7 @@ document\netcdf\netcdf\nc_finalize()
 
 Источник: [nc_initialize.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Fliblib%2Fnc_initialize.c&lang=ru#line-150) · [netcdf.h:2161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2161) · [Адаптер LMX: document.lm2:77523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77523) · [netcdf.h:2165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2165) · [Адаптер LMX: document.lm2:77523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77523)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_955e3e5d165f1f62"></a>
@@ -5382,7 +5382,7 @@ int: status := document\netcdf\netcdf\nc_free_string(nelems data), succeeded := 
 
 Источник: [dvar.c:1302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1302) · [netcdf.h:1831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1831) · [Адаптер LMX: document.lm2:77460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77460) · [netcdf.h:1840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1840) · [Адаптер LMX: document.lm2:77460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77460)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_74a7071b00924fa1"></a>
@@ -5425,7 +5425,7 @@ int: status := document\netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
 
 Источник: [dvlen.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-51) · [netcdf.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1858) · [Адаптер LMX: document.lm2:77676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77676) · [netcdf.h:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1860) · [Адаптер LMX: document.lm2:77676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77676)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8a7bd71771cf02ac"></a>
@@ -5465,7 +5465,7 @@ document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
 
 Источник: [dvlen.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-14) · [netcdf.h:1842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1842) · [Адаптер LMX: document.lm2:77443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77443) · [netcdf.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1856) · [Адаптер LMX: document.lm2:77443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77443)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0588944245a3d8da"></a>
@@ -5508,7 +5508,7 @@ function nc_get_alignment возвращает последние значени
 
 Источник: [ddispatch.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-368) · [netcdf.h:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-636) · [Адаптер LMX: document.lm2:77663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77663) · [netcdf.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-638) · [Адаптер LMX: document.lm2:77663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77663)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ec90447970c63479"></a>
@@ -5599,7 +5599,7 @@ int:
 
 Источник: [dattget.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-73) · [netcdf.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-848) · [Адаптер LMX: document.lm2:71496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71496) · [netcdf.h:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-850) · [Адаптер LMX: document.lm2:71496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71496)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d0bb6a1b91793fc7"></a>
@@ -5640,7 +5640,7 @@ document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input
 
 Источник: [dattget.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-429) · [netcdf.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1206) · [Адаптер LMX: document.lm2:71542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71542)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3de94b188d5ef7d4"></a>
@@ -5681,7 +5681,7 @@ document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_
 
 Источник: [dattget.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-396) · [netcdf.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1199) · [Адаптер LMX: document.lm2:71560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71560)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f0633a4ea3210327"></a>
@@ -5722,7 +5722,7 @@ document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip
 
 Источник: [dattget.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-330) · [netcdf.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1185) · [Адаптер LMX: document.lm2:71598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71598)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ec36786a402d453f"></a>
@@ -5763,7 +5763,7 @@ document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_i
 
 Источник: [dattget.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-363) · [netcdf.h:1192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1192) · [Адаптер LMX: document.lm2:71616](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71616)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_53c73747f21528fb"></a>
@@ -5804,7 +5804,7 @@ document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name inp
 
 Источник: [dattget.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-561) · [netcdf.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1227) · [Адаптер LMX: document.lm2:71634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71634)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6328fb1c4aebce5b"></a>
@@ -5845,7 +5845,7 @@ document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_
 
 Источник: [dattget.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-231) · [netcdf.h:1171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1171) · [Адаптер LMX: document.lm2:71737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71737)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a99313390cdc41d8"></a>
@@ -5886,7 +5886,7 @@ document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_
 
 Источник: [dattget.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-297) · [netcdf.h:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1178) · [Адаптер LMX: document.lm2:71755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71755)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9956775815528f87"></a>
@@ -5976,7 +5976,7 @@ document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input
 
 Источник: [dattget.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-627) · [netcdf.h:1157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1157) · [Адаптер LMX: document.lm2:71718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71718)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8ef9a8dbf6087055"></a>
@@ -6058,7 +6058,7 @@ document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_i
 
 Источник: [dattget.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-150) · [netcdf.h:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1150) · [Адаптер LMX: document.lm2:71524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71524)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e698beff0b16c2a8"></a>
@@ -6099,7 +6099,7 @@ document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_
 
 Источник: [dattget.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-462) · [netcdf.h:1906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1906) · [Адаптер LMX: document.lm2:71794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71794)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_febe2ac4a6da117b"></a>
@@ -6140,7 +6140,7 @@ document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_
 
 Источник: [dattget.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-264) · [netcdf.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1164) · [Адаптер LMX: document.lm2:71794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71794)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8147d1a8226717e6"></a>
@@ -6181,7 +6181,7 @@ document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_i
 
 Источник: [dattget.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-528) · [netcdf.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1220) · [Адаптер LMX: document.lm2:71823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71823)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_34b7c3a634759ab0"></a>
@@ -6222,7 +6222,7 @@ document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name in
 
 Источник: [dattget.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-594) · [netcdf.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1234) · [Адаптер LMX: document.lm2:71841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71841)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_70e5a6c455b0500a"></a>
@@ -6263,7 +6263,7 @@ document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input
 
 Источник: [dattget.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-495) · [netcdf.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1213) · [Адаптер LMX: document.lm2:71860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71860)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2a6fb5f72a644fa5"></a>
@@ -6304,7 +6304,7 @@ document\netcdf\netcdf\nc_get_chunk_cache(input_sizep input_nelemsp input_preemp
 
 Источник: [nc4cache.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-77) · [netcdf.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1034) · [Адаптер LMX: document.lm2:77367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77367) · [netcdf.h:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1036) · [Адаптер LMX: document.lm2:77367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77367)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_509d295909f9df1d"></a>
@@ -6345,7 +6345,7 @@ document\netcdf\netcdf\nc_get_meta_block_size(input_sizep)
 
 Источник: [ddispatch.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-450) · [netcdf.h:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-644) · [Адаптер LMX: document.lm2:77699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77699) · [netcdf.h:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-646) · [Адаптер LMX: document.lm2:77699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77699)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_80ad593fed319566"></a>
@@ -6390,7 +6390,7 @@ int: status := document\netcdf\netcdf\nc_get_var(ncid varid ip), succeeded := st
 
 Источник: [netcdf.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-900) · [Адаптер LMX: document.lm2:74818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74818) · [netcdf.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-902) · [Адаптер LMX: document.lm2:74818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74818) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a471243a43cccbbb"></a>
@@ -6438,7 +6438,7 @@ int:
 
 Источник: [netcdf.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-909) · [Адаптер LMX: document.lm2:74341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74341) · [netcdf.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-911) · [Адаптер LMX: document.lm2:74341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74341) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_65b2ee01a98d8ba4"></a>
@@ -6471,7 +6471,7 @@ document\netcdf\netcdf\nc_get_var1_double(input_ncid input_varid input_indexp in
 
 Источник: [netcdf.h:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1333) · [Адаптер LMX: document.lm2:74376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74376) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_154cbf128e3297a4"></a>
@@ -6504,7 +6504,7 @@ document\netcdf\netcdf\nc_get_var1_float(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1327) · [Адаптер LMX: document.lm2:74393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74393) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_af34312d994bb2e9"></a>
@@ -6537,7 +6537,7 @@ document\netcdf\netcdf\nc_get_var1_int(input_ncid input_varid input_indexp input
 
 Источник: [netcdf.h:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1315) · [Адаптер LMX: document.lm2:74410](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74410) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_50a04881e8545ff4"></a>
@@ -6570,7 +6570,7 @@ document\netcdf\netcdf\nc_get_var1_long(input_ncid input_varid input_indexp inpu
 
 Источник: [netcdf.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1321) · [Адаптер LMX: document.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74427) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ccade67a83b0b08e"></a>
@@ -6603,7 +6603,7 @@ document\netcdf\netcdf\nc_get_var1_longlong(input_ncid input_varid input_indexp 
 
 Источник: [netcdf.h:1356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1356) · [Адаптер LMX: document.lm2:74444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74444) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_820e0204f8611fad"></a>
@@ -6636,7 +6636,7 @@ document\netcdf\netcdf\nc_get_var1_schar(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1300) · [Адаптер LMX: document.lm2:74478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74478) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c5c05cab3bff13a3"></a>
@@ -6669,7 +6669,7 @@ document\netcdf\netcdf\nc_get_var1_short(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1308) · [Адаптер LMX: document.lm2:74495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74495) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b76023b5b5fe675d"></a>
@@ -6702,7 +6702,7 @@ document\netcdf\netcdf\nc_get_var1_string(input_ncid input_varid input_indexp in
 
 Источник: [netcdf.h:1372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1372) · [Адаптер LMX: document.lm2:74461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74461) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f12d93e4c42a82ba"></a>
@@ -6735,7 +6735,7 @@ document\netcdf\netcdf\nc_get_var1_text(input_ncid input_varid input_indexp inpu
 
 Источник: [netcdf.h:1285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1285) · [Адаптер LMX: document.lm2:74359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74359) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7d2b02b2a4361f1b"></a>
@@ -6768,7 +6768,7 @@ document\netcdf\netcdf\nc_get_var1_ubyte(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1912) · [Адаптер LMX: document.lm2:74512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74512) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dc8751494f569cee"></a>
@@ -6801,7 +6801,7 @@ document\netcdf\netcdf\nc_get_var1_uchar(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1292) · [Адаптер LMX: document.lm2:74512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74512) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e681ca87d6ae1718"></a>
@@ -6834,7 +6834,7 @@ document\netcdf\netcdf\nc_get_var1_uint(input_ncid input_varid input_indexp inpu
 
 Источник: [netcdf.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1348) · [Адаптер LMX: document.lm2:74539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74539) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ea9a22701d4ad59a"></a>
@@ -6867,7 +6867,7 @@ document\netcdf\netcdf\nc_get_var1_ulonglong(input_ncid input_varid input_indexp
 
 Источник: [netcdf.h:1364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1364) · [Адаптер LMX: document.lm2:74556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74556) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_28509043defc9c5d"></a>
@@ -6900,7 +6900,7 @@ document\netcdf\netcdf\nc_get_var1_ushort(input_ncid input_varid input_indexp in
 
 Источник: [netcdf.h:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1340) · [Адаптер LMX: document.lm2:74573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74573) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0cfa80e658569fcf"></a>
@@ -6949,7 +6949,7 @@ document\netcdf\netcdf\nc_get_var_chunk_cache(input_ncid input_varid input_sizep
 
 Источник: [dvar.c:1408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1408) · [netcdf.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1043) · [Адаптер LMX: document.lm2:75466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75466) · [netcdf.h:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1045) · [Адаптер LMX: document.lm2:75466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75466)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5bfe1173aa04125f"></a>
@@ -6981,7 +6981,7 @@ document\netcdf\netcdf\nc_get_var_double(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1797) · [Адаптер LMX: document.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75020) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e499176b4a2eccae"></a>
@@ -7013,7 +7013,7 @@ document\netcdf\netcdf\nc_get_var_float(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1791) · [Адаптер LMX: document.lm2:75034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75034) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fc94b88ea2f4b979"></a>
@@ -7045,7 +7045,7 @@ document\netcdf\netcdf\nc_get_var_int(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1779) · [Адаптер LMX: document.lm2:75125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75125) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_47bb6c12512e554c"></a>
@@ -7077,7 +7077,7 @@ document\netcdf\netcdf\nc_get_var_long(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1785) · [Адаптер LMX: document.lm2:75334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75334) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7a1a4eb4141ecbd2"></a>
@@ -7109,7 +7109,7 @@ document\netcdf\netcdf\nc_get_var_longlong(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1815) · [Адаптер LMX: document.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75348) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5358a5d57f6227b7"></a>
@@ -7141,7 +7141,7 @@ document\netcdf\netcdf\nc_get_var_schar(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1767) · [Адаптер LMX: document.lm2:75392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75392) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_698b1a72ff375499"></a>
@@ -7173,7 +7173,7 @@ document\netcdf\netcdf\nc_get_var_short(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1773) · [Адаптер LMX: document.lm2:75406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75406) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4c13b5150ed48b72"></a>
@@ -7205,7 +7205,7 @@ document\netcdf\netcdf\nc_get_var_string(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1827) · [Адаптер LMX: document.lm2:75378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75378) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0a8e1f39cd7602d7"></a>
@@ -7237,7 +7237,7 @@ document\netcdf\netcdf\nc_get_var_text(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1755) · [Адаптер LMX: document.lm2:74919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74919) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2f8327af9bbf754a"></a>
@@ -7269,7 +7269,7 @@ document\netcdf\netcdf\nc_get_var_ubyte(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1940) · [Адаптер LMX: document.lm2:75530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75530) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_38f54e2d765bda83"></a>
@@ -7301,7 +7301,7 @@ document\netcdf\netcdf\nc_get_var_uchar(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1761) · [Адаптер LMX: document.lm2:75530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75530) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e1a0c46b2b335657"></a>
@@ -7333,7 +7333,7 @@ document\netcdf\netcdf\nc_get_var_uint(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1809) · [Адаптер LMX: document.lm2:75552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75552) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fa0821a90e7e11fd"></a>
@@ -7365,7 +7365,7 @@ document\netcdf\netcdf\nc_get_var_ulonglong(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1821) · [Адаптер LMX: document.lm2:75589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75589) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4e49869f7a046fd9"></a>
@@ -7397,7 +7397,7 @@ document\netcdf\netcdf\nc_get_var_ushort(input_ncid input_varid input_ip)
 
 Источник: [netcdf.h:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1803) · [Адаптер LMX: document.lm2:75603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75603) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3331d2877bd62314"></a>
@@ -7446,7 +7446,7 @@ int:
 
 Источник: [netcdf.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-918) · [Адаптер LMX: document.lm2:73967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73967) · [netcdf.h:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-920) · [Адаптер LMX: document.lm2:73967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73967) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9303683bf308d7f0"></a>
@@ -7480,7 +7480,7 @@ document\netcdf\netcdf\nc_get_vara_double(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1439) · [Адаптер LMX: document.lm2:74006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74006) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_153347aea144ab65"></a>
@@ -7514,7 +7514,7 @@ document\netcdf\netcdf\nc_get_vara_float(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1431) · [Адаптер LMX: document.lm2:74025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74025) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d15d238a9de600d7"></a>
@@ -7548,7 +7548,7 @@ document\netcdf\netcdf\nc_get_vara_int(input_ncid input_varid input_startp input
 
 Источник: [netcdf.h:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1415) · [Адаптер LMX: document.lm2:74044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74044) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_29311d6659fbf454"></a>
@@ -7582,7 +7582,7 @@ document\netcdf\netcdf\nc_get_vara_long(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1423) · [Адаптер LMX: document.lm2:74063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74063) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e6edffdf4b92f6bb"></a>
@@ -7616,7 +7616,7 @@ document\netcdf\netcdf\nc_get_vara_longlong(input_ncid input_varid input_startp 
 
 Источник: [netcdf.h:1463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1463) · [Адаптер LMX: document.lm2:74082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74082) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_78a6d425402ab53d"></a>
@@ -7650,7 +7650,7 @@ document\netcdf\netcdf\nc_get_vara_schar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1399) · [Адаптер LMX: document.lm2:74120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74120) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fb7d368498ebff92"></a>
@@ -7684,7 +7684,7 @@ document\netcdf\netcdf\nc_get_vara_short(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1407) · [Адаптер LMX: document.lm2:74139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74139) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_490f42b1f5b34333"></a>
@@ -7718,7 +7718,7 @@ document\netcdf\netcdf\nc_get_vara_string(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1479) · [Адаптер LMX: document.lm2:74101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74101) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_14f1c0d75910d5ad"></a>
@@ -7752,7 +7752,7 @@ document\netcdf\netcdf\nc_get_vara_text(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1383) · [Адаптер LMX: document.lm2:73987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73987) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_97337955dddadd26"></a>
@@ -7786,7 +7786,7 @@ document\netcdf\netcdf\nc_get_vara_ubyte(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1918) · [Адаптер LMX: document.lm2:74158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74158) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d00c2940483953d1"></a>
@@ -7820,7 +7820,7 @@ document\netcdf\netcdf\nc_get_vara_uchar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1391) · [Адаптер LMX: document.lm2:74158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74158) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4c0b4d8ac3b6f187"></a>
@@ -7854,7 +7854,7 @@ document\netcdf\netcdf\nc_get_vara_uint(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1455) · [Адаптер LMX: document.lm2:74189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74189) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_006e227b973fbd89"></a>
@@ -7888,7 +7888,7 @@ document\netcdf\netcdf\nc_get_vara_ulonglong(input_ncid input_varid input_startp
 
 Источник: [netcdf.h:1471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1471) · [Адаптер LMX: document.lm2:74208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74208) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_95dea61f39bff82a"></a>
@@ -7922,7 +7922,7 @@ document\netcdf\netcdf\nc_get_vara_ushort(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1447) · [Адаптер LMX: document.lm2:74227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74227) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4458c297146ec4d4"></a>
@@ -7973,7 +7973,7 @@ int:
 
 Источник: [netcdf.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-941) · [Адаптер LMX: document.lm2:72445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72445) · [netcdf.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-943) · [Адаптер LMX: document.lm2:72445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72445) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_65eca8f57e721b99"></a>
@@ -8009,7 +8009,7 @@ document\netcdf\netcdf\nc_get_varm_double(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1694) · [Адаптер LMX: document.lm2:72470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72470) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cb3fb1868cd5bc30"></a>
@@ -8045,7 +8045,7 @@ document\netcdf\netcdf\nc_get_varm_float(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1684) · [Адаптер LMX: document.lm2:72913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72913) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6bd5b192cf92721f"></a>
@@ -8081,7 +8081,7 @@ document\netcdf\netcdf\nc_get_varm_int(input_ncid input_varid input_startp input
 
 Источник: [netcdf.h:1664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1664) · [Адаптер LMX: document.lm2:72984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72984) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_067c28d5a699a2f3"></a>
@@ -8117,7 +8117,7 @@ document\netcdf\netcdf\nc_get_varm_long(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1674) · [Адаптер LMX: document.lm2:72614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72614) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9378fae2c103d6ae"></a>
@@ -8153,7 +8153,7 @@ document\netcdf\netcdf\nc_get_varm_longlong(input_ncid input_varid input_startp 
 
 Источник: [netcdf.h:1724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1724) · [Адаптер LMX: document.lm2:73095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73095) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5ece48cf4cf9cdd5"></a>
@@ -8189,7 +8189,7 @@ document\netcdf\netcdf\nc_get_varm_schar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1644) · [Адаптер LMX: document.lm2:72889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72889) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_15a4540577edb28e"></a>
@@ -8225,7 +8225,7 @@ document\netcdf\netcdf\nc_get_varm_short(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1654) · [Адаптер LMX: document.lm2:73456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73456) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_599fe5c498abfbc8"></a>
@@ -8261,7 +8261,7 @@ document\netcdf\netcdf\nc_get_varm_string(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1744) · [Адаптер LMX: document.lm2:72819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72819) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_107aaa0b2bced2db"></a>
@@ -8297,7 +8297,7 @@ document\netcdf\netcdf\nc_get_varm_text(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1624) · [Адаптер LMX: document.lm2:72494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72494) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_77df858f1fe6fa2a"></a>
@@ -8333,7 +8333,7 @@ document\netcdf\netcdf\nc_get_varm_ubyte(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1933) · [Адаптер LMX: document.lm2:72732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72732) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_06d98ccb64ba8278"></a>
@@ -8369,7 +8369,7 @@ document\netcdf\netcdf\nc_get_varm_uchar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1634) · [Адаптер LMX: document.lm2:72732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72732) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_327b279bf2da909e"></a>
@@ -8405,7 +8405,7 @@ document\netcdf\netcdf\nc_get_varm_uint(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1714) · [Адаптер LMX: document.lm2:72566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72566) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4ff5f4fe763c0a75"></a>
@@ -8441,7 +8441,7 @@ document\netcdf\netcdf\nc_get_varm_ulonglong(input_ncid input_varid input_startp
 
 Источник: [netcdf.h:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1734) · [Адаптер LMX: document.lm2:72542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72542) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b975e91eb6f251a3"></a>
@@ -8477,7 +8477,7 @@ document\netcdf\netcdf\nc_get_varm_ushort(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1704) · [Адаптер LMX: document.lm2:72685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72685) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e8141bdc3075ef89"></a>
@@ -8527,7 +8527,7 @@ int:
 
 Источник: [netcdf.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-929) · [Адаптер LMX: document.lm2:73480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73480) · [netcdf.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-931) · [Адаптер LMX: document.lm2:73480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73480) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e4caa6fa01973266"></a>
@@ -8562,7 +8562,7 @@ document\netcdf\netcdf\nc_get_vars_double(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1561) · [Адаптер LMX: document.lm2:73525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73525) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1845a114802777ea"></a>
@@ -8597,7 +8597,7 @@ document\netcdf\netcdf\nc_get_vars_float(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1551) · [Адаптер LMX: document.lm2:73547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73547) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d19971c7e7214344"></a>
@@ -8632,7 +8632,7 @@ document\netcdf\netcdf\nc_get_vars_int(input_ncid input_varid input_startp input
 
 Источник: [netcdf.h:1531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1531) · [Адаптер LMX: document.lm2:73569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73569) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c13c95162afa149c"></a>
@@ -8667,7 +8667,7 @@ document\netcdf\netcdf\nc_get_vars_long(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1541) · [Адаптер LMX: document.lm2:73591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73591) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_36a7308548d207f3"></a>
@@ -8702,7 +8702,7 @@ document\netcdf\netcdf\nc_get_vars_longlong(input_ncid input_varid input_startp 
 
 Источник: [netcdf.h:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1591) · [Адаптер LMX: document.lm2:73613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73613) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_58d87e7f678ae7f5"></a>
@@ -8737,7 +8737,7 @@ document\netcdf\netcdf\nc_get_vars_schar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1511) · [Адаптер LMX: document.lm2:73657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73657) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_347db1c0a940bbd1"></a>
@@ -8772,7 +8772,7 @@ document\netcdf\netcdf\nc_get_vars_short(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1521) · [Адаптер LMX: document.lm2:73679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73679) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_04dde6303bfd1f60"></a>
@@ -8807,7 +8807,7 @@ document\netcdf\netcdf\nc_get_vars_string(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1611) · [Адаптер LMX: document.lm2:73635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73635) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_82968208d987a89c"></a>
@@ -8842,7 +8842,7 @@ document\netcdf\netcdf\nc_get_vars_text(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1491) · [Адаптер LMX: document.lm2:73503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73503) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c9a4fbb445eaa706"></a>
@@ -8877,7 +8877,7 @@ document\netcdf\netcdf\nc_get_vars_ubyte(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1925) · [Адаптер LMX: document.lm2:73701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73701) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_88360c96f22d26c3"></a>
@@ -8912,7 +8912,7 @@ document\netcdf\netcdf\nc_get_vars_uchar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1501) · [Адаптер LMX: document.lm2:73701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73701) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d7b6dd899aa1e69a"></a>
@@ -8947,7 +8947,7 @@ document\netcdf\netcdf\nc_get_vars_uint(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1581) · [Адаптер LMX: document.lm2:73737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73737) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fc05a12022fe9283"></a>
@@ -8982,7 +8982,7 @@ document\netcdf\netcdf\nc_get_vars_ulonglong(input_ncid input_varid input_startp
 
 Источник: [netcdf.h:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1601) · [Адаптер LMX: document.lm2:73759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73759) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8d4803545d2cb362"></a>
@@ -9017,7 +9017,7 @@ document\netcdf\netcdf\nc_get_vars_ushort(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1571) · [Адаптер LMX: document.lm2:73781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73781) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-117) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2cb7f0194e63ae30"></a>
@@ -9055,7 +9055,7 @@ document\netcdf\netcdf\nc_get_vlen_element(input_ncid input_typeid1 input_vlen_e
 
 Источник: [dvlen.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-158) · [netcdf.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-835) · [Адаптер LMX: document.lm2:74686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74686)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c0231d51edf9740a"></a>
@@ -9085,7 +9085,7 @@ document\netcdf\netcdf\nc_initialize()
 
 Источник: [netcdf.h:2156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2156) · [Адаптер LMX: document.lm2:77523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77523) · [netcdf.h:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2159) · [Адаптер LMX: document.lm2:77523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77523)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_60a868c8ec5f6d35"></a>
@@ -9139,7 +9139,7 @@ document\netcdf\netcdf\nc_inq(input_ncid input_ndimsp input_nvarsp input_nattsp 
 
 Источник: [dfile.c:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1620) · [netcdf.h:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1069) · [Адаптер LMX: document.lm2:76906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76906)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_134d1bc1992ff74a"></a>
@@ -9216,7 +9216,7 @@ nc_inq_att_example Пример
 
 Источник: [dattinq.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-17) · [netcdf.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1116) · [Адаптер LMX: document.lm2:71692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71692) · [netcdf.h:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1119) · [Адаптер LMX: document.lm2:71692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71692)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_df6952c08ae1e43c"></a>
@@ -9298,7 +9298,7 @@ document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
 
 Источник: [dattinq.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-95) · [netcdf.h:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1123) · [Адаптер LMX: document.lm2:71578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71578)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_063563c6093871fa"></a>
@@ -9386,7 +9386,7 @@ int:
 
 Источник: [dattinq.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-366) · [netcdf.h:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1129) · [Адаптер LMX: document.lm2:71773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71773)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9f7f07c4ca4727eb"></a>
@@ -9483,7 +9483,7 @@ document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_
 
 Источник: [dattinq.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-172) · [netcdf.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1132) · [Адаптер LMX: document.lm2:74788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74788)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d1e231228cbede5c"></a>
@@ -9550,7 +9550,7 @@ document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xt
 
 Источник: [dattinq.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-309) · [netcdf.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1126) · [Адаптер LMX: document.lm2:71652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71652)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8827463b4d15fc24"></a>
@@ -9591,7 +9591,7 @@ document\netcdf\netcdf\nc_inq_base_pe(input_ncid input_pe)
 
 Источник: [dfile.c:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1512) · [netcdf.h:1987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1987) · [Адаптер LMX: document.lm2:76733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_02bd18884575dc28"></a>
@@ -9631,7 +9631,7 @@ document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_s
 
 Источник: [dcompound.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-151) · [netcdf.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-753) · [Адаптер LMX: document.lm2:76511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76511) · [netcdf.h:755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-755) · [Адаптер LMX: document.lm2:76511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76511)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2c0a321b6a32f2cb"></a>
@@ -9674,7 +9674,7 @@ document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldi
 
 Источник: [dcompound.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-254) · [netcdf.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-770) · [Адаптер LMX: document.lm2:76147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76147) · [netcdf.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-772) · [Адаптер LMX: document.lm2:76147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76147)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dbb5c725bbf61d55"></a>
@@ -9713,7 +9713,7 @@ document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype inp
 
 Источник: [dcompound.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-422) · [netcdf.h:802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-802) · [Адаптер LMX: document.lm2:76173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76173) · [netcdf.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-805) · [Адаптер LMX: document.lm2:76173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76173)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1932aab50827f7b0"></a>
@@ -9752,7 +9752,7 @@ document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_n
 
 Источник: [dcompound.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-454) · [netcdf.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-781) · [Адаптер LMX: document.lm2:75842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75842) · [netcdf.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-783) · [Адаптер LMX: document.lm2:75842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75842)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_284a4a419836baf3"></a>
@@ -9791,7 +9791,7 @@ document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fi
 
 Источник: [dcompound.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-300) · [netcdf.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-776) · [Адаптер LMX: document.lm2:76062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76062) · [netcdf.h:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-778) · [Адаптер LMX: document.lm2:76062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76062)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5dd4fa198932f6e2"></a>
@@ -9830,7 +9830,7 @@ document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_f
 
 Источник: [dcompound.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-392) · [netcdf.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-796) · [Адаптер LMX: document.lm2:76192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76192) · [netcdf.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-799) · [Адаптер LMX: document.lm2:76192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76192)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_84f872b9aab055e9"></a>
@@ -9869,7 +9869,7 @@ document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_
 
 Источник: [dcompound.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-332) · [netcdf.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-786) · [Адаптер LMX: document.lm2:76230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76230) · [netcdf.h:788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-788) · [Адаптер LMX: document.lm2:76230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76230)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_93b2711016c43f97"></a>
@@ -9908,7 +9908,7 @@ document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fi
 
 Источник: [dcompound.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-362) · [netcdf.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-791) · [Адаптер LMX: document.lm2:76211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76211) · [netcdf.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-793) · [Адаптер LMX: document.lm2:76211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76211)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8d039cb798dfd153"></a>
@@ -9946,7 +9946,7 @@ document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
 
 Источник: [dcompound.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-185) · [netcdf.h:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:76333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76333) · [netcdf.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-760) · [Адаптер LMX: document.lm2:76333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76333)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_450c277f1ebd0c3f"></a>
@@ -9984,7 +9984,7 @@ document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfie
 
 Источник: [dcompound.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-231) · [netcdf.h:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-766) · [Адаптер LMX: document.lm2:76531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76531) · [netcdf.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-768) · [Адаптер LMX: document.lm2:76531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76531)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0ca9c5eb5fd63b37"></a>
@@ -10035,7 +10035,7 @@ int:
 
 Источник: [dcompound.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-208) · [netcdf.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-762) · [Адаптер LMX: document.lm2:76547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76547) · [netcdf.h:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-764) · [Адаптер LMX: document.lm2:76547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76547)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1ff737fffd18c663"></a>
@@ -10106,7 +10106,7 @@ nc_inq_dim_example Пример
 
 Источник: [ddim.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-161) · [netcdf.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1104) · [Адаптер LMX: document.lm2:74998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74998)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f95cea5fd37bbe92"></a>
@@ -10149,7 +10149,7 @@ function nc_inq_dimid возвращает (в качестве argument) ID и�
 
 Источник: [ddim.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-130) · [netcdf.h:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1101) · [Адаптер LMX: document.lm2:70859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70859)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_acfc975fd2a3b7f1"></a>
@@ -10185,7 +10185,7 @@ document\netcdf\netcdf\nc_inq_dimids(input_ncid input_ndims input_dimids input_i
 
 Источник: [dgroup.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-215) · [netcdf.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-705) · [Адаптер LMX: document.lm2:76889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76889) · [netcdf.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-708) · [Адаптер LMX: document.lm2:76889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76889)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_23dfbdd1c1a18237"></a>
@@ -10268,7 +10268,7 @@ nc_inq_dim_example3 Пример
 
 Источник: [ddim.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-419) · [netcdf.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1110) · [Адаптер LMX: document.lm2:75420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75420)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b5ac0c795e290872"></a>
@@ -10336,7 +10336,7 @@ nc_inq_dim_example2 Пример
 
 Источник: [ddim.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-359) · [netcdf.h:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1107) · [Адаптер LMX: document.lm2:74901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74901)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a7eb2eaed65a7fdd"></a>
@@ -10377,7 +10377,7 @@ document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_
 
 Источник: [denum.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-81) · [netcdf.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-866) · [Адаптер LMX: document.lm2:76350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76350) · [netcdf.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-869) · [Адаптер LMX: document.lm2:76350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76350)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cfa299fabc452bd3"></a>
@@ -10416,7 +10416,7 @@ document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value inpu
 
 Источник: [denum.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-149) · [netcdf.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-880) · [Адаптер LMX: document.lm2:76266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76266) · [netcdf.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-884) · [Адаптер LMX: document.lm2:76266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76266)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_49a95f21947059f5"></a>
@@ -10456,7 +10456,7 @@ document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input
 
 Источник: [denum.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-118) · [netcdf.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-872) · [Адаптер LMX: document.lm2:76100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76100) · [netcdf.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-875) · [Адаптер LMX: document.lm2:76100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76100)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cff2cfe399a5d19a"></a>
@@ -10496,7 +10496,7 @@ document\netcdf\netcdf\nc_inq_filter_avail(input_ncid input_id)
 
 Источник: [dfilter.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-195) · [netcdf_filter.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:77151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77151) · [netcdf_filter.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:77151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77151)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f41b490b149467c2"></a>
@@ -10530,7 +10530,7 @@ document\netcdf\netcdf\nc_inq_format(input_ncid input_formatp)
 
 Источник: [dfile.c:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1559) · [netcdf.h:1087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1087) · [Адаптер LMX: document.lm2:76665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76665) · [netcdf.h:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1089) · [Адаптер LMX: document.lm2:76665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76665)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e8920bac6d220f01"></a>
@@ -10566,7 +10566,7 @@ document\netcdf\netcdf\nc_inq_format_extended(input_ncid input_formatp input_mod
 
 Источник: [dfile.c:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1585) · [netcdf.h:1091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1091) · [Адаптер LMX: document.lm2:76794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76794) · [netcdf.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1093) · [Адаптер LMX: document.lm2:76794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76794)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_27ff7e229bf19c25"></a>
@@ -10604,7 +10604,7 @@ document\netcdf\netcdf\nc_inq_grp_full_ncid(input_ncid input_full_name input_grp
 
 Источник: [dgroup.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-175) · [netcdf.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-697) · [Адаптер LMX: document.lm2:70811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70811) · [netcdf.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-699) · [Адаптер LMX: document.lm2:70811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70811)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_44e1c8ab7609fc43"></a>
@@ -10648,7 +10648,7 @@ document\netcdf\netcdf\nc_inq_grp_ncid(input_ncid input_grp_name input_grp_ncid)
 
 Источник: [dgroup.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-155) · [netcdf.h:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-693) · [Адаптер LMX: document.lm2:70827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70827) · [netcdf.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-695) · [Адаптер LMX: document.lm2:70827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70827)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d9ad510360e74f23"></a>
@@ -10683,7 +10683,7 @@ document\netcdf\netcdf\nc_inq_grp_parent(input_ncid input_parent_ncid)
 
 Источник: [dgroup.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-137) · [netcdf.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-689) · [Адаптер LMX: document.lm2:76720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76720) · [netcdf.h:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-691) · [Адаптер LMX: document.lm2:76720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76720)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ef1978ed25729772"></a>
@@ -10717,7 +10717,7 @@ document\netcdf\netcdf\nc_inq_grpname(input_ncid input_name)
 
 Источник: [dgroup.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-84) · [netcdf.h:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:76611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76611) · [netcdf.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-678) · [Адаптер LMX: document.lm2:76611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76611)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b1d5cb444dbbd452"></a>
@@ -10753,7 +10753,7 @@ document\netcdf\netcdf\nc_inq_grpname_full(input_ncid input_lenp input_full_name
 
 Источник: [dgroup.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-101) · [netcdf.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-680) · [Адаптер LMX: document.lm2:77020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77020) · [netcdf.h:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-683) · [Адаптер LMX: document.lm2:77020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77020)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5907fcd5bdcf6aaa"></a>
@@ -10788,7 +10788,7 @@ document\netcdf\netcdf\nc_inq_grpname_len(input_ncid input_lenp)
 
 Источник: [dgroup.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-121) · [netcdf.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-685) · [Адаптер LMX: document.lm2:76991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76991) · [netcdf.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-687) · [Адаптер LMX: document.lm2:76991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76991)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d5e7218152d80b23"></a>
@@ -10823,7 +10823,7 @@ document\netcdf\netcdf\nc_inq_grps(input_ncid input_numgrps input_ncids)
 
 Источник: [dgroup.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-66) · [netcdf.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-671) · [Адаптер LMX: document.lm2:76823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76823) · [netcdf.h:674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-674) · [Адаптер LMX: document.lm2:76823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76823)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9a20060c44cb1494"></a>
@@ -10865,7 +10865,7 @@ hasAddress :int (address != 0)
 
 Источник: [derror.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=ru#line-20) · [netcdf.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-620) · [Адаптер LMX: document.lm2:77513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77513)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1f5b04e95649ad17"></a>
@@ -10925,7 +10925,7 @@ document\netcdf\netcdf\nc_inq_natts(input_ncid input_nattsp)
 
 Источник: [dattinq.c:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattinq.c&lang=ru#line-263) · [netcdf.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1078) · [Адаптер LMX: document.lm2:76679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76679)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_abfc6c2d0476f6b6"></a>
@@ -10962,7 +10962,7 @@ document\netcdf\netcdf\nc_inq_ncid(input_ncid input_name input_grp_ncid)
 
 Источник: [dgroup.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-46) · [netcdf.h:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-666) · [Адаптер LMX: document.lm2:70843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70843) · [netcdf.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-669) · [Адаптер LMX: document.lm2:70843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70843)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ce1e2b60932617d0"></a>
@@ -11003,7 +11003,7 @@ document\netcdf\netcdf\nc_inq_ndims(input_ncid input_ndimsp)
 
 Источник: [ddim.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-294) · [netcdf.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1072) · [Адаптер LMX: document.lm2:76693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76693)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_39d1e2b9b731cc3e"></a>
@@ -11037,7 +11037,7 @@ document\netcdf\netcdf\nc_inq_nvars(input_ncid input_nvarsp)
 
 Источник: [dfile.c:1673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1673) · [netcdf.h:1075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1075) · [Адаптер LMX: document.lm2:76707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76707)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_523bfb96cafe9a3d"></a>
@@ -11076,7 +11076,7 @@ document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_siz
 
 Источник: [dopaque.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=ru#line-41) · [netcdf.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-892) · [Адаптер LMX: document.lm2:76398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76398) · [netcdf.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-894) · [Адаптер LMX: document.lm2:76398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76398)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_29f5874b337031ef"></a>
@@ -11112,7 +11112,7 @@ document\netcdf\netcdf\nc_inq_path(input_ncid input_pathlen input_path)
 
 Источник: [dfile.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-910) · [netcdf.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-662) · [Адаптер LMX: document.lm2:77035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77035) · [netcdf.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-664) · [Адаптер LMX: document.lm2:77035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77035)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6c2680747e67b709"></a>
@@ -11185,7 +11185,7 @@ document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
 
 Источник: [dfile.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1692) · [netcdf.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-745) · [Адаптер LMX: document.lm2:76373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76373) · [netcdf.h:747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-747) · [Адаптер LMX: document.lm2:76373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76373)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1eb69ffc8bc03653"></a>
@@ -11225,7 +11225,7 @@ document\netcdf\netcdf\nc_inq_type_equal(input_ncid1 input_typeid1 input_ncid2 i
 
 Источник: [dtype.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-42) · [netcdf.h:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-715) · [Адаптер LMX: document.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76039) · [netcdf.h:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-717) · [Адаптер LMX: document.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76039)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e24ec1da8e63afe6"></a>
@@ -11263,7 +11263,7 @@ document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
 
 Источник: [dtype.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-83) · [netcdf.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-749) · [Адаптер LMX: document.lm2:70924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70924) · [netcdf.h:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-751) · [Адаптер LMX: document.lm2:70924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70924)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fa6751c816e4ec04"></a>
@@ -11298,7 +11298,7 @@ document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
 
 Источник: [dgroup.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-234) · [netcdf.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-710) · [Адаптер LMX: document.lm2:76809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76809) · [netcdf.h:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-713) · [Адаптер LMX: document.lm2:76809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76809)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5a931a36b0346fd9"></a>
@@ -11339,7 +11339,7 @@ document\netcdf\netcdf\nc_inq_unlimdim(input_ncid input_unlimdimidp)
 
 Источник: [ddim.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-327) · [netcdf.h:1081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1081) · [Адаптер LMX: document.lm2:76746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76746)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_10452ccd88de5671"></a>
@@ -11418,7 +11418,7 @@ nc_inq_unlimdims_example Пример
 
 Источник: [dvarinq.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-608) · [netcdf.h:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1083) · [Адаптер LMX: document.lm2:76837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76837) · [netcdf.h:1085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1085) · [Адаптер LMX: document.lm2:76837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76837)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d24db48542007b5d"></a>
@@ -11453,7 +11453,7 @@ document\netcdf\netcdf\nc_inq_user_format(input_mode_flag input_dispatch_table i
 
 Источник: [dfile.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-203) · [netcdf.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-630) · [Адаптер LMX: document.lm2:76962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76962)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_14dea96e40318c1c"></a>
@@ -11495,7 +11495,7 @@ document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_
 
 Источник: [dtype.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-110) · [netcdf.h:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-838) · [Адаптер LMX: document.lm2:76483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76483) · [netcdf.h:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-840) · [Адаптер LMX: document.lm2:76483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76483)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a3cc35a377878e4b"></a>
@@ -11565,7 +11565,7 @@ document\netcdf\netcdf\nc_inq_var(input_ncid input_varid input_name input_xtypep
 
 Источник: [dvarinq.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-68) · [netcdf.h:1246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1246) · [Адаптер LMX: document.lm2:74964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74964)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2f6269c497998aeb"></a>
@@ -11610,7 +11610,7 @@ document\netcdf\netcdf\nc_inq_var_blosc(input_ncid input_varid input_hasfilterp 
 
 Источник: [dfilter.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-419) · [netcdf_filter.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-111) · [Адаптер LMX: document.lm2:75312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75312)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5483fdcc1e1f077c"></a>
@@ -11652,7 +11652,7 @@ document\netcdf\netcdf\nc_inq_var_bzip2(input_ncid input_varid input_hasfilterp 
 
 Источник: [dfilter.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-254) · [netcdf_filter.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:75203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75203)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7ab8a83265040399"></a>
@@ -11733,7 +11733,7 @@ nc_inq_var_chunking_example Пример
 
 Источник: [dvarinq.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-404) · [netcdf.h:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-992) · [Адаптер LMX: document.lm2:75291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75291) · [netcdf.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-994) · [Адаптер LMX: document.lm2:75291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75291)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4962ac6426ecf82f"></a>
@@ -11771,7 +11771,7 @@ document\netcdf\netcdf\nc_inq_var_deflate(input_ncid input_varid input_shufflep 
 
 Источник: [dvarinq.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-258) · [netcdf.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-965) · [Адаптер LMX: document.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75269) · [netcdf.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-967) · [Адаптер LMX: document.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b3efe86c7cca5d43"></a>
@@ -11808,7 +11808,7 @@ document\netcdf\netcdf\nc_inq_var_endian(input_ncid input_varid input_endianp)
 
 Источник: [dvarinq.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-561) · [netcdf.h:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1009) · [Адаптер LMX: document.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75090) · [netcdf.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1011) · [Адаптер LMX: document.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75090)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e0465e3ca14fbd46"></a>
@@ -11845,7 +11845,7 @@ document\netcdf\netcdf\nc_inq_var_fill(input_ncid input_varid input_no_fill inpu
 
 Источник: [dvarinq.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-478) · [netcdf.h:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1001) · [Адаптер LMX: document.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75169) · [netcdf.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1003) · [Адаптер LMX: document.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75169)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7d52961a8446bde3"></a>
@@ -11892,7 +11892,7 @@ document\netcdf\netcdf\nc_inq_var_filter(input_ncid input_varid input_idp input_
 
 Источник: [dfilter.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-139) · [netcdf.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1017) · [Адаптер LMX: document.lm2:75566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75566) · [netcdf.h:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1019) · [Адаптер LMX: document.lm2:75566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75566)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_98525674d546605c"></a>
@@ -11938,7 +11938,7 @@ document\netcdf\netcdf\nc_inq_var_filter_ids(input_ncid input_varid input_nfilte
 
 Источник: [dfilter.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-39) · [netcdf_filter.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-84) · [Адаптер LMX: document.lm2:75490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75490) · [netcdf_filter.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:75490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75490)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e797dd2c9b42b6b6"></a>
@@ -11986,7 +11986,7 @@ document\netcdf\netcdf\nc_inq_var_filter_info(input_ncid input_varid input_id in
 
 Источник: [dfilter.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-71) · [netcdf_filter.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-88) · [Адаптер LMX: document.lm2:75657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75657) · [netcdf_filter.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:75657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75657)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_25fcc724a31ca07e"></a>
@@ -12023,7 +12023,7 @@ document\netcdf\netcdf\nc_inq_var_fletcher32(input_ncid input_varid input_fletch
 
 Источник: [dvarinq.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-357) · [netcdf.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-983) · [Адаптер LMX: document.lm2:75108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75108) · [netcdf.h:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-985) · [Адаптер LMX: document.lm2:75108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75108)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0e1e778d135fb414"></a>
@@ -12065,7 +12065,7 @@ document\netcdf\netcdf\nc_inq_var_quantize(input_ncid input_varid input_quantize
 
 Источник: [dvarinq.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-530) · [netcdf.h:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-955) · [Адаптер LMX: document.lm2:75252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75252) · [netcdf.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-957) · [Адаптер LMX: document.lm2:75252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75252)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4ef6730158b17e47"></a>
@@ -12103,7 +12103,7 @@ document\netcdf\netcdf\nc_inq_var_szip(input_ncid input_varid input_options_mask
 
 Источник: [dvarinq.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-687) · [netcdf.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:75231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75231) · [netcdf.h:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-976) · [Адаптер LMX: document.lm2:75231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75231)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_33e3755842542838"></a>
@@ -12145,7 +12145,7 @@ document\netcdf\netcdf\nc_inq_var_zstandard(input_ncid input_varid input_hasfilt
 
 Источник: [dfilter.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfilter.c&lang=ru#line-331) · [netcdf_filter.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-108) · [Адаптер LMX: document.lm2:75203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75203)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d7116352207c3952"></a>
@@ -12181,7 +12181,7 @@ document\netcdf\netcdf\nc_inq_vardimid(input_ncid input_varid input_dimidsp)
 
 Источник: [dvarinq.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-207) · [netcdf.h:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1262) · [Адаптер LMX: document.lm2:75075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75075)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f5aee3a7923cf9c6"></a>
@@ -12238,7 +12238,7 @@ document\netcdf\netcdf\nc_inq_varid(input_ncid input_name input_varidp)
 
 Источник: [dvarinq.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-22) · [netcdf.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1250) · [Адаптер LMX: document.lm2:70875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70875)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e6386adb2874c50f"></a>
@@ -12273,7 +12273,7 @@ document\netcdf\netcdf\nc_inq_varids(input_ncid input_nvars input_varids)
 
 Источник: [dgroup.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-197) · [netcdf.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-701) · [Адаптер LMX: document.lm2:76858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76858) · [netcdf.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-703) · [Адаптер LMX: document.lm2:76858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76858)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5c55614b1020eda2"></a>
@@ -12307,7 +12307,7 @@ document\netcdf\netcdf\nc_inq_varname(input_ncid input_varid input_name)
 
 Источник: [dvarinq.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-137) · [netcdf.h:1253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1253) · [Адаптер LMX: document.lm2:74932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74932)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1990d8bde4ea7808"></a>
@@ -12343,7 +12343,7 @@ document\netcdf\netcdf\nc_inq_varnatts(input_ncid input_varid input_nattsp)
 
 Источник: [dvarinq.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-231) · [netcdf.h:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1265) · [Адаптер LMX: document.lm2:75138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75138)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_04ab56fc199fc37d"></a>
@@ -12379,7 +12379,7 @@ document\netcdf\netcdf\nc_inq_varndims(input_ncid input_varid input_ndimsp)
 
 Источник: [dvarinq.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-184) · [netcdf.h:1259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1259) · [Адаптер LMX: document.lm2:75153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75153)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0e95e65422892144"></a>
@@ -12415,7 +12415,7 @@ document\netcdf\netcdf\nc_inq_vartype(input_ncid input_varid input_xtypep)
 
 Источник: [dvarinq.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarinq.c&lang=ru#line-162) · [netcdf.h:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1256) · [Адаптер LMX: document.lm2:75362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75362)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5960b084bdc24380"></a>
@@ -12455,7 +12455,7 @@ document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum
 
 Источник: [dvlen.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-100) · [netcdf.h:824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-824) · [Адаптер LMX: document.lm2:76417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76417) · [netcdf.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-826) · [Адаптер LMX: document.lm2:76417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76417)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ddb5678aa282b3be"></a>
@@ -12503,7 +12503,7 @@ document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_nam
 
 Источник: [dcompound.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-109) · [netcdf.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-739) · [Адаптер LMX: document.lm2:75971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75971) · [netcdf.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-741) · [Адаптер LMX: document.lm2:75971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75971)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b55ba291b249d9c0"></a>
@@ -12548,7 +12548,7 @@ document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name inpu
 
 Источник: [dcompound.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-72) · [netcdf.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-734) · [Адаптер LMX: document.lm2:75920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75920) · [netcdf.h:736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-736) · [Адаптер LMX: document.lm2:75920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75920)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a4d3e31cc08e79af"></a>
@@ -12605,7 +12605,7 @@ int:
 
 Источник: [denum.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-51) · [netcdf.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-860) · [Адаптер LMX: document.lm2:75803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75803) · [netcdf.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-863) · [Адаптер LMX: document.lm2:75803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75803)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_64d4f869fd1f1cf2"></a>
@@ -12672,7 +12672,7 @@ nc_open() возвращает значение NC_NOERR, если ошибок 
 
 Источник: [dfile.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-580) · [netcdf.h:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-660) · [Адаптер LMX: document.lm2:70280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70280)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_20de77c96a571ac0"></a>
@@ -12736,7 +12736,7 @@ document\netcdf\netcdf\nc_open_mem(input_path input_mode input_size input_memory
 
 Источник: [dfile.c:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-760) · [netcdf_mem.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-33) · [Адаптер LMX: document.lm2:70408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70408) · [netcdf_mem.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:70408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70408)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_84d78c272ed4270f"></a>
@@ -12799,7 +12799,7 @@ document\netcdf\netcdf\nc_open_memio(input_path input_mode input_info input_ncid
 
 Источник: [dfile.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-822) · [netcdf_mem.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:70207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70207) · [netcdf_mem.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_mem.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:70207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70207)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6a678172f828ae2e"></a>
@@ -12878,7 +12878,7 @@ document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info i
 
 Источник: [dparallel.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-135) · [netcdf_par.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:70115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70115) · [netcdf_par.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:70115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70115)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_173bc46b24a3d575"></a>
@@ -12918,7 +12918,7 @@ document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm inpu
 
 Источник: [dparallel.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-228) · [netcdf_par.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:70166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70166)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_32e8f265188f9575"></a>
@@ -12950,7 +12950,7 @@ document\netcdf\netcdf\nc_plugin_path_get(input_dirs)
 
 Источник: [netcdf_filter.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-144) · [Адаптер LMX: document.lm2:77583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77583) · [netcdf_filter.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:77583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77583)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ddc57a2346b53e77"></a>
@@ -12982,7 +12982,7 @@ document\netcdf\netcdf\nc_plugin_path_ndirs(input_ndirsp)
 
 Источник: [netcdf_filter.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:77688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77688) · [netcdf_filter.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:77688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77688)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1de7e09f1ec9d46a"></a>
@@ -13024,7 +13024,7 @@ document\netcdf\netcdf\nc_plugin_path_set(input_dirs)
 
 Источник: [dplugins.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdplugins.c&lang=ru#line-260) · [netcdf_filter.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-160) · [Адаптер LMX: document.lm2:77583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77583) · [netcdf_filter.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_filter.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:77583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77583)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_eebf060127c71c90"></a>
@@ -13104,7 +13104,7 @@ nc_put_att_double_example Пример
 
 Источник: [dattput.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-163) · [netcdf.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-843) · [Адаптер LMX: document.lm2:71436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71436) · [netcdf.h:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-845) · [Адаптер LMX: document.lm2:71436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71436)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dfbd7069f7a99e8a"></a>
@@ -13143,7 +13143,7 @@ document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input
 
 Источник: [dattput.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-436) · [netcdf.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1202) · [Адаптер LMX: document.lm2:71180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71180)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_66a0407552c51613"></a>
@@ -13182,7 +13182,7 @@ document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_
 
 Источник: [dattput.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-402) · [netcdf.h:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1195) · [Адаптер LMX: document.lm2:71202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71202)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7ee46ba28cc7dcb6"></a>
@@ -13221,7 +13221,7 @@ document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xt
 
 Источник: [dattput.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-334) · [netcdf.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1181) · [Адаптер LMX: document.lm2:71224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71224)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_605c14f0ea21384e"></a>
@@ -13260,7 +13260,7 @@ document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_x
 
 Источник: [dattput.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-368) · [netcdf.h:1188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1188) · [Адаптер LMX: document.lm2:71246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71246)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_983b6ea09ddacccb"></a>
@@ -13299,7 +13299,7 @@ document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name inp
 
 Источник: [dattput.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-572) · [netcdf.h:1223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1223) · [Адаптер LMX: document.lm2:71268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71268)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_036eaa37e78da882"></a>
@@ -13338,7 +13338,7 @@ document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_
 
 Источник: [dattput.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-232) · [netcdf.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1167) · [Адаптер LMX: document.lm2:71290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71290)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f20388807a49f1ee"></a>
@@ -13377,7 +13377,7 @@ document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_
 
 Источник: [dattput.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-300) · [netcdf.h:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1174) · [Адаптер LMX: document.lm2:71312](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71312)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_aa640125aac65fd6"></a>
@@ -13415,7 +13415,7 @@ document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input
 
 Источник: [dattput.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-48) · [netcdf.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1153) · [Адаптер LMX: document.lm2:71899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71899)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_090a6d7088166c4a"></a>
@@ -13507,7 +13507,7 @@ nc_put_att_text_example Пример
 
 Источник: [dattput.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-85) · [netcdf.h:1144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1144) · [Адаптер LMX: document.lm2:71878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71878) · [netcdf.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1146) · [Адаптер LMX: document.lm2:71878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71878)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7b5964304d38f6c4"></a>
@@ -13548,7 +13548,7 @@ document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_
 
 Источник: [dattput.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-470) · [netcdf.h:1901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1901) · [Адаптер LMX: document.lm2:71334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71334) · [netcdf.h:1903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1903) · [Адаптер LMX: document.lm2:71334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71334)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_329fa4ee191b3574"></a>
@@ -13587,7 +13587,7 @@ document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_
 
 Источник: [dattput.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-266) · [netcdf.h:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1160) · [Адаптер LMX: document.lm2:71334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71334)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_87a553618a5233ab"></a>
@@ -13626,7 +13626,7 @@ document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_x
 
 Источник: [dattput.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-538) · [netcdf.h:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1216) · [Адаптер LMX: document.lm2:71370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71370)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6890c5a73bcbb01a"></a>
@@ -13665,7 +13665,7 @@ document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name in
 
 Источник: [dattput.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-607) · [netcdf.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1230) · [Адаптер LMX: document.lm2:71392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71392)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0f56d712779c364d"></a>
@@ -13704,7 +13704,7 @@ document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input
 
 Источник: [dattput.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-504) · [netcdf.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1209) · [Адаптер LMX: document.lm2:71414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71414)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fbb74916c051a8c7"></a>
@@ -13749,7 +13749,7 @@ int: status := document\netcdf\netcdf\nc_put_var(ncid varid op), succeeded := st
 
 Источник: [netcdf.h:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-896) · [Адаптер LMX: document.lm2:74654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74654) · [netcdf.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-898) · [Адаптер LMX: document.lm2:74654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74654) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0e65af8e3e8bb5d8"></a>
@@ -13797,7 +13797,7 @@ int:
 
 Источник: [netcdf.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-904) · [Адаптер LMX: document.lm2:74324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74324) · [netcdf.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-906) · [Адаптер LMX: document.lm2:74324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74324) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_26c7b209d53cd3a6"></a>
@@ -13830,7 +13830,7 @@ document\netcdf\netcdf\nc_put_var1_double(input_ncid input_varid input_indexp in
 
 Источник: [netcdf.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1330) · [Адаптер LMX: document.lm2:72183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72183) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0f3fb3be19ae7fba"></a>
@@ -13863,7 +13863,7 @@ document\netcdf\netcdf\nc_put_var1_float(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1324) · [Адаптер LMX: document.lm2:72199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72199) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7a60a4a0c99ebb1a"></a>
@@ -13896,7 +13896,7 @@ document\netcdf\netcdf\nc_put_var1_int(input_ncid input_varid input_indexp input
 
 Источник: [netcdf.h:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1312) · [Адаптер LMX: document.lm2:72215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72215) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_79325b498fb649ac"></a>
@@ -13929,7 +13929,7 @@ document\netcdf\netcdf\nc_put_var1_long(input_ncid input_varid input_indexp inpu
 
 Источник: [netcdf.h:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1318) · [Адаптер LMX: document.lm2:72231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72231) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f36296f0dde88893"></a>
@@ -13962,7 +13962,7 @@ document\netcdf\netcdf\nc_put_var1_longlong(input_ncid input_varid input_indexp 
 
 Источник: [netcdf.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1352) · [Адаптер LMX: document.lm2:72247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72247) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_72469a1f8411edef"></a>
@@ -13995,7 +13995,7 @@ document\netcdf\netcdf\nc_put_var1_schar(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1296) · [Адаптер LMX: document.lm2:72263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72263) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9d02c41003ebfc26"></a>
@@ -14028,7 +14028,7 @@ document\netcdf\netcdf\nc_put_var1_short(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1304) · [Адаптер LMX: document.lm2:72279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72279) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e498384723b9fabe"></a>
@@ -14061,7 +14061,7 @@ document\netcdf\netcdf\nc_put_var1_string(input_ncid input_varid input_indexp in
 
 Источник: [netcdf.h:1368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1368) · [Адаптер LMX: document.lm2:72167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72167) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7ef2193a767e418f"></a>
@@ -14096,7 +14096,7 @@ document\netcdf\netcdf\nc_put_var1_text(input_ncid input_varid input_indexp inpu
 
 Источник: [netcdf.h:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1279) · [Адаптер LMX: document.lm2:72150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72150) · [netcdf.h:1282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1282) · [Адаптер LMX: document.lm2:72150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72150) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ad25bf415c38d35c"></a>
@@ -14129,7 +14129,7 @@ document\netcdf\netcdf\nc_put_var1_ubyte(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1909) · [Адаптер LMX: document.lm2:74246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74246) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c44ce604ae02b3f0"></a>
@@ -14162,7 +14162,7 @@ document\netcdf\netcdf\nc_put_var1_uchar(input_ncid input_varid input_indexp inp
 
 Источник: [netcdf.h:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1288) · [Адаптер LMX: document.lm2:74246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74246) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fd5505d3f5ae778d"></a>
@@ -14195,7 +14195,7 @@ document\netcdf\netcdf\nc_put_var1_uint(input_ncid input_varid input_indexp inpu
 
 Источник: [netcdf.h:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1344) · [Адаптер LMX: document.lm2:74273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74273) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_167dbf546830a2aa"></a>
@@ -14228,7 +14228,7 @@ document\netcdf\netcdf\nc_put_var1_ulonglong(input_ncid input_varid input_indexp
 
 Источник: [netcdf.h:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1360) · [Адаптер LMX: document.lm2:74290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74290) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1be12ab7e20fbbab"></a>
@@ -14261,7 +14261,7 @@ document\netcdf\netcdf\nc_put_var1_ushort(input_ncid input_varid input_indexp in
 
 Источник: [netcdf.h:1336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1336) · [Адаптер LMX: document.lm2:74307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74307) · [netcdf.m4:1277](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1277) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1242e5a89d5a12ff"></a>
@@ -14293,7 +14293,7 @@ document\netcdf\netcdf\nc_put_var_double(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1794) · [Адаптер LMX: document.lm2:71919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71919) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c0b6619bd583fc5b"></a>
@@ -14325,7 +14325,7 @@ document\netcdf\netcdf\nc_put_var_float(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1788) · [Адаптер LMX: document.lm2:71932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71932) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2efa108038890ad2"></a>
@@ -14357,7 +14357,7 @@ document\netcdf\netcdf\nc_put_var_int(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1776) · [Адаптер LMX: document.lm2:71945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71945) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 <a id="scenario-more_data_netcdf_values"></a>
 **Сохранить измерения в классическом netCDF**
@@ -14425,7 +14425,7 @@ document\netcdf\netcdf\nc_put_var_long(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1782) · [Адаптер LMX: document.lm2:71958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71958) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7006effbc3cf1be1"></a>
@@ -14457,7 +14457,7 @@ document\netcdf\netcdf\nc_put_var_longlong(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1812) · [Адаптер LMX: document.lm2:72111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72111) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_475a97cb4a6fdeaa"></a>
@@ -14489,7 +14489,7 @@ document\netcdf\netcdf\nc_put_var_schar(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1764) · [Адаптер LMX: document.lm2:72124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72124) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ac76c64d3b9296dd"></a>
@@ -14521,7 +14521,7 @@ document\netcdf\netcdf\nc_put_var_short(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1770) · [Адаптер LMX: document.lm2:72137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72137) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f740ee1176140d21"></a>
@@ -14553,7 +14553,7 @@ document\netcdf\netcdf\nc_put_var_string(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1824) · [Адаптер LMX: document.lm2:71483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71483) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5890863367ed3b36"></a>
@@ -14587,7 +14587,7 @@ document\netcdf\netcdf\nc_put_var_text(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1749) · [Адаптер LMX: document.lm2:71077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71077) · [netcdf.h:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1752) · [Адаптер LMX: document.lm2:71077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71077) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c8b8bccd2667545f"></a>
@@ -14619,7 +14619,7 @@ document\netcdf\netcdf\nc_put_var_ubyte(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1937) · [Адаптер LMX: document.lm2:74590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74590) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_35f6559489961d68"></a>
@@ -14651,7 +14651,7 @@ document\netcdf\netcdf\nc_put_var_uchar(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1758) · [Адаптер LMX: document.lm2:74590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74590) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_090f058fefb61fd2"></a>
@@ -14683,7 +14683,7 @@ document\netcdf\netcdf\nc_put_var_uint(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1806) · [Адаптер LMX: document.lm2:74612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74612) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ec372efccb0ca21b"></a>
@@ -14715,7 +14715,7 @@ document\netcdf\netcdf\nc_put_var_ulonglong(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1818) · [Адаптер LMX: document.lm2:74626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74626) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b4c06a52b498625a"></a>
@@ -14747,7 +14747,7 @@ document\netcdf\netcdf\nc_put_var_ushort(input_ncid input_varid input_op)
 
 Источник: [netcdf.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1800) · [Адаптер LMX: document.lm2:74640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74640) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c839cd27849faf59"></a>
@@ -14796,7 +14796,7 @@ int:
 
 Источник: [netcdf.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-913) · [Адаптер LMX: document.lm2:73927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73927) · [netcdf.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-915) · [Адаптер LMX: document.lm2:73927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73927) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_db39e07f68c68dfa"></a>
@@ -14830,7 +14830,7 @@ document\netcdf\netcdf\nc_put_vara_double(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1435) · [Адаптер LMX: document.lm2:72332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72332) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2879f84372d9381a"></a>
@@ -14864,7 +14864,7 @@ document\netcdf\netcdf\nc_put_vara_float(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1427) · [Адаптер LMX: document.lm2:72350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72350) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_41e96f4e4d6a1f0c"></a>
@@ -14898,7 +14898,7 @@ document\netcdf\netcdf\nc_put_vara_int(input_ncid input_varid input_startp input
 
 Источник: [netcdf.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1411) · [Адаптер LMX: document.lm2:72368](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72368) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_37698ac5061b2777"></a>
@@ -14932,7 +14932,7 @@ document\netcdf\netcdf\nc_put_vara_long(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1419) · [Адаптер LMX: document.lm2:72386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72386) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_bdcb7fab8a1299e1"></a>
@@ -14966,7 +14966,7 @@ document\netcdf\netcdf\nc_put_vara_longlong(input_ncid input_varid input_startp 
 
 Источник: [netcdf.h:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1459) · [Адаптер LMX: document.lm2:72404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72404) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_580e5594aefd24d9"></a>
@@ -15000,7 +15000,7 @@ document\netcdf\netcdf\nc_put_vara_schar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1395) · [Адаптер LMX: document.lm2:73803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73803) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_04cf3ef355159d95"></a>
@@ -15034,7 +15034,7 @@ document\netcdf\netcdf\nc_put_vara_short(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1403) · [Адаптер LMX: document.lm2:73821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73821) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_07f58ba0a17c0142"></a>
@@ -15068,7 +15068,7 @@ document\netcdf\netcdf\nc_put_vara_string(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1475) · [Адаптер LMX: document.lm2:72314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72314) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e759c4be5d2e7508"></a>
@@ -15104,7 +15104,7 @@ document\netcdf\netcdf\nc_put_vara_text(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1376) · [Адаптер LMX: document.lm2:72295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72295) · [netcdf.h:1379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1379) · [Адаптер LMX: document.lm2:72295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72295) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_63fc7bedf91e7e6d"></a>
@@ -15138,7 +15138,7 @@ document\netcdf\netcdf\nc_put_vara_ubyte(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1915) · [Адаптер LMX: document.lm2:73839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73839) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7456a781804fc3fe"></a>
@@ -15172,7 +15172,7 @@ document\netcdf\netcdf\nc_put_vara_uchar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1387) · [Адаптер LMX: document.lm2:73839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73839) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e79a39c52e3c98a4"></a>
@@ -15206,7 +15206,7 @@ document\netcdf\netcdf\nc_put_vara_uint(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1451) · [Адаптер LMX: document.lm2:73870](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73870) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_16f535464358e122"></a>
@@ -15240,7 +15240,7 @@ document\netcdf\netcdf\nc_put_vara_ulonglong(input_ncid input_varid input_startp
 
 Источник: [netcdf.h:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1467) · [Адаптер LMX: document.lm2:73889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73889) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3c567c40cf6750d0"></a>
@@ -15274,7 +15274,7 @@ document\netcdf\netcdf\nc_put_vara_ushort(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1443) · [Адаптер LMX: document.lm2:73908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73908) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6d48329350e69b9e"></a>
@@ -15312,7 +15312,7 @@ document\netcdf\netcdf\nc_put_varm(input_ncid input_varid input_startp input_cou
 
 Источник: [netcdf.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-935) · [Адаптер LMX: document.lm2:72518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72518) · [netcdf.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-937) · [Адаптер LMX: document.lm2:72518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72518) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1427550fef33cabf"></a>
@@ -15348,7 +15348,7 @@ document\netcdf\netcdf\nc_put_varm_double(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1689) · [Адаптер LMX: document.lm2:72772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72772) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_524bf85180a8e6d4"></a>
@@ -15384,7 +15384,7 @@ document\netcdf\netcdf\nc_put_varm_float(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1679) · [Адаптер LMX: document.lm2:72638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72638) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_60016076b4bbc8a6"></a>
@@ -15420,7 +15420,7 @@ document\netcdf\netcdf\nc_put_varm_int(input_ncid input_varid input_startp input
 
 Источник: [netcdf.h:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1659) · [Адаптер LMX: document.lm2:72709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72709) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ffb52f692b54d4e0"></a>
@@ -15456,7 +15456,7 @@ document\netcdf\netcdf\nc_put_varm_long(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1669) · [Адаптер LMX: document.lm2:72937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72937) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_58d8832afaedb96f"></a>
@@ -15492,7 +15492,7 @@ document\netcdf\netcdf\nc_put_varm_longlong(input_ncid input_varid input_startp 
 
 Источник: [netcdf.h:1719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1719) · [Адаптер LMX: document.lm2:72843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72843) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_175f4b593dea77ad"></a>
@@ -15528,7 +15528,7 @@ document\netcdf\netcdf\nc_put_varm_schar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1639) · [Адаптер LMX: document.lm2:73008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73008) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_31ae203d94245f99"></a>
@@ -15564,7 +15564,7 @@ document\netcdf\netcdf\nc_put_varm_short(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1649) · [Адаптер LMX: document.lm2:73433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73433) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e6e62221957414c9"></a>
@@ -15600,7 +15600,7 @@ document\netcdf\netcdf\nc_put_varm_string(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1739) · [Адаптер LMX: document.lm2:72422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72422) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_54c7354e2366437e"></a>
@@ -15638,7 +15638,7 @@ document\netcdf\netcdf\nc_put_varm_text(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1616) · [Адаптер LMX: document.lm2:72960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72960) · [netcdf.h:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1619) · [Адаптер LMX: document.lm2:72960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72960) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_85a7c08085c194a3"></a>
@@ -15674,7 +15674,7 @@ document\netcdf\netcdf\nc_put_varm_ubyte(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1929) · [Адаптер LMX: document.lm2:73031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73031) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f84c178b3dcc7273"></a>
@@ -15710,7 +15710,7 @@ document\netcdf\netcdf\nc_put_varm_uchar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1629) · [Адаптер LMX: document.lm2:73031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73031) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4561601d1b3a8a95"></a>
@@ -15746,7 +15746,7 @@ document\netcdf\netcdf\nc_put_varm_uint(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1709) · [Адаптер LMX: document.lm2:72590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72590) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_260a51b0ca474002"></a>
@@ -15782,7 +15782,7 @@ document\netcdf\netcdf\nc_put_varm_ulonglong(input_ncid input_varid input_startp
 
 Источник: [netcdf.h:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1729) · [Адаптер LMX: document.lm2:72795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72795) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9e1dcccbf8c75443"></a>
@@ -15818,7 +15818,7 @@ document\netcdf\netcdf\nc_put_varm_ushort(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1699) · [Адаптер LMX: document.lm2:72661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72661) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [netcdf.m4:1321](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1321) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_cbe044c35f1a5049"></a>
@@ -15868,7 +15868,7 @@ int:
 
 Источник: [netcdf.h:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-923) · [Адаптер LMX: document.lm2:73411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73411) · [netcdf.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-925) · [Адаптер LMX: document.lm2:73411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73411) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5d4cd1806a999c41"></a>
@@ -15903,7 +15903,7 @@ document\netcdf\netcdf\nc_put_vars_double(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1556) · [Адаптер LMX: document.lm2:73162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73162) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_1679ba527cf90511"></a>
@@ -15938,7 +15938,7 @@ document\netcdf\netcdf\nc_put_vars_float(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1546) · [Адаптер LMX: document.lm2:73183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73183) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5eed9b0e07b8eebc"></a>
@@ -15973,7 +15973,7 @@ document\netcdf\netcdf\nc_put_vars_int(input_ncid input_varid input_startp input
 
 Источник: [netcdf.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1526) · [Адаптер LMX: document.lm2:73204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73204) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_785bd341612e8110"></a>
@@ -16008,7 +16008,7 @@ document\netcdf\netcdf\nc_put_vars_long(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1536) · [Адаптер LMX: document.lm2:73225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73225) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4a27ddb5070b4ab1"></a>
@@ -16043,7 +16043,7 @@ document\netcdf\netcdf\nc_put_vars_longlong(input_ncid input_varid input_startp 
 
 Источник: [netcdf.h:1586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1586) · [Адаптер LMX: document.lm2:73246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73246) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_55a7138402b39aed"></a>
@@ -16078,7 +16078,7 @@ document\netcdf\netcdf\nc_put_vars_schar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1506) · [Адаптер LMX: document.lm2:73267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73267) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_37079110469ab295"></a>
@@ -16113,7 +16113,7 @@ document\netcdf\netcdf\nc_put_vars_short(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1516) · [Адаптер LMX: document.lm2:73288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73288) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ab2d03b39bb6276f"></a>
@@ -16148,7 +16148,7 @@ document\netcdf\netcdf\nc_put_vars_string(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1606) · [Адаптер LMX: document.lm2:73141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73141) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e7f60fbf9747d967"></a>
@@ -16185,7 +16185,7 @@ document\netcdf\netcdf\nc_put_vars_text(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1483) · [Адаптер LMX: document.lm2:73119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73119) · [netcdf.h:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1486) · [Адаптер LMX: document.lm2:73119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73119) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b4e6abba1cea451b"></a>
@@ -16220,7 +16220,7 @@ document\netcdf\netcdf\nc_put_vars_ubyte(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1921) · [Адаптер LMX: document.lm2:73309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73309) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ab18b33c1b4f2f53"></a>
@@ -16255,7 +16255,7 @@ document\netcdf\netcdf\nc_put_vars_uchar(input_ncid input_varid input_startp inp
 
 Источник: [netcdf.h:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1496) · [Адаптер LMX: document.lm2:73309](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73309) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_18b6ad228f421465"></a>
@@ -16290,7 +16290,7 @@ document\netcdf\netcdf\nc_put_vars_uint(input_ncid input_varid input_startp inpu
 
 Источник: [netcdf.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1576) · [Адаптер LMX: document.lm2:73345](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73345) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7ade7ed717bf1a98"></a>
@@ -16325,7 +16325,7 @@ document\netcdf\netcdf\nc_put_vars_ulonglong(input_ncid input_varid input_startp
 
 Источник: [netcdf.h:1596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1596) · [Адаптер LMX: document.lm2:73367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73367) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5a559ab4e30553f6"></a>
@@ -16360,7 +16360,7 @@ document\netcdf\netcdf\nc_put_vars_ushort(input_ncid input_varid input_startp in
 
 Источник: [netcdf.h:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1566) · [Адаптер LMX: document.lm2:73389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-73389) · [netcdf.m4:1298](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1298) · [dvarget.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarget.c&lang=ru#line-113) · [dvarput.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvarput.c&lang=ru#line-922) · [netcdf.m4:1286](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1286) · [netcdf.m4:1310](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1310) · [netcdf.m4:1260](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/netcdf/docs/netcdf.m4#L1260)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d846a8435725ec33"></a>
@@ -16414,7 +16414,7 @@ int:
 
 Источник: [dvlen.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-130) · [netcdf.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-829) · [Адаптер LMX: document.lm2:74880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74880) · [netcdf.h:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-831) · [Адаптер LMX: document.lm2:74880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74880)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d543c83e660c4612"></a>
@@ -16466,7 +16466,7 @@ hasAddress :int (address != 0)
 
 Источник: [drc.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-67) · [netcdf.h:2169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2169) · [Адаптер LMX: document.lm2:69626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69626) · [netcdf.h:2170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2170) · [Адаптер LMX: document.lm2:69626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69626)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6f80f1824e2da9bf"></a>
@@ -16507,7 +16507,7 @@ document\netcdf\netcdf\nc_rc_set(input_key input_value)
 
 Источник: [drc.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdrc.c&lang=ru#line-96) · [netcdf.h:2172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2172) · [Адаптер LMX: document.lm2:69637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69637) · [netcdf.h:2173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2173) · [Адаптер LMX: document.lm2:69637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69637)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_bfa47070e49547bd"></a>
@@ -16553,7 +16553,7 @@ document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory inp
 
 Источник: [dinstance.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-63) · [netcdf.h:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1862) · [Адаптер LMX: document.lm2:76285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76285) · [netcdf.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1880) · [Адаптер LMX: document.lm2:76285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76285)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_91b18bd7ff0dbd57"></a>
@@ -16586,7 +16586,7 @@ document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory
 
 Источник: [dinstance.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-129) · [netcdf.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1881) · [Адаптер LMX: document.lm2:76285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76285)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c6b88487eb0d176d"></a>
@@ -16643,7 +16643,7 @@ document\netcdf\netcdf\nc_redef(input_ncid)
 
 Источник: [dfile.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-944) · [netcdf.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1049) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_dafab09c9d2a89fb"></a>
@@ -16715,7 +16715,7 @@ function nc_rename_att() изменяет имя атрибута. В класс
 
 Источник: [datt.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdatt.c&lang=ru#line-56) · [netcdf.h:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1138) · [Адаптер LMX: document.lm2:71091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71091)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_340875e933582206"></a>
@@ -16787,7 +16787,7 @@ nc_rename_dim_example Пример
 
 Источник: [ddim.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddim.c&lang=ru#line-225) · [netcdf.h:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1113) · [Адаптер LMX: document.lm2:70974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70974)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fc3a4c535165e382"></a>
@@ -16825,7 +16825,7 @@ document\netcdf\netcdf\nc_rename_grp(input_grpid input_name)
 
 Источник: [dgroup.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-304) · [netcdf.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-724) · [Адаптер LMX: document.lm2:70596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70596) · [netcdf.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-726) · [Адаптер LMX: document.lm2:70596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70596)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8ed84bddddd0cca2"></a>
@@ -16915,7 +16915,7 @@ nc_rename_var_example Пример
 
 Источник: [dvar.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-890) · [netcdf.h:1268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1268) · [Адаптер LMX: document.lm2:71023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71023)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fac1dc020b16d9c4"></a>
@@ -16969,7 +16969,7 @@ alignment применяется ко всем вновь записанным �
 
 Источник: [ddispatch.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-312) · [netcdf.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-632) · [Адаптер LMX: document.lm2:70020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70020) · [netcdf.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-634) · [Адаптер LMX: document.lm2:70020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70020)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_24a55a77eead9bfb"></a>
@@ -17010,7 +17010,7 @@ document\netcdf\netcdf\nc_set_base_pe(input_ncid input_pe)
 
 Источник: [dfile.c:1536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1536) · [netcdf.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1984) · [Адаптер LMX: document.lm2:69853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69853)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a5e31e3fae1c95fd"></a>
@@ -17060,7 +17060,7 @@ cache фрагментов HDF5 для каждого dataset используе
 
 Источник: [nc4cache.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4cache.c&lang=ru#line-16) · [netcdf.h:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1030) · [Адаптер LMX: document.lm2:77477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77477) · [netcdf.h:1032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1032) · [Адаптер LMX: document.lm2:77477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77477)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e6289c52e78f81f8"></a>
@@ -17093,7 +17093,7 @@ document\netcdf\netcdf\nc_set_default_format(input_format input_old_formatp)
 
 Источник: [netcdf.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1025) · [Адаптер LMX: document.lm2:76652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76652) · [netcdf.h:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1028) · [Адаптер LMX: document.lm2:76652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76652) · [nc.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=ru#line-110) · [nc.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fnc.c&lang=ru#line-111)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_575abd1be018824e"></a>
@@ -17155,7 +17155,7 @@ document\netcdf\netcdf\nc_set_fill(input_ncid input_fillmode input_old_modep)
 
 Источник: [dfile.c:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1405) · [netcdf.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1021) · [Адаптер LMX: document.lm2:75048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75048) · [netcdf.h:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1023) · [Адаптер LMX: document.lm2:75048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75048)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f1e5f414577b454d"></a>
@@ -17196,7 +17196,7 @@ document\netcdf\netcdf\nc_set_log_level(input_new_level)
 
 Источник: [nc4internal.c:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibsrc4%2Fnc4internal.c&lang=ru#line-1802) · [netcdf.h:1944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1944) · [Адаптер LMX: document.lm2:70009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70009) · [netcdf.h:1947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1947) · [Адаптер LMX: document.lm2:70009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70009)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9d464f50b7e6f1ea"></a>
@@ -17260,7 +17260,7 @@ HDF5 записывает метаданные — B-деревья index фра
 
 Источник: [ddispatch.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fddispatch.c&lang=ru#line-405) · [netcdf.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-640) · [Адаптер LMX: document.lm2:77744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77744) · [netcdf.h:642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-642) · [Адаптер LMX: document.lm2:77744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77744)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_da8bfe0e26c036f7"></a>
@@ -17340,7 +17340,7 @@ nc_def_var_chunk_cache_example Example.
 
 Источник: [dvar.c:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1335) · [netcdf.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1038) · [Адаптер LMX: document.lm2:75634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75634) · [netcdf.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1040) · [Адаптер LMX: document.lm2:75634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75634)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c4d7a645dd224365"></a>
@@ -17373,7 +17373,7 @@ document\netcdf\netcdf\nc_show_metadata(input_ncid)
 
 Источник: [dgroup.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-325) · [netcdf.h:1953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1953) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733) · [netcdf.h:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1955) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9c6330ec89bf90b7"></a>
@@ -17427,7 +17427,7 @@ document\netcdf\netcdf\nc_strerror(input_ncerr)
 
 Источник: [derror.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fderror.c&lang=ru#line-61) · [netcdf.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-623) · [Адаптер LMX: document.lm2:69720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69720)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_af9b767d51e2f314"></a>
@@ -17459,7 +17459,7 @@ document\netcdf\netcdf\nc_sync(input_ncid)
 
 Источник: [dfile.c:1157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1157) · [netcdf.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1060) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_611929f078aaa144"></a>
@@ -17544,7 +17544,7 @@ nc_var_par_access_example Пример
 
 Источник: [dparallel.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-292) · [netcdf_par.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:69946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69946) · [netcdf_par.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_par.h&lang=ru#line-47) · [Адаптер LMX: document.lm2:69946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69946)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b335966267a3c2e3"></a>
@@ -17585,7 +17585,7 @@ int: status := document\netcdf\netcdf\ncabort(ncid), succeeded := status = 0
 
 Источник: [dv2i.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-689) · [netcdf.h:2060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2060) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8e9783c87486e1a2"></a>
@@ -17619,7 +17619,7 @@ document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_n
 
 Источник: [dv2i.c:1495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1495) · [netcdf.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2091) · [Адаптер LMX: document.lm2:71132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71132)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9d2a5e2658d08006"></a>
@@ -17651,7 +17651,7 @@ document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
 
 Источник: [dv2i.c:1590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1590) · [netcdf.h:2101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2101) · [Адаптер LMX: document.lm2:71023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71023)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b57e992ea353a4f4"></a>
@@ -17684,7 +17684,7 @@ document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
 
 Источник: [dv2i.c:1464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1464) · [netcdf.h:2088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2088) · [Адаптер LMX: document.lm2:71496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71496)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_39f60bce86f569df"></a>
@@ -17718,7 +17718,7 @@ document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep i
 
 Источник: [dv2i.c:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1423) · [netcdf.h:2085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2085) · [Адаптер LMX: document.lm2:71673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71673)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7197bf271aee6b6a"></a>
@@ -17751,7 +17751,7 @@ document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
 
 Источник: [dv2i.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1528) · [netcdf.h:2095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2095) · [Адаптер LMX: document.lm2:74788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74788)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_33cbc6002fe23da1"></a>
@@ -17786,7 +17786,7 @@ document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype in
 
 Источник: [dv2i.c:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1388) · [netcdf.h:2081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2081) · [Адаптер LMX: document.lm2:71160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71160)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2aabf8533281692c"></a>
@@ -17819,7 +17819,7 @@ document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newna
 
 Источник: [dv2i.c:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1559) · [netcdf.h:2098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2098) · [Адаптер LMX: document.lm2:71091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71091)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Метаданные](https://ru.wikipedia.org/wiki/%D0%9C%D0%B5%D1%82%D0%B0%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_3f018a55c4a7a61b"></a>
@@ -17849,7 +17849,7 @@ document\netcdf\netcdf\ncaux_abort_compound(input_tag)
 
 Источник: [netcdf_aux.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:77573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77573)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_19e39dddf48a17da"></a>
@@ -17883,7 +17883,7 @@ document\netcdf\netcdf\ncaux_add_field(input_tag input_name input_field_type inp
 
 Источник: [netcdf_aux.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:77317](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77317)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6f1f0a9d2b089e33"></a>
@@ -17918,7 +17918,7 @@ document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmod
 
 Источник: [daux.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-66) · [netcdf_aux.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:70644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70644)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_72273e0825b2e34f"></a>
@@ -17949,7 +17949,7 @@ document\netcdf\netcdf\ncaux_class_alignment(input_ncclass input_alignp)
 
 Источник: [daux.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-204) · [netcdf_aux.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-85) · [Адаптер LMX: document.lm2:76980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76980)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ecfbcbfadedf9650"></a>
@@ -17977,7 +17977,7 @@ EXTERNL int ncaux_copy_data ( int ncid , int xtype , void * memory , size_t coun
 
 Источник: [netcdf_aux.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-51) · [Описание LMX: scientific_formats_netcdf.lmx:603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=ru#line-603)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fddf07b7e34051e8"></a>
@@ -18005,7 +18005,7 @@ EXTERNL int ncaux_copy_data_all ( int ncid , int xtype , void * memory , size_t 
 
 Источник: [netcdf_aux.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-52) · [Описание LMX: scientific_formats_netcdf.lmx:604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fscientific_formats_netcdf.lmx&lang=ru#line-604)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a5f90b7e05bef961"></a>
@@ -18039,7 +18039,7 @@ document\netcdf\netcdf\ncaux_dump_data(input_ncid input_xtypeid input_memory inp
 
 Источник: [netcdf_aux.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-54) · [Адаптер LMX: document.lm2:76314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76314)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_eb68850278fc5773"></a>
@@ -18070,7 +18070,7 @@ document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
 
 Источник: [netcdf_aux.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:77335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77335)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_42104e179737e248"></a>
@@ -18109,7 +18109,7 @@ decode — 1, если function должна применять алгоритм
 
 Источник: [daux.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-388) · [netcdf_aux.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:77407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77407)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_738a2f517956e1e0"></a>
@@ -18137,7 +18137,7 @@ document\netcdf\netcdf\ncaux_h5filterspec_free(input_f)
 
 Источник: [netcdf_aux.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:77734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77734)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e6fd62d8451795de"></a>
@@ -18172,7 +18172,7 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparam
 
 Источник: [daux.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-418) · [netcdf_aux.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:70548](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70548)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_215c11ea1bcdc4d6"></a>
@@ -18206,7 +18206,7 @@ document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuipar
 
 Источник: [daux.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-507) · [netcdf_aux.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:70532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70532)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b30e0d5384cd0b1e"></a>
@@ -18239,7 +18239,7 @@ document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp inp
 
 Источник: [netcdf_aux.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:70487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70487)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_9c44967fa4688704"></a>
@@ -18275,7 +18275,7 @@ document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name inp
 
 Источник: [netcdf_aux.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-57) · [Адаптер LMX: document.lm2:76462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76462)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_efdddc69cc41b8fd"></a>
@@ -18328,7 +18328,7 @@ int:
 
 Источник: [daux.c:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1307) · [netcdf_aux.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-248) · [Адаптер LMX: document.lm2:70503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70503) · [netcdf_aux.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-253) · [Адаптер LMX: document.lm2:70503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70503)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_201c4d43a5a744e1"></a>
@@ -18364,7 +18364,7 @@ document\netcdf\netcdf\ncaux_plugin_path_append(input_dirs input_dir)
 
 Источник: [netcdf_aux.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:77382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77382) · [netcdf_aux.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-195) · [Адаптер LMX: document.lm2:77382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77382)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e515e7ece6d394b3"></a>
@@ -18399,7 +18399,7 @@ document\netcdf\netcdf\ncaux_plugin_path_clear(input_dirs)
 
 Источник: [netcdf_aux.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:77712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77712) · [netcdf_aux.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:77712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77712)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_beffc9ebcf54b58a"></a>
@@ -18435,7 +18435,7 @@ document\netcdf\netcdf\ncaux_plugin_path_parse(input_pathlist input_sep input_di
 
 Источник: [netcdf_aux.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-129) · [Адаптер LMX: document.lm2:70033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70033) · [netcdf_aux.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:70033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70033)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_437aad0891875a8a"></a>
@@ -18484,7 +18484,7 @@ dir := <OS specific directory path>
 
 Источник: [netcdf_aux.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-105) · [Адаптер LMX: document.lm2:77422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77422) · [netcdf_aux.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-127) · [Адаптер LMX: document.lm2:77422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77422)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6f5c4a664aa2cc0b"></a>
@@ -18527,7 +18527,7 @@ document\netcdf\netcdf\ncaux_plugin_path_prepend(input_dirs input_dir)
 
 Источник: [daux.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1160) · [netcdf_aux.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:77382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77382) · [netcdf_aux.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:77382](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77382)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c967ac9f980ee3d7"></a>
@@ -18562,7 +18562,7 @@ document\netcdf\netcdf\ncaux_plugin_path_reclaim(input_dirs)
 
 Источник: [netcdf_aux.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-176) · [Адаптер LMX: document.lm2:77712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77712) · [netcdf_aux.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:77712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77712)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a77d01cf8e3b8ba1"></a>
@@ -18595,7 +18595,7 @@ document\netcdf\netcdf\ncaux_plugin_path_stringget(input_pathlen input_path)
 
 Источник: [netcdf_aux.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-223) · [Адаптер LMX: document.lm2:76624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76624) · [netcdf_aux.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:76624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76624)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0a93cb48c4b246cc"></a>
@@ -18640,7 +18640,7 @@ int:
 
 Источник: [daux.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-1196) · [netcdf_aux.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-214) · [Адаптер LMX: document.lm2:77523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77523) · [netcdf_aux.h:221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-221) · [Адаптер LMX: document.lm2:77523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77523)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4ee186aa57537b40"></a>
@@ -18673,7 +18673,7 @@ document\netcdf\netcdf\ncaux_plugin_path_stringset(input_pathlen input_path)
 
 Источник: [netcdf_aux.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:70629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70629) · [netcdf_aux.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-246) · [Адаптер LMX: document.lm2:70629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70629)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f3f41bd215d6c6b1"></a>
@@ -18722,7 +18722,7 @@ dir := <OS specific directory path>
 
 Источник: [netcdf_aux.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-140) · [Адаптер LMX: document.lm2:77347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77347) · [netcdf_aux.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-164) · [Адаптер LMX: document.lm2:77347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77347)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_14f2615eb49721b1"></a>
@@ -18756,7 +18756,7 @@ document\netcdf\netcdf\ncaux_readfile(input_filename input_sizep input_content)
 
 Источник: [daux.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-863) · [netcdf_aux.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-76) · [Адаптер LMX: document.lm2:70517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70517) · [netcdf_aux.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:70517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70517)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a0bd1a559e17595b"></a>
@@ -18813,7 +18813,7 @@ document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory in
 
 Источник: [daux.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-886) · [netcdf_aux.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-26) · [Адаптер LMX: document.lm2:74833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74833) · [netcdf_aux.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-49) · [Адаптер LMX: document.lm2:74833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74833)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_124bb3b7c0b7ec98"></a>
@@ -18848,7 +18848,7 @@ document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memor
 
 Источник: [daux.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-908) · [netcdf_aux.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:74833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74833)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fc506059e074e545"></a>
@@ -18882,7 +18882,7 @@ document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
 
 Источник: [daux.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-933) · [netcdf_aux.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:75435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75435) · [netcdf_aux.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-84) · [Адаптер LMX: document.lm2:75435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75435)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c76db778a1f93c33"></a>
@@ -18914,7 +18914,7 @@ document\netcdf\netcdf\ncaux_writefile(input_filename input_size input_content)
 
 Источник: [netcdf_aux.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_aux.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:70569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70569)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a8ca283c58604453"></a>
@@ -18944,7 +18944,7 @@ document\netcdf\netcdf\ncclose(input_ncid)
 
 Источник: [dv2i.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-594) · [netcdf.h:2063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2063) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ab9dd7cc6b30b010"></a>
@@ -18975,7 +18975,7 @@ document\netcdf\netcdf\nccreate(input_path input_cmode)
 
 Источник: [dv2i.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-498) · [netcdf.h:2042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2042) · [Адаптер LMX: document.lm2:70063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70063)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_76001eb823c0d983"></a>
@@ -19007,7 +19007,7 @@ document\netcdf\netcdf\ncdimdef(input_ncid input_name input_len)
 
 Источник: [dv2i.c:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-711) · [netcdf.h:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2069) · [Адаптер LMX: document.lm2:70661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70661)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_da7b0194b430fe69"></a>
@@ -19038,7 +19038,7 @@ document\netcdf\netcdf\ncdimid(input_ncid input_name)
 
 Источник: [dv2i.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-748) · [netcdf.h:2072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2072) · [Адаптер LMX: document.lm2:70610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70610)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_db0ec307a8912372"></a>
@@ -19071,7 +19071,7 @@ document\netcdf\netcdf\ncdiminq(input_ncid input_dimid input_name input_lenp)
 
 Источник: [dv2i.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-773) · [netcdf.h:2075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2075) · [Адаптер LMX: document.lm2:74948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74948)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f899902f4a83870e"></a>
@@ -19103,7 +19103,7 @@ document\netcdf\netcdf\ncdimrename(input_ncid input_dimid input_name)
 
 Источник: [dv2i.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-811) · [netcdf.h:2078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2078) · [Адаптер LMX: document.lm2:70974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70974)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6b48f5eeb584e14c"></a>
@@ -19133,7 +19133,7 @@ document\netcdf\netcdf\ncendef(input_ncid)
 
 Источник: [dv2i.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-571) · [netcdf.h:2054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2054) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_02c910be073afcca"></a>
@@ -19167,7 +19167,7 @@ document\netcdf\netcdf\ncinquire(input_ncid input_ndimsp input_nvarsp input_natt
 
 Источник: [dv2i.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-618) · [netcdf.h:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2066) · [Адаптер LMX: document.lm2:76929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76929)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_20b4cd0583b3b357"></a>
@@ -19198,7 +19198,7 @@ document\netcdf\netcdf\ncopen(input_path input_mode)
 
 Источник: [dv2i.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-523) · [netcdf.h:2045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2045) · [Адаптер LMX: document.lm2:70075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70075)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_131c08cf61302f81"></a>
@@ -19239,7 +19239,7 @@ seq\netcdf\ncproplistadd(input_plist input_key input_value)
 
 Источник: [ncproplist.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-134) · [ncproplist.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-103) · [Адаптер LMX: seq.lm2:4850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4850) · [ncproplist.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-104) · [Адаптер LMX: seq.lm2:4850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4850)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_e69dc69d7ab0bd27"></a>
@@ -19282,7 +19282,7 @@ seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
 
 Источник: [ncproplist.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-161) · [ncproplist.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-107) · [Адаптер LMX: seq.lm2:4811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4811) · [ncproplist.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-108) · [Адаптер LMX: seq.lm2:4811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4811)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_efb2ed75be6c2790"></a>
@@ -19325,7 +19325,7 @@ seq\netcdf\ncproplistaddstring(input_plist input_key input_str)
 
 Источник: [ncproplist.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-192) · [ncproplist.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-105) · [Адаптер LMX: seq.lm2:4796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4796)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4479b77529462f0c"></a>
@@ -19371,7 +19371,7 @@ seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_use
 
 Источник: [ncproplist.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-210) · [ncproplist.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-110) · [Адаптер LMX: seq.lm2:4829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4829) · [ncproplist.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-111) · [Адаптер LMX: seq.lm2:4829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4829)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_d95d211b6bf80eba"></a>
@@ -19411,7 +19411,7 @@ seq\netcdf\ncproplistclone(input_src input_clone)
 
 Источник: [ncproplist.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-245) · [ncproplist.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-113) · [Адаптер LMX: seq.lm2:4884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4884) · [ncproplist.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-114) · [Адаптер LMX: seq.lm2:4884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4884)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2cbf45b1a479efe5"></a>
@@ -19443,7 +19443,7 @@ seq\netcdf\ncproplistfree(input_arg1)
 
 Источник: [ncproplist.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-117) · [ncproplist.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-101) · [Адаптер LMX: seq.lm2:4928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4928)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ee0fd6dc1ce5c0a1"></a>
@@ -19487,7 +19487,7 @@ seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
 
 Источник: [ncproplist.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-300) · [ncproplist.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-116) · [Адаптер LMX: seq.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4866) · [ncproplist.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-120) · [Адаптер LMX: seq.lm2:4866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4866)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_20e5392d6fbe37a6"></a>
@@ -19530,7 +19530,7 @@ seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
 
 Источник: [ncproplist.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-333) · [ncproplist.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-127) · [Адаптер LMX: seq.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4897) · [ncproplist.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-128) · [Адаптер LMX: seq.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4897)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_f41262d052a68150"></a>
@@ -19567,7 +19567,7 @@ seq\netcdf\ncproplistnew()
 
 Источник: [ncproplist.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-69) · [ncproplist.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-99) · [Адаптер LMX: seq.lm2:4916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4916) · [ncproplist.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fncproplist.h&lang=ru#line-100) · [Адаптер LMX: seq.lm2:4916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4916)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8c40be87d49f1d65"></a>
@@ -19610,7 +19610,7 @@ int: status := document\netcdf\netcdf\ncrecget(ncid recnum datap), succeeded := 
 
 Источник: [dv2i.c:1706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1706) · [netcdf.h:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2151) · [Адаптер LMX: document.lm2:75756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75756)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8d3813c95704c0f5"></a>
@@ -19643,7 +19643,7 @@ document\netcdf\netcdf\ncrecinq(input_ncid input_nrecvarsp input_recvaridsp inpu
 
 Источник: [dv2i.c:1651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1651) · [netcdf.h:2148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2148) · [Адаптер LMX: document.lm2:76946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-76946)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ff7c2f6b919d93f9"></a>
@@ -19686,7 +19686,7 @@ int: status := document\netcdf\netcdf\ncrecput(ncid recnum datap), succeeded := 
 
 Источник: [dv2i.c:1738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1738) · [netcdf.h:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2154) · [Адаптер LMX: document.lm2:75771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-75771)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_118e895dd40cf210"></a>
@@ -19716,7 +19716,7 @@ document\netcdf\netcdf\ncredef(input_ncid)
 
 Источник: [dv2i.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-548) · [netcdf.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2051) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b1bc7d42896f665e"></a>
@@ -19747,7 +19747,7 @@ document\netcdf\netcdf\ncsetfill(input_ncid input_fillmode)
 
 Источник: [dv2i.c:1623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1623) · [netcdf.h:2048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2048) · [Адаптер LMX: document.lm2:69827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69827)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c0e9b3ce4e55df32"></a>
@@ -19777,7 +19777,7 @@ document\netcdf\netcdf\ncsync(input_ncid)
 
 Источник: [dv2i.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-665) · [netcdf.h:2057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2057) · [Адаптер LMX: document.lm2:69733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-69733)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4df8717902fc9622"></a>
@@ -19829,7 +19829,7 @@ int:
 
 Источник: [dvar.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvar.c&lang=ru#line-1080) · [netcdf.h:1989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1989) · [Адаптер LMX: document.lm2:77502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77502) · [netcdf.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-1991) · [Адаптер LMX: document.lm2:77502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77502)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ecce0d206bc512e6"></a>
@@ -19863,7 +19863,7 @@ document\netcdf\netcdf\ncvardef(input_ncid input_name input_xtype input_ndims in
 
 Источник: [dv2i.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-840) · [netcdf.h:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2104) · [Адаптер LMX: document.lm2:70676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70676)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_105cb237ef9768d9"></a>
@@ -19897,7 +19897,7 @@ document\netcdf\netcdf\ncvarget(input_ncid input_varid input_startp input_countp
 
 Источник: [dv2i.c:1066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1066) · [netcdf.h:2125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2125) · [Адаптер LMX: document.lm2:72062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72062)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0c865f69cbc75cca"></a>
@@ -19930,7 +19930,7 @@ document\netcdf\netcdf\ncvarget1(input_ncid input_varid input_indexp input_ip)
 
 Источник: [dv2i.c:987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-987) · [netcdf.h:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2118) · [Адаптер LMX: document.lm2:72095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72095)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_42ecfed0dd66b69f"></a>
@@ -19966,7 +19966,7 @@ document\netcdf\netcdf\ncvargetg(input_ncid input_varid input_startp input_count
 
 Источник: [dv2i.c:1286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1286) · [netcdf.h:2141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2141) · [Адаптер LMX: document.lm2:71990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71990)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8a87ec1117a76e56"></a>
@@ -20001,7 +20001,7 @@ document\netcdf\netcdf\ncvargets(input_ncid input_varid input_startp input_count
 
 Источник: [dv2i.c:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1161) · [netcdf.h:2133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2133) · [Адаптер LMX: document.lm2:72027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72027)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_a2be2aa83bb08293"></a>
@@ -20032,7 +20032,7 @@ document\netcdf\netcdf\ncvarid(input_ncid input_name)
 
 Источник: [dv2i.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-874) · [netcdf.h:2108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2108) · [Адаптер LMX: document.lm2:70610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-70610)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_bd9405dc21467ce6"></a>
@@ -20068,7 +20068,7 @@ document\netcdf\netcdf\ncvarinq(input_ncid input_varid input_name input_xtypep i
 
 Источник: [dv2i.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-902) · [netcdf.h:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2111) · [Адаптер LMX: document.lm2:74964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-74964)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_94d1e29f5b1d09b7"></a>
@@ -20102,7 +20102,7 @@ document\netcdf\netcdf\ncvarput(input_ncid input_varid input_startp input_countp
 
 Источник: [dv2i.c:1024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1024) · [netcdf.h:2121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2121) · [Адаптер LMX: document.lm2:72045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72045)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_39b1f2ce5d6fc5f9"></a>
@@ -20135,7 +20135,7 @@ document\netcdf\netcdf\ncvarput1(input_ncid input_varid input_indexp input_op)
 
 Источник: [dv2i.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-950) · [netcdf.h:2115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2115) · [Адаптер LMX: document.lm2:72079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72079)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5eb529f3dbea9c4e"></a>
@@ -20171,7 +20171,7 @@ document\netcdf\netcdf\ncvarputg(input_ncid input_varid input_startp input_count
 
 Источник: [dv2i.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1213) · [netcdf.h:2137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2137) · [Адаптер LMX: document.lm2:71971](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71971)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7dee1f9aa8798747"></a>
@@ -20206,7 +20206,7 @@ document\netcdf\netcdf\ncvarputs(input_ncid input_varid input_startp input_count
 
 Источник: [dv2i.c:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1108) · [netcdf.h:2129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2129) · [Адаптер LMX: document.lm2:72009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-72009)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_7bcfe96656534401"></a>
@@ -20238,7 +20238,7 @@ document\netcdf\netcdf\ncvarrename(input_ncid input_varid input_name)
 
 Источник: [dv2i.c:1359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1359) · [netcdf.h:2145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf.h&lang=ru#line-2145) · [Адаптер LMX: document.lm2:71023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-71023)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Array (data type) (англ.)](https://en.wikipedia.org/wiki/Array_%28data_type%29) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Википедия: Массив (тип данных)](https://ru.wikipedia.org/wiki/%D0%9C%D0%B0%D1%81%D1%81%D0%B8%D0%B2_%28%D1%82%D0%B8%D0%BF_%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D1%85%29) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ff5310808baab0d2"></a>
@@ -20264,7 +20264,7 @@ document\netcdf\netcdf\util_initialize()
 
 Источник: [netcdf_vutils.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:77564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77564)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_5719671dd8dbbeed"></a>
@@ -20292,7 +20292,7 @@ document\netcdf\netcdf\vlistexpand(input_l)
 
 Источник: [netcdf_vutils.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:77612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77612)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c6c2856cbdb1fcd5"></a>
@@ -20322,7 +20322,7 @@ document\netcdf\netcdf\vlistfirst(input_l)
 
 Источник: [netcdf_vutils.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:77603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77603)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_4b8583f265ae9656"></a>
@@ -20350,7 +20350,7 @@ document\netcdf\netcdf\vlistfree(input_l)
 
 Источник: [netcdf_vutils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-39) · [Адаптер LMX: document.lm2:77612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77612)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b9a04dabbb2dc566"></a>
@@ -20378,7 +20378,7 @@ document\netcdf\netcdf\vlistfreeall(input_l)
 
 Источник: [netcdf_vutils.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-46) · [Адаптер LMX: document.lm2:77612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77612)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_c3dc5c0526ad8445"></a>
@@ -20409,7 +20409,7 @@ document\netcdf\netcdf\vlistget(input_l input_index)
 
 Источник: [netcdf_vutils.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:77185](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77185)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_ea16cc0be2a84f21"></a>
@@ -20439,7 +20439,7 @@ document\netcdf\netcdf\vlistinsert(input_l input_pos input_elem)
 
 Источник: [netcdf_vutils.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:77208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77208)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_24dd40c8bff6cc62"></a>
@@ -20469,7 +20469,7 @@ document\netcdf\netcdf\vlistnew()
 
 Источник: [netcdf_vutils.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-37) · [Адаптер LMX: document.lm2:77547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77547) · [netcdf_vutils.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-38) · [Адаптер LMX: document.lm2:77547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77547)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_926620eb57bfc2e1"></a>
@@ -20498,7 +20498,7 @@ document\netcdf\netcdf\vlistpush(input_l input_elem)
 
 Источник: [netcdf_vutils.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:77174](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77174)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_13977f82cee124a3"></a>
@@ -20529,7 +20529,7 @@ document\netcdf\netcdf\vlistremove(input_l input_pos)
 
 Источник: [netcdf_vutils.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-45) · [Адаптер LMX: document.lm2:77196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77196)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fd9e4e78ff86de1e"></a>
@@ -20558,7 +20558,7 @@ document\netcdf\netcdf\vsappend(input_vs input_elem)
 
 Источник: [netcdf_vutils.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-51) · [Адаптер LMX: document.lm2:77221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77221)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_87ea651f35fc039f"></a>
@@ -20588,7 +20588,7 @@ document\netcdf\netcdf\vsappendn(input_vs input_elem input_n)
 
 Источник: [netcdf_vutils.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:77232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77232)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_6270f0a19da664c1"></a>
@@ -20618,7 +20618,7 @@ document\netcdf\netcdf\vsclone(input_vs)
 
 Источник: [netcdf_vutils.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:77631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77631)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_882244810747fdac"></a>
@@ -20646,7 +20646,7 @@ document\netcdf\netcdf\vsexpand(input_vs)
 
 Источник: [netcdf_vutils.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-49) · [Адаптер LMX: document.lm2:77649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77649)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_2d8a083a160de61b"></a>
@@ -20676,7 +20676,7 @@ document\netcdf\netcdf\vsextract(input_vs)
 
 Источник: [netcdf_vutils.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-57) · [Адаптер LMX: document.lm2:77640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77640)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_180b42b8c2548ae1"></a>
@@ -20704,7 +20704,7 @@ document\netcdf\netcdf\vsfree(input_vs)
 
 Источник: [netcdf_vutils.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-48) · [Адаптер LMX: document.lm2:77649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77649)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_db764dd8d4e55a47"></a>
@@ -20735,7 +20735,7 @@ document\netcdf\netcdf\vsgetp(input_vs input_index)
 
 Источник: [netcdf_vutils.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-58) · [Адаптер LMX: document.lm2:77258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77258)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_0ac1f4db248178f0"></a>
@@ -20766,7 +20766,7 @@ document\netcdf\netcdf\vsinsertn(input_vs input_pos input_s input_slen)
 
 Источник: [netcdf_vutils.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-52) · [Адаптер LMX: document.lm2:77290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77290) · [netcdf_vutils.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-253) · [Адаптер LMX: document.lm2:77290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77290)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_373ec333ed3118bf"></a>
@@ -20794,7 +20794,7 @@ document\netcdf\netcdf\vsnew()
 
 Источник: [netcdf_vutils.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-47) · [Адаптер LMX: document.lm2:77556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77556)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_bc7e778c59af9dc7"></a>
@@ -20824,7 +20824,7 @@ document\netcdf\netcdf\vsremoven(input_vs input_pos input_elide)
 
 Источник: [netcdf_vutils.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:77305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77305) · [netcdf_vutils.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-305) · [Адаптер LMX: document.lm2:77305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77305) · [netcdf_vutils.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:77305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77305)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_8f4e0e45c56aebfe"></a>
@@ -20853,7 +20853,7 @@ document\netcdf\netcdf\vssetalloc(input_vs input_newalloc)
 
 Источник: [netcdf_vutils.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-54) · [Адаптер LMX: document.lm2:77269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77269) · [netcdf_vutils.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:77269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77269) · [netcdf_vutils.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:77269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77269)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_fb4d22ed06793bf1"></a>
@@ -20883,7 +20883,7 @@ document\netcdf\netcdf\vssetcontents(input_vs input_contents input_length)
 
 Источник: [netcdf_vutils.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-56) · [Адаптер LMX: document.lm2:77245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77245)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 
 <a id="method-capi_b8767810bf7c623a"></a>
@@ -20925,4 +20925,4 @@ if: settingsChanged
 
 Источник: [netcdf_vutils.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Finclude%2Fnetcdf_vutils.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:77279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-77279)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: NetCDF](https://ru.wikipedia.org/wiki/NetCDF) · [Репозиторий: netcdf](https://github.com/Unidata/netcdf-c)
+[По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../../../../html/read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)

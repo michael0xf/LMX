@@ -63,7 +63,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_128e6e0a854da17b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:73 (libcorrect: correct_convolutional_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-73) · [LMX adapter: code.lm2:222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-222)
+  <a id="reading-method-capi_128e6e0a854da17b"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_encode_len`](../../docs/core_catalog/bindings/code.lm2#L275)
 
@@ -93,7 +95,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_7417b0b7eb49a01f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:60 (libcorrect: correct_convolutional_encode_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-60) · [LMX adapter: code.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-264)
+  <a id="reading-method-capi_7417b0b7eb49a01f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_sse_encode`](../../docs/core_catalog/bindings/code.lm2#L309)
 
@@ -107,7 +111,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_dac08bc78825b8dd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:20 (libcorrect: correct_convolutional_sse_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-20) · [LMX adapter: code.lm2:297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-297)
+  <a id="reading-method-capi_dac08bc78825b8dd"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_sse_encode_len`](../../docs/core_catalog/bindings/code.lm2#L341)
 
@@ -121,7 +127,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_35a518dcb32ca340).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:18 (libcorrect: correct_convolutional_sse_encode_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-18) · [LMX adapter: code.lm2:333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-333)
+  <a id="reading-method-capi_35a518dcb32ca340"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_reed_solomon_encode`](../../docs/core_catalog/bindings/code.lm2#L404)
 
@@ -152,7 +160,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_320400d09ffa620f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:217 (libcorrect: correct_reed_solomon_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-217) · [LMX adapter: code.lm2:389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-389)
+  <a id="reading-method-capi_320400d09ffa620f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\encode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L66)
 
@@ -168,7 +178,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_8dc624226f7b146c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:12 (libcorrect: encode_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-12) · [LMX adapter: code.lm2:57](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-57)
+  <a id="reading-method-capi_8dc624226f7b146c"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\parity`](../../docs/core_catalog/bindings/code.lm2#L531)
 
@@ -194,7 +206,9 @@ The encoder adds check bits or bytes to input data. Obtain the output size befor
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3a3fdd65c233230c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:65 (libcorrect: parity)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-65) · [LMX adapter: code.lm2:525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-525)
+  <a id="reading-method-capi_3a3fdd65c233230c"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 <a id="example-capi_3a3fdd65c233230c"></a>
 ### LMX example · `parity`
@@ -270,7 +284,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_993620d9b9309b06).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:99 (libcorrect: correct_convolutional_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-99) · [LMX adapter: code.lm2:201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-201)
+  <a id="reading-method-capi_993620d9b9309b06"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L259)
 
@@ -308,7 +324,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_0798ab870cb95668).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:123 (libcorrect: correct_convolutional_decode_soft)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-123) · [LMX adapter: code.lm2:242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-242)
+  <a id="reading-method-capi_0798ab870cb95668"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_sse_decode`](../../docs/core_catalog/bindings/code.lm2#L293)
 
@@ -322,7 +340,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_62ba1c366a2693ac).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:23 (libcorrect: correct_convolutional_sse_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-23) · [LMX adapter: code.lm2:280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-280)
+  <a id="reading-method-capi_62ba1c366a2693ac"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_sse_decode_soft`](../../docs/core_catalog/bindings/code.lm2#L328)
 
@@ -336,7 +356,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_6c101c1e93ca8fc8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:26 (libcorrect: correct_convolutional_sse_decode_soft)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-26) · [LMX adapter: code.lm2:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-314)
+  <a id="reading-method-capi_6c101c1e93ca8fc8"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_reed_solomon_decode`](../../docs/core_catalog/bindings/code.lm2#L385)
 
@@ -388,7 +410,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_bb61b7190aef74af).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:235 (libcorrect: correct_reed_solomon_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-235) · [LMX adapter: code.lm2:371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-371)
+  <a id="reading-method-capi_bb61b7190aef74af"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_reed_solomon_decode_with_erasures`](../../docs/core_catalog/bindings/code.lm2#L366)
 
@@ -430,7 +454,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_4e1e5b57421ba93e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:265 (libcorrect: correct_reed_solomon_decode_with_erasures)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-265) · [LMX adapter: code.lm2:346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-346)
+  <a id="reading-method-capi_4e1e5b57421ba93e"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\decode_rs_char`](../../docs/core_catalog/bindings/code.lm2#L153)
 
@@ -446,7 +472,9 @@ In the soft variant, encoded contains estimates from 0 to 255: 0 represents bit 
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_5ca74bd1b5fba838).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:13 (libcorrect: decode_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-13) · [LMX adapter: code.lm2:140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-140)
+  <a id="reading-method-capi_5ca74bd1b5fba838"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 <a id="purpose-configuration"></a>
 ## Code parameters and workspace
@@ -478,7 +506,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_9c69bf27d8d6e854).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:43 (libcorrect: chainback_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-43) · [LMX adapter: code.lm2:158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158)
+  <a id="reading-method-capi_9c69bf27d8d6e854"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\chainback_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L178)
 
@@ -494,7 +524,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_56e18e9879de279c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:49 (libcorrect: chainback_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-49) · [LMX adapter: code.lm2:158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158)
+  <a id="reading-method-capi_56e18e9879de279c"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\chainback_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L187)
 
@@ -510,7 +542,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_973feced513ef94f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:55 (libcorrect: chainback_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-55) · [LMX adapter: code.lm2:158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158)
+  <a id="reading-method-capi_973feced513ef94f"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\chainback_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L196)
 
@@ -526,7 +560,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_33f36c148b5822b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:61 (libcorrect: chainback_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-61) · [LMX adapter: code.lm2:158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-158)
+  <a id="reading-method-capi_33f36c148b5822b4"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\delete_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L471)
 
@@ -555,7 +591,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_6f40a0da46ff3025).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:44 (libcorrect: delete_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-44) · [LMX adapter: code.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+  <a id="reading-method-capi_6f40a0da46ff3025"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\delete_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L476)
 
@@ -571,7 +609,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_f0bd3dfb5c9cf168).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:50 (libcorrect: delete_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-50) · [LMX adapter: code.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+  <a id="reading-method-capi_f0bd3dfb5c9cf168"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\delete_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L481)
 
@@ -587,7 +627,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_ed6311cb1c6231d6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:56 (libcorrect: delete_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-56) · [LMX adapter: code.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+  <a id="reading-method-capi_ed6311cb1c6231d6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\delete_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L486)
 
@@ -603,7 +645,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_825b0d1b5f0746b8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:62 (libcorrect: delete_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-62) · [LMX adapter: code.lm2:467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-467)
+  <a id="reading-method-capi_825b0d1b5f0746b8"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\update_viterbi27_blk`](../../docs/core_catalog/bindings/code.lm2#L111)
 
@@ -619,7 +663,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_06465746ed8393b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:42 (libcorrect: update_viterbi27_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-42) · [LMX adapter: code.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+  <a id="reading-method-capi_06465746ed8393b4"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\update_viterbi29_blk`](../../docs/core_catalog/bindings/code.lm2#L119)
 
@@ -635,7 +681,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_08298eab287c426a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:48 (libcorrect: update_viterbi29_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-48) · [LMX adapter: code.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+  <a id="reading-method-capi_08298eab287c426a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\update_viterbi39_blk`](../../docs/core_catalog/bindings/code.lm2#L127)
 
@@ -651,7 +699,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_bfc2c1072983a795).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:54 (libcorrect: update_viterbi39_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-54) · [LMX adapter: code.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+  <a id="reading-method-capi_bfc2c1072983a795"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\update_viterbi615_blk`](../../docs/core_catalog/bindings/code.lm2#L135)
 
@@ -667,7 +717,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_6fa3f67d6947da85).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:60 (libcorrect: update_viterbi615_blk)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-60) · [LMX adapter: code.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-101)
+  <a id="reading-method-capi_6fa3f67d6947da85"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 ### State preparation and reset
 
@@ -715,7 +767,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_054767d4a3f7c150).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:40 (libcorrect: create_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-40) · [LMX adapter: code.lm2:11](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+  <a id="reading-method-capi_054767d4a3f7c150"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\create_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L23)
 
@@ -733,7 +787,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_5c6d0b1cc6364c3d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:46 (libcorrect: create_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-46) · [LMX adapter: code.lm2:11](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+  <a id="reading-method-capi_5c6d0b1cc6364c3d"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\create_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L29)
 
@@ -751,7 +807,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_90329349fc535a03).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:52 (libcorrect: create_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-52) · [LMX adapter: code.lm2:11](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+  <a id="reading-method-capi_90329349fc535a03"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\create_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L35)
 
@@ -769,7 +827,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_5919f728de22d7df).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:58 (libcorrect: create_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-58) · [LMX adapter: code.lm2:11](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-11)
+  <a id="reading-method-capi_5919f728de22d7df"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\init_rs_char`](../../docs/core_catalog/bindings/code.lm2#L52)
 
@@ -787,7 +847,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_2368c531b6f44f28).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:9 (libcorrect: init_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-9) · [LMX adapter: code.lm2:40](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-40)
+  <a id="reading-method-capi_2368c531b6f44f28"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\init_viterbi27`](../../docs/core_catalog/bindings/code.lm2#L78)
 
@@ -803,7 +865,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_e62b8c064b548fa2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:41 (libcorrect: init_viterbi27)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-41) · [LMX adapter: code.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71)
+  <a id="reading-method-capi_e62b8c064b548fa2"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\init_viterbi29`](../../docs/core_catalog/bindings/code.lm2#L84)
 
@@ -819,7 +883,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_0923d6291774812a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:47 (libcorrect: init_viterbi29)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-47) · [LMX adapter: code.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71)
+  <a id="reading-method-capi_0923d6291774812a"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\init_viterbi39`](../../docs/core_catalog/bindings/code.lm2#L90)
 
@@ -835,7 +901,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_8b8212a2a0056eef).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:53 (libcorrect: init_viterbi39)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-53) · [LMX adapter: code.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71)
+  <a id="reading-method-capi_8b8212a2a0056eef"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\init_viterbi615`](../../docs/core_catalog/bindings/code.lm2#L96)
 
@@ -851,7 +919,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_2ea9799492b5ed67).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:59 (libcorrect: init_viterbi615)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-59) · [LMX adapter: code.lm2:71](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-71)
+  <a id="reading-method-capi_2ea9799492b5ed67"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_create`](../../docs/core_catalog/bindings/code.lm2#L421)
 
@@ -876,7 +946,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_474805c5f9d651f6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:44 (libcorrect: correct_convolutional_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-44) · [LMX adapter: code.lm2:409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-409)
+  <a id="reading-method-capi_474805c5f9d651f6"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_sse_create`](../../docs/core_catalog/bindings/code.lm2#L436)
 
@@ -892,7 +964,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_3679d2f31b1c9741).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:13 (libcorrect: correct_convolutional_sse_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-13) · [LMX adapter: code.lm2:425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-425)
+  <a id="reading-method-capi_3679d2f31b1c9741"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_reed_solomon_create`](../../docs/core_catalog/bindings/code.lm2#L453)
 
@@ -926,7 +1000,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_97379cf98839f8c8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:198 (libcorrect: correct_reed_solomon_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-198) · [LMX adapter: code.lm2:441](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-441)
+  <a id="reading-method-capi_97379cf98839f8c8"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
   <a id="scenario-more_systems_reed_solomon_repair"></a>
   **Repair a message with two corrupted bytes**
@@ -984,7 +1060,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_79473fa948ada8b0).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: fec_shim.h:11 (libcorrect: free_rs_char)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Ffec_shim.h&lang=en#line-11) · [LMX adapter: code.lm2:458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-458)
+  <a id="reading-method-capi_79473fa948ada8b0"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_destroy`](../../docs/core_catalog/bindings/code.lm2#L498)
 
@@ -1002,7 +1080,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_b1249244e2976ccc).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:51 (libcorrect: correct_convolutional_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-51) · [LMX adapter: code.lm2:491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-491)
+  <a id="reading-method-capi_b1249244e2976ccc"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_convolutional_sse_destroy`](../../docs/core_catalog/bindings/code.lm2#L508)
 
@@ -1016,7 +1096,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_055b0252dade3088).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct-sse.h:16 (libcorrect: correct_convolutional_sse_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect-sse.h&lang=en#line-16) · [LMX adapter: code.lm2:503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-503)
+  <a id="reading-method-capi_055b0252dade3088"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 - [`code\channel\correct_reed_solomon_destroy`](../../docs/core_catalog/bindings/code.lm2#L520)
 
@@ -1047,6 +1129,8 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/channel_codes_libcorrect.md#method-capi_b72530ca8e8be5f3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Error correction code](https://en.wikipedia.org/wiki/Error_correction_code) · [C source: correct.h:274 (libcorrect: correct_reed_solomon_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcorrect%2Finclude%2Fcorrect.h&lang=en#line-274) · [LMX adapter: code.lm2:513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-513)
+  <a id="reading-method-capi_b72530ca8e8be5f3"></a>
+
+  [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

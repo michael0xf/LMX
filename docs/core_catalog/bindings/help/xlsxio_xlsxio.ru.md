@@ -69,7 +69,7 @@ document\sheet\xlsxio\xlsxioread_close(input_handle)
 
 Источник: [xlsxio_read.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-120) · [Адаптер LMX: document.lm2:103752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103752) · [xlsxio_read.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:103752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103752)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_2eb5cd088f181547"></a>
@@ -109,7 +109,7 @@ document\sheet\xlsxio\xlsxioread_free(input_data)
 
 Источник: [xlsxio_read.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:103720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103720) · [xlsxio_read.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:103720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103720)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_0e69d1224d59f5f8"></a>
@@ -150,7 +150,7 @@ document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmi
 
 Источник: [xlsxio_read.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:103731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103731) · [xlsxio_read.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:103731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103731)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_1c4ef32bf739d583"></a>
@@ -183,7 +183,7 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_get_version_string ( )
 
 Источник: [xlsxio_read.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-88) · [Описание LMX: xlsxio_xlsxio.lmx:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=ru#line-50) · [xlsxio_read.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-92) · [Описание LMX: xlsxio_xlsxio.lmx:50](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=ru#line-50)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_e87ef7dcf5091c48"></a>
@@ -226,7 +226,7 @@ document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_c
 
 Источник: [xlsxio_read.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_read.c&lang=ru#line-803) · [xlsxio_read.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-136) · [Адаптер LMX: document.lm2:103552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103552) · [xlsxio_read.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:103552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103552)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_210bdec5f25235a8"></a>
@@ -265,7 +265,7 @@ document\sheet\xlsxio\xlsxioread_open(input_filename)
 
 Источник: [xlsxio_read.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:103473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103473) · [xlsxio_read.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:103473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103473)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_c8d6d5641837eaad"></a>
@@ -304,7 +304,7 @@ document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 
 Источник: [xlsxio_read.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:103485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103485) · [xlsxio_read.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-109) · [Адаптер LMX: document.lm2:103485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103485)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_107dec41e596c56e"></a>
@@ -345,7 +345,7 @@ document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_free
 
 Источник: [xlsxio_read.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-111) · [Адаптер LMX: document.lm2:103497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103497) · [xlsxio_read.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:103497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103497)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_849fdb384d78db55"></a>
@@ -390,7 +390,7 @@ document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flag
 
 Источник: [xlsxio_read.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:103530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103530) · [xlsxio_read.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:103530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103530)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_d8589d412f9b74a6"></a>
@@ -429,7 +429,7 @@ document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 
 Источник: [xlsxio_read.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:103810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103810) · [xlsxio_read.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-261) · [Адаптер LMX: document.lm2:103810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103810)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_df3a4842457b8333"></a>
@@ -468,7 +468,7 @@ document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 
 Источник: [xlsxio_read.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-241) · [Адаптер LMX: document.lm2:103800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103800) · [xlsxio_read.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-245) · [Адаптер LMX: document.lm2:103800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103800)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_85ce5360743d7f46"></a>
@@ -507,7 +507,7 @@ document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 
 Источник: [xlsxio_read.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-235) · [Адаптер LMX: document.lm2:103784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103784) · [xlsxio_read.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-239) · [Адаптер LMX: document.lm2:103784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103784)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_cf1e0de7a69dedbd"></a>
@@ -546,7 +546,7 @@ document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 
 Источник: [xlsxio_read.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-229) · [Адаптер LMX: document.lm2:103784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103784) · [xlsxio_read.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-233) · [Адаптер LMX: document.lm2:103784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103784)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_c33f072b8320031d"></a>
@@ -586,7 +586,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 
 Источник: [xlsxio_read.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-270) · [Адаптер LMX: document.lm2:103820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103820) · [xlsxio_read.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-276) · [Адаптер LMX: document.lm2:103820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103820)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_78083f17b8e27f2e"></a>
@@ -627,7 +627,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle inpu
 
 Источник: [xlsxio_read.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-306) · [Адаптер LMX: document.lm2:103610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103610) · [xlsxio_read.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:103610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103610)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_f6720120dacee81d"></a>
@@ -668,7 +668,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_p
 
 Источник: [xlsxio_read.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-297) · [Адаптер LMX: document.lm2:103567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103567) · [xlsxio_read.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:103567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103567)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_c91a313c73523c8a"></a>
@@ -709,7 +709,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pva
 
 Источник: [xlsxio_read.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-288) · [Адаптер LMX: document.lm2:103581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103581) · [xlsxio_read.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-295) · [Адаптер LMX: document.lm2:103581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103581)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_47be77d0787c74b8"></a>
@@ -751,7 +751,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_
 
 Источник: [xlsxio_read.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-278) · [Адаптер LMX: document.lm2:103595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103595) · [xlsxio_read.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-286) · [Адаптер LMX: document.lm2:103595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103595)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_93109e54cdf2bc27"></a>
@@ -790,7 +790,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 
 Источник: [xlsxio_read.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-263) · [Адаптер LMX: document.lm2:103773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103773) · [xlsxio_read.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-268) · [Адаптер LMX: document.lm2:103773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103773)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_dba8273eb57c1e31"></a>
@@ -832,7 +832,7 @@ document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_f
 
 Источник: [xlsxio_read.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-247) · [Адаптер LMX: document.lm2:103514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103514) · [xlsxio_read.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-255) · [Адаптер LMX: document.lm2:103514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103514)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_9d6dda828b04ad51"></a>
@@ -871,7 +871,7 @@ document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 
 Источник: [xlsxio_read.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:103833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103833) · [xlsxio_read.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-215) · [Адаптер LMX: document.lm2:103833](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103833)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_a10b1e417d45444b"></a>
@@ -922,7 +922,7 @@ hasAddress :int (address != 0)
 
 Источник: [xlsxio_read.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-217) · [Адаптер LMX: document.lm2:103843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103843) · [xlsxio_read.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-222) · [Адаптер LMX: document.lm2:103843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103843)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_18754a1dc848a110"></a>
@@ -962,7 +962,7 @@ document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 
 Источник: [xlsxio_read.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:103762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103762) · [xlsxio_read.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_read.h&lang=ru#line-209) · [Адаптер LMX: document.lm2:103762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103762)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_a4b155b0a97fc12b"></a>
@@ -1002,7 +1002,7 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 
 Источник: [xlsxio_write.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:103707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103707) · [xlsxio_write.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-152) · [Адаптер LMX: document.lm2:103707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103707)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_a01ed746aff697cb"></a>
@@ -1042,7 +1042,7 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 
 Источник: [xlsxio_write.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-140) · [Адаптер LMX: document.lm2:103654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103654) · [xlsxio_write.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-145) · [Адаптер LMX: document.lm2:103654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103654)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_941cc99e6c74759c"></a>
@@ -1082,7 +1082,7 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 
 Источник: [xlsxio_write.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-133) · [Адаптер LMX: document.lm2:103667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103667) · [xlsxio_write.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:103667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103667)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 <a id="scenario-more_data_xlsxio_cells"></a>
 **Сохранить и прочитать числовую строку XLSX**
@@ -1160,7 +1160,7 @@ document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 
 Источник: [xlsxio_write.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:103624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103624) · [xlsxio_write.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:103624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103624)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_ab90d0aeee5f2d07"></a>
@@ -1202,7 +1202,7 @@ document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width
 
 Источник: [xlsxio_write.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-114) · [Адаптер LMX: document.lm2:103637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103637) · [xlsxio_write.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:103637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103637)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_c7dab37e1f0e013c"></a>
@@ -1241,7 +1241,7 @@ document\sheet\xlsxio\xlsxiowrite_close(input_handle)
 
 Источник: [xlsxio_write.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-90) · [Адаптер LMX: document.lm2:103855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103855) · [xlsxio_write.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-95) · [Адаптер LMX: document.lm2:103855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103855)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_7532dd7e7737976d"></a>
@@ -1284,7 +1284,7 @@ document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pm
 
 Источник: [xlsxio_write.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-70) · [xlsxio_write.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-65) · [Адаптер LMX: document.lm2:103731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103731) · [xlsxio_write.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:103731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103731)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_17dde5691e77b755"></a>
@@ -1317,7 +1317,7 @@ DLL_EXPORT_XLSXIO const char * xlsxiowrite_get_version_string ( )
 
 Источник: [xlsxio_write.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-73) · [Описание LMX: xlsxio_xlsxio.lmx:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=ru#line-80) · [xlsxio_write.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-77) · [Описание LMX: xlsxio_xlsxio.lmx:80](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fxlsxio_xlsxio.lmx&lang=ru#line-80)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_08dda6b982f5c8e4"></a>
@@ -1366,7 +1366,7 @@ timestamp Excel = (timestamp Unix / 86400) + 24107
 
 Источник: [xlsxio_write.c:1059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Flib%2Fxlsxio_write.c&lang=ru#line-1059) · [xlsxio_write.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:103866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103866) · [xlsxio_write.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-158) · [Адаптер LMX: document.lm2:103866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103866)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_1dadf87a7cf6a4cc"></a>
@@ -1406,7 +1406,7 @@ document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 
 Источник: [xlsxio_write.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:103461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103461) · [xlsxio_write.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-88) · [Адаптер LMX: document.lm2:103461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103461)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_9607109599d02be9"></a>
@@ -1447,7 +1447,7 @@ document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 
 Источник: [xlsxio_write.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-97) · [Адаптер LMX: document.lm2:103693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103693) · [xlsxio_write.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:103693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103693)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_4157a6593ace0f67"></a>
@@ -1500,4 +1500,4 @@ if: settingsChanged
 
 Источник: [xlsxio_write.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:103680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103680) · [xlsxio_write.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxlsxio%2Finclude%2Fxlsxio_write.h&lang=ru#line-112) · [Адаптер LMX: document.lm2:103680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103680)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Office Open XML](https://ru.wikipedia.org/wiki/Office_Open_XML) · [Репозиторий: xlsxio](https://github.com/brechtsanders/xlsxio)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)

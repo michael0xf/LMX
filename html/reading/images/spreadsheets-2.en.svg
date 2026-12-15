@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Results depend on source cells</title>
+<desc id="description">Changing input cells requires recalculating formulas that depend on them.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Results depend on source cells</tspan>
+</text>
+<line x1="246" y1="187.613" x2="330.22" y2="217.497" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="246" y1="332.387" x2="330.22" y2="302.503" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="556" y1="297.613" x2="640.22" y2="327.497" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="760" y1="173" x2="760" y2="321.41" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="38" y="108" width="204" height="84" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="140" y="157.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="140" dy="0">Price</tspan>
+</text>
+<rect x="38" y="328" width="204" height="84" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="140" y="377.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="140" dy="0">Quantity</tspan>
+</text>
+<rect x="348" y="218" width="204" height="84" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="450" y="267.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="450" dy="0">Subtotal</tspan>
+</text>
+<rect x="658" y="88" width="204" height="84" rx="15" fill="#ad94ef" stroke="#24324a" stroke-width="5"/>
+<text x="760" y="137.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="760" dy="0">Discount</tspan>
+</text>
+<rect x="658" y="328" width="204" height="84" rx="15" fill="#ef7774" stroke="#24324a" stroke-width="5"/>
+<text x="760" y="377.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="760" dy="0">Total</tspan>
+</text>
+</g>
+</svg>

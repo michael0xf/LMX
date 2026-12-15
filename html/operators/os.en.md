@@ -110,7 +110,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AppEvent](https://wiki.libsdl.org/SDL3/SDL_AppEvent) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_16433e8a99b7f38b"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`os\AppInit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6)
 
@@ -168,7 +170,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AppInit](https://wiki.libsdl.org/SDL3/SDL_AppInit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1777e9ffd18d1ac6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\AppIterate`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4)
 
@@ -232,7 +236,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AppIterate](https://wiki.libsdl.org/SDL3/SDL_AppIterate) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7f7223a500a4c7b4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\AppQuit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c)
 
@@ -281,7 +287,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AppQuit](https://wiki.libsdl.org/SDL3/SDL_AppQuit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ebd2fb37871bcc9c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
 
@@ -320,7 +328,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d2a983008b88633a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_EnterAppMainCallbacks](https://wiki.libsdl.org/SDL3/SDL_EnterAppMainCallbacks) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d2a983008b88633a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
 
@@ -372,7 +382,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d101cc35c238a113).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsMainThread](https://wiki.libsdl.org/SDL3/SDL_IsMainThread) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d101cc35c238a113"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
 
@@ -414,7 +426,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f2c3d41a0b2497a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RegisterApp](https://wiki.libsdl.org/SDL3/SDL_RegisterApp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f2c3d41a0b2497a3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
 
@@ -466,7 +480,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58b8860345fb186f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RunApp](https://wiki.libsdl.org/SDL3/SDL_RunApp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_58b8860345fb186f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
 
@@ -506,7 +522,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_47a3c881b263302a).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RunOnMainThread](https://wiki.libsdl.org/SDL3/SDL_RunOnMainThread) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_47a3c881b263302a"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
 
@@ -540,7 +558,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3e399e4afaaea0e0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetMainReady](https://wiki.libsdl.org/SDL3/SDL_SetMainReady) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3e399e4afaaea0e0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
 
@@ -579,7 +599,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_39150ed3c0075b9f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UnregisterApp](https://wiki.libsdl.org/SDL3/SDL_UnregisterApp) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_39150ed3c0075b9f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\main`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d)
 
@@ -624,7 +646,9 @@ Entry points and notifications connect application startup, event handling and s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_main](https://wiki.libsdl.org/SDL3/SDL_main) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_293475c79c20503d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Environment and application properties
 
@@ -672,7 +696,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_49e2d8e9e0cf1f7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_CreateEnvironment](https://wiki.libsdl.org/SDL3/SDL_CreateEnvironment) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_49e2d8e9e0cf1f7a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
 
@@ -702,7 +728,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0b176b03917fb8f2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_DestroyEnvironment](https://wiki.libsdl.org/SDL3/SDL_DestroyEnvironment) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0b176b03917fb8f2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
 
@@ -743,7 +771,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0dd8ca0d8e317684).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetEnvironment](https://wiki.libsdl.org/SDL3/SDL_GetEnvironment) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0dd8ca0d8e317684"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
 
@@ -779,7 +809,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5ac6eab9fd1974fe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetEnvironmentVariable](https://wiki.libsdl.org/SDL3/SDL_GetEnvironmentVariable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5ac6eab9fd1974fe"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
 
@@ -817,7 +849,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7e2f2a62dfd4e5bf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetEnvironmentVariables](https://wiki.libsdl.org/SDL3/SDL_GetEnvironmentVariables) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7e2f2a62dfd4e5bf"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
 
@@ -853,7 +887,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae736995ea2c6229).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetEnvironmentVariable](https://wiki.libsdl.org/SDL3/SDL_SetEnvironmentVariable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ae736995ea2c6229"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
 
@@ -904,7 +940,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2cd888fe531c9cf6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UnsetEnvironmentVariable](https://wiki.libsdl.org/SDL3/SDL_UnsetEnvironmentVariable) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2cd888fe531c9cf6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
 
@@ -938,7 +976,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da1d10744d2ccfef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_getenv](https://wiki.libsdl.org/SDL3/SDL_getenv) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_da1d10744d2ccfef"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
 
@@ -979,7 +1019,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f72c3a1b39c910a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_getenv_unsafe](https://wiki.libsdl.org/SDL3/SDL_getenv_unsafe) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7f72c3a1b39c910a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
 
@@ -1011,7 +1053,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e5793bd5f4d36ffd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_setenv_unsafe](https://wiki.libsdl.org/SDL3/SDL_setenv_unsafe) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e5793bd5f4d36ffd"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
 
@@ -1045,7 +1089,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6dfc0e14e44717b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_unsetenv_unsafe](https://wiki.libsdl.org/SDL3/SDL_unsetenv_unsafe) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6dfc0e14e44717b5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
 
@@ -1063,7 +1109,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07eebfbbe25f6baf).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_07eebfbbe25f6baf"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
 
@@ -1081,7 +1129,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ba986ba3495420e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ba986ba3495420e2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
 
@@ -1099,7 +1149,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a171191e79501ac3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a171191e79501ac3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
 
@@ -1115,7 +1167,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f56591458d7bf7d7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2150 (gb: gb_set_env)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2150) · [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
+  <a id="reading-method-capi_f56591458d7bf7d7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
 
@@ -1131,7 +1185,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2d35e76072c95fdd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2151 (gb: gb_unset_env)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2151) · [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
+  <a id="reading-method-capi_2d35e76072c95fdd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Platform and processor capabilities
 
@@ -1181,7 +1237,9 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2291481e9710e35a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GDKSuspendComplete](https://wiki.libsdl.org/SDL3/SDL_GDKSuspendComplete) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2291481e9710e35a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
 
@@ -1238,7 +1296,9 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f213fa675fa533a2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidJNIEnv](https://wiki.libsdl.org/SDL3/SDL_GetAndroidJNIEnv) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f213fa675fa533a2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Process creation and completion
 
@@ -1286,7 +1346,9 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f73beff92e8eee36).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_f73beff92e8eee36"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
 
@@ -1313,7 +1375,9 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_103e1f21caace1ff).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_103e1f21caace1ff"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
 
@@ -1340,7 +1404,9 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_380e841a4697e681).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_380e841a4697e681"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
 
@@ -1367,7 +1433,9 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_daf00ada496a008e).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_daf00ada496a008e"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
 
@@ -1383,7 +1451,9 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b34e3a65d224ff34).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2109 (gb: gb_dll_proc_address)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2109) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
+  <a id="reading-method-capi_b34e3a65d224ff34"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Byte and low-level operations
 
@@ -1418,7 +1488,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_67bdb86ff98eddd6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2148 (gb: gb_exit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2148) · [LMX adapter: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2753)
+  <a id="reading-method-capi_67bdb86ff98eddd6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="purpose-libraries"></a>
 ## Dynamic modules
@@ -1473,7 +1545,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_aee954a28fa03a60).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadFunction](https://wiki.libsdl.org/SDL3/SDL_LoadFunction) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_aee954a28fa03a60"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
 
@@ -1520,7 +1594,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ab0e88c4c9760931).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LoadObject](https://wiki.libsdl.org/SDL3/SDL_LoadObject) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ab0e88c4c9760931"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
 
@@ -1552,7 +1628,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_fb453615a28982ad).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_UnloadObject](https://wiki.libsdl.org/SDL3/SDL_UnloadObject) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_fb453615a28982ad"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
 
@@ -1581,7 +1659,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_67188f2b45dcc57e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_67188f2b45dcc57e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
 
@@ -1610,7 +1690,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ff55f1bc0152a70c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ff55f1bc0152a70c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
 
@@ -1639,7 +1721,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_536eed7b2f3a1871).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_536eed7b2f3a1871"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
 
@@ -1668,7 +1752,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6bb665cf0f04d669).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_6bb665cf0f04d669"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
 
@@ -1697,7 +1783,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a73adf254f0a530a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a73adf254f0a530a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
 
@@ -1726,7 +1814,9 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e5f269d6ae4657e4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_e5f269d6ae4657e4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="purpose-platform"></a>
 ## Platform information
@@ -1788,7 +1878,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61c08d1b0022821a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidActivity](https://wiki.libsdl.org/SDL3/SDL_GetAndroidActivity) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_61c08d1b0022821a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
 
@@ -1828,7 +1920,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16df6890f201f682).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidCachePath](https://wiki.libsdl.org/SDL3/SDL_GetAndroidCachePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_16df6890f201f682"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
 
@@ -1870,7 +1964,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_56a1ce6be78b67ac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidExternalStoragePath](https://wiki.libsdl.org/SDL3/SDL_GetAndroidExternalStoragePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_56a1ce6be78b67ac"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
 
@@ -1905,7 +2001,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f94d0851df334f41).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidExternalStorageState](https://wiki.libsdl.org/SDL3/SDL_GetAndroidExternalStorageState) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f94d0851df334f41"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
 
@@ -1946,7 +2044,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d605b5595ddb91a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidInternalStoragePath](https://wiki.libsdl.org/SDL3/SDL_GetAndroidInternalStoragePath) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d605b5595ddb91a5"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
 
@@ -2002,7 +2102,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e21c7bd64425c08b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAndroidSDKVersion](https://wiki.libsdl.org/SDL3/SDL_GetAndroidSDKVersion) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e21c7bd64425c08b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
 
@@ -2034,7 +2136,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_13df3323a48f3c3b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetCPUCacheLineSize](https://wiki.libsdl.org/SDL3/SDL_GetCPUCacheLineSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_13df3323a48f3c3b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
 
@@ -2066,7 +2170,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_766ba448b566e769).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDXGIOutputInfo](https://wiki.libsdl.org/SDL3/SDL_GetDXGIOutputInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_766ba448b566e769"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
 
@@ -2097,7 +2203,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fee4d8f55ef52d7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDirect3D9AdapterIndex](https://wiki.libsdl.org/SDL3/SDL_GetDirect3D9AdapterIndex) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7fee4d8f55ef52d7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
 
@@ -2128,7 +2236,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6b3390127801f7d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGDKDefaultUser](https://wiki.libsdl.org/SDL3/SDL_GetGDKDefaultUser) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6b3390127801f7d6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
 
@@ -2174,7 +2284,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_872e7e2f3583dcaf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetGDKTaskQueue](https://wiki.libsdl.org/SDL3/SDL_GetGDKTaskQueue) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_872e7e2f3583dcaf"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
 
@@ -2221,7 +2333,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4664260aa60f8771).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetPowerInfo](https://wiki.libsdl.org/SDL3/SDL_GetPowerInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4664260aa60f8771"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
 
@@ -2269,7 +2383,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f6a0b123543054c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetRevision](https://wiki.libsdl.org/SDL3/SDL_GetRevision) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f6a0b123543054c1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
 
@@ -2311,7 +2427,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_748e7ae9415dcbdb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSIMDAlignment](https://wiki.libsdl.org/SDL3/SDL_GetSIMDAlignment) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_748e7ae9415dcbdb"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
 
@@ -2350,7 +2468,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_da41d10165d3f622).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSystemPageSize](https://wiki.libsdl.org/SDL3/SDL_GetSystemPageSize) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_da41d10165d3f622"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
 
@@ -2379,7 +2499,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_622efd5d67b10966).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSystemRAM](https://wiki.libsdl.org/SDL3/SDL_GetSystemRAM) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_622efd5d67b10966"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
 
@@ -2419,7 +2541,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a394e04aaf5c17f8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetVersion](https://wiki.libsdl.org/SDL3/SDL_GetVersion) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a394e04aaf5c17f8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
 
@@ -2454,7 +2578,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8288bd332e40020).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasARMSIMD](https://wiki.libsdl.org/SDL3/SDL_HasARMSIMD) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d8288bd332e40020"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
 
@@ -2488,7 +2614,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0ce97b6961d18ee4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasAVX](https://wiki.libsdl.org/SDL3/SDL_HasAVX) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0ce97b6961d18ee4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
 
@@ -2522,7 +2650,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c4cd3c9c99491684).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasAVX2](https://wiki.libsdl.org/SDL3/SDL_HasAVX2) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c4cd3c9c99491684"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
 
@@ -2556,7 +2686,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f31c629140eaff62).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasAVX512F](https://wiki.libsdl.org/SDL3/SDL_HasAVX512F) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f31c629140eaff62"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
 
@@ -2588,7 +2720,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_06308db5aacdc075).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasAltiVec](https://wiki.libsdl.org/SDL3/SDL_HasAltiVec) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_06308db5aacdc075"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
 
@@ -2620,7 +2754,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81b9c5c9f3911665).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasLASX](https://wiki.libsdl.org/SDL3/SDL_HasLASX) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_81b9c5c9f3911665"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
 
@@ -2652,7 +2788,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2f52d67ce6ce55f2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasLSX](https://wiki.libsdl.org/SDL3/SDL_HasLSX) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2f52d67ce6ce55f2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
 
@@ -2683,7 +2821,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_af61232b51f75aec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasMMX](https://wiki.libsdl.org/SDL3/SDL_HasMMX) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_af61232b51f75aec"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
 
@@ -2714,7 +2854,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c7a434ef3ee9b3a7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasNEON](https://wiki.libsdl.org/SDL3/SDL_HasNEON) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c7a434ef3ee9b3a7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
 
@@ -2750,7 +2892,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_849460993c8712d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasSSE](https://wiki.libsdl.org/SDL3/SDL_HasSSE) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_849460993c8712d6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
 
@@ -2786,7 +2930,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8dd9654c9a5ba5c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasSSE2](https://wiki.libsdl.org/SDL3/SDL_HasSSE2) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8dd9654c9a5ba5c0"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
 
@@ -2822,7 +2968,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e210b56211613350).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasSSE3](https://wiki.libsdl.org/SDL3/SDL_HasSSE3) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e210b56211613350"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
 
@@ -2858,7 +3006,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b36cb2a1ebb24604).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasSSE41](https://wiki.libsdl.org/SDL3/SDL_HasSSE41) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b36cb2a1ebb24604"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
 
@@ -2894,7 +3044,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b1c9112d034f75dc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_HasSSE42](https://wiki.libsdl.org/SDL3/SDL_HasSSE42) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b1c9112d034f75dc"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
 
@@ -2945,7 +3097,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e1f257b8e07dad10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RequestAndroidPermission](https://wiki.libsdl.org/SDL3/SDL_RequestAndroidPermission) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e1f257b8e07dad10"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
 
@@ -2972,7 +3126,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3cf603e2f92d3ea1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SendAndroidBackButton](https://wiki.libsdl.org/SDL3/SDL_SendAndroidBackButton) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3cf603e2f92d3ea1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
 
@@ -3006,7 +3162,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_415bdc74e890f9a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SendAndroidMessage](https://wiki.libsdl.org/SDL3/SDL_SendAndroidMessage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_415bdc74e890f9a8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
 
@@ -3047,7 +3205,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7fa76b7e944582bf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ShowAndroidToast](https://wiki.libsdl.org/SDL3/SDL_ShowAndroidToast) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7fa76b7e944582bf"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
 
@@ -3063,7 +3223,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0d4a2f4786c8cdf0).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2509 (gb: gb_platform_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2509) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_0d4a2f4786c8cdf0"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
 
@@ -3079,7 +3241,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5adbdc155d45539d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2508 (gb: gb_platform_display)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2508) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_5adbdc155d45539d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
 
@@ -3097,7 +3261,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0dcd4905f95fa95e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2515 (gb: gb_platform_get_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2515) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
+  <a id="reading-method-capi_0dcd4905f95fa95e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
 
@@ -3113,7 +3279,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ecee9bcf31fe155c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2513 (gb: gb_platform_has_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2513) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
+  <a id="reading-method-capi_ecee9bcf31fe155c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
 
@@ -3129,7 +3297,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_05c319c8dcc5b1b0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2522 (gb: gb_platform_hide_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2522) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_05c319c8dcc5b1b0"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
 
@@ -3147,7 +3317,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e1e5e145624e3aff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2506 (gb: gb_platform_init_with_opengl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2506) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
+  <a id="reading-method-capi_e1e5e145624e3aff"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
 
@@ -3165,7 +3337,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_299576d7081d5a85).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2504 (gb: gb_platform_init_with_software)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2504) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
+  <a id="reading-method-capi_299576d7081d5a85"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
 
@@ -3181,7 +3355,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3b97dd718d6d266b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2520 (gb: gb_platform_make_opengl_context_current)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2520) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_3b97dd718d6d266b"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
 
@@ -3199,7 +3375,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7b3588b522889912).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2514 (gb: gb_platform_set_clipboard_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2514) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
+  <a id="reading-method-capi_7b3588b522889912"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
 
@@ -3215,7 +3393,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_833929bf47192154).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2512 (gb: gb_platform_set_controller_vibration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2512) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
+  <a id="reading-method-capi_833929bf47192154"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
 
@@ -3231,7 +3411,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_13336cf50bb88b40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2511 (gb: gb_platform_set_mouse_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2511) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
+  <a id="reading-method-capi_13336cf50bb88b40"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
 
@@ -3247,7 +3429,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_007076a433fbd023).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2516 (gb: gb_platform_set_window_position)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2516) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
+  <a id="reading-method-capi_007076a433fbd023"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
 
@@ -3259,7 +3443,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2517 (gb: gb_platform_set_window_title)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2517) · [LMX description: bundles_extra_gb.lmx:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-562)
+  <a id="reading-method-capi_29a693d83677efb4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
 
@@ -3275,7 +3461,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b67185914bb0e4df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2510 (gb: gb_platform_show_cursor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2510) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
+  <a id="reading-method-capi_b67185914bb0e4df"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
 
@@ -3291,7 +3479,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fc741f192c32e0be).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2521 (gb: gb_platform_show_window)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2521) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_fc741f192c32e0be"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
 
@@ -3307,7 +3497,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_bfb2f70c631f4e8f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2519 (gb: gb_platform_toggle_borderless)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2519) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_bfb2f70c631f4e8f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
 
@@ -3323,7 +3515,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_de498578b9c924c3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2518 (gb: gb_platform_toggle_fullscreen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2518) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
+  <a id="reading-method-capi_de498578b9c924c3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
 
@@ -3339,7 +3533,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9c77a3832a86e40d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2507 (gb: gb_platform_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2507) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
+  <a id="reading-method-capi_9c77a3832a86e40d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Byte and low-level operations
 
@@ -3377,7 +3573,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b9bbc068ab7ab25c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetSandbox](https://wiki.libsdl.org/SDL3/SDL_GetSandbox) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b9bbc068ab7ab25c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
 
@@ -3406,7 +3604,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1f058ab29f4766e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsChromebook](https://wiki.libsdl.org/SDL3/SDL_IsChromebook) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1f058ab29f4766e2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
 
@@ -3435,7 +3635,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_76784b9def00f934).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsDeXMode](https://wiki.libsdl.org/SDL3/SDL_IsDeXMode) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_76784b9def00f934"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
 
@@ -3480,7 +3682,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c68521cf3f51f5a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsTV](https://wiki.libsdl.org/SDL3/SDL_IsTV) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c68521cf3f51f5a1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
 
@@ -3511,7 +3715,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dcee8ef3fee32b93).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_IsTablet](https://wiki.libsdl.org/SDL3/SDL_IsTablet) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dcee8ef3fee32b93"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
 
@@ -3543,7 +3749,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9938693bf1dfef49).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetLinuxThreadPriority](https://wiki.libsdl.org/SDL3/SDL_SetLinuxThreadPriority) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9938693bf1dfef49"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
 
@@ -3577,7 +3785,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1cbfd36e1d121c19).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Concurrent computing](https://en.wikipedia.org/wiki/Concurrent_computing) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetLinuxThreadPriorityAndPolicy](https://wiki.libsdl.org/SDL3/SDL_SetLinuxThreadPriorityAndPolicy) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1cbfd36e1d121c19"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
 
@@ -3610,7 +3820,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_83f66e1603a9542d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Window (computing)](https://en.wikipedia.org/wiki/Window_%28computing%29) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetWindowsMessageHook](https://wiki.libsdl.org/SDL3/SDL_SetWindowsMessageHook) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_83f66e1603a9542d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
 
@@ -3640,7 +3852,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_65fc7bb5ef3d0535).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetX11EventHook](https://wiki.libsdl.org/SDL3/SDL_SetX11EventHook) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_65fc7bb5ef3d0535"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
 
@@ -3694,7 +3908,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a1cc519a8f1a1150).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetiOSAnimationCallback](https://wiki.libsdl.org/SDL3/SDL_SetiOSAnimationCallback) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a1cc519a8f1a1150"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
 
@@ -3725,7 +3941,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3fc968127ce5882a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetiOSEventPump](https://wiki.libsdl.org/SDL3/SDL_SetiOSEventPump) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3fc968127ce5882a"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1522)
 
@@ -3743,7 +3961,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bfc5ebc665dab20).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_4bfc5ebc665dab20"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
 
@@ -3761,7 +3981,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e32c57226c3109ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_e32c57226c3109ba"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
 
@@ -3786,7 +4008,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9969bf89bc7a0aef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:799 (gb: gb_is_power_of_two)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-799) · [LMX adapter: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2163)
+  <a id="reading-method-capi_9969bf89bc7a0aef"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### State preparation and reset
 
@@ -3842,7 +4066,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_409294002a7c55de).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_InitSubSystem](https://wiki.libsdl.org/SDL3/SDL_InitSubSystem) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_409294002a7c55de"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
 
@@ -3875,7 +4101,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6031578eaa41546).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_QuitSubSystem](https://wiki.libsdl.org/SDL3/SDL_QuitSubSystem) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a6031578eaa41546"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Application lifecycle
 
@@ -3915,7 +4143,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_487aa4fa878cacea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationDidChangeStatusBarOrientation](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidChangeStatusBarOrientation) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_487aa4fa878cacea"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
 
@@ -3949,7 +4179,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b05faf77ff165a92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationDidEnterBackground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidEnterBackground) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b05faf77ff165a92"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
 
@@ -3983,7 +4215,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_57ce2af1b08dd481).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationDidEnterForeground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidEnterForeground) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_57ce2af1b08dd481"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
 
@@ -4017,7 +4251,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7d4df74aee44a6ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationDidReceiveMemoryWarning](https://wiki.libsdl.org/SDL3/SDL_OnApplicationDidReceiveMemoryWarning) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7d4df74aee44a6ae"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
 
@@ -4051,7 +4287,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ff0e31513d1acad6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationWillEnterBackground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationWillEnterBackground) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ff0e31513d1acad6"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
 
@@ -4085,7 +4323,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3c2415525a8f0f03).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationWillEnterForeground](https://wiki.libsdl.org/SDL3/SDL_OnApplicationWillEnterForeground) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_3c2415525a8f0f03"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
 
@@ -4134,7 +4374,9 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a167feae4a3dd4e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OnApplicationWillTerminate](https://wiki.libsdl.org/SDL3/SDL_OnApplicationWillTerminate) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a167feae4a3dd4e2"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Characters, strings and conversions
 
@@ -4170,7 +4412,9 @@ There are no arguments; the result is the APR or APR-util version string.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_593dc0c95709b738).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_593dc0c95709b738"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
 
@@ -4188,7 +4432,9 @@ There are no arguments; the result is the APR or APR-util version string.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ba740464e3b6fd1d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ba740464e3b6fd1d"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 <a id="purpose-timing"></a>
 ## Time, delays and scheduling
@@ -4251,7 +4497,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c56436fd822f9f31).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetHintWithPriority](https://wiki.libsdl.org/SDL3/SDL_SetHintWithPriority) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c56436fd822f9f31"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
 
@@ -4269,7 +4517,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2e1c40dc84105770).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2e1c40dc84105770"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
 
@@ -4287,7 +4537,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2646947f72102820).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2646947f72102820"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
 
@@ -4305,7 +4557,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a016da5902164ea8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a016da5902164ea8"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
 
@@ -4323,7 +4577,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1069d2a0e99e7c16).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_1069d2a0e99e7c16"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
 
@@ -4339,7 +4595,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8e3e40488a5ab0b2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2121 (gb: gb_sleep_ms)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2121) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
+  <a id="reading-method-capi_8e3e40488a5ab0b2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
 
@@ -4355,7 +4613,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_21eb697661654123).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2120 (gb: gb_utc_time_now)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2120) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
+  <a id="reading-method-capi_21eb697661654123"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
 
@@ -4371,7 +4631,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_477df23ada38cdb7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2149 (gb: gb_yield)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2149) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_477df23ada38cdb7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
 
@@ -4389,7 +4651,9 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b8d5d5bcb3d52dc2).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:914 (gb: gb_yield_thread)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-914) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_b8d5d5bcb3d52dc2"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 <a id="purpose-hooks"></a>
 ## Signals, events and callbacks
@@ -4435,7 +4699,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_22cae20e06e2905e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_AddHintCallback](https://wiki.libsdl.org/SDL3/SDL_AddHintCallback) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_22cae20e06e2905e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
 
@@ -4467,7 +4733,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_94be8a349b936058).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHint](https://wiki.libsdl.org/SDL3/SDL_GetHint) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_94be8a349b936058"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
 
@@ -4514,7 +4782,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a023738841552e12).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetHintBoolean](https://wiki.libsdl.org/SDL3/SDL_GetHintBoolean) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a023738841552e12"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
 
@@ -4543,7 +4813,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_10db4ea264fc1277).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_RemoveHintCallback](https://wiki.libsdl.org/SDL3/SDL_RemoveHintCallback) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_10db4ea264fc1277"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
 
@@ -4580,7 +4852,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_32657fa205e68ea7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ResetHint](https://wiki.libsdl.org/SDL3/SDL_ResetHint) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_32657fa205e68ea7"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
 
@@ -4613,7 +4887,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_6d02cc445f8f2bc4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ResetHints](https://wiki.libsdl.org/SDL3/SDL_ResetHints) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6d02cc445f8f2bc4"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155)
 
@@ -4656,7 +4932,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetError](https://wiki.libsdl.org/SDL3/SDL_SetError) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4eb1dada236a9155"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
 
@@ -4691,7 +4969,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1b7b6140197a0c24).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetErrorV](https://wiki.libsdl.org/SDL3/SDL_SetErrorV) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1b7b6140197a0c24"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
 
@@ -4729,7 +5009,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_61d44efcce78c66a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetHint](https://wiki.libsdl.org/SDL3/SDL_SetHint) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_61d44efcce78c66a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
 
@@ -4747,7 +5029,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f2798b17fcef3bf4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_f2798b17fcef3bf4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
 
@@ -4765,7 +5049,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bad3f18a02484903).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_bad3f18a02484903"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
 
@@ -4783,7 +5069,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f57e94f41348b69).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3f57e94f41348b69"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
 
@@ -4801,7 +5089,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_140d5b89a8157590).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_140d5b89a8157590"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
 
@@ -4826,7 +5116,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_9e37ab8e8043b221).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_9e37ab8e8043b221"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
 
@@ -4844,7 +5136,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_46f0e26ed0b5aefd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_46f0e26ed0b5aefd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
 
@@ -4862,7 +5156,9 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fcd46e3fceb303d0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fcd46e3fceb303d0"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 <a id="purpose-initialization"></a>
 ## Initialization and shutdown
@@ -4913,7 +5209,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7dd0ba0b89583c9f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetAppMetadataProperty](https://wiki.libsdl.org/SDL3/SDL_GetAppMetadataProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7dd0ba0b89583c9f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
 
@@ -4979,7 +5277,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_00cb291fde5be83f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetAppMetadata](https://wiki.libsdl.org/SDL3/SDL_SetAppMetadata) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_00cb291fde5be83f"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
 
@@ -4995,7 +5295,9 @@ Named parameters store environment values, settings and application properties.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_186b0da8a461c7ac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetAppMetadataProperty](https://wiki.libsdl.org/SDL3/SDL_SetAppMetadataProperty) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_186b0da8a461c7ac"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### State preparation and reset
 
@@ -5094,7 +5396,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2aa61475695e0c60).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Init](https://wiki.libsdl.org/SDL3/SDL_Init) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2aa61475695e0c60"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
 
@@ -5132,7 +5436,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_67dc2ab451e17925).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Quit](https://wiki.libsdl.org/SDL3/SDL_Quit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_67dc2ab451e17925"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
 
@@ -5165,7 +5471,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2714e745a6ad9e07).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WasInit](https://wiki.libsdl.org/SDL3/SDL_WasInit) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2714e745a6ad9e07"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
 
@@ -5181,7 +5489,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fce9271aefbeb732).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fce9271aefbeb732"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
 
@@ -5199,7 +5509,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ec6699cedc87f849).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ec6699cedc87f849"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
   <a id="scenario-more_systems_apr_hash_pool"></a>
   **Store settings in an APR pool hash table**
@@ -5260,7 +5572,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e088ee009e819d70).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_e088ee009e819d70"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
 
@@ -5278,7 +5592,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0e010497c34f7c33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_0e010497c34f7c33"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
 
@@ -5296,7 +5612,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1322e1ba75833e44).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1049 (gb: gb_affinity_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1049) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
+  <a id="reading-method-capi_1322e1ba75833e44"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
 
@@ -5312,7 +5630,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d5eef3bb6c109d34).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1051 (gb: gb_affinity_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1051) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
+  <a id="reading-method-capi_d5eef3bb6c109d34"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
 
@@ -5328,7 +5648,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_3fc1e303bcbf1768).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1052 (gb: gb_affinity_thread_count_for_core)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1052) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373)
+  <a id="reading-method-capi_3fc1e303bcbf1768"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 ### LDAP directories
 
@@ -5365,7 +5687,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4aaa1548f62a4f22).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4aaa1548f62a4f22"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
 
@@ -5393,7 +5717,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4b413b6d75915493).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4b413b6d75915493"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
 
@@ -5422,7 +5748,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_48c47bb17372a2ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_48c47bb17372a2ab"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
 
@@ -5450,7 +5778,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4d00e96a31030c5e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4d00e96a31030c5e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
 
@@ -5479,7 +5809,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2d6016c025484b8a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_2d6016c025484b8a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
 
@@ -5506,7 +5838,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_91fcfa5753909a00).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_91fcfa5753909a00"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
 
@@ -5534,7 +5868,9 @@ You can now read or change connection options. The `option` number determines th
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7a3cacdf1c29c9b0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_7a3cacdf1c29c9b0"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Ordered storage and lookup
 
@@ -5561,7 +5897,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a05e3436021b76ad).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a05e3436021b76ad"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
 
@@ -5579,7 +5917,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21ca28a32df250ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_21ca28a32df250ae"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
 
@@ -5597,7 +5937,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_d4d62e9ce62635d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_d4d62e9ce62635d9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
 
@@ -5637,7 +5979,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b22f932a198d4d51).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_b22f932a198d4d51"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Characters, strings and conversions
 
@@ -5672,7 +6016,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2f9649307cb2c4d9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1050 (gb: gb_affinity_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1050) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
+  <a id="reading-method-capi_2f9649307cb2c4d9"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 ### Byte and low-level operations
 
@@ -5709,7 +6055,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4d253ce1e719ffe9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2157 (gb: gb_count_set_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2157) · [LMX adapter: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2788)
+  <a id="reading-method-capi_4d253ce1e719ffe9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Allocation and resizing
 
@@ -5744,7 +6092,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_383a53f98977704b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1283 (gb: gb_scratch_memory_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1283) · [LMX adapter: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2543)
+  <a id="reading-method-capi_383a53f98977704b"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 ### Platform and processor capabilities
 
@@ -5780,7 +6130,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8279e7a9a52a15c4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2497 (gb: gb_video_mode_get_desktop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2497) · [LMX adapter: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2595)
+  <a id="reading-method-capi_8279e7a9a52a15c4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
 
@@ -5796,7 +6148,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_977c0a6eaee9a684).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2498 (gb: gb_video_mode_get_fullscreen_modes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2498) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
+  <a id="reading-method-capi_977c0a6eaee9a684"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="purpose-support"></a>
 ## System support operations
@@ -5846,7 +6200,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_Log](https://wiki.libsdl.org/SDL3/SDL_Log) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_03319629d92a113e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogCritical`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3)
 
@@ -5882,7 +6238,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogCritical](https://wiki.libsdl.org/SDL3/SDL_LogCritical) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dbe0efbfd7bde1a3"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogDebug`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1)
 
@@ -5918,7 +6276,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogDebug](https://wiki.libsdl.org/SDL3/SDL_LogDebug) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a7c83708eee6fea1"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogInfo`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9)
 
@@ -5954,7 +6314,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogInfo](https://wiki.libsdl.org/SDL3/SDL_LogInfo) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b17672d9fdc60ce9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8)
 
@@ -5990,7 +6352,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogMessage](https://wiki.libsdl.org/SDL3/SDL_LogMessage) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2a2aaec18f6532e8"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
 
@@ -6027,7 +6391,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_07e152253befec32).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogMessageV](https://wiki.libsdl.org/SDL3/SDL_LogMessageV) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_07e152253befec32"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogTrace`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24)
 
@@ -6063,7 +6429,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogTrace](https://wiki.libsdl.org/SDL3/SDL_LogTrace) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_acd777fbb0962b24"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogVerbose`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e)
 
@@ -6098,7 +6466,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogVerbose](https://wiki.libsdl.org/SDL3/SDL_LogVerbose) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_93c5a19e10c5e37e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogWarn`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b)
 
@@ -6134,7 +6504,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogWarn](https://wiki.libsdl.org/SDL3/SDL_LogWarn) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_79b174b0ec5c4b5b"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
 
@@ -6176,7 +6548,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d9cdddf02e8d36c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetNumLogicalCPUCores](https://wiki.libsdl.org/SDL3/SDL_GetNumLogicalCPUCores) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9d9cdddf02e8d36c"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
 
@@ -6207,7 +6581,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8ab35f1945c1cf10).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetLogPriority](https://wiki.libsdl.org/SDL3/SDL_GetLogPriority) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8ab35f1945c1cf10"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
 
@@ -6238,7 +6614,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5c9a339abddbdc0d).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetLogPriority](https://wiki.libsdl.org/SDL3/SDL_SetLogPriority) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5c9a339abddbdc0d"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
 
@@ -6278,7 +6656,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ae4227a432913277).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetLogPriorityPrefix](https://wiki.libsdl.org/SDL3/SDL_SetLogPriorityPrefix) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ae4227a432913277"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
 
@@ -6310,7 +6690,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ee181ac0f24ca426).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ClearError](https://wiki.libsdl.org/SDL3/SDL_ClearError) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ee181ac0f24ca426"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
 
@@ -6364,7 +6746,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_58a362bedd3f6501).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetError](https://wiki.libsdl.org/SDL3/SDL_GetError) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_58a362bedd3f6501"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79)
 
@@ -6400,7 +6784,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_LogError](https://wiki.libsdl.org/SDL3/SDL_LogError) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e03aba7bf5e45f79"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
 
@@ -6431,7 +6817,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0751845f66631d7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_OutOfMemory](https://wiki.libsdl.org/SDL3/SDL_OutOfMemory) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0751845f66631d7a"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
 
@@ -6464,7 +6852,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_98b82d2ba78262eb).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetDefaultLogOutputFunction](https://wiki.libsdl.org/SDL3/SDL_GetDefaultLogOutputFunction) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_98b82d2ba78262eb"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
 
@@ -6494,7 +6884,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c49dc98dcd21b67e).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_GetLogOutputFunction](https://wiki.libsdl.org/SDL3/SDL_GetLogOutputFunction) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_c49dc98dcd21b67e"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
 
@@ -6526,7 +6918,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_9d24cc31ddcd3450).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_ResetLogPriorities](https://wiki.libsdl.org/SDL3/SDL_ResetLogPriorities) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9d24cc31ddcd3450"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
 
@@ -6556,7 +6950,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4b05f6f68c14bc14).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetLogOutputFunction](https://wiki.libsdl.org/SDL3/SDL_SetLogOutputFunction) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_4b05f6f68c14bc14"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
 
@@ -6586,7 +6982,9 @@ A category and priority characterize a log entry; an error message describes the
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1e94b0f8a8ae2ac9).
 
-  **Further reading:** [DevDocs: Formatted output (related C reference)](https://devdocs.io/c/io/fprintf) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SetLogPriorities](https://wiki.libsdl.org/SDL3/SDL_SetLogPriorities) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1e94b0f8a8ae2ac9"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 ### Byte and low-level operations
 
@@ -6615,7 +7013,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f8d951be2bf15aaa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_f8d951be2bf15aaa"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
 
@@ -6633,7 +7033,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_574657af30eabda2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_574657af30eabda2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
 
@@ -6663,7 +7065,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_83f41cb3509e3af4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_83f41cb3509e3af4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
 
@@ -6679,7 +7083,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d481e00ef323b37).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:801 (gb: gb_align_forward)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-801) · [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
+  <a id="reading-method-capi_8d481e00ef323b37"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
 
@@ -6691,7 +7097,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:788 (gb: gb_assert_handler)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-788) · [LMX description: bundles_extra_gb.lmx:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-391)
+  <a id="reading-method-capi_a1413e0e84d174cd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
 
@@ -6709,7 +7117,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b1663dc2275477d1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1338 (gb: gb_binary_search)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1338) · [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
+  <a id="reading-method-capi_b1663dc2275477d1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
 
@@ -6727,7 +7137,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_2c2bc6dfc6efea98).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1138 (gb: gb_default_resize_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1138) · [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
+  <a id="reading-method-capi_2c2bc6dfc6efea98"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
 
@@ -6752,7 +7164,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d88fd549525bfec7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2107 (gb: gb_dll_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2107) · [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069)
+  <a id="reading-method-capi_d88fd549525bfec7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
 
@@ -6768,7 +7182,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_12a355d78bdb9ef9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2108 (gb: gb_dll_unload)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2108) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
+  <a id="reading-method-capi_12a355d78bdb9ef9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
 
@@ -6784,7 +7200,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d61f29f29effb59).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2153 (gb: gb_endian_swap16)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2153) · [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
+  <a id="reading-method-capi_8d61f29f29effb59"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
 
@@ -6800,7 +7218,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d8fdf168ab829d34).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2154 (gb: gb_endian_swap32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2154) · [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
+  <a id="reading-method-capi_d8fdf168ab829d34"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
 
@@ -6816,7 +7236,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a8093d770ed9a73c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2155 (gb: gb_endian_swap64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2155) · [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
+  <a id="reading-method-capi_a8093d770ed9a73c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
 
@@ -6832,7 +7254,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b5564f03bb198ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2314 (gb: gb_key_state_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2314) · [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
+  <a id="reading-method-capi_9b5564f03bb198ed"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
 
@@ -6848,7 +7272,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_acc12f29d47aa774).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:917 (gb: gb_lfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-917) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_acc12f29d47aa774"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
 
@@ -6864,7 +7290,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_5efe38b7599bceb1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:915 (gb: gb_mfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-915) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_5efe38b7599bceb1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
 
@@ -6880,7 +7308,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7563bd2cbe8228e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:803 (gb: gb_pointer_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-803) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
+  <a id="reading-method-capi_7563bd2cbe8228e9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
 
@@ -6896,7 +7326,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b47bbfd09d3e424e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:805 (gb: gb_pointer_add_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-805) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
+  <a id="reading-method-capi_b47bbfd09d3e424e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
 
@@ -6912,7 +7344,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_af22a50486b74cda).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:807 (gb: gb_pointer_diff)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-807) · [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
+  <a id="reading-method-capi_af22a50486b74cda"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
 
@@ -6928,7 +7362,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ea1650053f0e0ef6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:804 (gb: gb_pointer_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-804) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
+  <a id="reading-method-capi_ea1650053f0e0ef6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
 
@@ -6944,7 +7380,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_4fdb629e8e8feb63).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:806 (gb: gb_pointer_sub_const)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-806) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
+  <a id="reading-method-capi_4fdb629e8e8feb63"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
 
@@ -6969,7 +7407,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_7dd6c36530deb284).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2118 (gb: gb_rdtsc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2118) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
+  <a id="reading-method-capi_7dd6c36530deb284"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
 
@@ -6985,7 +7425,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9b13fd7ff7d20219).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1344 (gb: gb_reverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1344) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
+  <a id="reading-method-capi_9b13fd7ff7d20219"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
 
@@ -7001,7 +7443,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_127fa273d07a6247).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:916 (gb: gb_sfence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-916) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_127fa273d07a6247"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
 
@@ -7017,7 +7461,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_faa3772da35ebc34).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1341 (gb: gb_shuffle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1341) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
+  <a id="reading-method-capi_faa3772da35ebc34"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
 
@@ -7033,7 +7479,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0fcf26c63f7e15d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1072 (gb: gb_vm_purge)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1072) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
+  <a id="reading-method-capi_0fcf26c63f7e15d9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
 
@@ -7049,7 +7497,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_ac87d128fbbf118d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1071 (gb: gb_vm_trim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1071) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
+  <a id="reading-method-capi_ac87d128fbbf118d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
 
@@ -7065,7 +7515,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_6fdf7cd6b4b47109).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:810 (gb: gb_zero_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-810) · [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)
+  <a id="reading-method-capi_6fdf7cd6b4b47109"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
 
@@ -7083,7 +7535,9 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d197b9d1cdc1d36).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2d197b9d1cdc1d36"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 ### Users and groups
 
@@ -7126,7 +7580,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_af828884b3263df4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_af828884b3263df4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
 
@@ -7144,7 +7600,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bed8b3e6db7ab4d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_4bed8b3e6db7ab4d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
 
@@ -7162,7 +7620,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_dac79a01a564236f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_dac79a01a564236f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
 
@@ -7183,7 +7643,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_54bf12fa39f833ac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_54bf12fa39f833ac"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
 
@@ -7201,7 +7663,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_9c32122c6786e730).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_9c32122c6786e730"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
 
@@ -7219,7 +7683,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_16bfe2587ea0333e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_16bfe2587ea0333e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
 
@@ -7237,7 +7703,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66f78dd68d01cb06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Path (computing)](https://en.wikipedia.org/wiki/Path_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_66f78dd68d01cb06"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
 
@@ -7255,7 +7723,9 @@ User or group identifiers and names are converted using operating-system informa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3dca7d36c50bc847).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_3dca7d36c50bc847"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### LDAP directories
 
@@ -7296,7 +7766,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_efbec99ade192405).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_efbec99ade192405"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
 
@@ -7314,7 +7786,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3ed1f46050fa5750).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3ed1f46050fa5750"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
 
@@ -7332,7 +7806,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02b19af014b32af1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_02b19af014b32af1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ldap_rebind_add`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8)
 
@@ -7362,7 +7838,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_2024a8a47aa497c8"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ldap_rebind_remove`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4)
 
@@ -7387,7 +7865,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_e1f4fa297c19e7b4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
 
@@ -7405,7 +7885,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f9a39d891d8398ac).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_f9a39d891d8398ac"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
 
@@ -7423,7 +7905,9 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_bec7663d376d29b6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_bec7663d376d29b6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Platform handles
 
@@ -7452,7 +7936,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_4bcb529e3576d5b1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_4bcb529e3576d5b1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
 
@@ -7470,7 +7956,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_da2abbbe615049f4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_da2abbbe615049f4"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
 
@@ -7488,7 +7976,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_21b2a10c25aad6b2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Directory (computing)](https://en.wikipedia.org/wiki/Directory_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_21b2a10c25aad6b2"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
 
@@ -7506,7 +7996,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_63495d02455c9e5a).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_63495d02455c9e5a"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
 
@@ -7524,7 +8016,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7dc2d0b9efe37212).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7dc2d0b9efe37212"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
 
@@ -7540,7 +8034,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ca489cd225ebd756).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Mutual exclusion](https://en.wikipedia.org/wiki/Mutual_exclusion) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ca489cd225ebd756"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
 
@@ -7558,7 +8054,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a3844acb91487cb2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a3844acb91487cb2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
 
@@ -7576,7 +8074,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_70414c2b6a6f2fd4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_70414c2b6a6f2fd4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
 
@@ -7594,7 +8094,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1ce656e6b232e2fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_1ce656e6b232e2fc"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
 
@@ -7612,7 +8114,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_79b6ac03ba25b738).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_79b6ac03ba25b738"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
 
@@ -7630,7 +8134,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b3088b1c0338e653).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_b3088b1c0338e653"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
 
@@ -7648,7 +8154,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2d6b9c56693173de).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2d6b9c56693173de"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
 
@@ -7666,7 +8174,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0f878120e3651d19).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_0f878120e3651d19"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
 
@@ -7684,7 +8194,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_addce4698f2509eb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_addce4698f2509eb"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
 
@@ -7711,7 +8223,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c986fd177943dca4).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_c986fd177943dca4"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
 
@@ -7751,7 +8265,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe3003a3f58e26b1).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fe3003a3f58e26b1"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
 
@@ -7778,7 +8294,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_56457c4e03d0c586).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_56457c4e03d0c586"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
 
@@ -7805,7 +8323,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7e833a27ba316837).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7e833a27ba316837"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
 
@@ -7832,7 +8352,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_3aebe013c1f5ae7c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_3aebe013c1f5ae7c"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
 
@@ -7859,7 +8381,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_49cdbfa2a44f2147).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Thread (computing)](https://en.wikipedia.org/wiki/Thread_%28computing%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_49cdbfa2a44f2147"></a>
+
+  [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
 - [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
 
@@ -7877,7 +8401,9 @@ Conversions associate a portable resource representation with its platform handl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_07485b534ce4c6c1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_07485b534ce4c6c1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Ordered storage and lookup
 
@@ -7908,7 +8434,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fc2536677cfcbb5d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fc2536677cfcbb5d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
 
@@ -7926,7 +8454,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_df2b4e2888d2fcb5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_df2b4e2888d2fcb5"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
 
@@ -7944,7 +8474,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0bac282c926a8a72).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_0bac282c926a8a72"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
 
@@ -7962,7 +8494,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_24e99b44c16298b5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_24e99b44c16298b5"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
 
@@ -7980,7 +8514,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_ee80e28f8c4b5c15).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_ee80e28f8c4b5c15"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
 
@@ -7998,7 +8534,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f869fdb583a2d3b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_f869fdb583a2d3b1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
 
@@ -8016,7 +8554,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_817768bcb84df6eb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_817768bcb84df6eb"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
 
@@ -8034,7 +8574,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_cb8814c0e4c1d123).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_cb8814c0e4c1d123"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
 
@@ -8052,7 +8594,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5e3d2b0d4304015e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_5e3d2b0d4304015e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
 
@@ -8070,7 +8614,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5c8b710c41614701).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_5c8b710c41614701"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
 
@@ -8088,7 +8634,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_6a9b950114caf5c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_6a9b950114caf5c0"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
 
@@ -8106,7 +8654,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_620e1ef06441c747).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_620e1ef06441c747"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
 
@@ -8124,7 +8674,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_92d72ea72b5439b8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_92d72ea72b5439b8"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
 
@@ -8142,7 +8694,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_80a7b3bf158061a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_80a7b3bf158061a3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
 
@@ -8160,7 +8714,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_64102e55fd811d81).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_64102e55fd811d81"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
 
@@ -8178,7 +8734,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_f648c139ab3a4f71).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_f648c139ab3a4f71"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
 
@@ -8196,7 +8754,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_51fba7ba690bfc8a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_51fba7ba690bfc8a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
 
@@ -8214,7 +8774,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_043797c40684c978).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_043797c40684c978"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
 
@@ -8232,7 +8794,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c93d4ebb5b045b7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2c93d4ebb5b045b7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
 
@@ -8250,7 +8814,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fe42934ba09fcd6c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fe42934ba09fcd6c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
 
@@ -8268,7 +8834,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2c834201de754cbc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2c834201de754cbc"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
 
@@ -8286,7 +8854,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c00c04170f05d87a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_c00c04170f05d87a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
 
@@ -8304,7 +8874,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_50c47cb3e95e2f9a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_50c47cb3e95e2f9a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
 
@@ -8322,7 +8894,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_801e2b4b717d26fa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_801e2b4b717d26fa"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
 
@@ -8340,7 +8914,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7ffec6ccde8ab614).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7ffec6ccde8ab614"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
 
@@ -8358,7 +8934,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_b18dff08a1e78bca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_b18dff08a1e78bca"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
 
@@ -8388,7 +8966,9 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_22aaadfb0d4800eb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_22aaadfb0d4800eb"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Characters, strings and conversions
 
@@ -8414,7 +8994,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_0a3ec27a5f0de4c9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1381 (gb: gb_char_first_occurence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1381) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
+  <a id="reading-method-capi_0a3ec27a5f0de4c9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
 
@@ -8430,7 +9012,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_79d4dc89deacd6e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1357 (gb: gb_char_is_alpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1357) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_79d4dc89deacd6e8"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
 
@@ -8461,7 +9045,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_b9545684c2539ab4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1358 (gb: gb_char_is_alphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1358) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_b9545684c2539ab4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
 
@@ -8477,7 +9063,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_90e1c678f2d290b2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1355 (gb: gb_char_is_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1355) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_90e1c678f2d290b2"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
 
@@ -8493,7 +9081,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_8d0622a2860cb52c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1356 (gb: gb_char_is_hex_digit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1356) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_8d0622a2860cb52c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
 
@@ -8509,7 +9099,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_753a3e0d92b56f2c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1354 (gb: gb_char_is_space)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1354) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
+  <a id="reading-method-capi_753a3e0d92b56f2c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
 
@@ -8525,7 +9117,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fe1614ca8209e761).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1382 (gb: gb_char_last_occurence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1382) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
+  <a id="reading-method-capi_fe1614ca8209e761"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
 
@@ -8550,7 +9144,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c74dca6e262e96e0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1352 (gb: gb_char_to_lower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1352) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
+  <a id="reading-method-capi_c74dca6e262e96e0"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
 
@@ -8566,7 +9162,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_44b76cc98929ab3d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1353 (gb: gb_char_to_upper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1353) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
+  <a id="reading-method-capi_44b76cc98929ab3d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
 
@@ -8582,7 +9180,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_897f8836c285c580).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1359 (gb: gb_digit_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1359) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
+  <a id="reading-method-capi_897f8836c285c580"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
 
@@ -8598,7 +9198,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_be538fc6bd3a4758).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1360 (gb: gb_hex_digit_to_int)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1360) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
+  <a id="reading-method-capi_be538fc6bd3a4758"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
 
@@ -8614,7 +9216,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_390abbf68a7bc06a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1392 (gb: gb_i64_to_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1392) · [LMX adapter: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2270)
+  <a id="reading-method-capi_390abbf68a7bc06a"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
 
@@ -8630,7 +9234,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_fd31bd3085212627).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1393 (gb: gb_u64_to_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1393) · [LMX adapter: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2583)
+  <a id="reading-method-capi_fd31bd3085212627"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
 
@@ -8646,7 +9252,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_e830254c2dc3628b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1408 (gb: gb_ucs2_to_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1408) · [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
+  <a id="reading-method-capi_e830254c2dc3628b"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
 
@@ -8662,7 +9270,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_17c6a93c9c3793df).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1410 (gb: gb_ucs2_to_utf8_buf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1410) · [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
+  <a id="reading-method-capi_17c6a93c9c3793df"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
 
@@ -8687,7 +9297,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bb9748c98bd1db26).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_bb9748c98bd1db26"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
 
@@ -8703,7 +9315,9 @@ Supporting functions compare and convert textual values.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2fdef6af28758033).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2fdef6af28758033"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 <a id="example-capi_c74dca6e262e96e0"></a>
 #### LMX example · `gb_char_to_lower`
@@ -8767,7 +9381,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_9ae8f54c876bbf9a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1288 (gb: gb_scratch_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1288) · [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2721)
+  <a id="reading-method-capi_9ae8f54c876bbf9a"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
 
@@ -8781,7 +9397,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_816fd9b4a53d7376).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1289 (gb: gb_scratch_allocator_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1289) · [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2283)
+  <a id="reading-method-capi_816fd9b4a53d7376"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
 
@@ -8797,7 +9415,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_32dfc451a0b98b17).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1284 (gb: gb_scratch_memory_is_in_use)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1284) · [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2530)
+  <a id="reading-method-capi_32dfc451a0b98b17"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
 
@@ -8813,7 +9433,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f14fc4a2feff298c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1187 (gb: gb_temp_arena_memory_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1187) · [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2663)
+  <a id="reading-method-capi_f14fc4a2feff298c"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
 
@@ -8829,7 +9451,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_10f36c3774c9eb99).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1188 (gb: gb_temp_arena_memory_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1188) · [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
+  <a id="reading-method-capi_10f36c3774c9eb99"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
 
@@ -8845,7 +9469,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_afb4501447584fdf).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1069 (gb: gb_vm_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1069) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304)
+  <a id="reading-method-capi_afb4501447584fdf"></a>
+
+  [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
 - [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
 
@@ -8861,7 +9487,9 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f2960eb1fea78028).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:1070 (gb: gb_vm_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1070) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
+  <a id="reading-method-capi_f2960eb1fea78028"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Platform and processor capabilities
 
@@ -8886,7 +9514,9 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_d43d557636583d92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2495 (gb: gb_video_mode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2495) · [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
+  <a id="reading-method-capi_d43d557636583d92"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
 
@@ -8917,6 +9547,8 @@ Queries return properties of the current platform, devices and available instruc
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_c9110a952cdb67a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb.h:2496 (gb: gb_video_mode_is_valid)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-2496) · [LMX adapter: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2126)
+  <a id="reading-method-capi_c9110a952cdb67a9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

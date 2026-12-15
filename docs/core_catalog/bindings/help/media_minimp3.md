@@ -65,7 +65,7 @@ audio\minimp3\mp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm 
 
 Source: [minimp3.h:1791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-1791) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55661) · [minimp3.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-36) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55661)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3.h:36 (minimp3: mp3dec_decode_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-36) · [LMX adapter: audio.lm2:55661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55661)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b313b25441d4e1f5"></a>
@@ -97,7 +97,7 @@ audio\minimp3\mp3dec_detect(input_file_name)
 
 Source: [minimp3_ex.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-128) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55396) · [minimp3_ex.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-129) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55396)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:129 (minimp3: mp3dec_detect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-129) · [LMX adapter: audio.lm2:55396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55396)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_7e39e65659d399ff"></a>
@@ -130,7 +130,7 @@ audio\minimp3\mp3dec_detect_buf(input_buf input_buf_size)
 
 Source: [minimp3_ex.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-111) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55445) · [minimp3_ex.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-112) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55445)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:112 (minimp3: mp3dec_detect_buf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-112) · [LMX adapter: audio.lm2:55445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55445)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b5821f136a1da6ac"></a>
@@ -162,7 +162,7 @@ audio\minimp3\mp3dec_detect_cb(input_io input_buf input_buf_size)
 
 Source: [minimp3_ex.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-113) · [LMX adapter: audio.lm2:55608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55608)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:113 (minimp3: mp3dec_detect_cb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-113) · [LMX adapter: audio.lm2:55608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55608)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_4dc354e12a705be6"></a>
@@ -192,7 +192,7 @@ audio\minimp3\mp3dec_detect_w(input_file_name)
 
 Source: [minimp3_ex.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-134) · [LMX adapter: audio.lm2:55407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55407)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:134 (minimp3: mp3dec_detect_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-134) · [LMX adapter: audio.lm2:55407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55407)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e09c6536df236407"></a>
@@ -220,7 +220,7 @@ audio\minimp3\mp3dec_ex_close(input_dec)
 
 Source: [minimp3_ex.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-123) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55749)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:123 (minimp3: mp3dec_ex_close)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-123) · [LMX adapter: audio.lm2:55749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55749)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_52d2135103a491db"></a>
@@ -252,7 +252,7 @@ audio\minimp3\mp3dec_ex_open(input_dec input_file_name input_flags)
 
 Source: [minimp3_ex.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-132) · [LMX adapter: audio.lm2:55491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55491)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:132 (minimp3: mp3dec_ex_open)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-132) · [LMX adapter: audio.lm2:55491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55491)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_bbb82ed76de042e8"></a>
@@ -287,7 +287,7 @@ audio\minimp3\mp3dec_ex_open_buf(input_dec input_buf input_buf_size input_flags)
 
 Source: [minimp3_ex.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-120) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55507) · [minimp3_ex.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-121) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55507)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:121 (minimp3: mp3dec_ex_open_buf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-121) · [LMX adapter: audio.lm2:55507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55507)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_56c1d346c362e5a7"></a>
@@ -319,7 +319,7 @@ audio\minimp3\mp3dec_ex_open_cb(input_dec input_io input_flags)
 
 Source: [minimp3_ex.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-122) · [LMX adapter: audio.lm2:55558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55558)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:122 (minimp3: mp3dec_ex_open_cb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-122) · [LMX adapter: audio.lm2:55558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55558)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9bc6cfce8e6365db"></a>
@@ -351,7 +351,7 @@ audio\minimp3\mp3dec_ex_open_w(input_dec input_file_name input_flags)
 
 Source: [minimp3_ex.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-137) · [LMX adapter: audio.lm2:55526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55526)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:137 (minimp3: mp3dec_ex_open_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-137) · [LMX adapter: audio.lm2:55526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55526)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_d90207d202d0351e"></a>
@@ -383,7 +383,7 @@ audio\minimp3\mp3dec_ex_read(input_dec input_buf input_samples)
 
 Source: [minimp3_ex.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-126) · [LMX adapter: audio.lm2:55542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55542)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:126 (minimp3: mp3dec_ex_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-126) · [LMX adapter: audio.lm2:55542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55542)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b27b07194f0c01b3"></a>
@@ -416,7 +416,7 @@ audio\minimp3\mp3dec_ex_read_frame(input_dec input_buf input_frame_info input_ma
 
 Source: [minimp3_ex.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-125) · [LMX adapter: audio.lm2:55574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55574)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:125 (minimp3: mp3dec_ex_read_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-125) · [LMX adapter: audio.lm2:55574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55574)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_006e1e36ac88decf"></a>
@@ -447,7 +447,7 @@ audio\minimp3\mp3dec_ex_seek(input_dec input_position)
 
 Source: [minimp3_ex.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-124) · [LMX adapter: audio.lm2:55594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55594)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:124 (minimp3: mp3dec_ex_seek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-124) · [LMX adapter: audio.lm2:55594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55594)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_688dd86b048a6b71"></a>
@@ -477,7 +477,7 @@ audio\minimp3\mp3dec_f32_to_s16(input_in input_out input_num_samples)
 
 Source: [minimp3.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-34) · [LMX adapter: audio.lm2:55432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55432)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Pulse-code modulation](https://en.wikipedia.org/wiki/Pulse-code_modulation) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3.h:34 (minimp3: mp3dec_f32_to_s16)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-34) · [LMX adapter: audio.lm2:55432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55432)
+[Explore: How sound becomes samples, channels and buffers](../../../../html/read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
 
 <a id="method-capi_826d8c880af3e96c"></a>
@@ -505,7 +505,7 @@ audio\minimp3\mp3dec_init(input_dec)
 
 Source: [minimp3.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-29) · [LMX adapter: audio.lm2:55759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55759)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3.h:29 (minimp3: mp3dec_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3.h&lang=en#line-29) · [LMX adapter: audio.lm2:55759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55759)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="scenario-more_systems_mp3_silent_frame"></a>
 **Decode a silent MP3 frame**
@@ -573,7 +573,7 @@ audio\minimp3\mp3dec_iterate(input_file_name input_callback input_user_data)
 
 Source: [minimp3_ex.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-131) · [LMX adapter: audio.lm2:55417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55417)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:131 (minimp3: mp3dec_iterate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-131) · [LMX adapter: audio.lm2:55417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55417)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_5c23372f0261e08c"></a>
@@ -608,7 +608,7 @@ audio\minimp3\mp3dec_iterate_buf(input_buf input_buf_size input_callback input_u
 
 Source: [minimp3_ex.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-117) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55458) · [minimp3_ex.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-118) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55458)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:118 (minimp3: mp3dec_iterate_buf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-118) · [LMX adapter: audio.lm2:55458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55458)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e2a7abe504114a0c"></a>
@@ -642,7 +642,7 @@ audio\minimp3\mp3dec_iterate_cb(input_io input_buf input_buf_size input_callback
 
 Source: [minimp3_ex.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-119) · [LMX adapter: audio.lm2:55622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55622)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:119 (minimp3: mp3dec_iterate_cb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-119) · [LMX adapter: audio.lm2:55622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55622)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_49daa7512a1cc6a1"></a>
@@ -674,7 +674,7 @@ audio\minimp3\mp3dec_iterate_w(input_file_name input_callback input_user_data)
 
 Source: [minimp3_ex.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-136) · [LMX adapter: audio.lm2:55476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55476)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:136 (minimp3: mp3dec_iterate_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-136) · [LMX adapter: audio.lm2:55476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55476)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_412788c6a4131acd"></a>
@@ -708,7 +708,7 @@ audio\minimp3\mp3dec_load(input_dec input_file_name input_info input_progress_cb
 
 Source: [minimp3_ex.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-130) · [LMX adapter: audio.lm2:55641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55641)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:130 (minimp3: mp3dec_load)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-130) · [LMX adapter: audio.lm2:55641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55641)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_d1c3fc89c8031670"></a>
@@ -745,7 +745,7 @@ audio\minimp3\mp3dec_load_buf(input_dec input_buf input_buf_size input_info inpu
 
 Source: [minimp3_ex.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-114) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55682) · [minimp3_ex.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-115) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55682)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:115 (minimp3: mp3dec_load_buf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-115) · [LMX adapter: audio.lm2:55682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55682)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b387f78a758f511f"></a>
@@ -781,7 +781,7 @@ audio\minimp3\mp3dec_load_cb(input_dec input_io input_buf input_buf_size input_i
 
 Source: [minimp3_ex.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-116) · [LMX adapter: audio.lm2:55725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55725)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:116 (minimp3: mp3dec_load_cb)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-116) · [LMX adapter: audio.lm2:55725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55725)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_09ef368158620a73"></a>
@@ -815,4 +815,4 @@ audio\minimp3\mp3dec_load_w(input_dec input_file_name input_info input_progress_
 
 Source: [minimp3_ex.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-135) · [LMX adapter: audio.lm2:55705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55705)
 
-**Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: MP3](https://en.wikipedia.org/wiki/MP3) · [C source: minimp3_ex.h:135 (minimp3: mp3dec_load_w)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminimp3%2Fminimp3_ex.h&lang=en#line-135) · [LMX adapter: audio.lm2:55705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-55705)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)

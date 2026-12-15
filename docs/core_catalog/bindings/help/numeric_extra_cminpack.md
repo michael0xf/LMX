@@ -70,7 +70,7 @@ math\fit\cminpack\chkder(input_m input_n input_x input_fvec input_fjac input_ldf
 
 Source: [cminpack.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2443)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:311 (cminpack: chkder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2443)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_124d7695c502971c"></a>
@@ -103,7 +103,7 @@ math\fit\cminpack\covar(input_n input_r input_ldr input_ipvt input_tol input_wa)
 
 Source: [cminpack.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2640)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:343 (cminpack: covar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2640)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_87fc9bbdeb00a280"></a>
@@ -140,7 +140,7 @@ math\fit\cminpack\covar1(input_m input_n input_fsumsq input_r input_ldr input_ip
 
 Source: [cminpack.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2469)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:354 (cminpack: covar1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2469)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_cdfb1223f9c4875b"></a>
@@ -176,7 +176,7 @@ math\fit\cminpack\dogleg(input_n input_r input_lr input_diag input_qtb input_del
 
 Source: [cminpack.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2421)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:359 (cminpack: dogleg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2421)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_aa549ecdc1e6355d"></a>
@@ -218,7 +218,7 @@ For standard double precision it is about 2.22 × 10⁻¹⁶.
 
 Source: [cminpack.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1969)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:316 (cminpack: dpmpar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1969](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1969)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_a3b86c2a6774e584"></a>
@@ -249,7 +249,7 @@ math\fit\cminpack\enorm(input_n input_x)
 
 Source: [cminpack.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2409)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:319 (cminpack: enorm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2409)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_0938c6c6897a4a61"></a>
@@ -288,7 +288,7 @@ math\fit\cminpack\fdjac1(input_fcn_nn input_p input_n input_x input_fvec input_f
 
 Source: [cminpack.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2081)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:334 (cminpack: fdjac1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2081)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_6597ddabd45c6292"></a>
@@ -325,7 +325,7 @@ math\fit\cminpack\fdjac2(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 Source: [cminpack.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1980)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:325 (cminpack: fdjac2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1980)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_ac25b6f8d8f3096c"></a>
@@ -376,7 +376,7 @@ math\fit\cminpack\hybrd(input_fcn_nn input_p input_n input_x input_fvec input_xt
 
 Source: [cminpack.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2110)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:223 (cminpack: hybrd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2110)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_2ba09feffb6cabc4"></a>
@@ -424,7 +424,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [cminpack.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2160)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:215 (cminpack: hybrd1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2160)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 <a id="scenario-more_science_nonlinear_square_root"></a>
 **A root of a nonlinear equation**
@@ -501,7 +501,7 @@ math\fit\cminpack\hybrj(input_fcnder_nn input_p input_n input_x input_fvec input
 
 Source: [cminpack.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2286)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:241 (cminpack: hybrj)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2286)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_7369ca7ac0515fd8"></a>
@@ -538,7 +538,7 @@ math\fit\cminpack\hybrj1(input_fcnder_nn input_p input_n input_x input_fvec inpu
 
 Source: [cminpack.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2259)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:233 (cminpack: hybrj1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2259)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_145d7be088dce97c"></a>
@@ -589,7 +589,7 @@ math\fit\cminpack\lmder(input_fcnder_mn input_p input_m input_n input_x input_fv
 
 Source: [cminpack.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2213)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:282 (cminpack: lmder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2213)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_426e4f1dc54bb345"></a>
@@ -628,7 +628,7 @@ math\fit\cminpack\lmder1(input_fcnder_mn input_p input_m input_n input_x input_f
 
 Source: [cminpack.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2183)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:273 (cminpack: lmder1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2183)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_ebba22cf594ca118"></a>
@@ -679,7 +679,7 @@ math\fit\cminpack\lmdif(input_fcn_mn input_p input_m input_n input_x input_fvec 
 
 Source: [cminpack.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2007)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:261 (cminpack: lmdif)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2007)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_cedcb3f6954005a6"></a>
@@ -716,7 +716,7 @@ math\fit\cminpack\lmdif1(input_fcn_mn input_p input_m input_n input_x input_fvec
 
 Source: [cminpack.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2055)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:252 (cminpack: lmdif1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2055)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_18d5e629fc8b1c52"></a>
@@ -755,7 +755,7 @@ math\fit\cminpack\lmpar(input_n input_r input_ldr input_ipvt input_diag input_qt
 
 Source: [cminpack.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2589)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:380 (cminpack: lmpar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2589)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_b23100bb9a977a8d"></a>
@@ -806,7 +806,7 @@ math\fit\cminpack\lmstr(input_fcnderstr_mn input_p input_m input_n input_x input
 
 Source: [cminpack.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2363)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:302 (cminpack: lmstr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2363)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_0bc0c6425b59a728"></a>
@@ -845,7 +845,7 @@ math\fit\cminpack\lmstr1(input_fcnderstr_mn input_p input_m input_n input_x inpu
 
 Source: [cminpack.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2333)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:294 (cminpack: lmstr1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2333)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_c2c36b97ffc4f9f5"></a>
@@ -877,7 +877,7 @@ math\fit\cminpack\qform(input_m input_n input_q input_ldq input_wa)
 
 Source: [cminpack.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2553)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:371 (cminpack: qform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2553)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_a50d792843e5bdbb"></a>
@@ -914,7 +914,7 @@ math\fit\cminpack\qrfac(input_m input_n input_a input_lda input_pivot input_ipvt
 
 Source: [cminpack.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2530)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:363 (cminpack: qrfac)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2530)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_1c4b0c1a60bf29d9"></a>
@@ -950,7 +950,7 @@ math\fit\cminpack\qrsolv(input_n input_r input_ldr input_ipvt input_diag input_q
 
 Source: [cminpack.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2617)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:367 (cminpack: qrsolv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2617)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_51818d7d8ba22d95"></a>
@@ -983,7 +983,7 @@ math\fit\cminpack\r1mpyq(input_m input_n input_a input_lda input_v input_w)
 
 Source: [cminpack.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2492)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:377 (cminpack: r1mpyq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2492)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_714df8fa0032c0f6"></a>
@@ -1018,7 +1018,7 @@ math\fit\cminpack\r1updt(input_m input_n input_s input_ls input_u input_v input_
 
 Source: [cminpack.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2509)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:374 (cminpack: r1updt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2509)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 
 <a id="method-capi_0ae54311ed6ae7be"></a>
@@ -1053,4 +1053,4 @@ math\fit\cminpack\rwupdt(input_n input_r input_ldr input_w input_b input_alpha i
 
 Source: [cminpack.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2569)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:385 (cminpack: rwupdt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2569)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)

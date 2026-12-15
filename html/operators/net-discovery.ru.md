@@ -51,7 +51,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_ec2f65bceca4d6f8).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1195 (mdns: mdns_answer_add_question_unicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1195) · [Адаптер LMX: net.lm2:4957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4957)
+  <a id="reading-method-capi_ec2f65bceca4d6f8"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_answer_add_record`](../../docs/core_catalog/bindings/net.lm2#L4941)
 
@@ -67,7 +69,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_efea4498a780a29f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1229 (mdns: mdns_answer_add_record)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1229) · [Адаптер LMX: net.lm2:4926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4926)
+  <a id="reading-method-capi_efea4498a780a29f"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_answer_add_record_header`](../../docs/core_catalog/bindings/net.lm2#L4952)
 
@@ -83,7 +87,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_b05b0d71f487e44f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1212 (mdns: mdns_answer_add_record_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1212) · [Адаптер LMX: net.lm2:4926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4926)
+  <a id="reading-method-capi_b05b0d71f487e44f"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_answer_add_txt_record`](../../docs/core_catalog/bindings/net.lm2#L5002)
 
@@ -99,7 +105,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_d7ade5cc4a9564e6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1299 (mdns: mdns_answer_add_txt_record)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1299) · [Адаптер LMX: net.lm2:4981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4981)
+  <a id="reading-method-capi_d7ade5cc4a9564e6"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_answer_multicast_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L4746)
 
@@ -115,7 +123,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_0ab316597d6a7642).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1427 (mdns: mdns_answer_multicast_rclass_ttl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1427) · [Адаптер LMX: net.lm2:4722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4722)
+  <a id="reading-method-capi_0ab316597d6a7642"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_multiquery_send`](../../docs/core_catalog/bindings/net.lm2#L4831)
 
@@ -144,7 +154,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_5571ffa97b189815).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:254 (mdns: mdns_multiquery_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-254) · [Адаптер LMX: net.lm2:4811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4811)
+  <a id="reading-method-capi_5571ffa97b189815"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_query_answer_multicast`](../../docs/core_catalog/bindings/net.lm2#L4806)
 
@@ -162,7 +174,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_981c2be807c5abac).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:283 (mdns: mdns_query_answer_multicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-283) · [Адаптер LMX: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
+  <a id="reading-method-capi_981c2be807c5abac"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_query_answer_unicast`](../../docs/core_catalog/bindings/net.lm2#L4627)
 
@@ -180,7 +194,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_2cc0bd03e586fe76).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:272 (mdns: mdns_query_answer_unicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-272) · [Адаптер LMX: net.lm2:4591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4591)
+  <a id="reading-method-capi_2cc0bd03e586fe76"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_query_recv`](../../docs/core_catalog/bindings/net.lm2#L4717)
 
@@ -198,7 +214,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_72f6900ad2547067).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:263 (mdns: mdns_query_recv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-263) · [Адаптер LMX: net.lm2:4696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4696)
+  <a id="reading-method-capi_72f6900ad2547067"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_query_send`](../../docs/core_catalog/bindings/net.lm2#L4654)
 
@@ -216,7 +234,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_780cb7c04ca944dc).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:242 (mdns: mdns_query_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-242) · [Адаптер LMX: net.lm2:4632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4632)
+  <a id="reading-method-capi_780cb7c04ca944dc"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_record_parse_a`](../../docs/core_catalog/bindings/net.lm2#L4533)
 
@@ -246,7 +266,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_a74f2a5478d19ca2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:316 (mdns: mdns_record_parse_a)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-316) · [Адаптер LMX: net.lm2:4519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4519)
+  <a id="reading-method-capi_a74f2a5478d19ca2"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_record_parse_aaaa`](../../docs/core_catalog/bindings/net.lm2#L4552)
 
@@ -264,7 +286,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_200d23e2526dfe95).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:321 (mdns: mdns_record_parse_aaaa)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:4538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4538)
+  <a id="reading-method-capi_200d23e2526dfe95"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_record_parse_ptr`](../../docs/core_catalog/bindings/net.lm2#L4492)
 
@@ -289,7 +313,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_f136557c653d82f0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:306 (mdns: mdns_record_parse_ptr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-306) · [Адаптер LMX: net.lm2:4476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4476)
+  <a id="reading-method-capi_f136557c653d82f0"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_record_parse_srv`](../../docs/core_catalog/bindings/net.lm2#L4472)
 
@@ -307,7 +333,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_3863965362d81c3a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:311 (mdns: mdns_record_parse_srv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-311) · [Адаптер LMX: net.lm2:4456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4456)
+  <a id="reading-method-capi_3863965362d81c3a"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_record_parse_txt`](../../docs/core_catalog/bindings/net.lm2#L4514)
 
@@ -325,7 +353,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_d68661b4cf425fb7).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:327 (mdns: mdns_record_parse_txt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-327) · [Адаптер LMX: net.lm2:4497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4497)
+  <a id="reading-method-capi_d68661b4cf425fb7"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_record_update_rclass_ttl`](../../docs/core_catalog/bindings/net.lm2#L5064)
 
@@ -341,7 +371,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_bc34ebced1b41a21).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1287 (mdns: mdns_record_update_rclass_ttl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1287) · [Адаптер LMX: net.lm2:5056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5056)
+  <a id="reading-method-capi_bc34ebced1b41a21"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_records_parse`](../../docs/core_catalog/bindings/net.lm2#L4899)
 
@@ -357,7 +389,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_899e7ffb87dd17c0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:776 (mdns: mdns_records_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-776) · [Адаптер LMX: net.lm2:4870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4870)
+  <a id="reading-method-capi_899e7ffb87dd17c0"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -391,7 +425,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_bc5da6d05ca907af).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:1349 (mdns: mdns_answer_get_record_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-1349) · [Адаптер LMX: net.lm2:5044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5044)
+  <a id="reading-method-capi_bc5da6d05ca907af"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 <a id="purpose-events"></a>
 ## Соединения, события и параметры
@@ -427,7 +463,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_a84d9e26160c5561).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:291 (mdns: mdns_announce_multicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-291) · [Адаптер LMX: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
+  <a id="reading-method-capi_a84d9e26160c5561"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_discovery_recv`](../../docs/core_catalog/bindings/net.lm2#L4677)
 
@@ -445,7 +483,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_da7693767397058a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:232 (mdns: mdns_discovery_recv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-232) · [Адаптер LMX: net.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4659)
+  <a id="reading-method-capi_da7693767397058a"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_discovery_send`](../../docs/core_catalog/bindings/net.lm2#L4351)
 
@@ -476,7 +516,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_1a17c528ee5ca7a0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:226 (mdns: mdns_discovery_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-226) · [Адаптер LMX: net.lm2:4344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4344)
+  <a id="reading-method-capi_1a17c528ee5ca7a0"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_goodbye_multicast`](../../docs/core_catalog/bindings/net.lm2#L4789)
 
@@ -494,7 +536,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_7d9b2d5a0eda1c06).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:298 (mdns: mdns_goodbye_multicast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-298) · [Адаптер LMX: net.lm2:4751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4751)
+  <a id="reading-method-capi_7d9b2d5a0eda1c06"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_htonl`](../../docs/core_catalog/bindings/net.lm2#L5039)
 
@@ -510,7 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_bc9e0d8a3104f2cc).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:380 (mdns: mdns_htonl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-380) · [Адаптер LMX: net.lm2:5032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5032)
+  <a id="reading-method-capi_bc9e0d8a3104f2cc"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_htons`](../../docs/core_catalog/bindings/net.lm2#L5027)
 
@@ -526,7 +572,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_d424090b5ccc1ee0).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:373 (mdns: mdns_htons)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-373) · [Адаптер LMX: net.lm2:5020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5020)
+  <a id="reading-method-capi_d424090b5ccc1ee0"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_multicast_send`](../../docs/core_catalog/bindings/net.lm2#L4567)
 
@@ -542,7 +590,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_ea92f8e9c5dd89c4).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:819 (mdns: mdns_multicast_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-819) · [Адаптер LMX: net.lm2:4557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4557)
+  <a id="reading-method-capi_ea92f8e9c5dd89c4"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_ntohl`](../../docs/core_catalog/bindings/net.lm2#L4339)
 
@@ -558,7 +608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_378426872175fead).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:366 (mdns: mdns_ntohl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-366) · [Адаптер LMX: net.lm2:4334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4334)
+  <a id="reading-method-capi_378426872175fead"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_ntohs`](../../docs/core_catalog/bindings/net.lm2#L4330)
 
@@ -576,7 +628,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_37a84d2fbf02d1ca).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:359 (mdns: mdns_ntohs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-359) · [Адаптер LMX: net.lm2:4324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4324)
+  <a id="reading-method-capi_37a84d2fbf02d1ca"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L4691)
 
@@ -594,7 +648,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_46072de6decf85ed).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:220 (mdns: mdns_socket_listen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-220) · [Адаптер LMX: net.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4659)
+  <a id="reading-method-capi_46072de6decf85ed"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_socket_open_ipv4`](../../docs/core_catalog/bindings/net.lm2#L5111)
 
@@ -619,7 +675,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_1f6234831ce23796).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:185 (mdns: mdns_socket_open_ipv4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-185) · [Адаптер LMX: net.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5104)
+  <a id="reading-method-capi_1f6234831ce23796"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_socket_open_ipv6`](../../docs/core_catalog/bindings/net.lm2#L5126)
 
@@ -637,7 +695,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_8717cb23910b640f).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:201 (mdns: mdns_socket_open_ipv6)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-201) · [Адаптер LMX: net.lm2:5116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5116)
+  <a id="reading-method-capi_8717cb23910b640f"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_equal`](../../docs/core_catalog/bindings/net.lm2#L4416)
 
@@ -655,7 +715,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_8e59e636acd9c41b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:345 (mdns: mdns_string_equal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-345) · [Адаптер LMX: net.lm2:4398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4398)
+  <a id="reading-method-capi_8e59e636acd9c41b"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_extract`](../../docs/core_catalog/bindings/net.lm2#L4437)
 
@@ -673,7 +735,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_642a96e44e5c447d).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:333 (mdns: mdns_string_extract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-333) · [Адаптер LMX: net.lm2:4421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4421)
+  <a id="reading-method-capi_642a96e44e5c447d"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_find`](../../docs/core_catalog/bindings/net.lm2#L4377)
 
@@ -689,7 +753,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_884a7667dd951244).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:339 (mdns: mdns_string_find)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-339) · [Адаптер LMX: net.lm2:4365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4365)
+  <a id="reading-method-capi_884a7667dd951244"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_make`](../../docs/core_catalog/bindings/net.lm2#L4921)
 
@@ -705,7 +771,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_b09883d699f0366e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:349 (mdns: mdns_string_make)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-349) · [Адаптер LMX: net.lm2:4904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4904)
+  <a id="reading-method-capi_b09883d699f0366e"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
   <a id="scenario-more_systems_mdns_name"></a>
   **Упаковать доменное имя в формат mDNS**
@@ -750,7 +818,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_bed42eb848210876).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:731 (mdns: mdns_string_make_ref)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-731) · [Адаптер LMX: net.lm2:5007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5007)
+  <a id="reading-method-capi_bed42eb848210876"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_skip`](../../docs/core_catalog/bindings/net.lm2#L4393)
 
@@ -766,7 +836,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_32f779f0e904eadb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:336 (mdns: mdns_string_skip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-336) · [Адаптер LMX: net.lm2:4382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4382)
+  <a id="reading-method-capi_32f779f0e904eadb"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_table_add`](../../docs/core_catalog/bindings/net.lm2#L5099)
 
@@ -782,7 +854,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_402df844843cc741).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:706 (mdns: mdns_string_table_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-706) · [Адаптер LMX: net.lm2:5091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5091)
+  <a id="reading-method-capi_402df844843cc741"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_string_table_find`](../../docs/core_catalog/bindings/net.lm2#L5086)
 
@@ -798,7 +872,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_86c71b9670a73bb6).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:353 (mdns: mdns_string_table_find)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-353) · [Адаптер LMX: net.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5069)
+  <a id="reading-method-capi_86c71b9670a73bb6"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_unicast_send`](../../docs/core_catalog/bindings/net.lm2#L4586)
 
@@ -814,7 +890,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_934c8b2d08754182).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:810 (mdns: mdns_unicast_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-810) · [Адаптер LMX: net.lm2:4572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4572)
+  <a id="reading-method-capi_934c8b2d08754182"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 <a id="example-capi_37a84d2fbf02d1ca"></a>
 #### Пример на LMX · `mdns_ntohs`
@@ -860,7 +938,9 @@ DnsNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_2c56395c37e49ceb).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:529 (mdns: mdns_get_next_substring)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-529) · [Адаптер LMX: net.lm2:4442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4442)
+  <a id="reading-method-capi_2c56395c37e49ceb"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_is_string_ref`](../../docs/core_catalog/bindings/net.lm2#L5136)
 
@@ -889,7 +969,9 @@ DnsNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_86bb8d8fb1a9f919).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:524 (mdns: mdns_is_string_ref)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-524) · [Адаптер LMX: net.lm2:5131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5131)
+  <a id="reading-method-capi_86bb8d8fb1a9f919"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 ### Завершение и освобождение
 
@@ -926,7 +1008,9 @@ DnsNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_3fddaf01b5767298).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:213 (mdns: mdns_socket_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-213) · [Адаптер LMX: net.lm2:4355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4355)
+  <a id="reading-method-capi_3fddaf01b5767298"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 ### Настройки и обработчики
 
@@ -963,7 +1047,9 @@ DnsNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_f95f9e332768de1b).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:193 (mdns: mdns_socket_setup_ipv4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-193) · [Адаптер LMX: net.lm2:4836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4836)
+  <a id="reading-method-capi_f95f9e332768de1b"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 - [`net\discovery\mdns_socket_setup_ipv6`](../../docs/core_catalog/bindings/net.lm2#L4865)
 
@@ -981,6 +1067,8 @@ DnsNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/network_extra_mdns.ru.md#method-capi_33d90b6d763b00af).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: DNS](https://ru.wikipedia.org/wiki/DNS) · [Википедия: Многоадресный DNS](https://ru.wikipedia.org/wiki/%D0%9C%D0%BD%D0%BE%D0%B3%D0%BE%D0%B0%D0%B4%D1%80%D0%B5%D1%81%D0%BD%D1%8B%D0%B9_DNS) · [Исходник C: mdns.h:209 (mdns: mdns_socket_setup_ipv6)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmdns%2Fmdns.h&lang=ru#line-209) · [Адаптер LMX: net.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4853)
+  <a id="reading-method-capi_33d90b6d763b00af"></a>
+
+  [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

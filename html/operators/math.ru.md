@@ -132,7 +132,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6aa6da07e327a33).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e6aa6da07e327a33"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 <a id="purpose-comparison"></a>
 ## Сравнение и классификация чисел
@@ -197,7 +199,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ed9461aaa7f3b238).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_copysign](https://wiki.libsdl.org/SDL3/SDL_copysign) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ed9461aaa7f3b238"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\copysignf`](../../docs/core_catalog/bindings/math.lm2#L36988)
 
@@ -237,7 +241,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1034248652ff335d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_copysignf](https://wiki.libsdl.org/SDL3/SDL_copysignf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1034248652ff335d"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\isinf`](../../docs/core_catalog/bindings/math.lm2#L36778)
 
@@ -268,7 +274,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_afb5d42bf1013bce).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isinf](https://wiki.libsdl.org/SDL3/SDL_isinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_afb5d42bf1013bce"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\isinff`](../../docs/core_catalog/bindings/math.lm2#L36958)
 
@@ -299,7 +307,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ac31f8a0580bfdb9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isinff](https://wiki.libsdl.org/SDL3/SDL_isinff) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ac31f8a0580bfdb9"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\isnan`](../../docs/core_catalog/bindings/math.lm2#L36785)
 
@@ -345,7 +355,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_44585ec9065a82ba).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isnan](https://wiki.libsdl.org/SDL3/SDL_isnan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_44585ec9065a82ba"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\isnanf`](../../docs/core_catalog/bindings/math.lm2#L36965)
 
@@ -376,7 +388,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_436f4a655c5e9282).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_isnanf](https://wiki.libsdl.org/SDL3/SDL_isnanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_436f4a655c5e9282"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\isfinite`](../../docs/core_catalog/bindings/math.lm2#L475)
 
@@ -407,7 +421,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_df723c3806466f09).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_df723c3806466f09"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cephes\isnan`](../../docs/core_catalog/bindings/math.lm2#L480)
 
@@ -423,7 +439,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fb1d2f31c3d08586).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fb1d2f31c3d08586"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\signbit`](../../docs/core_catalog/bindings/math.lm2#L485)
 
@@ -439,7 +457,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_48b8519ef3f82eda).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_48b8519ef3f82eda"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 <a id="purpose-arithmetic"></a>
 ## Арифметика
@@ -493,7 +513,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5fb4d4a0b7cbe300).
 
-  **По теме:** [DevDocs: abs (связанная операция C)](https://devdocs.io/c/numeric/math/abs) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_abs](https://wiki.libsdl.org/SDL3/SDL_abs) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5fb4d4a0b7cbe300"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\fabs`](../../docs/core_catalog/bindings/math.lm2#L36711)
 
@@ -545,7 +567,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e6199f465e4bc162).
 
-  **По теме:** [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fabs](https://wiki.libsdl.org/SDL3/SDL_fabs) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e6199f465e4bc162"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\fabsf`](../../docs/core_catalog/bindings/math.lm2#L36891)
 
@@ -582,7 +606,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_db8f72160ab1d118).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fabsf](https://wiki.libsdl.org/SDL3/SDL_fabsf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_db8f72160ab1d118"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\fmod`](../../docs/core_catalog/bindings/math.lm2#L36816)
 
@@ -642,7 +668,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_611bc1b2246ea11b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fmod](https://wiki.libsdl.org/SDL3/SDL_fmod) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_611bc1b2246ea11b"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\fmodf`](../../docs/core_catalog/bindings/math.lm2#L36996)
 
@@ -687,7 +715,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_967f83e3c689939f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_fmodf](https://wiki.libsdl.org/SDL3/SDL_fmodf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_967f83e3c689939f"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\modf`](../../docs/core_catalog/bindings/math.lm2#L37057)
 
@@ -722,7 +752,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e8bcaf8eb46d4bb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_modf](https://wiki.libsdl.org/SDL3/SDL_modf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8e8bcaf8eb46d4bb"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\modff`](../../docs/core_catalog/bindings/math.lm2#L37085)
 
@@ -757,7 +789,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_261d3eec35aceebd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_modff](https://wiki.libsdl.org/SDL3/SDL_modff) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_261d3eec35aceebd"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\cephes\fabs`](../../docs/core_catalog/bindings/math.lm2#L326)
 
@@ -773,7 +807,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2603c5b1ed9f2fc2).
 
-  **По теме:** [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2603c5b1ed9f2fc2"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\incbet`](../../docs/core_catalog/bindings/math.lm2#L57)
 
@@ -789,7 +825,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_be93f7badc87f7dd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_be93f7badc87f7dd"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\incbi`](../../docs/core_catalog/bindings/math.lm2#L68)
 
@@ -805,7 +843,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_58112c544d8114ce).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_58112c544d8114ce"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\lmx_ea_abs`](../../docs/core_catalog/bindings/math.lm2#L1296)
 
@@ -829,7 +869,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_611d815c6d5a9e84).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_611d815c6d5a9e84"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_div`](../../docs/core_catalog/bindings/math.lm2#L1287)
 
@@ -845,7 +887,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_7a9c6b5ec7388ce2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_7a9c6b5ec7388ce2"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_fabs`](../../docs/core_catalog/bindings/math.lm2#L1266)
 
@@ -861,7 +905,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_81358cc9833f4734).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_81358cc9833f4734"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_fabsf`](../../docs/core_catalog/bindings/math.lm2#L1276)
 
@@ -877,7 +923,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_deabe52783243778).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_deabe52783243778"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_imaxabs`](../../docs/core_catalog/bindings/math.lm2#L1321)
 
@@ -893,7 +941,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_d2948e57fe591eb2).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_d2948e57fe591eb2"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_imaxdiv`](../../docs/core_catalog/bindings/math.lm2#L1312)
 
@@ -909,7 +959,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_23d06dff8a7bf394).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_23d06dff8a7bf394"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_labs`](../../docs/core_catalog/bindings/math.lm2#L1341)
 
@@ -925,7 +977,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_b72175bf5ca4bcf3).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_b72175bf5ca4bcf3"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_ldiv`](../../docs/core_catalog/bindings/math.lm2#L1332)
 
@@ -941,7 +995,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_5988ffbe970a835a).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_5988ffbe970a835a"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_llabs`](../../docs/core_catalog/bindings/math.lm2#L1370)
 
@@ -957,7 +1013,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_50165eb495cd789e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_50165eb495cd789e"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_lldiv`](../../docs/core_catalog/bindings/math.lm2#L1361)
 
@@ -973,7 +1031,9 @@ SqrtExampleClient:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_8d958d9728488890).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_8d958d9728488890"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 <a id="example-capi_611d815c6d5a9e84"></a>
 ### Пример на LMX · `lmx_ea_abs`
@@ -1046,7 +1106,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_26e10e247ede6e87).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_HasExactlyOneBitSet32](https://wiki.libsdl.org/SDL3/SDL_HasExactlyOneBitSet32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_26e10e247ede6e87"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\MostSignificantBitIndex32`](../../docs/core_catalog/bindings/math.lm2#L36646)
 
@@ -1079,7 +1141,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_df7ad6531c06b3bc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_MostSignificantBitIndex32](https://wiki.libsdl.org/SDL3/SDL_MostSignificantBitIndex32) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_df7ad6531c06b3bc"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\lmx_ea_fls`](../../docs/core_catalog/bindings/math.lm2#L1301)
 
@@ -1095,7 +1159,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_f11f474f4e7dff2e).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_f11f474f4e7dff2e"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_flsl`](../../docs/core_catalog/bindings/math.lm2#L1350)
 
@@ -1111,7 +1177,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_2d108501493de904).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_2d108501493de904"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`math\lmx_ea_flsll`](../../docs/core_catalog/bindings/math.lm2#L1379)
 
@@ -1127,7 +1195,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_ea_libc.ru.md#method-capi_e92da7a5a91c5453).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: Стандартная библиотека языка Си](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D1%82%D0%BD%D0%B0%D1%8F_%D0%B1%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%D1%8F%D0%B7%D1%8B%D0%BA%D0%B0_%D0%A1%D0%B8) · [Репозиторий: ea_libc](https://github.com/embeddedartistry/libc)
+  <a id="reading-method-capi_e92da7a5a91c5453"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 <a id="purpose-rounding"></a>
 ## Округление и точность
@@ -1195,7 +1265,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_917272fa6c63ad0c).
 
-  **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ceil](https://wiki.libsdl.org/SDL3/SDL_ceil) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_917272fa6c63ad0c"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\ceilf`](../../docs/core_catalog/bindings/math.lm2#L36870)
 
@@ -1238,7 +1310,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_faf8650655693c2e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_ceilf](https://wiki.libsdl.org/SDL3/SDL_ceilf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_faf8650655693c2e"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\floor`](../../docs/core_catalog/bindings/math.lm2#L36718)
 
@@ -1296,7 +1370,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b9f89a07fda81d6d).
 
-  **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_floor](https://wiki.libsdl.org/SDL3/SDL_floor) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b9f89a07fda81d6d"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\floorf`](../../docs/core_catalog/bindings/math.lm2#L36898)
 
@@ -1339,7 +1415,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5b112b4894c72a85).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_floorf](https://wiki.libsdl.org/SDL3/SDL_floorf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5b112b4894c72a85"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\lround`](../../docs/core_catalog/bindings/math.lm2#L36796)
 
@@ -1382,7 +1460,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_29c63771af579090).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_lround](https://wiki.libsdl.org/SDL3/SDL_lround) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_29c63771af579090"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\lroundf`](../../docs/core_catalog/bindings/math.lm2#L36976)
 
@@ -1425,7 +1505,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6dbbb5349e84ecf1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_lroundf](https://wiki.libsdl.org/SDL3/SDL_lroundf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6dbbb5349e84ecf1"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\round`](../../docs/core_catalog/bindings/math.lm2#L36739)
 
@@ -1483,7 +1565,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b0647afa0df71da8).
 
-  **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_round](https://wiki.libsdl.org/SDL3/SDL_round) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b0647afa0df71da8"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\roundf`](../../docs/core_catalog/bindings/math.lm2#L36919)
 
@@ -1526,7 +1610,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d8fcd70bc14a5757).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_roundf](https://wiki.libsdl.org/SDL3/SDL_roundf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d8fcd70bc14a5757"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\scalbn`](../../docs/core_catalog/bindings/math.lm2#L37043)
 
@@ -1582,7 +1668,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_93f288959ec9b25e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_scalbn](https://wiki.libsdl.org/SDL3/SDL_scalbn) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_93f288959ec9b25e"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\scalbnf`](../../docs/core_catalog/bindings/math.lm2#L37071)
 
@@ -1622,7 +1710,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_2d49cf4bb74b9998).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_scalbnf](https://wiki.libsdl.org/SDL3/SDL_scalbnf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_2d49cf4bb74b9998"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\trunc`](../../docs/core_catalog/bindings/math.lm2#L36767)
 
@@ -1681,7 +1771,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eddaa15f2df2010e).
 
-  **По теме:** [DevDocs: trunc (связанная операция C)](https://devdocs.io/c/numeric/math/trunc) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_trunc](https://wiki.libsdl.org/SDL3/SDL_trunc) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_eddaa15f2df2010e"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\truncf`](../../docs/core_catalog/bindings/math.lm2#L36947)
 
@@ -1725,7 +1817,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e3da1f4c6885b59d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_truncf](https://wiki.libsdl.org/SDL3/SDL_truncf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e3da1f4c6885b59d"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\cephes\ceil`](../../docs/core_catalog/bindings/math.lm2#L266)
 
@@ -1741,7 +1835,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_33f193c05b17ea37).
 
-  **По теме:** [DevDocs: ceil (связанная операция C)](https://devdocs.io/c/numeric/math/ceil) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_33f193c05b17ea37"></a>
+
+  [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
 - [`math\cephes\floor`](../../docs/core_catalog/bindings/math.lm2#L331)
 
@@ -1757,7 +1853,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4865d2fab3cdfd57).
 
-  **По теме:** [DevDocs: floor (связанная операция C)](https://devdocs.io/c/numeric/math/floor) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4865d2fab3cdfd57"></a>
+
+  [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
 - [`math\frexp`](../../docs/core_catalog/bindings/math.lm2#L684)
 
@@ -1773,7 +1871,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0fe0ddce9b8a55e6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_0fe0ddce9b8a55e6"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\ldexp`](../../docs/core_catalog/bindings/math.lm2#L611)
 
@@ -1805,7 +1905,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_5a478906bb005183).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_5a478906bb005183"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\round`](../../docs/core_catalog/bindings/math.lm2#L421)
 
@@ -1821,7 +1923,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3290dcc3350c1ec6).
 
-  **По теме:** [DevDocs: round (связанная операция C)](https://devdocs.io/c/numeric/math/round) · [Википедия: Округление](https://ru.wikipedia.org/wiki/%D0%9E%D0%BA%D1%80%D1%83%D0%B3%D0%BB%D0%B5%D0%BD%D0%B8%D0%B5) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3290dcc3350c1ec6"></a>
+
+  [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
 <a id="purpose-trigonometry"></a>
 ## Тригонометрические функции
@@ -1888,7 +1992,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ee6b6391b1d342b7).
 
-  **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_acos](https://wiki.libsdl.org/SDL3/SDL_acos) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ee6b6391b1d342b7"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\acosf`](../../docs/core_catalog/bindings/math.lm2#L36849)
 
@@ -1931,7 +2037,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_17363e900b48ad1f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_acosf](https://wiki.libsdl.org/SDL3/SDL_acosf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_17363e900b48ad1f"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\asin`](../../docs/core_catalog/bindings/math.lm2#L36676)
 
@@ -1989,7 +2097,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_ff02207003697789).
 
-  **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_asin](https://wiki.libsdl.org/SDL3/SDL_asin) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_ff02207003697789"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\asinf`](../../docs/core_catalog/bindings/math.lm2#L36856)
 
@@ -2032,7 +2142,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_e628fb9435d7ed95).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_asinf](https://wiki.libsdl.org/SDL3/SDL_asinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e628fb9435d7ed95"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\atan`](../../docs/core_catalog/bindings/math.lm2#L36683)
 
@@ -2094,7 +2206,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8373998da5266bba).
 
-  **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan](https://wiki.libsdl.org/SDL3/SDL_atan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8373998da5266bba"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\atan2`](../../docs/core_catalog/bindings/math.lm2#L36837)
 
@@ -2154,7 +2268,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7c1b6e066586510d).
 
-  **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan2](https://wiki.libsdl.org/SDL3/SDL_atan2) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7c1b6e066586510d"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\atan2f`](../../docs/core_catalog/bindings/math.lm2#L37017)
 
@@ -2199,7 +2315,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9df00d4294977000).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atan2f](https://wiki.libsdl.org/SDL3/SDL_atan2f) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9df00d4294977000"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\atanf`](../../docs/core_catalog/bindings/math.lm2#L36863)
 
@@ -2244,7 +2362,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0d7cca72ee289d82).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_atanf](https://wiki.libsdl.org/SDL3/SDL_atanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0d7cca72ee289d82"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\cos`](../../docs/core_catalog/bindings/math.lm2#L36697)
 
@@ -2296,7 +2416,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_05ceb9666eb3abe4).
 
-  **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_cos](https://wiki.libsdl.org/SDL3/SDL_cos) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_05ceb9666eb3abe4"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\cosf`](../../docs/core_catalog/bindings/math.lm2#L36877)
 
@@ -2337,7 +2459,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8fe87ea73a1263b8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_cosf](https://wiki.libsdl.org/SDL3/SDL_cosf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8fe87ea73a1263b8"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\sin`](../../docs/core_catalog/bindings/math.lm2#L36746)
 
@@ -2378,7 +2502,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_b173df46fb211d1f).
 
-  **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sin](https://wiki.libsdl.org/SDL3/SDL_sin) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_b173df46fb211d1f"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\sinf`](../../docs/core_catalog/bindings/math.lm2#L36926)
 
@@ -2419,7 +2545,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_d7b4214873e771f1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sinf](https://wiki.libsdl.org/SDL3/SDL_sinf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_d7b4214873e771f1"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\tan`](../../docs/core_catalog/bindings/math.lm2#L36760)
 
@@ -2462,7 +2590,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_256735740e1c4b47).
 
-  **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_tan](https://wiki.libsdl.org/SDL3/SDL_tan) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_256735740e1c4b47"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\tanf`](../../docs/core_catalog/bindings/math.lm2#L36940)
 
@@ -2505,7 +2635,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_6c20da37238de5b1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_tanf](https://wiki.libsdl.org/SDL3/SDL_tanf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_6c20da37238de5b1"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\cephes\acos`](../../docs/core_catalog/bindings/math.lm2#L236)
 
@@ -2521,7 +2653,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d0f76abc823ccaa5).
 
-  **По теме:** [DevDocs: acos (связанная операция C)](https://devdocs.io/c/numeric/math/acos) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_d0f76abc823ccaa5"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\acosh`](../../docs/core_catalog/bindings/math.lm2#L241)
 
@@ -2537,7 +2671,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_35a9f3429093c77c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_35a9f3429093c77c"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\asin`](../../docs/core_catalog/bindings/math.lm2#L246)
 
@@ -2553,7 +2689,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_23f162730a07fe23).
 
-  **По теме:** [DevDocs: asin (связанная операция C)](https://devdocs.io/c/numeric/math/asin) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_23f162730a07fe23"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\asinh`](../../docs/core_catalog/bindings/math.lm2#L494)
 
@@ -2569,7 +2707,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4145cc15c4127cb7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4145cc15c4127cb7"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\atan`](../../docs/core_catalog/bindings/math.lm2#L251)
 
@@ -2585,7 +2725,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a40fe436376db8ab).
 
-  **По теме:** [DevDocs: atan (связанная операция C)](https://devdocs.io/c/numeric/math/atan) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a40fe436376db8ab"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\atan2`](../../docs/core_catalog/bindings/math.lm2#L538)
 
@@ -2601,7 +2743,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24adec162d878b0d).
 
-  **По теме:** [DevDocs: atan2 (связанная операция C)](https://devdocs.io/c/numeric/math/atan2) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_24adec162d878b0d"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\atanh`](../../docs/core_catalog/bindings/math.lm2#L256)
 
@@ -2617,7 +2761,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978f960de1e59f21).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_978f960de1e59f21"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\cos`](../../docs/core_catalog/bindings/math.lm2#L271)
 
@@ -2633,7 +2779,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_103ea02e017b27e8).
 
-  **По теме:** [DevDocs: cos (связанная операция C)](https://devdocs.io/c/numeric/math/cos) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_103ea02e017b27e8"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cosdg`](../../docs/core_catalog/bindings/math.lm2#L276)
 
@@ -2664,7 +2812,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3b1a44b875dcf302).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3b1a44b875dcf302"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cosh`](../../docs/core_catalog/bindings/math.lm2#L281)
 
@@ -2680,7 +2830,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_762e6f1f1531a4a1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_762e6f1f1531a4a1"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cosm1`](../../docs/core_catalog/bindings/math.lm2#L286)
 
@@ -2696,7 +2848,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_800edf20ab65f556).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_800edf20ab65f556"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cot`](../../docs/core_catalog/bindings/math.lm2#L291)
 
@@ -2712,7 +2866,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20613088699937fa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_20613088699937fa"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cotdg`](../../docs/core_catalog/bindings/math.lm2#L296)
 
@@ -2728,7 +2884,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac1e6f999e920703).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ac1e6f999e920703"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\hypot`](../../docs/core_catalog/bindings/math.lm2#L504)
 
@@ -2759,7 +2917,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_20a89ab2d387434d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_20a89ab2d387434d"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\radian`](../../docs/core_catalog/bindings/math.lm2#L186)
 
@@ -2793,7 +2953,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b34f901217b6203d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b34f901217b6203d"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cephes\sin`](../../docs/core_catalog/bindings/math.lm2#L426)
 
@@ -2809,7 +2971,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_094c01a96c8b3ba0).
 
-  **По теме:** [DevDocs: sin (связанная операция C)](https://devdocs.io/c/numeric/math/sin) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_094c01a96c8b3ba0"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\sindg`](../../docs/core_catalog/bindings/math.lm2#L431)
 
@@ -2840,7 +3004,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e5fb67267e74e3fb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e5fb67267e74e3fb"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\sinh`](../../docs/core_catalog/bindings/math.lm2#L436)
 
@@ -2856,7 +3022,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e158425d03ad201f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e158425d03ad201f"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\tan`](../../docs/core_catalog/bindings/math.lm2#L446)
 
@@ -2872,7 +3040,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3ae68267f3453f3f).
 
-  **По теме:** [DevDocs: tan (связанная операция C)](https://devdocs.io/c/numeric/math/tan) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3ae68267f3453f3f"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\tandg`](../../docs/core_catalog/bindings/math.lm2#L451)
 
@@ -2903,7 +3073,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7997c922227d0171).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7997c922227d0171"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\tanh`](../../docs/core_catalog/bindings/math.lm2#L456)
 
@@ -2919,7 +3091,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3f7b99dcac384602).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3f7b99dcac384602"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 <a id="purpose-transcendental"></a>
 ## Степени, корни и специальные функции
@@ -2989,7 +3163,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_1a35528d0998d0fe).
 
-  **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_exp](https://wiki.libsdl.org/SDL3/SDL_exp) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_1a35528d0998d0fe"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\expf`](../../docs/core_catalog/bindings/math.lm2#L36884)
 
@@ -3033,7 +3209,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_662b52111ee7bb69).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_expf](https://wiki.libsdl.org/SDL3/SDL_expf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_662b52111ee7bb69"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\log`](../../docs/core_catalog/bindings/math.lm2#L36725)
 
@@ -3091,7 +3269,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_825ccdf3542c4810).
 
-  **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log](https://wiki.libsdl.org/SDL3/SDL_log) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_825ccdf3542c4810"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\log10`](../../docs/core_catalog/bindings/math.lm2#L36732)
 
@@ -3134,7 +3314,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_eb6c2e16ee969c36).
 
-  **По теме:** [DevDocs: log10 (связанная операция C)](https://devdocs.io/c/numeric/math/log10) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log10](https://wiki.libsdl.org/SDL3/SDL_log10) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_eb6c2e16ee969c36"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\log10f`](../../docs/core_catalog/bindings/math.lm2#L36905)
 
@@ -3177,7 +3359,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_517d3d24100297d0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_log10f](https://wiki.libsdl.org/SDL3/SDL_log10f) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_517d3d24100297d0"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\logf`](../../docs/core_catalog/bindings/math.lm2#L36912)
 
@@ -3219,7 +3403,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_80a7b2204e2fa6c8).
 
-  **По теме:** [DevDocs: Форматированный вывод C: по теме](https://devdocs.io/c/io/fprintf) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_logf](https://wiki.libsdl.org/SDL3/SDL_logf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_80a7b2204e2fa6c8"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\pow`](../../docs/core_catalog/bindings/math.lm2#L36824)
 
@@ -3277,7 +3463,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_5c9cb8ccd0e102ae).
 
-  **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_pow](https://wiki.libsdl.org/SDL3/SDL_pow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_5c9cb8ccd0e102ae"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\powf`](../../docs/core_catalog/bindings/math.lm2#L37004)
 
@@ -3320,7 +3508,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_cb339d9740740de7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_powf](https://wiki.libsdl.org/SDL3/SDL_powf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_cb339d9740740de7"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\size_add_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37100)
 
@@ -3353,7 +3543,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_8e49291e35864a44).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_size_add_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_add_check_overflow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_8e49291e35864a44"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\size_add_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37109)
 
@@ -3371,7 +3563,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_dcd709730f631ad8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_dcd709730f631ad8"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\size_mul_check_overflow`](../../docs/core_catalog/bindings/math.lm2#L37118)
 
@@ -3404,7 +3598,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_9b3c71e9704cbe86).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_size_mul_check_overflow](https://wiki.libsdl.org/SDL3/SDL_size_mul_check_overflow) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_9b3c71e9704cbe86"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\size_mul_check_overflow_builtin`](../../docs/core_catalog/bindings/math.lm2#L37127)
 
@@ -3422,7 +3618,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_0cdbe3944ea49f52).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_0cdbe3944ea49f52"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\sqrt`](../../docs/core_catalog/bindings/math.lm2#L36753)
 
@@ -3469,7 +3667,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_7cd9ed001749fd0e).
 
-  **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sqrt](https://wiki.libsdl.org/SDL3/SDL_sqrt) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7cd9ed001749fd0e"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\sqrtf`](../../docs/core_catalog/bindings/math.lm2#L36933)
 
@@ -3508,7 +3708,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_sdl3.ru.md#method-capi_187058960e793da9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Simple DirectMedia Layer](https://ru.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Документация: SDL_sqrtf](https://wiki.libsdl.org/SDL3/SDL_sqrtf) · [Репозиторий: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_187058960e793da9"></a>
+
+  [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
 - [`math\airy`](../../docs/core_catalog/bindings/math.lm2#L671)
 
@@ -3524,7 +3726,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4471672649e43562).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4471672649e43562"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\beta`](../../docs/core_catalog/bindings/math.lm2#L78)
 
@@ -3555,7 +3759,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3d4cb6851988156f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3d4cb6851988156f"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cbrt`](../../docs/core_catalog/bindings/math.lm2#L261)
 
@@ -3586,7 +3792,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_86d2aa733a3ead84).
 
-  **По теме:** [DevDocs: cbrt (связанная операция C)](https://devdocs.io/c/numeric/math/cbrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_86d2aa733a3ead84"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\erf`](../../docs/core_catalog/bindings/math.lm2#L301)
 
@@ -3610,7 +3818,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_24f08cafb8396540).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_24f08cafb8396540"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\erfc`](../../docs/core_catalog/bindings/math.lm2#L31)
 
@@ -3626,7 +3836,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2244a9b566f386bc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2244a9b566f386bc"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cephes\exp`](../../docs/core_catalog/bindings/math.lm2#L306)
 
@@ -3642,7 +3854,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3a27dd670e4aa6a9).
 
-  **По теме:** [DevDocs: exp (связанная операция C)](https://devdocs.io/c/numeric/math/exp) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3a27dd670e4aa6a9"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\exp10`](../../docs/core_catalog/bindings/math.lm2#L311)
 
@@ -3673,7 +3887,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97202826a3bde671).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_97202826a3bde671"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\exp2`](../../docs/core_catalog/bindings/math.lm2#L316)
 
@@ -3704,7 +3920,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c88e9af4ff5e26f6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c88e9af4ff5e26f6"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\expm1`](../../docs/core_catalog/bindings/math.lm2#L321)
 
@@ -3720,7 +3938,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_967acf6696dc27a8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_967acf6696dc27a8"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\expx2`](../../docs/core_catalog/bindings/math.lm2#L622)
 
@@ -3736,7 +3956,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_0bbde0c5eb7d50c6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_0bbde0c5eb7d50c6"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\gamma`](../../docs/core_catalog/bindings/math.lm2#L336)
 
@@ -3767,7 +3989,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_6bf54a6c5d8fab87).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_6bf54a6c5d8fab87"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-gamma-factorial"></a>
   **Число перестановок через гамма-функцию**
@@ -3808,7 +4032,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c15fae9fbbe95bd2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c15fae9fbbe95bd2"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\hyp2f1`](../../docs/core_catalog/bindings/math.lm2#L99)
 
@@ -3824,7 +4050,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_50287f84c7eb321c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_50287f84c7eb321c"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\hyperg`](../../docs/core_catalog/bindings/math.lm2#L133)
 
@@ -3840,7 +4068,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2ab82dd99bb7d232).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2ab82dd99bb7d232"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\i0`](../../docs/core_catalog/bindings/math.lm2#L341)
 
@@ -3856,7 +4086,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7b69cf027ab912fc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7b69cf027ab912fc"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\i0e`](../../docs/core_catalog/bindings/math.lm2#L346)
 
@@ -3872,7 +4104,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_59ef14d2fa826279).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_59ef14d2fa826279"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\i1`](../../docs/core_catalog/bindings/math.lm2#L351)
 
@@ -3888,7 +4122,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b394033154b56874).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b394033154b56874"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\i1e`](../../docs/core_catalog/bindings/math.lm2#L356)
 
@@ -3904,7 +4140,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f40f329e00ddff66).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_f40f329e00ddff66"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\igam`](../../docs/core_catalog/bindings/math.lm2#L143)
 
@@ -3920,7 +4158,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ed9f71827176b4eb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ed9f71827176b4eb"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\igamc`](../../docs/core_catalog/bindings/math.lm2#L149)
 
@@ -3936,7 +4176,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ff5664c65ac90418).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ff5664c65ac90418"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\igami`](../../docs/core_catalog/bindings/math.lm2#L46)
 
@@ -3952,7 +4194,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_30214e8682b4a6d1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_30214e8682b4a6d1"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\iv`](../../docs/core_catalog/bindings/math.lm2#L215)
 
@@ -3968,7 +4212,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4c2d3f6dc47dd96f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4c2d3f6dc47dd96f"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\j0`](../../docs/core_catalog/bindings/math.lm2#L361)
 
@@ -3984,7 +4230,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_616cc384f435c862).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_616cc384f435c862"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-bessel-radial-node"></a>
   **Первый узел радиального профиля**
@@ -4025,7 +4273,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fde57f70be327a65).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fde57f70be327a65"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\jn`](../../docs/core_catalog/bindings/math.lm2#L779)
 
@@ -4041,7 +4291,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_017328047092df67).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_017328047092df67"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\jv`](../../docs/core_catalog/bindings/math.lm2#L196)
 
@@ -4057,7 +4309,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fbe34eb57b8fec77).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fbe34eb57b8fec77"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\k0`](../../docs/core_catalog/bindings/math.lm2#L371)
 
@@ -4073,7 +4327,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8a8f219dc59e0f23).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8a8f219dc59e0f23"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\k0e`](../../docs/core_catalog/bindings/math.lm2#L376)
 
@@ -4089,7 +4345,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7783b2f99901ada6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7783b2f99901ada6"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\k1`](../../docs/core_catalog/bindings/math.lm2#L381)
 
@@ -4105,7 +4363,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_082329147ff27dab).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_082329147ff27dab"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\k1e`](../../docs/core_catalog/bindings/math.lm2#L386)
 
@@ -4121,7 +4381,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fe3606bfbf803200).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fe3606bfbf803200"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\kn`](../../docs/core_catalog/bindings/math.lm2#L757)
 
@@ -4137,7 +4399,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1f8627eb51453e62).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_1f8627eb51453e62"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\lbeta`](../../docs/core_catalog/bindings/math.lm2#L84)
 
@@ -4153,7 +4417,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c9fb036b4deff8fa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c9fb036b4deff8fa"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\lgam`](../../docs/core_catalog/bindings/math.lm2#L391)
 
@@ -4169,7 +4435,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_80a79e8e9c782b07).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_80a79e8e9c782b07"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cephes\log`](../../docs/core_catalog/bindings/math.lm2#L396)
 
@@ -4185,7 +4453,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b3a357fa97b30a34).
 
-  **По теме:** [DevDocs: log (связанная операция C)](https://devdocs.io/c/numeric/math/log) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b3a357fa97b30a34"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cephes\log10`](../../docs/core_catalog/bindings/math.lm2#L401)
 
@@ -4216,7 +4486,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_edf5bff2e4c2e8d0).
 
-  **По теме:** [DevDocs: log10 (связанная операция C)](https://devdocs.io/c/numeric/math/log10) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_edf5bff2e4c2e8d0"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\log1p`](../../docs/core_catalog/bindings/math.lm2#L406)
 
@@ -4232,7 +4504,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ac06760dd65e0edb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ac06760dd65e0edb"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-small-relative-change"></a>
   **Малое относительное изменение без потери точности**
@@ -4289,7 +4563,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8e816e1b7f7cfe00).
 
-  **По теме:** [DevDocs: log2 (связанная операция C)](https://devdocs.io/c/numeric/math/log2) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8e816e1b7f7cfe00"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\onef2`](../../docs/core_catalog/bindings/math.lm2#L556)
 
@@ -4305,7 +4581,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3887f01ee3306290).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3887f01ee3306290"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cephes\pow`](../../docs/core_catalog/bindings/math.lm2#L510)
 
@@ -4321,7 +4599,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e6847b79377ea5d9).
 
-  **По теме:** [DevDocs: pow (связанная операция C)](https://devdocs.io/c/numeric/math/pow) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e6847b79377ea5d9"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\powi`](../../docs/core_catalog/bindings/math.lm2#L599)
 
@@ -4353,7 +4633,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_3e15da4c096424a9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_3e15da4c096424a9"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\psi`](../../docs/core_catalog/bindings/math.lm2#L416)
 
@@ -4369,7 +4651,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9c1524978f2145f9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_9c1524978f2145f9"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cephes\sqrt`](../../docs/core_catalog/bindings/math.lm2#L441)
 
@@ -4400,7 +4684,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea061486af6a4996).
 
-  **По теме:** [DevDocs: sqrt (связанная операция C)](https://devdocs.io/c/numeric/math/sqrt) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ea061486af6a4996"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\threef0`](../../docs/core_catalog/bindings/math.lm2#L568)
 
@@ -4416,7 +4702,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b682b2a0c3c3a97c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b682b2a0c3c3a97c"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\y0`](../../docs/core_catalog/bindings/math.lm2#L461)
 
@@ -4432,7 +4720,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_85e7ada6e657044e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_85e7ada6e657044e"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\y1`](../../docs/core_catalog/bindings/math.lm2#L466)
 
@@ -4448,7 +4738,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_978dd0d6fe5fa5f7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_978dd0d6fe5fa5f7"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\yn`](../../docs/core_catalog/bindings/math.lm2#L785)
 
@@ -4464,7 +4756,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a8eb03180ce9191b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a8eb03180ce9191b"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\yv`](../../docs/core_catalog/bindings/math.lm2#L227)
 
@@ -4480,7 +4774,9 @@ DistanceFromOrigin:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8c7bbe4f67ddc74f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8c7bbe4f67ddc74f"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 <a id="example-capi_7cd9ed001749fd0e"></a>
 ### Пример на LMX · `SDL_sqrt`
@@ -4566,7 +4862,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c97bb84f7b8a882e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c97bb84f7b8a882e"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cacos`](../../docs/core_catalog/bindings/math.lm2#L969)
 
@@ -4582,7 +4880,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b1dc55e36f737b4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4b1dc55e36f737b4"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cacosh`](../../docs/core_catalog/bindings/math.lm2#L975)
 
@@ -4598,7 +4898,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_039f19eaace562ba).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_039f19eaace562ba"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cadd`](../../docs/core_catalog/bindings/math.lm2#L920)
 
@@ -4614,7 +4916,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1891ff982e551417).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_1891ff982e551417"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\casin`](../../docs/core_catalog/bindings/math.lm2#L981)
 
@@ -4630,7 +4934,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a4023a9b571e4acf).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a4023a9b571e4acf"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\casinh`](../../docs/core_catalog/bindings/math.lm2#L987)
 
@@ -4646,7 +4952,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8db993ade65f90c8).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8db993ade65f90c8"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\catan`](../../docs/core_catalog/bindings/math.lm2#L993)
 
@@ -4662,7 +4970,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_780145de0f7f77a2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_780145de0f7f77a2"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\catanh`](../../docs/core_catalog/bindings/math.lm2#L999)
 
@@ -4678,7 +4988,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9d6ff6c332ef7299).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Обратные тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D1%8B%D0%B5_%D1%82%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_9d6ff6c332ef7299"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\ccos`](../../docs/core_catalog/bindings/math.lm2#L1005)
 
@@ -4694,7 +5006,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_9f23fa66d705619d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_9f23fa66d705619d"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\ccosh`](../../docs/core_catalog/bindings/math.lm2#L1011)
 
@@ -4710,7 +5024,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f4edcf6aa4e1abbb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_f4edcf6aa4e1abbb"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\ccot`](../../docs/core_catalog/bindings/math.lm2#L1017)
 
@@ -4726,7 +5042,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_21d837b2e725e75e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_21d837b2e725e75e"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cdiv`](../../docs/core_catalog/bindings/math.lm2#L927)
 
@@ -4742,7 +5060,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_849cbfc54ee1a1ad).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_849cbfc54ee1a1ad"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cexp`](../../docs/core_catalog/bindings/math.lm2#L1023)
 
@@ -4758,7 +5078,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_64ce623adcbb719c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_64ce623adcbb719c"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\clog`](../../docs/core_catalog/bindings/math.lm2#L1029)
 
@@ -4774,7 +5096,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_1bd2a7b9cb6cd14d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Показательная функция](https://ru.wikipedia.org/wiki/%D0%9F%D0%BE%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D1%8F) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_1bd2a7b9cb6cd14d"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\cmov`](../../docs/core_catalog/bindings/math.lm2#L891)
 
@@ -4790,7 +5114,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b0d7f99d1ecf9620).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b0d7f99d1ecf9620"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cmul`](../../docs/core_catalog/bindings/math.lm2#L934)
 
@@ -4806,7 +5132,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4a7215282768c204).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4a7215282768c204"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cneg`](../../docs/core_catalog/bindings/math.lm2#L910)
 
@@ -4822,7 +5150,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_38193f032414c977).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_38193f032414c977"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\cpow`](../../docs/core_catalog/bindings/math.lm2#L951)
 
@@ -4838,7 +5168,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2cdb10261f5d1854).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Возведение в степень](https://ru.wikipedia.org/wiki/%D0%92%D0%BE%D0%B7%D0%B2%D0%B5%D0%B4%D0%B5%D0%BD%D0%B8%D0%B5_%D0%B2_%D1%81%D1%82%D0%B5%D0%BF%D0%B5%D0%BD%D1%8C) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2cdb10261f5d1854"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\csin`](../../docs/core_catalog/bindings/math.lm2#L1035)
 
@@ -4854,7 +5186,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_27e9f2e9c2935760).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_27e9f2e9c2935760"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\csinh`](../../docs/core_catalog/bindings/math.lm2#L1041)
 
@@ -4870,7 +5204,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_87b33880182eb270).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_87b33880182eb270"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\csqrt`](../../docs/core_catalog/bindings/math.lm2#L1047)
 
@@ -4886,7 +5222,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_fa5883bd46bf232c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Корень (математика)](https://ru.wikipedia.org/wiki/%D0%9A%D0%BE%D1%80%D0%B5%D0%BD%D1%8C_%28%D0%BC%D0%B0%D1%82%D0%B5%D0%BC%D0%B0%D1%82%D0%B8%D0%BA%D0%B0%29) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_fa5883bd46bf232c"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\csub`](../../docs/core_catalog/bindings/math.lm2#L941)
 
@@ -4902,7 +5240,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_476aee6ffab92ca6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_476aee6ffab92ca6"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\ctan`](../../docs/core_catalog/bindings/math.lm2#L1053)
 
@@ -4918,7 +5258,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a0e696bf7526bb41).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Тригонометрические функции](https://ru.wikipedia.org/wiki/%D0%A2%D1%80%D0%B8%D0%B3%D0%BE%D0%BD%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a0e696bf7526bb41"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 - [`math\ctanh`](../../docs/core_catalog/bindings/math.lm2#L1059)
 
@@ -4934,7 +5276,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_d851703cf6a9eb23).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Гиперболические функции](https://ru.wikipedia.org/wiki/%D0%93%D0%B8%D0%BF%D0%B5%D1%80%D0%B1%D0%BE%D0%BB%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_d851703cf6a9eb23"></a>
+
+  [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
 <a id="purpose-polynomials"></a>
 ## Вычисление полиномов
@@ -4961,7 +5305,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_66074631b0733a60).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_66074631b0733a60"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\p1evl`](../../docs/core_catalog/bindings/math.lm2#L649)
 
@@ -4990,7 +5336,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a055bd6490b30c33).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a055bd6490b30c33"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\polevl`](../../docs/core_catalog/bindings/math.lm2#L656)
 
@@ -5006,7 +5354,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_36c7d9582c3b9667).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_36c7d9582c3b9667"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-calibration-polynomial"></a>
   **Полином калибровки датчика**
@@ -5054,7 +5404,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_944098d887a1b712).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_944098d887a1b712"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-binomial-inspection"></a>
   **Вероятность принять партию**
@@ -5095,7 +5447,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_cade60fb8ada0294).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_cade60fb8ada0294"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\bdtri`](../../docs/core_catalog/bindings/math.lm2#L869)
 
@@ -5111,7 +5465,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b89a6ce7ab3a785c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b89a6ce7ab3a785c"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\btdtr`](../../docs/core_catalog/bindings/math.lm2#L110)
 
@@ -5127,7 +5483,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_97ca91320d4524d0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_97ca91320d4524d0"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\chdtr`](../../docs/core_catalog/bindings/math.lm2#L159)
 
@@ -5143,7 +5501,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_4b624741c193ecc4).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_4b624741c193ecc4"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\chdtrc`](../../docs/core_catalog/bindings/math.lm2#L165)
 
@@ -5159,7 +5519,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7bd4717bd33137aa).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7bd4717bd33137aa"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\chdtri`](../../docs/core_catalog/bindings/math.lm2#L175)
 
@@ -5175,7 +5537,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_604d86165337f9ca).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_604d86165337f9ca"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\drand`](../../docs/core_catalog/bindings/math.lm2#L901)
 
@@ -5191,7 +5555,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_abc34594e0e81356).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_abc34594e0e81356"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\fdtr`](../../docs/core_catalog/bindings/math.lm2#L798)
 
@@ -5207,7 +5573,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_c453e31f54c0feda).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_c453e31f54c0feda"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\fdtrc`](../../docs/core_catalog/bindings/math.lm2#L805)
 
@@ -5223,7 +5591,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_996fbef5919c8956).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_996fbef5919c8956"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\fdtri`](../../docs/core_catalog/bindings/math.lm2#L817)
 
@@ -5239,7 +5609,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_dcae7805832092b5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_dcae7805832092b5"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\gdtr`](../../docs/core_catalog/bindings/math.lm2#L117)
 
@@ -5255,7 +5627,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_41ebe945bc9f9968).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_41ebe945bc9f9968"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\gdtrc`](../../docs/core_catalog/bindings/math.lm2#L124)
 
@@ -5271,7 +5645,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_566a23eb87d7595d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_566a23eb87d7595d"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\kolmogi`](../../docs/core_catalog/bindings/math.lm2#L205)
 
@@ -5287,7 +5663,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_8d0c572c6f8a0a5f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_8d0c572c6f8a0a5f"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\kolmogorov`](../../docs/core_catalog/bindings/math.lm2#L519)
 
@@ -5303,7 +5681,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_352d21b2df962a7b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_352d21b2df962a7b"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\nbdtr`](../../docs/core_catalog/bindings/math.lm2#L843)
 
@@ -5319,7 +5699,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_ea507ad91d925964).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_ea507ad91d925964"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\nbdtrc`](../../docs/core_catalog/bindings/math.lm2#L850)
 
@@ -5335,7 +5717,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_7807d590b7e6205e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_7807d590b7e6205e"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\nbdtri`](../../docs/core_catalog/bindings/math.lm2#L857)
 
@@ -5351,7 +5735,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b073c73baa3ee385).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b073c73baa3ee385"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\ndtr`](../../docs/core_catalog/bindings/math.lm2#L36)
 
@@ -5382,7 +5768,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_b6c2d7ef91645c69).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_b6c2d7ef91645c69"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-normal-tolerance"></a>
   **Доля измерений в допуске**
@@ -5437,7 +5825,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_f95e398fdfa64a9a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_f95e398fdfa64a9a"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-normal-quantile"></a>
   **Порог для верхних пяти процентов**
@@ -5478,7 +5868,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_16fdb4ea79d2f459).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_16fdb4ea79d2f459"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\pdtrc`](../../docs/core_catalog/bindings/math.lm2#L702)
 
@@ -5494,7 +5886,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_091c70c14424b659).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_091c70c14424b659"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
   <a id="scenario-cephes-poisson-capacity"></a>
   **Вероятность превысить пропускную способность**
@@ -5535,7 +5929,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a5ad1332305dd793).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a5ad1332305dd793"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\smirnov`](../../docs/core_catalog/bindings/math.lm2#L746)
 
@@ -5551,7 +5947,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_a81ee6f87fe5c0a3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_a81ee6f87fe5c0a3"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\smirnovi`](../../docs/core_catalog/bindings/math.lm2#L768)
 
@@ -5567,7 +5965,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_63f7fc0bed4fb38b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_63f7fc0bed4fb38b"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\stdtr`](../../docs/core_catalog/bindings/math.lm2#L724)
 
@@ -5583,7 +5983,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_bf6f05ddc57f5e64).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_bf6f05ddc57f5e64"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 - [`math\stdtri`](../../docs/core_catalog/bindings/math.lm2#L713)
 
@@ -5599,7 +6001,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_e26c6f443f5d18d0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_e26c6f443f5d18d0"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 <a id="purpose-noise"></a>
 ## Процедурный шум
@@ -5625,7 +6029,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_f1c35c9c4e3f33b4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_f1c35c9c4e3f33b4"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 - [`math\stb_perlin_noise3`](../../docs/core_catalog/bindings/math.lm2#L38921)
 
@@ -5641,7 +6047,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_43db81fc6c524cbf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_43db81fc6c524cbf"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 - [`math\stb_perlin_noise3_derivatives`](../../docs/core_catalog/bindings/math.lm2#L38959)
 
@@ -5657,7 +6065,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_31e77bc04acc5963).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_31e77bc04acc5963"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 - [`math\stb_perlin_noise3_seed`](../../docs/core_catalog/bindings/math.lm2#L38938)
 
@@ -5673,7 +6083,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_1ce1760ce1111811).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_1ce1760ce1111811"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 - [`math\stb_perlin_noise3_wrap_nonpow2`](../../docs/core_catalog/bindings/math.lm2#L38977)
 
@@ -5689,7 +6101,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_83d6ee6775c718ed).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_83d6ee6775c718ed"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 - [`math\stb_perlin_ridge_noise3`](../../docs/core_catalog/bindings/math.lm2#L38879)
 
@@ -5705,7 +6119,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_6193233e15f55521).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_6193233e15f55521"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 - [`math\stb_perlin_turbulence_noise3`](../../docs/core_catalog/bindings/math.lm2#L38905)
 
@@ -5734,7 +6150,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_stb.ru.md#method-capi_8740dbae905613df).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Шум Перлина](https://ru.wikipedia.org/wiki/%D0%A8%D1%83%D0%BC_%D0%9F%D0%B5%D1%80%D0%BB%D0%B8%D0%BD%D0%B0) · [Википедия: Header-only (англ.)](https://en.wikipedia.org/wiki/Header-only) · [Википедия: Библиотека (программирование)](https://ru.wikipedia.org/wiki/%D0%91%D0%B8%D0%B1%D0%BB%D0%B8%D0%BE%D1%82%D0%B5%D0%BA%D0%B0_%28%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5%29) · [Репозиторий: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_8740dbae905613df"></a>
+
+  [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
 <a id="purpose-context"></a>
 ## Контексты, память и диагностика
@@ -5766,7 +6184,9 @@ NormalMidpoint:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_cephes.ru.md#method-capi_2a187df77e099022).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8) · [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+  <a id="reading-method-capi_2a187df77e099022"></a>
+
+  [По теме: Зачем нужны special functions и где они возникают](../read.html?doc=html/reading/special-functions.ru.md&lang=ru)
 
 <a id="base-operators"></a>
 ## Базовые математические операторы

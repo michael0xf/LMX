@@ -53,7 +53,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_276b1f570ec2f057).
 
-  **Further reading:** [DevDocs: log2 (related C operation)](https://devdocs.io/c/numeric/math/log2) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_276b1f570ec2f057"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\const_pi`](../../docs/core_catalog/bindings/number.lm2#L16367)
 
@@ -69,7 +71,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b78612ef40998b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_2b78612ef40998b3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_0`](../../docs/core_catalog/bindings/number.lm2#L18031)
 
@@ -105,7 +109,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f730f5dac6fc7c4d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:43 (libtomfloat: mpf_const_0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-43) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_f730f5dac6fc7c4d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_1pi`](../../docs/core_catalog/bindings/number.lm2#L18037)
 
@@ -140,7 +146,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_98ca656df55090da).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:56 (libtomfloat: mpf_const_1pi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-56) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_98ca656df55090da"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_1r2`](../../docs/core_catalog/bindings/number.lm2#L18043)
 
@@ -175,7 +183,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7b0ed449f1d4ffcc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:60 (libtomfloat: mpf_const_1r2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-60) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_7b0ed449f1d4ffcc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_2pi`](../../docs/core_catalog/bindings/number.lm2#L18049)
 
@@ -210,7 +220,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7aa952d7cb6ac57f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:57 (libtomfloat: mpf_const_2pi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-57) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_7aa952d7cb6ac57f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_2rpi`](../../docs/core_catalog/bindings/number.lm2#L18055)
 
@@ -245,7 +257,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_c333f3df8b97b454).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:58 (libtomfloat: mpf_const_2rpi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-58) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_c333f3df8b97b454"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_d`](../../docs/core_catalog/bindings/number.lm2#L17966)
 
@@ -280,7 +294,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_18a254230cc03683).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:44 (libtomfloat: mpf_const_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-44) · [LMX adapter: number.lm2:17958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17958)
+  <a id="reading-method-capi_18a254230cc03683"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_e`](../../docs/core_catalog/bindings/number.lm2#L18061)
 
@@ -315,7 +331,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_a9c26559e130ddba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:49 (libtomfloat: mpf_const_e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-49) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_a9c26559e130ddba"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_l10e`](../../docs/core_catalog/bindings/number.lm2#L18067)
 
@@ -350,7 +368,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d4cf5f51443d88f1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:51 (libtomfloat: mpf_const_l10e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-51) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_d4cf5f51443d88f1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_l2e`](../../docs/core_catalog/bindings/number.lm2#L18073)
 
@@ -385,7 +405,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_02d37ba18de7d7bc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:50 (libtomfloat: mpf_const_l2e)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-50) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_02d37ba18de7d7bc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_le2`](../../docs/core_catalog/bindings/number.lm2#L18079)
 
@@ -420,7 +442,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_007bc709b0f5f8a4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:52 (libtomfloat: mpf_const_le2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-52) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_007bc709b0f5f8a4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_ln_d`](../../docs/core_catalog/bindings/number.lm2#L17947)
 
@@ -455,7 +479,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_3fbe6e72764f71ef).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:45 (libtomfloat: mpf_const_ln_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-45) · [LMX adapter: number.lm2:17939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17939)
+  <a id="reading-method-capi_3fbe6e72764f71ef"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_const_pi`](../../docs/core_catalog/bindings/number.lm2#L18085)
 
@@ -480,7 +506,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84bae14db7413476).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:53 (libtomfloat: mpf_const_pi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-53) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_84bae14db7413476"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_pi2`](../../docs/core_catalog/bindings/number.lm2#L18091)
 
@@ -515,7 +543,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e8c0c280fa256be8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:54 (libtomfloat: mpf_const_pi2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-54) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_e8c0c280fa256be8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_pi4`](../../docs/core_catalog/bindings/number.lm2#L18097)
 
@@ -550,7 +580,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_375b1c9ba8112b5c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:55 (libtomfloat: mpf_const_pi4)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-55) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_375b1c9ba8112b5c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_r2`](../../docs/core_catalog/bindings/number.lm2#L18103)
 
@@ -585,7 +617,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8a841622c7c8fd55).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:59 (libtomfloat: mpf_const_r2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-59) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_8a841622c7c8fd55"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_const_sqrt_d`](../../docs/core_catalog/bindings/number.lm2#L17954)
 
@@ -620,7 +654,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc0c8b3f89779159).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:46 (libtomfloat: mpf_const_sqrt_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-46) · [LMX adapter: number.lm2:17939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17939)
+  <a id="reading-method-capi_fc0c8b3f89779159"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-conversion"></a>
 ## Conversion and formatting
@@ -655,7 +691,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9f888009c89e55f5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9f888009c89e55f5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\atof2`](../../docs/core_catalog/bindings/number.lm2#L16767)
 
@@ -685,7 +723,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9b76c8a8c91e5e13).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9b76c8a8c91e5e13"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\ftoa`](../../docs/core_catalog/bindings/number.lm2#L17256)
 
@@ -703,7 +743,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0572138ef2b679cb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0572138ef2b679cb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15889)
 
@@ -719,7 +761,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c6f7119684b5d039).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_c6f7119684b5d039"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\get_exp_min`](../../docs/core_catalog/bindings/number.lm2#L17484)
 
@@ -737,7 +781,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db382467ffe60684).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_db382467ffe60684"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\get_fft_size`](../../docs/core_catalog/bindings/number.lm2#L17206)
 
@@ -766,7 +812,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_191ddf7f12270312).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_191ddf7f12270312"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_float64`](../../docs/core_catalog/bindings/number.lm2#L17132)
 
@@ -782,7 +830,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_89460ca5a3853585).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_89460ca5a3853585"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_int32`](../../docs/core_catalog/bindings/number.lm2#L17179)
 
@@ -808,7 +858,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b9755024318ed55b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b9755024318ed55b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_int64`](../../docs/core_catalog/bindings/number.lm2#L17164)
 
@@ -826,7 +878,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_26de958ce1107171).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_26de958ce1107171"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_uint64`](../../docs/core_catalog/bindings/number.lm2#L17307)
 
@@ -844,7 +898,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8dfab4e78b286c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b8dfab4e78b286c6"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\print_str`](../../docs/core_catalog/bindings/number.lm2#L15977)
 
@@ -862,7 +918,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0f2b0069ed0f28b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e0f2b0069ed0f28b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set`](../../docs/core_catalog/bindings/number.lm2#L16444)
 
@@ -880,7 +938,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_543d821aaf9341eb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_543d821aaf9341eb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set_exp_bits`](../../docs/core_catalog/bindings/number.lm2#L15930)
 
@@ -896,7 +956,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0ea20f78ba9de14b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0ea20f78ba9de14b"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\set_float64`](../../docs/core_catalog/bindings/number.lm2#L16290)
 
@@ -912,7 +974,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0542aec3f2a72265).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0542aec3f2a72265"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set_inf`](../../docs/core_catalog/bindings/number.lm2#L16301)
 
@@ -928,7 +992,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_81af920de0f98e69).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_81af920de0f98e69"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set_nan`](../../docs/core_catalog/bindings/number.lm2#L17416)
 
@@ -944,7 +1010,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5dc00a71ef0d0230).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_5dc00a71ef0d0230"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set_si`](../../docs/core_catalog/bindings/number.lm2#L16332)
 
@@ -962,7 +1030,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ebccf2b4e5b03801).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_ebccf2b4e5b03801"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set_ui`](../../docs/core_catalog/bindings/number.lm2#L16797)
 
@@ -980,7 +1050,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e05ec20c7410f2ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e05ec20c7410f2ac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\set_zero`](../../docs/core_catalog/bindings/number.lm2#L16307)
 
@@ -996,7 +1068,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_efc90be011d59ffa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_efc90be011d59ffa"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_error`](../../docs/core_catalog/bindings/number.lm2#L17369)
 
@@ -1012,7 +1086,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daeafcb0e886021c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_daeafcb0e886021c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_free`](../../docs/core_catalog/bindings/number.lm2#L17377)
 
@@ -1028,7 +1104,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_24734d37f4d63c22).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_24734d37f4d63c22"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_init`](../../docs/core_catalog/bindings/number.lm2#L17382)
 
@@ -1044,7 +1122,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b6e8d4bacefbee34).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b6e8d4bacefbee34"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_init2`](../../docs/core_catalog/bindings/number.lm2#L16057)
 
@@ -1060,7 +1140,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_37d4e8eb69b291fe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_37d4e8eb69b291fe"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_printf`](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e)
 
@@ -1072,7 +1154,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc04122f1d3d5c9e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_cc04122f1d3d5c9e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_put`](../../docs/core_catalog/bindings/number.lm2#L16044)
 
@@ -1088,7 +1172,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_db5f88b4de481195).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_db5f88b4de481195"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_put_u16`](../../docs/core_catalog/bindings/number.lm2#L16098)
 
@@ -1104,7 +1190,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d587c69df2190991).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d587c69df2190991"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_put_u32`](../../docs/core_catalog/bindings/number.lm2#L16110)
 
@@ -1120,7 +1208,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9d21cf271e0c05b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9d21cf271e0c05b3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_putc`](../../docs/core_catalog/bindings/number.lm2#L16122)
 
@@ -1136,7 +1226,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4db99230635cbedd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4db99230635cbedd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_putstr`](../../docs/core_catalog/bindings/number.lm2#L16030)
 
@@ -1152,7 +1244,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f5a681b15b72a573).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_f5a681b15b72a573"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_realloc`](../../docs/core_catalog/bindings/number.lm2#L16070)
 
@@ -1170,7 +1264,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ba894702a7d1b1cf).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_ba894702a7d1b1cf"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\dbuf_write`](../../docs/core_catalog/bindings/number.lm2#L16086)
 
@@ -1186,7 +1282,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_089d2c3ccf35cb00).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_089d2c3ccf35cb00"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_u16`](../../docs/core_catalog/bindings/number.lm2#L15899)
 
@@ -1202,7 +1300,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b2b9719a77e881b7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b2b9719a77e881b7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\get_u32`](../../docs/core_catalog/bindings/number.lm2#L15904)
 
@@ -1218,7 +1318,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a1bf1a3f0c71b441).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a1bf1a3f0c71b441"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mp_print_str`](../../docs/core_catalog/bindings/number.lm2#L16003)
 
@@ -1236,7 +1338,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5bbfe1a319d1ffab).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_5bbfe1a319d1ffab"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_from_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334)
 
@@ -1246,7 +1350,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_5abf8394302bb334).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:103 (libtomfloat: mpf_from_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-103) · [LMX description: numeric_extra_libtomfloat.lmx:76](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-76)
+  <a id="reading-method-capi_5abf8394302bb334"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_to_string`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226)
 
@@ -1258,7 +1364,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7ddf466f5c2f9226).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:102 (libtomfloat: mpf_to_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-102) · [LMX description: numeric_extra_libtomfloat.lmx:98](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-98)
+  <a id="reading-method-capi_7ddf466f5c2f9226"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\pstrcat`](../../docs/core_catalog/bindings/number.lm2#L17106)
 
@@ -1276,7 +1384,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4700be90f5073a78).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4700be90f5073a78"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\pstrcpy`](../../docs/core_catalog/bindings/number.lm2#L17118)
 
@@ -1292,7 +1402,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4b70cc672378faa6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4b70cc672378faa6"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\put_u16`](../../docs/core_catalog/bindings/number.lm2#L17331)
 
@@ -1308,7 +1420,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1de74354ee1a02fa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_1de74354ee1a02fa"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\put_u32`](../../docs/core_catalog/bindings/number.lm2#L17342)
 
@@ -1324,7 +1438,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f06e09c4c96a910f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_f06e09c4c96a910f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\strstart`](../../docs/core_catalog/bindings/number.lm2#L15965)
 
@@ -1340,7 +1456,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e4216f6ad082ba4b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e4216f6ad082ba4b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\unicode_from_utf8`](../../docs/core_catalog/bindings/number.lm2#L16018)
 
@@ -1358,7 +1476,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d828f607eb066697).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d828f607eb066697"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\unicode_to_utf8`](../../docs/core_catalog/bindings/number.lm2#L17320)
 
@@ -1376,7 +1496,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d7e23a9e8940c7b4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d7e23a9e8940c7b4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="family-decimal"></a>
 ### Decimal values
@@ -1403,7 +1525,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0a9fc8a04ca610a5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0a9fc8a04ca610a5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_from_f`](../../docs/core_catalog/bindings/number.lm2#L16936)
 
@@ -1421,7 +1545,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8cde6e90baae9fd4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_8cde6e90baae9fd4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_ftoa`](../../docs/core_catalog/bindings/number.lm2#L17273)
 
@@ -1437,7 +1563,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5e8f3d6fcfbc7438).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_5e8f3d6fcfbc7438"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_get_int32`](../../docs/core_catalog/bindings/number.lm2#L17193)
 
@@ -1466,7 +1594,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bbefd6dc01cb1250).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_bbefd6dc01cb1250"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_print_str`](../../docs/core_catalog/bindings/number.lm2#L15989)
 
@@ -1484,7 +1614,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d518c77c391450a3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d518c77c391450a3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_set`](../../docs/core_catalog/bindings/number.lm2#L16948)
 
@@ -1500,7 +1632,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3e68d59ab265b450).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_3e68d59ab265b450"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_set_inf`](../../docs/core_catalog/bindings/number.lm2#L16827)
 
@@ -1516,7 +1650,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d223ca9914128778).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d223ca9914128778"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_set_nan`](../../docs/core_catalog/bindings/number.lm2#L17445)
 
@@ -1532,7 +1668,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9dac58158323e931).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9dac58158323e931"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_set_si`](../../docs/core_catalog/bindings/number.lm2#L16857)
 
@@ -1548,7 +1686,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7991ddc3b763cefa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_7991ddc3b763cefa"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_set_ui`](../../docs/core_catalog/bindings/number.lm2#L17091)
 
@@ -1564,7 +1704,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf16cf534f9875f5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_cf16cf534f9875f5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_set_zero`](../../docs/core_catalog/bindings/number.lm2#L16833)
 
@@ -1580,7 +1722,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_84db3940ff82e735).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_84db3940ff82e735"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_to_f`](../../docs/core_catalog/bindings/number.lm2#L16743)
 
@@ -1598,7 +1742,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4fba6d3872f296b5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4fba6d3872f296b5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-comparison"></a>
 ## Comparison and number classification
@@ -1624,7 +1770,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_da0b7b16007e4fd2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_da0b7b16007e4fd2"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17502)
 
@@ -1640,7 +1788,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_72d483ccc0f6925a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_72d483ccc0f6925a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17509)
 
@@ -1658,7 +1808,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6e56743d98b2dc2f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_6e56743d98b2dc2f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17515)
 
@@ -1674,7 +1826,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e0ed8d93d89cac66).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e0ed8d93d89cac66"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17521)
 
@@ -1690,7 +1844,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_18388a5dd92e3c90).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_18388a5dd92e3c90"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\cmpu`](../../docs/core_catalog/bindings/number.lm2#L17528)
 
@@ -1708,7 +1864,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d932f4d8cc7c673e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d932f4d8cc7c673e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\is_finite`](../../docs/core_catalog/bindings/number.lm2#L17464)
 
@@ -1724,7 +1882,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_858e9215d96658f9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_858e9215d96658f9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\is_nan`](../../docs/core_catalog/bindings/number.lm2#L17469)
 
@@ -1751,7 +1911,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b7b6b7def5381422).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b7b6b7def5381422"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\is_zero`](../../docs/core_catalog/bindings/number.lm2#L17474)
 
@@ -1767,7 +1929,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68347bd44ec60f0b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_68347bd44ec60f0b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\isqrt`](../../docs/core_catalog/bindings/number.lm2#L15952)
 
@@ -1785,7 +1949,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_345ed07460974413).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_345ed07460974413"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\max`](../../docs/core_catalog/bindings/number.lm2#L17599)
 
@@ -1801,7 +1967,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5f942455c6375ec8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_5f942455c6375ec8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\min`](../../docs/core_catalog/bindings/number.lm2#L17605)
 
@@ -1817,7 +1985,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ceea2093a7c26836).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_ceea2093a7c26836"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_cmp`](../../docs/core_catalog/bindings/number.lm2#L17558)
 
@@ -1833,7 +2003,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_68748a2e4fed1df8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_68748a2e4fed1df8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_cmp_eq`](../../docs/core_catalog/bindings/number.lm2#L17564)
 
@@ -1849,7 +2021,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_daef5b9c45617055).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_daef5b9c45617055"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_cmp_full`](../../docs/core_catalog/bindings/number.lm2#L17570)
 
@@ -1865,7 +2039,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c96fa220e2ed13c5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_c96fa220e2ed13c5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_cmp_le`](../../docs/core_catalog/bindings/number.lm2#L17576)
 
@@ -1881,7 +2057,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9ff606d07da55da3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9ff606d07da55da3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_cmp_lt`](../../docs/core_catalog/bindings/number.lm2#L17582)
 
@@ -1897,7 +2075,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7c021c27ea610efb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_7c021c27ea610efb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_cmpu`](../../docs/core_catalog/bindings/number.lm2#L17588)
 
@@ -1913,7 +2093,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0eee2c75869d4b56).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0eee2c75869d4b56"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_is_finite`](../../docs/core_catalog/bindings/number.lm2#L17538)
 
@@ -1929,7 +2111,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c24b4caa6fbd56d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_1c24b4caa6fbd56d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_is_nan`](../../docs/core_catalog/bindings/number.lm2#L17543)
 
@@ -1945,7 +2129,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_99e98c85bda73cb1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_99e98c85bda73cb1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_is_zero`](../../docs/core_catalog/bindings/number.lm2#L17548)
 
@@ -1961,7 +2147,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_63cae543134b0467).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_63cae543134b0467"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\clamp_int`](../../docs/core_catalog/bindings/number.lm2#L15941)
 
@@ -1977,7 +2165,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_50ad8168b6ceb3ba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_50ad8168b6ceb3ba"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\max_int`](../../docs/core_catalog/bindings/number.lm2#L15915)
 
@@ -1993,7 +2183,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e2197016912d4fff).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e2197016912d4fff"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\min_int`](../../docs/core_catalog/bindings/number.lm2#L15921)
 
@@ -2009,7 +2201,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5b4d32ac5267f622).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_5b4d32ac5267f622"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_cmp`](../../docs/core_catalog/bindings/number.lm2#L18163)
 
@@ -2044,7 +2238,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_48095c3c0ba9665c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:81 (libtomfloat: mpf_cmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-81) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_48095c3c0ba9665c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L17981)
 
@@ -2077,7 +2273,9 @@ Mathematical constants are computed with specified precision and rounding so the
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f9408b56a46ad38).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:82 (libtomfloat: mpf_cmp_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-82) · [LMX adapter: number.lm2:17971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17971)
+  <a id="reading-method-capi_2f9408b56a46ad38"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="example-capi_da0b7b16007e4fd2"></a>
 ### LMX example · `bf_cmp`
@@ -2154,7 +2352,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_40fbf3b4bdad0bea).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_40fbf3b4bdad0bea"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
   <a id="scenario-more_science_retain_tiny_increment"></a>
   **Preserving a tiny increment**
@@ -2207,7 +2407,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_11151dd089183532).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_11151dd089183532"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\div`](../../docs/core_catalog/bindings/number.lm2#L16638)
 
@@ -2223,7 +2425,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8f10be2d77b158a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b8f10be2d77b158a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\divrem`](../../docs/core_catalog/bindings/number.lm2#L16431)
 
@@ -2252,7 +2456,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1035c68376448cbb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_1035c68376448cbb"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mul`](../../docs/core_catalog/bindings/number.lm2#L16647)
 
@@ -2268,7 +2474,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b8b79c72bfa05c6e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b8b79c72bfa05c6e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mul_2exp`](../../docs/core_catalog/bindings/number.lm2#L16784)
 
@@ -2286,7 +2494,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_30083e3c852a611f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_30083e3c852a611f"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mul_log2_radix`](../../docs/core_catalog/bindings/number.lm2#L17359)
 
@@ -2304,7 +2514,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_20ae7197e6d55e04).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_20ae7197e6d55e04"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mul_pow_radix`](../../docs/core_catalog/bindings/number.lm2#L16582)
 
@@ -2322,7 +2534,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f8d9dbe3a5deb830).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_f8d9dbe3a5deb830"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mul_si`](../../docs/core_catalog/bindings/number.lm2#L16481)
 
@@ -2338,7 +2552,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1c0a505e70244aa1).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_1c0a505e70244aa1"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mul_ui`](../../docs/core_catalog/bindings/number.lm2#L16726)
 
@@ -2354,7 +2570,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_692e7d836ebc10c9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_692e7d836ebc10c9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\neg`](../../docs/core_catalog/bindings/number.lm2#L17411)
 
@@ -2370,7 +2588,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_3757aac35f030522).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_3757aac35f030522"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\rem`](../../docs/core_catalog/bindings/number.lm2#L16708)
 
@@ -2386,7 +2606,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2f8afe2a7c6198aa).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_2f8afe2a7c6198aa"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\remquo`](../../docs/core_catalog/bindings/number.lm2#L17294)
 
@@ -2402,7 +2624,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8a660ec350654cc7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_8a660ec350654cc7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\sub`](../../docs/core_catalog/bindings/number.lm2#L16656)
 
@@ -2418,7 +2642,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a57b85c5788a183e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a57b85c5788a183e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mp_add`](../../docs/core_catalog/bindings/number.lm2#L17236)
 
@@ -2434,7 +2660,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8312182933c41b88).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_8312182933c41b88"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mp_add_ui`](../../docs/core_catalog/bindings/number.lm2#L17220)
 
@@ -2450,7 +2678,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f6eec8629a9d1111).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_f6eec8629a9d1111"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mp_mul`](../../docs/core_catalog/bindings/number.lm2#L16226)
 
@@ -2468,7 +2698,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cdfa10d0667a4a68).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_cdfa10d0667a4a68"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mp_recip`](../../docs/core_catalog/bindings/number.lm2#L16203)
 
@@ -2494,7 +2726,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e648f88c0ca0576a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e648f88c0ca0576a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_abs`](../../docs/core_catalog/bindings/number.lm2#L18135)
 
@@ -2540,7 +2774,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_87cafad4034d4a0a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:63 (libtomfloat: mpf_abs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-63) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_87cafad4034d4a0a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_add`](../../docs/core_catalog/bindings/number.lm2#L18276)
 
@@ -2575,7 +2811,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_ffcea5ccf6129986).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:69 (libtomfloat: mpf_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-69) · [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+  <a id="reading-method-capi_ffcea5ccf6129986"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
   <a id="scenario-more_science_extended_precision_increment"></a>
   **An increment at extended precision**
@@ -2643,7 +2881,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f44fa6912feb2c9e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:75 (libtomfloat: mpf_add_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-75) · [LMX adapter: number.lm2:17986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+  <a id="reading-method-capi_f44fa6912feb2c9e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_div`](../../docs/core_catalog/bindings/number.lm2#L18284)
 
@@ -2678,7 +2918,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_03ccb17d61954630).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:72 (libtomfloat: mpf_div)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-72) · [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+  <a id="reading-method-capi_03ccb17d61954630"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_div_2`](../../docs/core_catalog/bindings/number.lm2#L18177)
 
@@ -2713,7 +2955,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_0aa63fe908b6a181).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:68 (libtomfloat: mpf_div_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-68) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_0aa63fe908b6a181"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_div_d`](../../docs/core_catalog/bindings/number.lm2#L18004)
 
@@ -2748,7 +2992,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2744afd3163b7aa4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:78 (libtomfloat: mpf_div_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-78) · [LMX adapter: number.lm2:17986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+  <a id="reading-method-capi_2744afd3163b7aa4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_inv`](../../docs/core_catalog/bindings/number.lm2#L18198)
 
@@ -2773,7 +3019,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_19dc811c7ef17da6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:90 (libtomfloat: mpf_inv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-90) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_19dc811c7ef17da6"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_mul`](../../docs/core_catalog/bindings/number.lm2#L18292)
 
@@ -2808,7 +3056,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2186c8ebda070eb5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:71 (libtomfloat: mpf_mul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-71) · [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+  <a id="reading-method-capi_2186c8ebda070eb5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_mul_2`](../../docs/core_catalog/bindings/number.lm2#L18219)
 
@@ -2843,7 +3093,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6f12c286aebde9a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:67 (libtomfloat: mpf_mul_2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-67) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_e6f12c286aebde9a"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_mul_d`](../../docs/core_catalog/bindings/number.lm2#L18012)
 
@@ -2878,7 +3130,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e6c67d24cd0d5706).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:77 (libtomfloat: mpf_mul_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-77) · [LMX adapter: number.lm2:17986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+  <a id="reading-method-capi_e6c67d24cd0d5706"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_neg`](../../docs/core_catalog/bindings/number.lm2#L18226)
 
@@ -2913,7 +3167,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_9df98605170586f7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:64 (libtomfloat: mpf_neg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-64) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_9df98605170586f7"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_sqr`](../../docs/core_catalog/bindings/number.lm2#L18240)
 
@@ -2948,7 +3204,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_f6f51896f924bded).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:73 (libtomfloat: mpf_sqr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-73) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_f6f51896f924bded"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_sub`](../../docs/core_catalog/bindings/number.lm2#L18308)
 
@@ -2983,7 +3241,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_12cbe832d8704371).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:70 (libtomfloat: mpf_sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-70) · [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+  <a id="reading-method-capi_12cbe832d8704371"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_sub_d`](../../docs/core_catalog/bindings/number.lm2#L18020)
 
@@ -3018,7 +3278,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_82f606dc7085092e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:76 (libtomfloat: mpf_sub_d)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-76) · [LMX adapter: number.lm2:17986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17986)
+  <a id="reading-method-capi_82f606dc7085092e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="family-decimal-2"></a>
 ### Decimal values
@@ -3044,7 +3306,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_b935cc3e8bb22c57).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_b935cc3e8bb22c57"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_add_si`](../../docs/core_catalog/bindings/number.lm2#L16976)
 
@@ -3060,7 +3324,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f2f6e001edf7d6d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4f2f6e001edf7d6d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_div`](../../docs/core_catalog/bindings/number.lm2#L17042)
 
@@ -3076,7 +3342,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6dd19e96cf628012).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_6dd19e96cf628012"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_divrem`](../../docs/core_catalog/bindings/number.lm2#L16919)
 
@@ -3105,7 +3373,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_edd2de0aa5e8c2c8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_edd2de0aa5e8c2c8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_mul`](../../docs/core_catalog/bindings/number.lm2#L17051)
 
@@ -3121,7 +3391,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f0bdfa54c8acb96c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_f0bdfa54c8acb96c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_mul_si`](../../docs/core_catalog/bindings/number.lm2#L16985)
 
@@ -3137,7 +3409,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_8d9f06075530acf5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_8d9f06075530acf5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_neg`](../../docs/core_catalog/bindings/number.lm2#L17440)
 
@@ -3166,7 +3440,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_ec0d3338f87c168e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_ec0d3338f87c168e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_rem`](../../docs/core_catalog/bindings/number.lm2#L17079)
 
@@ -3182,7 +3458,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_5db9bb540f23fe41).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_5db9bb540f23fe41"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_sub`](../../docs/core_catalog/bindings/number.lm2#L17060)
 
@@ -3198,7 +3476,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d2a7af96201d181).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4d2a7af96201d181"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-bits"></a>
 ## Bit operations and shifts
@@ -3224,7 +3504,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_bb593c1ff96d9cfd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_bb593c1ff96d9cfd"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\logic_and`](../../docs/core_catalog/bindings/number.lm2#L16596)
 
@@ -3242,7 +3524,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6cba8d131c3a6d77).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_6cba8d131c3a6d77"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\logic_xor`](../../docs/core_catalog/bindings/number.lm2#L16612)
 
@@ -3260,7 +3544,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a4d27fb2ccb12955).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a4d27fb2ccb12955"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\clz32`](../../docs/core_catalog/bindings/number.lm2#L17616)
 
@@ -3290,7 +3576,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a78e57fb2a55e230).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a78e57fb2a55e230"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\clz64`](../../docs/core_catalog/bindings/number.lm2#L17633)
 
@@ -3308,7 +3596,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c0b73bb37c7b47).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_94c0b73bb37c7b47"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\ctz32`](../../docs/core_catalog/bindings/number.lm2#L17622)
 
@@ -3326,7 +3616,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_aa932435fa2a5e51).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_aa932435fa2a5e51"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\ctz64`](../../docs/core_catalog/bindings/number.lm2#L17639)
 
@@ -3344,7 +3636,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_94c5bffbfa030b78).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_94c5bffbfa030b78"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-rounding"></a>
 ## Rounding and precision
@@ -3372,7 +3666,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_1f94194f44ff425d).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_1f94194f44ff425d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\real\normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16381)
 
@@ -3390,7 +3686,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_af2ec6c129d47d06).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_af2ec6c129d47d06"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\real\rint`](../../docs/core_catalog/bindings/number.lm2#L16319)
 
@@ -3415,7 +3713,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_75fbac45f1fa7937).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_75fbac45f1fa7937"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\round`](../../docs/core_catalog/bindings/number.lm2#L16395)
 
@@ -3433,7 +3733,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_91408160fff3fef6).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_91408160fff3fef6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\real\bfdec_normalize_and_round`](../../docs/core_catalog/bindings/number.lm2#L16884)
 
@@ -3451,7 +3753,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2b573dc88d5868fd).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_2b573dc88d5868fd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\real\bfdec_rint`](../../docs/core_catalog/bindings/number.lm2#L16845)
 
@@ -3469,7 +3773,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a50ce035e8b8625f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a50ce035e8b8625f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_round`](../../docs/core_catalog/bindings/number.lm2#L16898)
 
@@ -3487,7 +3793,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4e67051435674471).
 
-  **Further reading:** [DevDocs: round (related C operation)](https://devdocs.io/c/numeric/math/round) · [Wikipedia: Rounding](https://en.wikipedia.org/wiki/Rounding) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4e67051435674471"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\real\mpf_normalize`](../../docs/core_catalog/bindings/number.lm2#L18115)
 
@@ -3533,7 +3841,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_84d532432567cdf5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:38 (libtomfloat: mpf_normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-38) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_84d532432567cdf5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_normalize_to`](../../docs/core_catalog/bindings/number.lm2#L17935)
 
@@ -3566,7 +3876,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_936f2bedaf895c87).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:39 (libtomfloat: mpf_normalize_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-39) · [LMX adapter: number.lm2:17920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17920)
+  <a id="reading-method-capi_936f2bedaf895c87"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 <a id="purpose-trigonometry"></a>
 ## Trigonometric functions
@@ -3591,7 +3903,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_d2d973366e726240).
 
-  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_d2d973366e726240"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\asin`](../../docs/core_catalog/bindings/number.lm2#L16505)
 
@@ -3607,7 +3921,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4f5d4530d6164277).
 
-  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4f5d4530d6164277"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\atan`](../../docs/core_catalog/bindings/number.lm2#L16513)
 
@@ -3623,7 +3939,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_222a546fd2c86a66).
 
-  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_222a546fd2c86a66"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\atan2`](../../docs/core_catalog/bindings/number.lm2#L16689)
 
@@ -3639,7 +3957,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_c922f0bed533db98).
 
-  **Further reading:** [DevDocs: atan2 (related C operation)](https://devdocs.io/c/numeric/math/atan2) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_c922f0bed533db98"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\cos`](../../docs/core_catalog/bindings/number.lm2#L16521)
 
@@ -3655,7 +3975,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_2c50a2d45866896e).
 
-  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_2c50a2d45866896e"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\sin`](../../docs/core_catalog/bindings/number.lm2#L16545)
 
@@ -3671,7 +3993,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bb0678881715dc8).
 
-  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9bb0678881715dc8"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\tan`](../../docs/core_catalog/bindings/number.lm2#L16561)
 
@@ -3687,7 +4011,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_09b1affb58faf55d).
 
-  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_09b1affb58faf55d"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_acos`](../../docs/core_catalog/bindings/number.lm2#L18142)
 
@@ -3722,7 +4048,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_688b08b1817f98c5).
 
-  **Further reading:** [DevDocs: acos (related C operation)](https://devdocs.io/c/numeric/math/acos) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:97 (libtomfloat: mpf_acos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-97) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_688b08b1817f98c5"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_asin`](../../docs/core_catalog/bindings/number.lm2#L18149)
 
@@ -3757,7 +4085,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_e70f465842658115).
 
-  **Further reading:** [DevDocs: asin (related C operation)](https://devdocs.io/c/numeric/math/asin) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:98 (libtomfloat: mpf_asin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-98) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_e70f465842658115"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_atan`](../../docs/core_catalog/bindings/number.lm2#L18156)
 
@@ -3782,7 +4112,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_fc987d7507330bc2).
 
-  **Further reading:** [DevDocs: atan (related C operation)](https://devdocs.io/c/numeric/math/atan) · [Wikipedia: Inverse trigonometric functions](https://en.wikipedia.org/wiki/Inverse_trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:99 (libtomfloat: mpf_atan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-99) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_fc987d7507330bc2"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_cos`](../../docs/core_catalog/bindings/number.lm2#L18170)
 
@@ -3818,7 +4150,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d5aa6643b3cc0f87).
 
-  **Further reading:** [DevDocs: cos (related C operation)](https://devdocs.io/c/numeric/math/cos) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:94 (libtomfloat: mpf_cos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-94) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_d5aa6643b3cc0f87"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_sin`](../../docs/core_catalog/bindings/number.lm2#L18233)
 
@@ -3843,7 +4177,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_466d7935555a7392).
 
-  **Further reading:** [DevDocs: sin (related C operation)](https://devdocs.io/c/numeric/math/sin) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:95 (libtomfloat: mpf_sin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-95) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_466d7935555a7392"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_tan`](../../docs/core_catalog/bindings/number.lm2#L18254)
 
@@ -3868,7 +4204,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_d08816e66a905e52).
 
-  **Further reading:** [DevDocs: tan (related C operation)](https://devdocs.io/c/numeric/math/tan) · [Wikipedia: Trigonometric functions](https://en.wikipedia.org/wiki/Trigonometric_functions) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:96 (libtomfloat: mpf_tan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-96) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_d08816e66a905e52"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-transcendental"></a>
 ## Powers, roots and special functions
@@ -3894,7 +4232,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_9bf952830b155e9c).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_9bf952830b155e9c"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\log`](../../docs/core_catalog/bindings/number.lm2#L16537)
 
@@ -3910,7 +4250,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4d061f477eb79022).
 
-  **Further reading:** [DevDocs: log (related C operation)](https://devdocs.io/c/numeric/math/log) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4d061f477eb79022"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\pow`](../../docs/core_catalog/bindings/number.lm2#L16673)
 
@@ -3928,7 +4270,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0182f6ab12e9f336).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0182f6ab12e9f336"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\sqrt`](../../docs/core_catalog/bindings/number.lm2#L16553)
 
@@ -3944,7 +4288,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_44c211ab62339d27).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_44c211ab62339d27"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16410)
 
@@ -3962,7 +4308,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_959def0550091688).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_959def0550091688"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\bfdec_pow_ui`](../../docs/core_catalog/bindings/number.lm2#L17000)
 
@@ -3980,7 +4328,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_e451b242b811ff66).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_e451b242b811ff66"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\bfdec_sqrt`](../../docs/core_catalog/bindings/number.lm2#L17016)
 
@@ -3996,7 +4346,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9964ff9e4118428).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a9964ff9e4118428"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mp_sqrtrem`](../../docs/core_catalog/bindings/number.lm2#L16243)
 
@@ -4014,7 +4366,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_f9f1ec93d6bc034e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_f9f1ec93d6bc034e"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_exp`](../../docs/core_catalog/bindings/number.lm2#L18184)
 
@@ -4039,7 +4393,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8cd3d17e7e95bc52).
 
-  **Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:86 (libtomfloat: mpf_exp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-86) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_8cd3d17e7e95bc52"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_invsqrt`](../../docs/core_catalog/bindings/number.lm2#L18205)
 
@@ -4064,7 +4420,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_afce5d2174c7764a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:89 (libtomfloat: mpf_invsqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-89) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_afce5d2174c7764a"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_ln`](../../docs/core_catalog/bindings/number.lm2#L18212)
 
@@ -4102,7 +4460,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_69c7250e3bd01b34).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Exponential function](https://en.wikipedia.org/wiki/Exponential_function) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:88 (libtomfloat: mpf_ln)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-88) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_69c7250e3bd01b34"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_pow`](../../docs/core_catalog/bindings/number.lm2#L18300)
 
@@ -4127,7 +4487,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b586c0bbce1f11e6).
 
-  **Further reading:** [DevDocs: pow (related C operation)](https://devdocs.io/c/numeric/math/pow) · [Wikipedia: Exponentiation](https://en.wikipedia.org/wiki/Exponentiation) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:87 (libtomfloat: mpf_pow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-87) · [LMX adapter: number.lm2:18268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18268)
+  <a id="reading-method-capi_b586c0bbce1f11e6"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 - [`number\real\mpf_sqrt`](../../docs/core_catalog/bindings/number.lm2#L18247)
 
@@ -4152,7 +4514,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_82518e7ce3f7f104).
 
-  **Further reading:** [DevDocs: sqrt (related C operation)](https://devdocs.io/c/numeric/math/sqrt) · [Wikipedia: Nth root](https://en.wikipedia.org/wiki/Nth_root) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:91 (libtomfloat: mpf_sqrt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-91) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_82518e7ce3f7f104"></a>
+
+  [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
 <a id="purpose-context"></a>
 ## Contexts, memory and diagnostics
@@ -4180,7 +4544,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_47bbd9dc90a56774).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_47bbd9dc90a56774"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\context_end`](../../docs/core_catalog/bindings/number.lm2#L17397)
 
@@ -4196,7 +4562,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_4ed51b1f7bfdc6a8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_4ed51b1f7bfdc6a8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\context_init`](../../docs/core_catalog/bindings/number.lm2#L16161)
 
@@ -4212,7 +4580,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_6ff60e60e0353b1c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_6ff60e60e0353b1c"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\delete`](../../docs/core_catalog/bindings/number.lm2#L17406)
 
@@ -4228,7 +4598,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_487d280ed8a51e14).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_487d280ed8a51e14"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\free`](../../docs/core_catalog/bindings/number.lm2#L16133)
 
@@ -4244,7 +4616,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a915f313b72729a0).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a915f313b72729a0"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\init`](../../docs/core_catalog/bindings/number.lm2#L16172)
 
@@ -4260,7 +4634,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_7f930b09ea096b4e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_7f930b09ea096b4e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\malloc`](../../docs/core_catalog/bindings/number.lm2#L16256)
 
@@ -4278,7 +4654,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_a9cb5a4804cd5372).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_a9cb5a4804cd5372"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\memcpy`](../../docs/core_catalog/bindings/number.lm2#L16454)
 
@@ -4294,7 +4672,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_016aac46c700d1ac).
 
-  **Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_016aac46c700d1ac"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\move`](../../docs/core_catalog/bindings/number.lm2#L17426)
 
@@ -4312,7 +4692,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_adc5f17dcd68908d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_adc5f17dcd68908d"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\realloc`](../../docs/core_catalog/bindings/number.lm2#L16147)
 
@@ -4328,7 +4710,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_de97c4bb9a40f8dc).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_de97c4bb9a40f8dc"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\resize`](../../docs/core_catalog/bindings/number.lm2#L16345)
 
@@ -4357,7 +4741,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_0817dbcfc406c738).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_0817dbcfc406c738"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_delete`](../../docs/core_catalog/bindings/number.lm2#L17435)
 
@@ -4373,7 +4759,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cf1e4849947b38bf).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_cf1e4849947b38bf"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_init`](../../docs/core_catalog/bindings/number.lm2#L16184)
 
@@ -4391,7 +4779,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_260405adae2be8c3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_260405adae2be8c3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_memcpy`](../../docs/core_catalog/bindings/number.lm2#L16958)
 
@@ -4407,7 +4797,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_cc9862ef86beeb78).
 
-  **Further reading:** [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_cc9862ef86beeb78"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_move`](../../docs/core_catalog/bindings/number.lm2#L17454)
 
@@ -4423,7 +4815,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_479c50cc8742a857).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_479c50cc8742a857"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\bfdec_resize`](../../docs/core_catalog/bindings/number.lm2#L16869)
 
@@ -4439,7 +4833,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libbf.md#method-capi_420dd0ba183f77a4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [Author's source: libbf](https://bellard.org/libbf/)
+  <a id="reading-method-capi_420dd0ba183f77a4"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_clear`](../../docs/core_catalog/bindings/number.lm2#L18124)
 
@@ -4472,7 +4868,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_20240fc501ba4d4f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:27 (libtomfloat: mpf_clear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-27) · [LMX adapter: number.lm2:18119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18119)
+  <a id="reading-method-capi_20240fc501ba4d4f"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_clear_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8)
 
@@ -4484,7 +4882,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f1b4a09677d8ef8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:30 (libtomfloat: mpf_clear_multi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-30) · [LMX description: numeric_extra_libtomfloat.lmx:50](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-50)
+  <a id="reading-method-capi_2f1b4a09677d8ef8"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_copy`](../../docs/core_catalog/bindings/number.lm2#L18319)
 
@@ -4517,7 +4917,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_2f421e9a36dd92d9).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:34 (libtomfloat: mpf_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-34) · [LMX adapter: number.lm2:18312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18312)
+  <a id="reading-method-capi_2f421e9a36dd92d9"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_exch`](../../docs/core_catalog/bindings/number.lm2#L18264)
 
@@ -4550,7 +4952,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8c46b35b56ad2f9b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:35 (libtomfloat: mpf_exch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-35) · [LMX adapter: number.lm2:18258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18258)
+  <a id="reading-method-capi_8c46b35b56ad2f9b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_init`](../../docs/core_catalog/bindings/number.lm2#L17928)
 
@@ -4585,7 +4989,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_8e03711a1c8704c5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:26 (libtomfloat: mpf_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-26) · [LMX adapter: number.lm2:17920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-17920)
+  <a id="reading-method-capi_8e03711a1c8704c5"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_init_copy`](../../docs/core_catalog/bindings/number.lm2#L18191)
 
@@ -4618,7 +5024,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_7311b870ffdbb78e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:32 (libtomfloat: mpf_init_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-32) · [LMX adapter: number.lm2:18128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18128)
+  <a id="reading-method-capi_7311b870ffdbb78e"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_init_multi`](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b)
 
@@ -4630,7 +5038,9 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_b27014a0c9682c7b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:29 (libtomfloat: mpf_init_multi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-29) · [LMX description: numeric_extra_libtomfloat.lmx:79](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnumeric_extra_libtomfloat.lmx&lang=en#line-79)
+  <a id="reading-method-capi_b27014a0c9682c7b"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 - [`number\real\mpf_iterations`](../../docs/core_catalog/bindings/number.lm2#L18109)
 
@@ -4663,6 +5073,8 @@ The negative result −1 places the first number before the second in ascending 
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_libtomfloat.md#method-capi_582d2cacdc5ad7c3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Arbitrary-precision arithmetic](https://en.wikipedia.org/wiki/Arbitrary-precision_arithmetic) · [C source: tomfloat.h:40 (libtomfloat: mpf_iterations)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtomfloat%2Ftomfloat.h&lang=en#line-40) · [LMX adapter: number.lm2:18025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-18025)
+  <a id="reading-method-capi_582d2cacdc5ad7c3"></a>
+
+  [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

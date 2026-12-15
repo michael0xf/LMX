@@ -78,7 +78,7 @@ document\dom\libdom\dom__html_select_element_add(input_select input_ele input_be
 
 Source: [html_select_element.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-636) · [html_select_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-75) · [LMX adapter: document.lm2:31883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31883) · [html_select_element.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-76) · [LMX adapter: document.lm2:31883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31883) · [html_select_element.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-636) · [html_select_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-75) · [LMX adapter: document.lm2:31883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31883)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_30e61df7138c4ddc"></a>
@@ -111,7 +111,7 @@ document\dom\libdom\dom__html_select_element_get_options(input_ele input_col)
 
 Source: [html_select_element.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-476) · [html_select_element.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-43) · [LMX adapter: document.lm2:31869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31869)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_26eda91c0dfe246a"></a>
@@ -146,7 +146,7 @@ document\dom\libdom\dom_attr_get_bool(input_a input_value)
 
 Source: [attr.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-332) · [attr.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-142) · [LMX adapter: document.lm2:26694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26694)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3d8a68f74dfa1983"></a>
@@ -181,7 +181,7 @@ document\dom\libdom\dom_attr_get_integer(input_a input_value)
 
 Source: [attr.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-198) · [attr.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-138) · [LMX adapter: document.lm2:26708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26708)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e566f430eee3ffd6"></a>
@@ -212,7 +212,7 @@ document\dom\libdom\dom_attr_get_name(input_attr input_result)
 
 Source: [attr.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-53) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33810)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0c3e374991e68880"></a>
@@ -243,7 +243,7 @@ document\dom\libdom\dom_attr_get_owner_element(input_attr input_result)
 
 Source: [attr.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-86) · [LMX adapter: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33830) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:33830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33830)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_95c13a912ab02a0f"></a>
@@ -274,7 +274,7 @@ document\dom\libdom\dom_attr_get_schema_type_info(input_attr input_result)
 
 Source: [attr.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-95) · [LMX adapter: document.lm2:33844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33844)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3c5182171d499ee1"></a>
@@ -309,7 +309,7 @@ document\dom\libdom\dom_attr_get_short(input_a input_value)
 
 Source: [attr.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-265) · [attr.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-140) · [LMX adapter: document.lm2:26722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26722)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6862d2f09e1f662a"></a>
@@ -340,7 +340,7 @@ document\dom\libdom\dom_attr_get_specified(input_attr input_result)
 
 Source: [attr.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-61) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33790)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_122ba09db486eb7e"></a>
@@ -415,7 +415,7 @@ Get the Attr Node type
 
 Source: [attr.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-187) · [attr.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-113) · [LMX adapter: document.lm2:35631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35631) · [attr.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-137) · [LMX adapter: document.lm2:35631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35631)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_db536aeacf2af203"></a>
@@ -446,7 +446,7 @@ document\dom\libdom\dom_attr_get_value(input_attr input_result)
 
 Source: [attr.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-70) · [LMX adapter: document.lm2:33810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33810)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_091c9d78e3d5f3a2"></a>
@@ -477,7 +477,7 @@ document\dom\libdom\dom_attr_is_id(input_attr input_result)
 
 Source: [attr.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-104) · [LMX adapter: document.lm2:33790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33790)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1845c03f8e4e9029"></a>
@@ -514,7 +514,7 @@ Set the node as a readonly attribute
 
 Source: [attr.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-399) · [attr.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-144) · [LMX adapter: document.lm2:35642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35642) · [attr.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-145) · [LMX adapter: document.lm2:35642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35642)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9769bedb3c881030"></a>
@@ -550,7 +550,7 @@ document\dom\libdom\dom_attr_set_bool(input_a input_value)
 
 Source: [attr.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-351) · [attr.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-143) · [LMX adapter: document.lm2:26679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26679)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_492120e30e7467f5"></a>
@@ -586,7 +586,7 @@ document\dom\libdom\dom_attr_set_integer(input_a input_value)
 
 Source: [attr.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-217) · [attr.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-139) · [LMX adapter: document.lm2:26736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26736)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_06a654ef9aee50c1"></a>
@@ -622,7 +622,7 @@ document\dom\libdom\dom_attr_set_short(input_a input_value)
 
 Source: [attr.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fattr.c&lang=en#line-284) · [attr.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-141) · [LMX adapter: document.lm2:26751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26751)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c632eba367b2900d"></a>
@@ -653,7 +653,7 @@ document\dom\libdom\dom_attr_set_value(input_attr input_value)
 
 Source: [attr.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fattr.h&lang=en#line-78) · [LMX adapter: document.lm2:33777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33777)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1d6d073720039507"></a>
@@ -684,7 +684,7 @@ document\dom\libdom\dom_characterdata_append_data(input_cdata input_data)
 
 Source: [characterdata.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-88) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33857) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_94f5e5c5ccb9a247"></a>
@@ -716,7 +716,7 @@ document\dom\libdom\dom_characterdata_delete_data(input_cdata input_offset input
 
 Source: [characterdata.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-107) · [LMX adapter: document.lm2:33918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33918)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0af4432eb7753e86"></a>
@@ -747,7 +747,7 @@ document\dom\libdom\dom_characterdata_get_data(input_cdata input_data)
 
 Source: [characterdata.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-48) · [LMX adapter: document.lm2:33890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33890)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1194f2b573e84593"></a>
@@ -790,7 +790,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [characterdata.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-66) · [LMX adapter: document.lm2:33877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33877)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d64ac7982c61ce89"></a>
@@ -822,7 +822,7 @@ document\dom\libdom\dom_characterdata_insert_data(input_cdata input_offset input
 
 Source: [characterdata.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-97) · [LMX adapter: document.lm2:33903](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33903) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4f46d35ec78ba941"></a>
@@ -855,7 +855,7 @@ document\dom\libdom\dom_characterdata_replace_data(input_cdata input_offset inpu
 
 Source: [characterdata.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-118) · [LMX adapter: document.lm2:33933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33933) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2e0c709e54be2d98"></a>
@@ -886,7 +886,7 @@ document\dom\libdom\dom_characterdata_set_data(input_cdata input_data)
 
 Source: [characterdata.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-57) · [LMX adapter: document.lm2:33857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33857)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5678a36a5da6eeb7"></a>
@@ -919,7 +919,7 @@ document\dom\libdom\dom_characterdata_substring_data(input_cdata input_offset in
 
 Source: [characterdata.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fcharacterdata.h&lang=en#line-75) · [LMX adapter: document.lm2:33950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33950) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f653a5e9efb81b41"></a>
@@ -951,7 +951,7 @@ document\dom\libdom\dom_document_adopt_node(input_doc input_node input_result)
 
 Source: [document.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-415) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34373) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34373) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:34373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34373)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ddc4f6b345b30f69"></a>
@@ -983,7 +983,7 @@ document\dom\libdom\dom_document_create_attribute(input_doc input_name input_res
 
 Source: [document.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-230) · [LMX adapter: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34087) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34087) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a2028d0e47ba53fb"></a>
@@ -1016,7 +1016,7 @@ document\dom\libdom\dom_document_create_attribute_ns(input_doc input_namespace i
 
 Source: [document.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-288) · [LMX adapter: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34034) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34034) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8bd5fdfe3b73597a"></a>
@@ -1048,7 +1048,7 @@ document\dom\libdom\dom_document_create_cdata_section(input_doc input_data input
 
 Source: [document.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-205) · [LMX adapter: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34102) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34102)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_98fc7a2ee51d86b5"></a>
@@ -1080,7 +1080,7 @@ document\dom\libdom\dom_document_create_comment(input_doc input_data input_resul
 
 Source: [document.h:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-194) · [LMX adapter: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34118) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34118)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9b60990a77d2353f"></a>
@@ -1123,7 +1123,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [document.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-172) · [LMX adapter: document.lm2:34292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34292) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34292)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1851bbb85c0840cf"></a>
@@ -1155,7 +1155,7 @@ document\dom\libdom\dom_document_create_element(input_doc input_tag_name input_r
 
 Source: [document.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-161) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34148) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34148) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34148) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f247e4be0e7e1059"></a>
@@ -1188,7 +1188,7 @@ document\dom\libdom\dom_document_create_element_ns(input_doc input_namespace inp
 
 Source: [document.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-275) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34051) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34051) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34051)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4263f8b82ae56667"></a>
@@ -1220,7 +1220,7 @@ document\dom\libdom\dom_document_create_entity_reference(input_doc input_name in
 
 Source: [document.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-241) · [LMX adapter: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34165) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34165) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2d6e868d2ac76a12"></a>
@@ -1253,7 +1253,7 @@ document\dom\libdom\dom_document_create_processing_instruction(input_doc input_t
 
 Source: [document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-216) · [LMX adapter: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34017) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34017)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_71d1970be4014ea5"></a>
@@ -1285,7 +1285,7 @@ document\dom\libdom\dom_document_create_text_node(input_doc input_data input_res
 
 Source: [document.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-183) · [LMX adapter: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34197) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34197)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0fada98327dd9abe"></a>
@@ -1316,7 +1316,7 @@ document\dom\libdom\dom_document_get_doctype(input_doc input_result)
 
 Source: [document.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-133) · [LMX adapter: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34306) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34306)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1bf897f0e0832027"></a>
@@ -1347,7 +1347,7 @@ document\dom\libdom\dom_document_get_document_element(input_doc input_result)
 
 Source: [document.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-151) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34319) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34319) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c9ee7995830edae0"></a>
@@ -1378,7 +1378,7 @@ document\dom\libdom\dom_document_get_dom_config(input_doc input_result)
 
 Source: [document.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-424) · [LMX adapter: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34279) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34279)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c598ba829fec7a78"></a>
@@ -1410,7 +1410,7 @@ document\dom\libdom\dom_document_get_element_by_id(input_doc input_id input_resu
 
 Source: [document.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-312) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34133) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34133) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34133)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3678ac13be0273d7"></a>
@@ -1442,7 +1442,7 @@ document\dom\libdom\dom_document_get_elements_by_tag_name(input_doc input_tagnam
 
 Source: [document.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-253) · [LMX adapter: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34181) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34181) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1b33e7599c79e20e"></a>
@@ -1475,7 +1475,7 @@ document\dom\libdom\dom_document_get_elements_by_tag_name_ns(input_doc input_nam
 
 Source: [document.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-300) · [LMX adapter: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34069) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34069) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cae7e7e37a15303e"></a>
@@ -1506,7 +1506,7 @@ document\dom\libdom\dom_document_get_implementation(input_doc input_result)
 
 Source: [document.h:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-142) · [LMX adapter: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34232) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34232)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6e4bf9ae39c65aa6"></a>
@@ -1537,7 +1537,7 @@ document\dom\libdom\dom_document_get_input_encoding(input_doc input_result)
 
 Source: [document.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-323) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a1ebfcbe4a5ad8a3"></a>
@@ -1568,7 +1568,7 @@ document\dom\libdom\dom_document_get_quirks_mode(input_doc input_result)
 
 Source: [document.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-453) · [LMX adapter: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26779) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:26779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26779)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6efa0295ddc79b0e"></a>
@@ -1599,7 +1599,7 @@ document\dom\libdom\dom_document_get_strict_error_checking(input_doc input_resul
 
 Source: [document.h:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-377) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34212) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34212)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_255d1a837001c499"></a>
@@ -1630,7 +1630,7 @@ document\dom\libdom\dom_document_get_uri(input_doc input_result)
 
 Source: [document.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-397) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b67da83fdb406b51"></a>
@@ -1661,7 +1661,7 @@ document\dom\libdom\dom_document_get_xml_encoding(input_doc input_result)
 
 Source: [document.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-332) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b8400e25db2c1d57"></a>
@@ -1692,7 +1692,7 @@ document\dom\libdom\dom_document_get_xml_standalone(input_doc input_result)
 
 Source: [document.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-341) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34212) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34212)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_67077679e279ca23"></a>
@@ -1735,7 +1735,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [document.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-359) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34245)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7204e295937a1fcf"></a>
@@ -1768,7 +1768,7 @@ document\dom\libdom\dom_document_import_node(input_doc input_node input_deep inp
 
 Source: [document.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-265) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34333) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34333) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:34333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34333)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ebbf5e7047cfd6d0"></a>
@@ -1810,7 +1810,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [document.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-433) · [LMX adapter: document.lm2:35957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35957) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:35957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35957)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b157ca2889c79eee"></a>
@@ -1844,7 +1844,7 @@ document\dom\libdom\dom_document_rename_node(input_doc input_node input_namespac
 
 Source: [document.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-440) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34352) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34352) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:34352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34352)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d9925e1343040494"></a>
@@ -1875,7 +1875,7 @@ document\dom\libdom\dom_document_set_quirks_mode(input_doc input_quirks)
 
 Source: [document.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-462) · [LMX adapter: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26766) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:26766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26766)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e118e5a4d721a82e"></a>
@@ -1906,7 +1906,7 @@ document\dom\libdom\dom_document_set_strict_error_checking(input_doc input_stric
 
 Source: [document.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-387) · [LMX adapter: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33979) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:33979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d4ea939e7bf0e3f1"></a>
@@ -1937,7 +1937,7 @@ document\dom\libdom\dom_document_set_uri(input_doc input_uri)
 
 Source: [document.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-406) · [LMX adapter: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33992) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:33992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33992)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a3d47652c366015f"></a>
@@ -1968,7 +1968,7 @@ document\dom\libdom\dom_document_set_xml_standalone(input_doc input_standalone)
 
 Source: [document.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-350) · [LMX adapter: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33967) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:33967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33967)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2a7ceae207b74be8"></a>
@@ -1999,7 +1999,7 @@ document\dom\libdom\dom_document_set_xml_version(input_doc input_version)
 
 Source: [document.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument.h&lang=en#line-368) · [LMX adapter: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34004) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:34004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34004)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2cc7b6e4246aa76e"></a>
@@ -2030,7 +2030,7 @@ document\dom\libdom\dom_document_type_get_entities(input_doc_type input_result)
 
 Source: [document_type.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-51) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34424)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ed9678d10db7a547"></a>
@@ -2061,7 +2061,7 @@ document\dom\libdom\dom_document_type_get_internal_subset(input_doc_type input_r
 
 Source: [document_type.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-93) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e3dc42a6f6df72fa"></a>
@@ -2092,7 +2092,7 @@ document\dom\libdom\dom_document_type_get_name(input_doc_type input_result)
 
 Source: [document_type.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-42) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a73cc3ddfe24f92d"></a>
@@ -2123,7 +2123,7 @@ document\dom\libdom\dom_document_type_get_notations(input_doc_type input_result)
 
 Source: [document_type.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-61) · [LMX adapter: document.lm2:34424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34424)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5833d6487a7f1125"></a>
@@ -2154,7 +2154,7 @@ document\dom\libdom\dom_document_type_get_public_id(input_doc_type input_result)
 
 Source: [document_type.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-71) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ee51f25d9647870c"></a>
@@ -2185,7 +2185,7 @@ document\dom\libdom\dom_document_type_get_system_id(input_doc_type input_result)
 
 Source: [document_type.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fdocument_type.h&lang=en#line-82) · [LMX adapter: document.lm2:34390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34390)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_63b27f49a256f409"></a>
@@ -2217,7 +2217,7 @@ document\dom\libdom\dom_element_get_attribute(input_element input_name input_val
 
 Source: [element.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-110) · [LMX adapter: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34623) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34623) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_506af204a507df65"></a>
@@ -2249,7 +2249,7 @@ document\dom\libdom\dom_element_get_attribute_node(input_element input_name inpu
 
 Source: [element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-139) · [LMX adapter: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34639) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34639) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a779cd9203e83f6d"></a>
@@ -2282,7 +2282,7 @@ document\dom\libdom\dom_element_get_attribute_node_ns(input_element input_namesp
 
 Source: [element.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-224) · [LMX adapter: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34572) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34572) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bb9371a2e72ae775"></a>
@@ -2315,7 +2315,7 @@ document\dom\libdom\dom_element_get_attribute_ns(input_element input_namespace i
 
 Source: [element.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-186) · [LMX adapter: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34553) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34553) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_97674c07cd1f7721"></a>
@@ -2347,7 +2347,7 @@ document\dom\libdom\dom_element_get_classes(input_element input_classes input_n_
 
 Source: [element.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-327) · [LMX adapter: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34697) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34697)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e7d4e7f1bedd051d"></a>
@@ -2379,7 +2379,7 @@ document\dom\libdom\dom_element_get_elements_by_tag_name(input_element input_nam
 
 Source: [element.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-174) · [LMX adapter: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34654) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34654) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_178471c2c100863d"></a>
@@ -2412,7 +2412,7 @@ document\dom\libdom\dom_element_get_elements_by_tag_name_ns(input_element input_
 
 Source: [element.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-249) · [LMX adapter: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34590) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34590) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_55fff20364cef41d"></a>
@@ -2443,7 +2443,7 @@ document\dom\libdom\dom_element_get_schema_type_info(input_element input_result)
 
 Source: [element.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-282) · [LMX adapter: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34712) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34712)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f891be09c8fdb3a9"></a>
@@ -2474,7 +2474,7 @@ document\dom\libdom\dom_element_get_tag_name(input_element input_name)
 
 Source: [element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-101) · [LMX adapter: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34684) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34684)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1e133bc47d52fd59"></a>
@@ -2506,7 +2506,7 @@ document\dom\libdom\dom_element_has_attribute(input_element input_name input_res
 
 Source: [element.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-261) · [LMX adapter: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34608) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34608) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2a1592bf093689cb"></a>
@@ -2539,7 +2539,7 @@ document\dom\libdom\dom_element_has_attribute_ns(input_element input_namespace i
 
 Source: [element.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-271) · [LMX adapter: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34535) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34535) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d6bc549fae862c4b"></a>
@@ -2571,7 +2571,7 @@ document\dom\libdom\dom_element_has_class(input_element input_name input_match)
 
 Source: [element.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-338) · [LMX adapter: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34669) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34669)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fab0ecfb28b3dca3"></a>
@@ -2614,7 +2614,7 @@ The caller is responsible for unreffing the returned node.
 
 Source: [element.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1232) · [element.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-349) · [LMX adapter: document.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26792) · [element.h:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-353) · [LMX adapter: document.lm2:26792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26792)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_777111b93bb54270"></a>
@@ -2655,7 +2655,7 @@ The caller is responsible for unreffing the returned node.
 
 Source: [element.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1264) · [element.h:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-355) · [LMX adapter: document.lm2:26809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26809)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_33c5b23bb0129325"></a>
@@ -2695,7 +2695,7 @@ The caller is responsible for unreffing the returned node.
 
 Source: [element.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.c&lang=en#line-1296) · [element.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-357) · [LMX adapter: document.lm2:26825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26825)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7ad16409dcfd34ee"></a>
@@ -2726,7 +2726,7 @@ document\dom\libdom\dom_element_remove_attribute(input_element input_name)
 
 Source: [element.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-130) · [LMX adapter: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34444) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34444) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_77a855e42aa6513a"></a>
@@ -2758,7 +2758,7 @@ document\dom\libdom\dom_element_remove_attribute_node(input_element input_attr i
 
 Source: [element.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-161) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4610e6cd31d21006"></a>
@@ -2790,7 +2790,7 @@ document\dom\libdom\dom_element_remove_attribute_ns(input_element input_namespac
 
 Source: [element.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-211) · [LMX adapter: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34485) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34485) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0d065530cba1f768"></a>
@@ -2822,7 +2822,7 @@ document\dom\libdom\dom_element_set_attribute(input_element input_name input_val
 
 Source: [element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-120) · [LMX adapter: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34472) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34472) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b4802ee0d0c1a0a1"></a>
@@ -2854,7 +2854,7 @@ document\dom\libdom\dom_element_set_attribute_node(input_element input_attr inpu
 
 Source: [element.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-150) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d754cc492c3e88c7"></a>
@@ -2886,7 +2886,7 @@ document\dom\libdom\dom_element_set_attribute_node_ns(input_element input_attr i
 
 Source: [element.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-237) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34741)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d1b23f59e8844280"></a>
@@ -2919,7 +2919,7 @@ document\dom\libdom\dom_element_set_attribute_ns(input_element input_namespace i
 
 Source: [element.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-198) · [LMX adapter: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34519) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34519) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_85765c2336835ef0"></a>
@@ -2951,7 +2951,7 @@ document\dom\libdom\dom_element_set_id_attribute(input_element input_name input_
 
 Source: [element.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-292) · [LMX adapter: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34457) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34457) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_be09fde8d9fc661d"></a>
@@ -2983,7 +2983,7 @@ document\dom\libdom\dom_element_set_id_attribute_node(input_element input_id_att
 
 Source: [element.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-315) · [LMX adapter: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34725) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34725)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_31ec81eed244b2f3"></a>
@@ -3016,7 +3016,7 @@ document\dom\libdom\dom_element_set_id_attribute_ns(input_element input_namespac
 
 Source: [element.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Felement.h&lang=en#line-303) · [LMX adapter: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34501) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34501) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_536dc7fd13111ce2"></a>
@@ -3050,7 +3050,7 @@ document\dom\libdom\dom_event_listener_create(input_handler input_pw input_liste
 
 Source: [event_listener.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-13) · [event_listener.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=en#line-20) · [LMX adapter: document.lm2:26612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26612)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c9fc7253b6267b89"></a>
@@ -3093,7 +3093,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [event_listener.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-38) · [event_listener.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=en#line-23) · [LMX adapter: document.lm2:35652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35652)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_37f3be83ffb6c985"></a>
@@ -3123,7 +3123,7 @@ document\dom\libdom\dom_event_listener_unref(input_listener)
 
 Source: [event_listener.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fevents%2Fevent_listener.c&lang=en#line-48) · [event_listener.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_listener.h&lang=en#line-24) · [LMX adapter: document.lm2:35652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35652)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cd975816a48092a8"></a>
@@ -3156,7 +3156,7 @@ document\dom\libdom\dom_event_target_add_event_listener(input_et input_type inpu
 
 Source: [event_target.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-48) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26869) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e055b1cdb3d84e96"></a>
@@ -3190,7 +3190,7 @@ document\dom\libdom\dom_event_target_add_event_listener_ns(input_et input_namesp
 
 Source: [event_target.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-82) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26839) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_96ff3a9d04ae7e04"></a>
@@ -3222,7 +3222,7 @@ document\dom\libdom\dom_event_target_dispatch_event(input_et input_evt input_suc
 
 Source: [event_target.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-72) · [LMX adapter: document.lm2:26895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26895)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_292c257040ea58cb"></a>
@@ -3255,7 +3255,7 @@ document\dom\libdom\dom_event_target_remove_event_listener(input_et input_type i
 
 Source: [event_target.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-60) · [LMX adapter: document.lm2:26869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26869) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_34c6d13115e62a69"></a>
@@ -3289,7 +3289,7 @@ document\dom\libdom\dom_event_target_remove_event_listener_ns(input_et input_nam
 
 Source: [event_target.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fevents%2Fevent_target.h&lang=en#line-96) · [LMX adapter: document.lm2:26839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26839) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_899d4ab586609ca0"></a>
@@ -3333,7 +3333,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_anchor_element.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-215) · [html_anchor_element.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-91) · [LMX adapter: document.lm2:35668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35668)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_747f18fe5a8e37c3"></a>
@@ -3365,7 +3365,7 @@ document\dom\libdom\dom_html_anchor_element_focus(input_ele)
 
 Source: [html_anchor_element.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-235) · [html_anchor_element.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-92) · [LMX adapter: document.lm2:35668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35668)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4c45c5ffdbfbd5c3"></a>
@@ -3396,7 +3396,7 @@ document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_ac
 
 Source: [html_anchor_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-19) · [LMX adapter: document.lm2:27043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27043)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f4f1462c341834bd"></a>
@@ -3427,7 +3427,7 @@ document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_chars
 
 Source: [html_anchor_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-25) · [LMX adapter: document.lm2:27054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27054)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_355d77c67ba554e9"></a>
@@ -3458,7 +3458,7 @@ document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords
 
 Source: [html_anchor_element.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-31) · [LMX adapter: document.lm2:27065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27065)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c5459aca86bea2ad"></a>
@@ -3489,7 +3489,7 @@ document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
 
 Source: [html_anchor_element.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-37) · [LMX adapter: document.lm2:27076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27076)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e8fb38519187c830"></a>
@@ -3520,7 +3520,7 @@ document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_href
 
 Source: [html_anchor_element.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-43) · [LMX adapter: document.lm2:27087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27087)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f9d651d32e5c2ff3"></a>
@@ -3551,7 +3551,7 @@ document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
 
 Source: [html_anchor_element.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-49) · [LMX adapter: document.lm2:27098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27098)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b1a2c6b1c8d41201"></a>
@@ -3582,7 +3582,7 @@ document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
 
 Source: [html_anchor_element.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-55) · [LMX adapter: document.lm2:27109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27109)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fa9f4a74b0488dd0"></a>
@@ -3613,7 +3613,7 @@ document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
 
 Source: [html_anchor_element.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-61) · [LMX adapter: document.lm2:27120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27120)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4b89147f3a5392be"></a>
@@ -3644,7 +3644,7 @@ document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
 
 Source: [html_anchor_element.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-67) · [LMX adapter: document.lm2:27131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27131)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0eb7a4ce7d8640eb"></a>
@@ -3675,7 +3675,7 @@ document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab
 
 Source: [html_anchor_element.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-85) · [LMX adapter: document.lm2:27031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27031)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cd0115015592ee57"></a>
@@ -3706,7 +3706,7 @@ document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target
 
 Source: [html_anchor_element.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-73) · [LMX adapter: document.lm2:27142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27142)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b2bc7b3ae7efa669"></a>
@@ -3737,7 +3737,7 @@ document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
 
 Source: [html_anchor_element.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-79) · [LMX adapter: document.lm2:27153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27153)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_277659759e5e58ca"></a>
@@ -3768,7 +3768,7 @@ document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_ac
 
 Source: [html_anchor_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-22) · [LMX adapter: document.lm2:26909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26909)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_12a9a37f24897d22"></a>
@@ -3799,7 +3799,7 @@ document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_chars
 
 Source: [html_anchor_element.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-28) · [LMX adapter: document.lm2:26920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26920)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_459926aefd8fd8f8"></a>
@@ -3830,7 +3830,7 @@ document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords
 
 Source: [html_anchor_element.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-34) · [LMX adapter: document.lm2:26931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26931)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a541bb40c3b0806a"></a>
@@ -3861,7 +3861,7 @@ document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
 
 Source: [html_anchor_element.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-40) · [LMX adapter: document.lm2:26942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26942)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1686f7517785dcae"></a>
@@ -3892,7 +3892,7 @@ document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_href
 
 Source: [html_anchor_element.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-46) · [LMX adapter: document.lm2:26953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26953)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_28b9cc11300b2b2f"></a>
@@ -3923,7 +3923,7 @@ document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
 
 Source: [html_anchor_element.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-52) · [LMX adapter: document.lm2:26964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26964)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cb1031319d69cb53"></a>
@@ -3954,7 +3954,7 @@ document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
 
 Source: [html_anchor_element.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-58) · [LMX adapter: document.lm2:26975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26975)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_345bf7461453cf5d"></a>
@@ -3985,7 +3985,7 @@ document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
 
 Source: [html_anchor_element.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-64) · [LMX adapter: document.lm2:26986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26986)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1957f6786cf5ce22"></a>
@@ -4016,7 +4016,7 @@ document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
 
 Source: [html_anchor_element.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-70) · [LMX adapter: document.lm2:26997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26997)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4ec0da3f1e2196a2"></a>
@@ -4047,7 +4047,7 @@ document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab
 
 Source: [html_anchor_element.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-88) · [LMX adapter: document.lm2:27165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9c2440feae9c2cfa"></a>
@@ -4078,7 +4078,7 @@ document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target
 
 Source: [html_anchor_element.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-76) · [LMX adapter: document.lm2:27008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27008)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fec46ff5595e952e"></a>
@@ -4109,7 +4109,7 @@ document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
 
 Source: [html_anchor_element.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_anchor_element.h&lang=en#line-82) · [LMX adapter: document.lm2:27019](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27019)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e95fbe12f3290871"></a>
@@ -4140,7 +4140,7 @@ document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
 
 Source: [html_applet_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-18) · [LMX adapter: document.lm2:27300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27300)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e4277c81cb894bd6"></a>
@@ -4171,7 +4171,7 @@ document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
 
 Source: [html_applet_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-24) · [LMX adapter: document.lm2:27311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27311)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bc25afaabdd380c9"></a>
@@ -4202,7 +4202,7 @@ document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archi
 
 Source: [html_applet_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-30) · [LMX adapter: document.lm2:27322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27322)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_26ec02615962639b"></a>
@@ -4233,7 +4233,7 @@ document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
 
 Source: [html_applet_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-36) · [LMX adapter: document.lm2:27344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27344)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7a583943cfc63ab5"></a>
@@ -4264,7 +4264,7 @@ document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_cod
 
 Source: [html_applet_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-42) · [LMX adapter: document.lm2:27333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27333)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_48f040743750322d"></a>
@@ -4295,7 +4295,7 @@ document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height
 
 Source: [html_applet_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-48) · [LMX adapter: document.lm2:27355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27355)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_585c9fdc5a49fa5b"></a>
@@ -4326,7 +4326,7 @@ document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace
 
 Source: [html_applet_element.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-73) · [LMX adapter: document.lm2:27277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27277)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8614e609e670469f"></a>
@@ -4357,7 +4357,7 @@ document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
 
 Source: [html_applet_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-54) · [LMX adapter: document.lm2:27366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27366)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b0bb63b174e980f5"></a>
@@ -4388,7 +4388,7 @@ document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object
 
 Source: [html_applet_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-60) · [LMX adapter: document.lm2:27377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27377)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_67cb26c0d6c2de64"></a>
@@ -4419,7 +4419,7 @@ document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace
 
 Source: [html_applet_element.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-79) · [LMX adapter: document.lm2:27288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27288)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e1ad37c830d5739a"></a>
@@ -4462,7 +4462,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_applet_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-66) · [LMX adapter: document.lm2:27388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27388)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f8e447bcad59c5c8"></a>
@@ -4493,7 +4493,7 @@ document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
 
 Source: [html_applet_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-21) · [LMX adapter: document.lm2:27177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27177)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e83b2d16d33e357a"></a>
@@ -4524,7 +4524,7 @@ document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
 
 Source: [html_applet_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-27) · [LMX adapter: document.lm2:27188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27188)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_201b8602c517d595"></a>
@@ -4555,7 +4555,7 @@ document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archi
 
 Source: [html_applet_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-33) · [LMX adapter: document.lm2:27199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27199)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1c87a0c604cf82a3"></a>
@@ -4586,7 +4586,7 @@ document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
 
 Source: [html_applet_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-39) · [LMX adapter: document.lm2:27221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27221)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a14110a672df7ca7"></a>
@@ -4617,7 +4617,7 @@ document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_cod
 
 Source: [html_applet_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-45) · [LMX adapter: document.lm2:27210](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27210)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0b1bbf46a58e38d2"></a>
@@ -4648,7 +4648,7 @@ document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height
 
 Source: [html_applet_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-51) · [LMX adapter: document.lm2:27232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27232)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e549f659607dadfc"></a>
@@ -4679,7 +4679,7 @@ document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace
 
 Source: [html_applet_element.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-76) · [LMX adapter: document.lm2:27400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27400)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c302ac4cb9e1a77b"></a>
@@ -4710,7 +4710,7 @@ document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
 
 Source: [html_applet_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-57) · [LMX adapter: document.lm2:27243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27243)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2d448f128c2005fc"></a>
@@ -4741,7 +4741,7 @@ document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object
 
 Source: [html_applet_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-63) · [LMX adapter: document.lm2:27254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27254)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f7b45e36b30f1d71"></a>
@@ -4772,7 +4772,7 @@ document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace
 
 Source: [html_applet_element.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-82) · [LMX adapter: document.lm2:27411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27411)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_033e9387b1a93a81"></a>
@@ -4803,7 +4803,7 @@ document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
 
 Source: [html_applet_element.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_applet_element.h&lang=en#line-69) · [LMX adapter: document.lm2:27265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27265)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_525c3b81f1460a7a"></a>
@@ -4834,7 +4834,7 @@ document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access
 
 Source: [html_area_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-21) · [LMX adapter: document.lm2:27532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27532)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e254de453bfd0fc4"></a>
@@ -4865,7 +4865,7 @@ document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
 
 Source: [html_area_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-27) · [LMX adapter: document.lm2:27543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27543)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c3c2bd8055644647"></a>
@@ -4896,7 +4896,7 @@ document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
 
 Source: [html_area_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-33) · [LMX adapter: document.lm2:27554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27554)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e90d15f423aed1a3"></a>
@@ -4927,7 +4927,7 @@ document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
 
 Source: [html_area_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-39) · [LMX adapter: document.lm2:27565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27565)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_68a6dc2cd760a53b"></a>
@@ -4960,7 +4960,7 @@ document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
 
 Source: [html_area_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-87) · [html_area_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-45) · [LMX adapter: document.lm2:27518](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27518)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f7fabd8da10472cc"></a>
@@ -4991,7 +4991,7 @@ document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
 
 Source: [html_area_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-51) · [LMX adapter: document.lm2:27576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27576)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_769a1e7e35b3fcea"></a>
@@ -5024,7 +5024,7 @@ document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_ind
 
 Source: [html_area_element.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-115) · [html_area_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-57) · [LMX adapter: document.lm2:27504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27504)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_145165345fde7088"></a>
@@ -5055,7 +5055,7 @@ document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
 
 Source: [html_area_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-63) · [LMX adapter: document.lm2:27587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27587)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4d8f79ee46a59a07"></a>
@@ -5086,7 +5086,7 @@ document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access
 
 Source: [html_area_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-24) · [LMX adapter: document.lm2:27437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27437)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_65cc76a2bd0be029"></a>
@@ -5117,7 +5117,7 @@ document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
 
 Source: [html_area_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-30) · [LMX adapter: document.lm2:27448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27448)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_10e8b9baecd7fbe0"></a>
@@ -5148,7 +5148,7 @@ document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
 
 Source: [html_area_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-36) · [LMX adapter: document.lm2:27459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27459)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8e7b31164993952b"></a>
@@ -5179,7 +5179,7 @@ document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
 
 Source: [html_area_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-42) · [LMX adapter: document.lm2:27470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27470)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_757fb3bdfb587d7f"></a>
@@ -5212,7 +5212,7 @@ document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
 
 Source: [html_area_element.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-101) · [html_area_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-48) · [LMX adapter: document.lm2:27423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27423)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d6f4603bf387b11d"></a>
@@ -5243,7 +5243,7 @@ document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
 
 Source: [html_area_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-54) · [LMX adapter: document.lm2:27481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27481)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9623214bc527cb72"></a>
@@ -5276,7 +5276,7 @@ document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_ind
 
 Source: [html_area_element.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-129) · [html_area_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-60) · [LMX adapter: document.lm2:27599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27599)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_19e3504ee22a92d6"></a>
@@ -5307,7 +5307,7 @@ document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
 
 Source: [html_area_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_area_element.h&lang=en#line-66) · [LMX adapter: document.lm2:27492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27492)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_19dd6a0c35ae7ec1"></a>
@@ -5338,7 +5338,7 @@ document\dom\libdom\dom_html_base_element_get_href(input_element input_href)
 
 Source: [html_base_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_base_element.h&lang=en#line-17) · [LMX adapter: document.lm2:27636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27636)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1408a9bad95dd18c"></a>
@@ -5369,7 +5369,7 @@ document\dom\libdom\dom_html_base_element_get_target(input_element input_target)
 
 Source: [html_base_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_base_element.h&lang=en#line-23) · [LMX adapter: document.lm2:27647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27647)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4a409fd6f1294959"></a>
@@ -5400,7 +5400,7 @@ document\dom\libdom\dom_html_base_element_set_href(input_element input_href)
 
 Source: [html_base_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_base_element.h&lang=en#line-20) · [LMX adapter: document.lm2:27613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27613)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_53d5854f8f5e6929"></a>
@@ -5431,7 +5431,7 @@ document\dom\libdom\dom_html_base_element_set_target(input_element input_target)
 
 Source: [html_base_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_base_element.h&lang=en#line-26) · [LMX adapter: document.lm2:27624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27624)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0edc7dc2d3bcf1a1"></a>
@@ -5462,7 +5462,7 @@ document\dom\libdom\dom_html_base_font_element_get_color(input_element input_col
 
 Source: [html_basefont_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_basefont_element.h&lang=en#line-23) · [LMX adapter: document.lm2:27697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27697)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_07d69b9359414724"></a>
@@ -5493,7 +5493,7 @@ document\dom\libdom\dom_html_base_font_element_get_face(input_element input_face
 
 Source: [html_basefont_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_basefont_element.h&lang=en#line-29) · [LMX adapter: document.lm2:27709](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27709)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4bb710229128f42f"></a>
@@ -5526,7 +5526,7 @@ document\dom\libdom\dom_html_base_font_element_get_size(input_element input_size
 
 Source: [html_basefont_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-87) · [html_basefont_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_basefont_element.h&lang=en#line-17) · [LMX adapter: document.lm2:27684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27684)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0a9aa90cf2bd5587"></a>
@@ -5557,7 +5557,7 @@ document\dom\libdom\dom_html_base_font_element_set_color(input_element input_col
 
 Source: [html_basefont_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_basefont_element.h&lang=en#line-26) · [LMX adapter: document.lm2:27659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27659)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_74f486afd300f24d"></a>
@@ -5588,7 +5588,7 @@ document\dom\libdom\dom_html_base_font_element_set_face(input_element input_face
 
 Source: [html_basefont_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_basefont_element.h&lang=en#line-32) · [LMX adapter: document.lm2:27671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27671)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4f78f3014bcacf6b"></a>
@@ -5633,7 +5633,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_basefont_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_basefont_element.c&lang=en#line-99) · [html_basefont_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_basefont_element.h&lang=en#line-20) · [LMX adapter: document.lm2:27722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27722)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7e1039fad3743f41"></a>
@@ -5664,7 +5664,7 @@ document\dom\libdom\dom_html_body_element_get_a_link(input_ele input_a_link)
 
 Source: [html_body_element.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-16) · [LMX adapter: document.lm2:27802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27802)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bba7c04a10b3d898"></a>
@@ -5695,7 +5695,7 @@ document\dom\libdom\dom_html_body_element_get_background(input_ele input_backgro
 
 Source: [html_body_element.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-28) · [LMX adapter: document.lm2:27813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27813)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_94aed3daebf1b13f"></a>
@@ -5726,7 +5726,7 @@ document\dom\libdom\dom_html_body_element_get_bg_color(input_ele input_bg_color)
 
 Source: [html_body_element.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-34) · [LMX adapter: document.lm2:27824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27824)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_72fd89a7a796a468"></a>
@@ -5757,7 +5757,7 @@ document\dom\libdom\dom_html_body_element_get_link(input_ele input_link)
 
 Source: [html_body_element.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-40) · [LMX adapter: document.lm2:27835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27835)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b78e80036c8c3c9a"></a>
@@ -5788,7 +5788,7 @@ document\dom\libdom\dom_html_body_element_get_text(input_ele input_text)
 
 Source: [html_body_element.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-46) · [LMX adapter: document.lm2:27846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27846)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_457ba65d8a110718"></a>
@@ -5819,7 +5819,7 @@ document\dom\libdom\dom_html_body_element_get_v_link(input_ele input_v_link)
 
 Source: [html_body_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-22) · [LMX adapter: document.lm2:27857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27857)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8e32b466b0a75950"></a>
@@ -5850,7 +5850,7 @@ document\dom\libdom\dom_html_body_element_set_a_link(input_ele input_a_link)
 
 Source: [html_body_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-19) · [LMX adapter: document.lm2:27735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27735)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f2f0ae64158fb7d9"></a>
@@ -5881,7 +5881,7 @@ document\dom\libdom\dom_html_body_element_set_background(input_ele input_backgro
 
 Source: [html_body_element.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-31) · [LMX adapter: document.lm2:27746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27746)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_46dffe23a80333bc"></a>
@@ -5912,7 +5912,7 @@ document\dom\libdom\dom_html_body_element_set_bg_color(input_ele input_bg_color)
 
 Source: [html_body_element.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-37) · [LMX adapter: document.lm2:27757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27757)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2258a054e7af04dd"></a>
@@ -5943,7 +5943,7 @@ document\dom\libdom\dom_html_body_element_set_link(input_ele input_link)
 
 Source: [html_body_element.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-43) · [LMX adapter: document.lm2:27768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27768)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_edf560074a2de5c1"></a>
@@ -5974,7 +5974,7 @@ document\dom\libdom\dom_html_body_element_set_text(input_ele input_text)
 
 Source: [html_body_element.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-49) · [LMX adapter: document.lm2:27779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27779)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7581ab1f1024b9db"></a>
@@ -6005,7 +6005,7 @@ document\dom\libdom\dom_html_body_element_set_v_link(input_ele input_v_link)
 
 Source: [html_body_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_body_element.h&lang=en#line-25) · [LMX adapter: document.lm2:27790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27790)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_52f2fff9419da087"></a>
@@ -6036,7 +6036,7 @@ document\dom\libdom\dom_html_br_element_get_clear(input_ele input_clear)
 
 Source: [html_br_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_br_element.h&lang=en#line-17) · [LMX adapter: document.lm2:27881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27881)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a59a8367e7a42c29"></a>
@@ -6067,7 +6067,7 @@ document\dom\libdom\dom_html_br_element_set_clear(input_ele input_clear)
 
 Source: [html_br_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_br_element.h&lang=en#line-20) · [LMX adapter: document.lm2:27869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27869)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_60208146b16e27cc"></a>
@@ -6098,7 +6098,7 @@ document\dom\libdom\dom_html_button_element_get_access_key(input_button input_ac
 
 Source: [html_button_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-21) · [LMX adapter: document.lm2:27979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4dae1c164648a04e"></a>
@@ -6131,7 +6131,7 @@ document\dom\libdom\dom_html_button_element_get_disabled(input_button input_disa
 
 Source: [html_button_element.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-92) · [html_button_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-27) · [LMX adapter: document.lm2:27953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27953)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_539bd056c605830e"></a>
@@ -6162,7 +6162,7 @@ document\dom\libdom\dom_html_button_element_get_form(input_button input_form)
 
 Source: [html_button_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-18) · [LMX adapter: document.lm2:27967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27967)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_11e5d54dbb4f8cb7"></a>
@@ -6193,7 +6193,7 @@ document\dom\libdom\dom_html_button_element_get_name(input_button input_name)
 
 Source: [html_button_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-33) · [LMX adapter: document.lm2:27990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27990)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_08c336c79b821f00"></a>
@@ -6224,7 +6224,7 @@ document\dom\libdom\dom_html_button_element_get_tab_index(input_button input_tab
 
 Source: [html_button_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-39) · [LMX adapter: document.lm2:27941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27941)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f20f751dc5fc6f32"></a>
@@ -6255,7 +6255,7 @@ document\dom\libdom\dom_html_button_element_get_type(input_button input_type)
 
 Source: [html_button_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-45) · [LMX adapter: document.lm2:28001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28001)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4949959d8f9c6872"></a>
@@ -6286,7 +6286,7 @@ document\dom\libdom\dom_html_button_element_get_value(input_button input_value)
 
 Source: [html_button_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-48) · [LMX adapter: document.lm2:28012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28012)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4b16a01033af5df4"></a>
@@ -6317,7 +6317,7 @@ document\dom\libdom\dom_html_button_element_set_access_key(input_button input_ac
 
 Source: [html_button_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-24) · [LMX adapter: document.lm2:27907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27907)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e5d19e4905587996"></a>
@@ -6350,7 +6350,7 @@ document\dom\libdom\dom_html_button_element_set_disabled(input_button input_disa
 
 Source: [html_button_element.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_button_element.c&lang=en#line-106) · [html_button_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-30) · [LMX adapter: document.lm2:27893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27893)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5ea35bc137f167ca"></a>
@@ -6381,7 +6381,7 @@ document\dom\libdom\dom_html_button_element_set_name(input_button input_name)
 
 Source: [html_button_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-36) · [LMX adapter: document.lm2:27918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27918)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5459ca240bfbbb7e"></a>
@@ -6412,7 +6412,7 @@ document\dom\libdom\dom_html_button_element_set_tab_index(input_button input_tab
 
 Source: [html_button_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-42) · [LMX adapter: document.lm2:28024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28024)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8d57456a6152ba3e"></a>
@@ -6443,7 +6443,7 @@ document\dom\libdom\dom_html_button_element_set_value(input_button input_value)
 
 Source: [html_button_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_button_element.h&lang=en#line-51) · [LMX adapter: document.lm2:27929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-27929)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7506bc762961fdf0"></a>
@@ -6474,7 +6474,7 @@ document\dom\libdom\dom_html_canvas_element_get_height(input_object input_height
 
 Source: [html_canvas_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_canvas_element.h&lang=en#line-24) · [LMX adapter: document.lm2:28059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28059)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3bdd9f33eab8b617"></a>
@@ -6507,7 +6507,7 @@ document\dom\libdom\dom_html_canvas_element_get_width(input_object input_width)
 
 Source: [html_canvas_element.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_canvas_element.c&lang=en#line-148) · [html_canvas_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_canvas_element.h&lang=en#line-18) · [LMX adapter: document.lm2:28070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28070)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_43cb1eeaa0103340"></a>
@@ -6538,7 +6538,7 @@ document\dom\libdom\dom_html_canvas_element_set_height(input_object input_height
 
 Source: [html_canvas_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_canvas_element.h&lang=en#line-27) · [LMX adapter: document.lm2:28036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28036)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1262434212fc57ac"></a>
@@ -6569,7 +6569,7 @@ document\dom\libdom\dom_html_canvas_element_set_width(input_object input_width)
 
 Source: [html_canvas_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_canvas_element.h&lang=en#line-21) · [LMX adapter: document.lm2:28047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28047)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e5ac8d8709e7ed8b"></a>
@@ -6602,7 +6602,7 @@ document\dom\libdom\dom_html_collection_get_length(input_col input_len)
 
 Source: [html_collection.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-109) · [html_collection.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=en#line-18) · [LMX adapter: document.lm2:28099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28099)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8b80a3f693bf0f14"></a>
@@ -6636,7 +6636,7 @@ document\dom\libdom\dom_html_collection_item(input_col input_index input_node)
 
 Source: [html_collection.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-152) · [html_collection.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=en#line-20) · [LMX adapter: document.lm2:28113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28113)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5771697c4bcef093"></a>
@@ -6670,7 +6670,7 @@ document\dom\libdom\dom_html_collection_named_item(input_col input_name input_no
 
 Source: [html_collection.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-204) · [html_collection.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=en#line-22) · [LMX adapter: document.lm2:28083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28083)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a7deca7081003c9e"></a>
@@ -6700,7 +6700,7 @@ document\dom\libdom\dom_html_collection_ref(input_col)
 
 Source: [html_collection.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-287) · [html_collection.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=en#line-25) · [LMX adapter: document.lm2:35687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35687)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_be6f5ab1bcc698e1"></a>
@@ -6730,7 +6730,7 @@ document\dom\libdom\dom_html_collection_unref(input_col)
 
 Source: [html_collection.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_collection.c&lang=en#line-300) · [html_collection.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_collection.h&lang=en#line-26) · [LMX adapter: document.lm2:35687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35687)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_30bb81c92eebf48d"></a>
@@ -6763,7 +6763,7 @@ document\dom\libdom\dom_html_directory_element_get_compact(input_ele input_compa
 
 Source: [html_directory_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=en#line-87) · [html_directory_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_directory_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28143)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0541ef510d5f5a79"></a>
@@ -6796,7 +6796,7 @@ document\dom\libdom\dom_html_directory_element_set_compact(input_ele input_compa
 
 Source: [html_directory_element.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_directory_element.c&lang=en#line-101) · [html_directory_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_directory_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28129)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1034ffc9327b81f8"></a>
@@ -6827,7 +6827,7 @@ document\dom\libdom\dom_html_div_element_get_align(input_element input_align)
 
 Source: [html_div_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_div_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8b573cc7c1b2bf65"></a>
@@ -6858,7 +6858,7 @@ document\dom\libdom\dom_html_div_element_set_align(input_element input_align)
 
 Source: [html_div_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_div_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28157](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28157)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7734260b7dfbc7c7"></a>
@@ -6891,7 +6891,7 @@ document\dom\libdom\dom_html_dlist_element_get_compact(input_ele input_compact)
 
 Source: [html_dlist_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=en#line-87) · [html_dlist_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_dlist_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28195)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0571ac96515a62ae"></a>
@@ -6924,7 +6924,7 @@ document\dom\libdom\dom_html_dlist_element_set_compact(input_ele input_compact)
 
 Source: [html_dlist_element.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_dlist_element.c&lang=en#line-101) · [html_dlist_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_dlist_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28181)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2d6042ca4a9a953a"></a>
@@ -6954,7 +6954,7 @@ document\dom\libdom\dom_html_document_close(input_doc)
 
 Source: [html_document.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-207) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35703)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3d78ec3df0e4ddb0"></a>
@@ -6985,7 +6985,7 @@ document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
 
 Source: [html_document.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-170) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b86a4433545359bb"></a>
@@ -7016,7 +7016,7 @@ document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
 
 Source: [html_document.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-140) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_56d95ac8aa64b198"></a>
@@ -7047,7 +7047,7 @@ document\dom\libdom\dom_html_document_get_body(input_doc input_body)
 
 Source: [html_document.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-110) · [LMX adapter: document.lm2:28355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28355)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b34e55e1ee395d36"></a>
@@ -7078,7 +7078,7 @@ document\dom\libdom\dom_html_document_get_cookie(input_doc input_cookie)
 
 Source: [html_document.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-180) · [LMX adapter: document.lm2:28263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28263)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a71fc049f61d4f06"></a>
@@ -7109,7 +7109,7 @@ document\dom\libdom\dom_html_document_get_domain(input_doc input_domain)
 
 Source: [html_document.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-92) · [LMX adapter: document.lm2:28274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28274)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1a0b65d6f670348a"></a>
@@ -7141,7 +7141,7 @@ document\dom\libdom\dom_html_document_get_elements_by_name(input_doc input_name 
 
 Source: [html_document.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-234) · [LMX adapter: document.lm2:28249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28249) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_758854657d378332"></a>
@@ -7172,7 +7172,7 @@ document\dom\libdom\dom_html_document_get_forms(input_doc input_col)
 
 Source: [html_document.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-160) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4d54578bfff6911d"></a>
@@ -7203,7 +7203,7 @@ document\dom\libdom\dom_html_document_get_images(input_doc input_col)
 
 Source: [html_document.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-130) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c7f1e860cde6bd7b"></a>
@@ -7234,7 +7234,7 @@ document\dom\libdom\dom_html_document_get_links(input_doc input_col)
 
 Source: [html_document.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-150) · [LMX adapter: document.lm2:28319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c31774732d48d57b"></a>
@@ -7265,7 +7265,7 @@ document\dom\libdom\dom_html_document_get_referrer(input_doc input_referrer)
 
 Source: [html_document.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-83) · [LMX adapter: document.lm2:28285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28285)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2266bd3d818feb4f"></a>
@@ -7296,7 +7296,7 @@ document\dom\libdom\dom_html_document_get_title(input_doc input_title)
 
 Source: [html_document.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-65) · [LMX adapter: document.lm2:28296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28296)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_40974c8e2e7ba94e"></a>
@@ -7327,7 +7327,7 @@ document\dom\libdom\dom_html_document_get_url(input_doc input_url)
 
 Source: [html_document.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-101) · [LMX adapter: document.lm2:28307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28307)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_79a280436ef449d3"></a>
@@ -7357,7 +7357,7 @@ document\dom\libdom\dom_html_document_open(input_doc)
 
 Source: [html_document.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-199) · [LMX adapter: document.lm2:35703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35703)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_745ecf98400d488e"></a>
@@ -7388,7 +7388,7 @@ document\dom\libdom\dom_html_document_set_body(input_doc input_body)
 
 Source: [html_document.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-120) · [LMX adapter: document.lm2:28367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28367)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cd5438b90f324930"></a>
@@ -7419,7 +7419,7 @@ document\dom\libdom\dom_html_document_set_cookie(input_doc input_cookie)
 
 Source: [html_document.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-189) · [LMX adapter: document.lm2:28209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28209)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d593904c4ce769ef"></a>
@@ -7450,7 +7450,7 @@ document\dom\libdom\dom_html_document_set_title(input_doc input_title)
 
 Source: [html_document.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-74) · [LMX adapter: document.lm2:28237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28237)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_83eaad055c43b203"></a>
@@ -7481,7 +7481,7 @@ document\dom\libdom\dom_html_document_write(input_doc input_text)
 
 Source: [html_document.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-216) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28220) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8d22767131226816"></a>
@@ -7512,7 +7512,7 @@ document\dom\libdom\dom_html_document_writeln(input_doc input_text)
 
 Source: [html_document.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-225) · [LMX adapter: document.lm2:28220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28220) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5d7b89e1938a1080"></a>
@@ -7543,7 +7543,7 @@ document\dom\libdom\dom_html_element_get_class_name(input_element input_class_na
 
 Source: [html_element.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-129) · [LMX adapter: document.lm2:34854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34854)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5f8ab384c83a01a9"></a>
@@ -7574,7 +7574,7 @@ document\dom\libdom\dom_html_element_get_dir(input_element input_dir)
 
 Source: [html_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-111) · [LMX adapter: document.lm2:34866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34866)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_efc529c4d165a2d3"></a>
@@ -7605,7 +7605,7 @@ document\dom\libdom\dom_html_element_get_id(input_element input_id)
 
 Source: [html_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-57) · [LMX adapter: document.lm2:34878](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34878)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cea6d9c57a485848"></a>
@@ -7636,7 +7636,7 @@ document\dom\libdom\dom_html_element_get_lang(input_element input_lang)
 
 Source: [html_element.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-93) · [LMX adapter: document.lm2:34890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34890)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_838ea88fa33e7c3f"></a>
@@ -7667,7 +7667,7 @@ document\dom\libdom\dom_html_element_get_tag_type(input_element input_type)
 
 Source: [html_element.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-149) · [LMX adapter: document.lm2:26650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26650)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b0b3157715cea927"></a>
@@ -7698,7 +7698,7 @@ document\dom\libdom\dom_html_element_get_title(input_element input_title)
 
 Source: [html_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-75) · [LMX adapter: document.lm2:34902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8c84e56bda071e8f"></a>
@@ -7729,7 +7729,7 @@ document\dom\libdom\dom_html_element_set_class_name(input_element input_class_na
 
 Source: [html_element.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-139) · [LMX adapter: document.lm2:34793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34793)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_faa5bbbf4169e4b6"></a>
@@ -7760,7 +7760,7 @@ document\dom\libdom\dom_html_element_set_dir(input_element input_dir)
 
 Source: [html_element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-120) · [LMX adapter: document.lm2:34805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34805)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c511003290f86e7d"></a>
@@ -7791,7 +7791,7 @@ document\dom\libdom\dom_html_element_set_id(input_element input_id)
 
 Source: [html_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-66) · [LMX adapter: document.lm2:34817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34817)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b8988dd36e8f1fde"></a>
@@ -7822,7 +7822,7 @@ document\dom\libdom\dom_html_element_set_lang(input_element input_lang)
 
 Source: [html_element.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-102) · [LMX adapter: document.lm2:34829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34829)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2a359cd288f3e06b"></a>
@@ -7853,7 +7853,7 @@ document\dom\libdom\dom_html_element_set_title(input_element input_title)
 
 Source: [html_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_element.h&lang=en#line-84) · [LMX adapter: document.lm2:34841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34841)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f2be6f0c4f588a55"></a>
@@ -7886,7 +7886,7 @@ document\dom\libdom\dom_html_field_set_element_get_form(input_ele input_form)
 
 Source: [html_fieldset_element.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_fieldset_element.c&lang=en#line-147) · [html_fieldset_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_fieldset_element.h&lang=en#line-21) · [LMX adapter: document.lm2:28379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28379)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ccd0616aff9f3258"></a>
@@ -7917,7 +7917,7 @@ document\dom\libdom\dom_html_font_element_get_color(input_ele input_color)
 
 Source: [html_font_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_font_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28427)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5d14c0149a7e3d9b"></a>
@@ -7948,7 +7948,7 @@ document\dom\libdom\dom_html_font_element_get_face(input_ele input_face)
 
 Source: [html_font_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_font_element.h&lang=en#line-23) · [LMX adapter: document.lm2:28438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28438)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c6615621f33c405b"></a>
@@ -7979,7 +7979,7 @@ document\dom\libdom\dom_html_font_element_get_size(input_ele input_size)
 
 Source: [html_font_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_font_element.h&lang=en#line-29) · [LMX adapter: document.lm2:28449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28449)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e47ac0d09da1a4d7"></a>
@@ -8010,7 +8010,7 @@ document\dom\libdom\dom_html_font_element_set_color(input_ele input_color)
 
 Source: [html_font_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_font_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28393)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e8f7589cf5ffd6df"></a>
@@ -8041,7 +8041,7 @@ document\dom\libdom\dom_html_font_element_set_face(input_ele input_face)
 
 Source: [html_font_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_font_element.h&lang=en#line-26) · [LMX adapter: document.lm2:28404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28404)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d3a50cd451e126ca"></a>
@@ -8072,7 +8072,7 @@ document\dom\libdom\dom_html_font_element_set_size(input_ele input_size)
 
 Source: [html_font_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_font_element.h&lang=en#line-32) · [LMX adapter: document.lm2:28415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28415)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cf7f068a88a7bdf1"></a>
@@ -8103,7 +8103,7 @@ document\dom\libdom\dom_html_form_element_get_accept_charset(input_ele input_acc
 
 Source: [html_form_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-23) · [LMX adapter: document.lm2:28517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28517)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_511731d00cf621d7"></a>
@@ -8134,7 +8134,7 @@ document\dom\libdom\dom_html_form_element_get_action(input_ele input_action)
 
 Source: [html_form_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-29) · [LMX adapter: document.lm2:28528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28528)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1687bde682a20db7"></a>
@@ -8167,7 +8167,7 @@ document\dom\libdom\dom_html_form_element_get_elements(input_ele input_col)
 
 Source: [html_form_element.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-162) · [html_form_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-18) · [LMX adapter: document.lm2:28573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28573)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bb84e603a43c6775"></a>
@@ -8198,7 +8198,7 @@ document\dom\libdom\dom_html_form_element_get_enctype(input_ele input_enctype)
 
 Source: [html_form_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-35) · [LMX adapter: document.lm2:28539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28539)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_28592d1167b2e5cd"></a>
@@ -8243,7 +8243,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_form_element.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-182) · [html_form_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28587)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_de9e437feb9669e9"></a>
@@ -8274,7 +8274,7 @@ document\dom\libdom\dom_html_form_element_get_method(input_ele input_method)
 
 Source: [html_form_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-41) · [LMX adapter: document.lm2:28550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28550)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_748cf4e2c7674602"></a>
@@ -8305,7 +8305,7 @@ document\dom\libdom\dom_html_form_element_get_target(input_ele input_target)
 
 Source: [html_form_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-47) · [LMX adapter: document.lm2:28561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28561)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a4caa5f9232517cf"></a>
@@ -8337,7 +8337,7 @@ document\dom\libdom\dom_html_form_element_reset(input_ele)
 
 Source: [html_form_element.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-275) · [html_form_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-54) · [LMX adapter: document.lm2:35718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35718)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c246d2a418376b82"></a>
@@ -8368,7 +8368,7 @@ document\dom\libdom\dom_html_form_element_set_accept_charset(input_ele input_acc
 
 Source: [html_form_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-26) · [LMX adapter: document.lm2:28461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28461)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_85ae3ed7f4bade9e"></a>
@@ -8399,7 +8399,7 @@ document\dom\libdom\dom_html_form_element_set_action(input_ele input_action)
 
 Source: [html_form_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-32) · [LMX adapter: document.lm2:28472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28472)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7cbdae01e628c791"></a>
@@ -8430,7 +8430,7 @@ document\dom\libdom\dom_html_form_element_set_enctype(input_ele input_enctype)
 
 Source: [html_form_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-38) · [LMX adapter: document.lm2:28483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28483)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_149d134424d6c3e6"></a>
@@ -8461,7 +8461,7 @@ document\dom\libdom\dom_html_form_element_set_method(input_ele input_method)
 
 Source: [html_form_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-44) · [LMX adapter: document.lm2:28494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28494)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9abb2c28aa279855"></a>
@@ -8492,7 +8492,7 @@ document\dom\libdom\dom_html_form_element_set_target(input_ele input_target)
 
 Source: [html_form_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-50) · [LMX adapter: document.lm2:28505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28505)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c78042ced323cd5e"></a>
@@ -8524,7 +8524,7 @@ document\dom\libdom\dom_html_form_element_submit(input_ele)
 
 Source: [html_form_element.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_form_element.c&lang=en#line-253) · [html_form_element.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_form_element.h&lang=en#line-53) · [LMX adapter: document.lm2:35718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35718)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_95730103e6e00902"></a>
@@ -8555,7 +8555,7 @@ document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_
 
 Source: [html_frame_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-66) · [LMX adapter: document.lm2:28707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28707) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:28707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28707)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9531d9e1230ee56f"></a>
@@ -8586,7 +8586,7 @@ document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_
 
 Source: [html_frame_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-18) · [LMX adapter: document.lm2:28731](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28731)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1450ffecbc2dadf2"></a>
@@ -8617,7 +8617,7 @@ document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_de
 
 Source: [html_frame_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-27) · [LMX adapter: document.lm2:28720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28720)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f4b79445e6feb6b7"></a>
@@ -8648,7 +8648,7 @@ document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input
 
 Source: [html_frame_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-30) · [LMX adapter: document.lm2:28742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28742)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9b2558f25b1e4077"></a>
@@ -8679,7 +8679,7 @@ document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_
 
 Source: [html_frame_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-36) · [LMX adapter: document.lm2:28753](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28753)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cab28fb174e148d6"></a>
@@ -8710,7 +8710,7 @@ document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
 
 Source: [html_frame_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-42) · [LMX adapter: document.lm2:28764](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28764)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_24cebd5d3228323e"></a>
@@ -8743,7 +8743,7 @@ document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resi
 
 Source: [html_frame_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-87) · [html_frame_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-63) · [LMX adapter: document.lm2:28693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28693)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f78c74dc371f36d4"></a>
@@ -8774,7 +8774,7 @@ document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scr
 
 Source: [html_frame_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-48) · [LMX adapter: document.lm2:28775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28775)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7672d615ad4cd300"></a>
@@ -8805,7 +8805,7 @@ document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
 
 Source: [html_frame_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-54) · [LMX adapter: document.lm2:28786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28786)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_72886db98b1e9540"></a>
@@ -8836,7 +8836,7 @@ document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_
 
 Source: [html_frame_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-21) · [LMX adapter: document.lm2:28626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28626)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a5050c28d6db130b"></a>
@@ -8867,7 +8867,7 @@ document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_de
 
 Source: [html_frame_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-24) · [LMX adapter: document.lm2:28615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28615)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5deb98598541e078"></a>
@@ -8898,7 +8898,7 @@ document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input
 
 Source: [html_frame_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-33) · [LMX adapter: document.lm2:28637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28637)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b4d6d1af58a17167"></a>
@@ -8929,7 +8929,7 @@ document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_
 
 Source: [html_frame_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-39) · [LMX adapter: document.lm2:28648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28648)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b0de56843edd022b"></a>
@@ -8960,7 +8960,7 @@ document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
 
 Source: [html_frame_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-45) · [LMX adapter: document.lm2:28659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28659)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7125bfbb82eca3ff"></a>
@@ -9005,7 +9005,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_frame_element.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-101) · [html_frame_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-60) · [LMX adapter: document.lm2:28601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28601)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9392a28ee25c092a"></a>
@@ -9036,7 +9036,7 @@ document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scr
 
 Source: [html_frame_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-51) · [LMX adapter: document.lm2:28670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28670)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b1c353ac0edb6c9c"></a>
@@ -9067,7 +9067,7 @@ document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
 
 Source: [html_frame_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frame_element.h&lang=en#line-57) · [LMX adapter: document.lm2:28681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28681)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_60dbdcf2520fa3b3"></a>
@@ -9098,7 +9098,7 @@ document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
 
 Source: [html_frameset_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=en#line-26) · [LMX adapter: document.lm2:28823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28823)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_11dbe57f0d2cd84b"></a>
@@ -9129,7 +9129,7 @@ document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows
 
 Source: [html_frameset_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28835)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_50adab5fbbfd110c"></a>
@@ -9160,7 +9160,7 @@ document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
 
 Source: [html_frameset_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=en#line-23) · [LMX adapter: document.lm2:28798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28798)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9545585bb9ffce9a"></a>
@@ -9191,7 +9191,7 @@ document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows
 
 Source: [html_frameset_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_frameset_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28810)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4c6774ccef3fffde"></a>
@@ -9222,7 +9222,7 @@ document\dom\libdom\dom_html_head_element_get_profile(input_element input_profil
 
 Source: [html_head_element.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_head_element.h&lang=en#line-15) · [LMX adapter: document.lm2:34927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34927)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_85027bce02526144"></a>
@@ -9253,7 +9253,7 @@ document\dom\libdom\dom_html_head_element_set_profile(input_element input_profil
 
 Source: [html_head_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_head_element.h&lang=en#line-17) · [LMX adapter: document.lm2:34915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34915)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2d1656782be4e8c1"></a>
@@ -9284,7 +9284,7 @@ document\dom\libdom\dom_html_heading_element_get_align(input_element input_align
 
 Source: [html_heading_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_heading_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28860)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3a7a6024aa0629e6"></a>
@@ -9315,7 +9315,7 @@ document\dom\libdom\dom_html_heading_element_set_align(input_element input_align
 
 Source: [html_heading_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_heading_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28848)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1abaed40a53ea318"></a>
@@ -9346,7 +9346,7 @@ document\dom\libdom\dom_html_hr_element_get_align(input_element input_align)
 
 Source: [html_hr_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-23) · [LMX adapter: document.lm2:28945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28945)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2bff823caddce32d"></a>
@@ -9379,7 +9379,7 @@ document\dom\libdom\dom_html_hr_element_get_no_shade(input_ele input_no_shade)
 
 Source: [html_hr_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-87) · [html_hr_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-17) · [LMX adapter: document.lm2:28920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28920)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ec9ee0c6585beed3"></a>
@@ -9410,7 +9410,7 @@ document\dom\libdom\dom_html_hr_element_get_size(input_element input_size)
 
 Source: [html_hr_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-29) · [LMX adapter: document.lm2:28956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28956)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_12ea7eb98d1cfbc2"></a>
@@ -9441,7 +9441,7 @@ document\dom\libdom\dom_html_hr_element_get_width(input_ele input_width)
 
 Source: [html_hr_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-35) · [LMX adapter: document.lm2:28934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28934)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6f954e5e74ae7a70"></a>
@@ -9472,7 +9472,7 @@ document\dom\libdom\dom_html_hr_element_set_align(input_element input_align)
 
 Source: [html_hr_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-26) · [LMX adapter: document.lm2:28908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28908)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c9827d1b750fce76"></a>
@@ -9505,7 +9505,7 @@ document\dom\libdom\dom_html_hr_element_set_no_shade(input_ele input_no_shade)
 
 Source: [html_hr_element.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_hr_element.c&lang=en#line-101) · [html_hr_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-20) · [LMX adapter: document.lm2:28872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28872)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6b2d5728f392a516"></a>
@@ -9536,7 +9536,7 @@ document\dom\libdom\dom_html_hr_element_set_size(input_ele input_size)
 
 Source: [html_hr_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-32) · [LMX adapter: document.lm2:28886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28886)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a84edb39711baccc"></a>
@@ -9567,7 +9567,7 @@ document\dom\libdom\dom_html_hr_element_set_width(input_ele input_width)
 
 Source: [html_hr_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_hr_element.h&lang=en#line-38) · [LMX adapter: document.lm2:28897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28897)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7b6dee0ec45cb7dc"></a>
@@ -9610,7 +9610,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_html_element.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_html_element.h&lang=en#line-15) · [LMX adapter: document.lm2:34951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34951)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e2c650457db8d7ed"></a>
@@ -9641,7 +9641,7 @@ document\dom\libdom\dom_html_html_element_set_version(input_element input_versio
 
 Source: [html_html_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_html_element.h&lang=en#line-17) · [LMX adapter: document.lm2:34939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34939)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_50cee3c4d4c2950b"></a>
@@ -9672,7 +9672,7 @@ document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
 
 Source: [html_iframe_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-24) · [LMX adapter: document.lm2:29104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29104)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e9d2dc7bfb2ea65d"></a>
@@ -9705,7 +9705,7 @@ document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input
 
 Source: [html_iframe_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-199) · [html_iframe_element.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-78) · [LMX adapter: document.lm2:29079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29079)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_93d4605cb708bae3"></a>
@@ -9736,7 +9736,7 @@ document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input
 
 Source: [html_iframe_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-18) · [LMX adapter: document.lm2:29115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29115)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1447aa2fc6f5762b"></a>
@@ -9767,7 +9767,7 @@ document\dom\libdom\dom_html_iframe_element_get_height(input_element input_heigh
 
 Source: [html_iframe_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-66) · [LMX adapter: document.lm2:29126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29126)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_810188a857e656bb"></a>
@@ -9798,7 +9798,7 @@ document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_d
 
 Source: [html_iframe_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-33) · [LMX adapter: document.lm2:29093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29093)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bd33570d632c5bb7"></a>
@@ -9829,7 +9829,7 @@ document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element inpu
 
 Source: [html_iframe_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-36) · [LMX adapter: document.lm2:29137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29137)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e4ad5a8355bccb5f"></a>
@@ -9860,7 +9860,7 @@ document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input
 
 Source: [html_iframe_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-42) · [LMX adapter: document.lm2:29148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29148)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bb5a418e38a6c4dc"></a>
@@ -9891,7 +9891,7 @@ document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
 
 Source: [html_iframe_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-48) · [LMX adapter: document.lm2:29159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29159)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_88e8cb1cd59e35c6"></a>
@@ -9922,7 +9922,7 @@ document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_sc
 
 Source: [html_iframe_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-54) · [LMX adapter: document.lm2:29170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29170)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_048b0649a5b819b4"></a>
@@ -9953,7 +9953,7 @@ document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
 
 Source: [html_iframe_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-60) · [LMX adapter: document.lm2:29181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29181)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c05700b3c33bb5db"></a>
@@ -9984,7 +9984,7 @@ document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
 
 Source: [html_iframe_element.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-72) · [LMX adapter: document.lm2:29192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29192)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a6359f6226d10801"></a>
@@ -10015,7 +10015,7 @@ document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
 
 Source: [html_iframe_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-27) · [LMX adapter: document.lm2:28979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a1feda9872e30cb5"></a>
@@ -10046,7 +10046,7 @@ document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input
 
 Source: [html_iframe_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-21) · [LMX adapter: document.lm2:28990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28990)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_28f2d2b90243a398"></a>
@@ -10077,7 +10077,7 @@ document\dom\libdom\dom_html_iframe_element_set_height(input_element input_heigh
 
 Source: [html_iframe_element.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-69) · [LMX adapter: document.lm2:29001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29001)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fe3c955b486c20e4"></a>
@@ -10108,7 +10108,7 @@ document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_d
 
 Source: [html_iframe_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-30) · [LMX adapter: document.lm2:28968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28968)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a5b74775b0491fe4"></a>
@@ -10139,7 +10139,7 @@ document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element inpu
 
 Source: [html_iframe_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-39) · [LMX adapter: document.lm2:29012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29012)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_64a5e0daeb352054"></a>
@@ -10170,7 +10170,7 @@ document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input
 
 Source: [html_iframe_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-45) · [LMX adapter: document.lm2:29023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29023)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_87781663236e25e8"></a>
@@ -10201,7 +10201,7 @@ document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
 
 Source: [html_iframe_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-51) · [LMX adapter: document.lm2:29034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29034)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a3c3201529f8a0d5"></a>
@@ -10232,7 +10232,7 @@ document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_sc
 
 Source: [html_iframe_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-57) · [LMX adapter: document.lm2:29045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29045)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_70ef1e8a7c10e6b0"></a>
@@ -10263,7 +10263,7 @@ document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
 
 Source: [html_iframe_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-63) · [LMX adapter: document.lm2:29056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_027d2b6b63600135"></a>
@@ -10294,7 +10294,7 @@ document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
 
 Source: [html_iframe_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_iframe_element.h&lang=en#line-75) · [LMX adapter: document.lm2:29067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29067)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4e59ab68e8ad3d79"></a>
@@ -10325,7 +10325,7 @@ document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
 
 Source: [html_image_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-26) · [LMX adapter: document.lm2:29400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29400)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_270ae065e89b3a5f"></a>
@@ -10356,7 +10356,7 @@ document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
 
 Source: [html_image_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-32) · [LMX adapter: document.lm2:29411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29411)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d67268888aa1406d"></a>
@@ -10387,7 +10387,7 @@ document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
 
 Source: [html_image_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-38) · [LMX adapter: document.lm2:29422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29422)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c5dbd08a5802f8f0"></a>
@@ -10418,7 +10418,7 @@ document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
 
 Source: [html_image_element.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-62) · [LMX adapter: document.lm2:29341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29341)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_70628f97947afbf0"></a>
@@ -10449,7 +10449,7 @@ document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
 
 Source: [html_image_element.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-68) · [LMX adapter: document.lm2:29352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29352)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6bfc9964ffe6aa22"></a>
@@ -10482,7 +10482,7 @@ document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
 
 Source: [html_image_element.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-252) · [html_image_element.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-86) · [LMX adapter: document.lm2:29386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29386)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6a9bfbc1f91a6289"></a>
@@ -10513,7 +10513,7 @@ document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_
 
 Source: [html_image_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-44) · [LMX adapter: document.lm2:29433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29433)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1bcc6c8a1584e411"></a>
@@ -10544,7 +10544,7 @@ document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
 
 Source: [html_image_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-20) · [LMX adapter: document.lm2:29444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29444)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7fbd190f9ffd8440"></a>
@@ -10575,7 +10575,7 @@ document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
 
 Source: [html_image_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-50) · [LMX adapter: document.lm2:29455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29455)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2356923ddb028de1"></a>
@@ -10606,7 +10606,7 @@ document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map
 
 Source: [html_image_element.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-56) · [LMX adapter: document.lm2:29466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29466)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_657f2fa93ffc765c"></a>
@@ -10637,7 +10637,7 @@ document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
 
 Source: [html_image_element.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-74) · [LMX adapter: document.lm2:29363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29363)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3b29c50e550657ae"></a>
@@ -10680,7 +10680,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_image_element.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-80) · [LMX adapter: document.lm2:29374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29374)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e829e32044e877d7"></a>
@@ -10711,7 +10711,7 @@ document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
 
 Source: [html_image_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-29) · [LMX adapter: document.lm2:29263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29263)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_873a69dfdc8a3147"></a>
@@ -10742,7 +10742,7 @@ document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
 
 Source: [html_image_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-35) · [LMX adapter: document.lm2:29274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29274)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4c35775acd8e41df"></a>
@@ -10773,7 +10773,7 @@ document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
 
 Source: [html_image_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-41) · [LMX adapter: document.lm2:29285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29285)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6271f66bb712f65f"></a>
@@ -10804,7 +10804,7 @@ document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
 
 Source: [html_image_element.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-65) · [LMX adapter: document.lm2:29204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29204)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5f17c7e3146e84d0"></a>
@@ -10835,7 +10835,7 @@ document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
 
 Source: [html_image_element.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-71) · [LMX adapter: document.lm2:29215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29215)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_49c47008ed6c8ad9"></a>
@@ -10868,7 +10868,7 @@ document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
 
 Source: [html_image_element.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-266) · [html_image_element.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-89) · [LMX adapter: document.lm2:29249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29249)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_44fe7d51fb490555"></a>
@@ -10899,7 +10899,7 @@ document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_
 
 Source: [html_image_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-47) · [LMX adapter: document.lm2:29296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29296)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_52d897eb37042889"></a>
@@ -10930,7 +10930,7 @@ document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
 
 Source: [html_image_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-23) · [LMX adapter: document.lm2:29307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29307)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0c360c6e7ccb9466"></a>
@@ -10961,7 +10961,7 @@ document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
 
 Source: [html_image_element.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-53) · [LMX adapter: document.lm2:29318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29318)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ba920c62b60384cb"></a>
@@ -10992,7 +10992,7 @@ document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map
 
 Source: [html_image_element.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-59) · [LMX adapter: document.lm2:29329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29329)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b9fac7d69d80931e"></a>
@@ -11023,7 +11023,7 @@ document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
 
 Source: [html_image_element.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-77) · [LMX adapter: document.lm2:29226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29226)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bf01553d280e449b"></a>
@@ -11054,7 +11054,7 @@ document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
 
 Source: [html_image_element.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_image_element.h&lang=en#line-83) · [LMX adapter: document.lm2:29237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29237)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_55465c380e16d950"></a>
@@ -11086,7 +11086,7 @@ document\dom\libdom\dom_html_input_element_blur(input_ele)
 
 Source: [html_input_element.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-463) · [html_input_element.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-122) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:122 (libdom: dom_html_input_element_blur)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-122) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f5814ba39534c6c3"></a>
@@ -11118,7 +11118,7 @@ document\dom\libdom\dom_html_input_element_click(input_ele)
 
 Source: [html_input_element.c:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-523) · [html_input_element.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-125) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:125 (libdom: dom_html_input_element_click)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-125) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6786063f49a1ee52"></a>
@@ -11150,7 +11150,7 @@ document\dom\libdom\dom_html_input_element_focus(input_ele)
 
 Source: [html_input_element.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-483) · [html_input_element.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-123) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:123 (libdom: dom_html_input_element_focus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-123) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7ca57ad5a28fb272"></a>
@@ -11181,7 +11181,7 @@ document\dom\libdom\dom_html_input_element_get_accept(input_input input_accept)
 
 Source: [html_input_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-35) · [LMX adapter: document.lm2:29745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29745)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:35 (libdom: dom_html_input_element_get_accept)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-35) · [LMX adapter: document.lm2:29745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29745)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7153e33a136344b7"></a>
@@ -11212,7 +11212,7 @@ document\dom\libdom\dom_html_input_element_get_access_key(input_input input_acce
 
 Source: [html_input_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-41) · [LMX adapter: document.lm2:29756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29756)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:41 (libdom: dom_html_input_element_get_access_key)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-41) · [LMX adapter: document.lm2:29756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29756)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_390a8211bc3367d0"></a>
@@ -11243,7 +11243,7 @@ document\dom\libdom\dom_html_input_element_get_align(input_input input_align)
 
 Source: [html_input_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-47) · [LMX adapter: document.lm2:29767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29767)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:47 (libdom: dom_html_input_element_get_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-47) · [LMX adapter: document.lm2:29767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29767)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_18f02fae6dd59242"></a>
@@ -11274,7 +11274,7 @@ document\dom\libdom\dom_html_input_element_get_alt(input_input input_alt)
 
 Source: [html_input_element.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-53) · [LMX adapter: document.lm2:29778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29778)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:53 (libdom: dom_html_input_element_get_alt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-53) · [LMX adapter: document.lm2:29778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29778)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_382893322c54de57"></a>
@@ -11307,7 +11307,7 @@ document\dom\libdom\dom_html_input_element_get_checked(input_input input_checked
 
 Source: [html_input_element.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-159) · [html_input_element.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-59) · [LMX adapter: document.lm2:29680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29680)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:59 (libdom: dom_html_input_element_get_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-59) · [LMX adapter: document.lm2:29680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29680)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6d67032cc2a46a01"></a>
@@ -11340,7 +11340,7 @@ document\dom\libdom\dom_html_input_element_get_default_checked(input_input input
 
 Source: [html_input_element.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-232) · [html_input_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-26) · [LMX adapter: document.lm2:29693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29693)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:26 (libdom: dom_html_input_element_get_default_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-26) · [LMX adapter: document.lm2:29693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29693)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7fda0491e39f2897"></a>
@@ -11373,7 +11373,7 @@ document\dom\libdom\dom_html_input_element_get_default_value(input_input input_d
 
 Source: [html_input_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-192) · [html_input_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-20) · [LMX adapter: document.lm2:29789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29789)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:20 (libdom: dom_html_input_element_get_default_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-20) · [LMX adapter: document.lm2:29789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29789)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2cd56a0038463e07"></a>
@@ -11406,7 +11406,7 @@ document\dom\libdom\dom_html_input_element_get_disabled(input_input input_disabl
 
 Source: [html_input_element.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-103) · [html_input_element.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-65) · [LMX adapter: document.lm2:29706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29706)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:65 (libdom: dom_html_input_element_get_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-65) · [LMX adapter: document.lm2:29706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29706)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0d3f24070fdf8bbb"></a>
@@ -11437,7 +11437,7 @@ document\dom\libdom\dom_html_input_element_get_form(input_input input_form)
 
 Source: [html_input_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-32) · [LMX adapter: document.lm2:29733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29733)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:32 (libdom: dom_html_input_element_get_form)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-32) · [LMX adapter: document.lm2:29733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29733)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b8b4940db58b1269"></a>
@@ -11468,7 +11468,7 @@ document\dom\libdom\dom_html_input_element_get_max_length(input_input input_max_
 
 Source: [html_input_element.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-71) · [LMX adapter: document.lm2:29657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29657)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:71 (libdom: dom_html_input_element_get_max_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-71) · [LMX adapter: document.lm2:29657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29657)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e9c637c65ca4e62b"></a>
@@ -11499,7 +11499,7 @@ document\dom\libdom\dom_html_input_element_get_name(input_input input_name)
 
 Source: [html_input_element.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-77) · [LMX adapter: document.lm2:29802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29802)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:77 (libdom: dom_html_input_element_get_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-77) · [LMX adapter: document.lm2:29802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29802)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ede9d40d39a46322"></a>
@@ -11532,7 +11532,7 @@ document\dom\libdom\dom_html_input_element_get_read_only(input_input input_read_
 
 Source: [html_input_element.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-131) · [html_input_element.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-83) · [LMX adapter: document.lm2:29719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29719)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:83 (libdom: dom_html_input_element_get_read_only)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-83) · [LMX adapter: document.lm2:29719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29719)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ebd2ef10d7ef2f3d"></a>
@@ -11563,7 +11563,7 @@ document\dom\libdom\dom_html_input_element_get_size(input_input input_size)
 
 Source: [html_input_element.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-89) · [LMX adapter: document.lm2:29645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29645)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:89 (libdom: dom_html_input_element_get_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-89) · [LMX adapter: document.lm2:29645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29645)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6c7d45c526673c73"></a>
@@ -11594,7 +11594,7 @@ document\dom\libdom\dom_html_input_element_get_src(input_input input_src)
 
 Source: [html_input_element.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-95) · [LMX adapter: document.lm2:29813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29813)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:95 (libdom: dom_html_input_element_get_src)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-95) · [LMX adapter: document.lm2:29813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29813)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_722e2265af08847f"></a>
@@ -11625,7 +11625,7 @@ document\dom\libdom\dom_html_input_element_get_tab_index(input_input input_tab_i
 
 Source: [html_input_element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-101) · [LMX adapter: document.lm2:29668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29668)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:101 (libdom: dom_html_input_element_get_tab_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-101) · [LMX adapter: document.lm2:29668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29668)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8455057e974dcab1"></a>
@@ -11656,7 +11656,7 @@ document\dom\libdom\dom_html_input_element_get_type(input_input input_type)
 
 Source: [html_input_element.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-107) · [LMX adapter: document.lm2:29824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29824)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:107 (libdom: dom_html_input_element_get_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-107) · [LMX adapter: document.lm2:29824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29824)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_401414b6842cf83e"></a>
@@ -11687,7 +11687,7 @@ document\dom\libdom\dom_html_input_element_get_use_map(input_input input_use_map
 
 Source: [html_input_element.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-110) · [LMX adapter: document.lm2:29835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29835)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:110 (libdom: dom_html_input_element_get_use_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-110) · [LMX adapter: document.lm2:29835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29835)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ef69e3801d2bf568"></a>
@@ -11718,7 +11718,7 @@ document\dom\libdom\dom_html_input_element_get_value(input_input input_value)
 
 Source: [html_input_element.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-116) · [LMX adapter: document.lm2:29846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29846)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:116 (libdom: dom_html_input_element_get_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-116) · [LMX adapter: document.lm2:29846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29846)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0cdcd96195f1c242"></a>
@@ -11750,7 +11750,7 @@ document\dom\libdom\dom_html_input_element_select(input_ele)
 
 Source: [html_input_element.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-503) · [html_input_element.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-124) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:124 (libdom: dom_html_input_element_select)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-124) · [LMX adapter: document.lm2:35737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35737)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_676c5496b7514b67"></a>
@@ -11781,7 +11781,7 @@ document\dom\libdom\dom_html_input_element_set_accept(input_input input_accept)
 
 Source: [html_input_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-38) · [LMX adapter: document.lm2:29543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29543)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:38 (libdom: dom_html_input_element_set_accept)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-38) · [LMX adapter: document.lm2:29543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29543)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_36d7faa55b8e6f22"></a>
@@ -11812,7 +11812,7 @@ document\dom\libdom\dom_html_input_element_set_access_key(input_input input_acce
 
 Source: [html_input_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-44) · [LMX adapter: document.lm2:29554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29554)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:44 (libdom: dom_html_input_element_set_access_key)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-44) · [LMX adapter: document.lm2:29554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29554)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_482d13d40748a60b"></a>
@@ -11843,7 +11843,7 @@ document\dom\libdom\dom_html_input_element_set_align(input_input input_align)
 
 Source: [html_input_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-50) · [LMX adapter: document.lm2:29565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29565)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:50 (libdom: dom_html_input_element_set_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-50) · [LMX adapter: document.lm2:29565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29565)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6d966aa62c648f77"></a>
@@ -11874,7 +11874,7 @@ document\dom\libdom\dom_html_input_element_set_alt(input_input input_alt)
 
 Source: [html_input_element.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-56) · [LMX adapter: document.lm2:29576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29576)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:56 (libdom: dom_html_input_element_set_alt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-56) · [LMX adapter: document.lm2:29576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29576)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2425e0d08692d18a"></a>
@@ -11907,7 +11907,7 @@ document\dom\libdom\dom_html_input_element_set_checked(input_input input_checked
 
 Source: [html_input_element.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-178) · [html_input_element.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-62) · [LMX adapter: document.lm2:29490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29490)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:62 (libdom: dom_html_input_element_set_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-62) · [LMX adapter: document.lm2:29490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29490)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2ec129e88aa6052e"></a>
@@ -11940,7 +11940,7 @@ document\dom\libdom\dom_html_input_element_set_default_checked(input_input input
 
 Source: [html_input_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-247) · [html_input_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-29) · [LMX adapter: document.lm2:29503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29503)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:29 (libdom: dom_html_input_element_set_default_checked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-29) · [LMX adapter: document.lm2:29503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29503)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8f4bc41b617746d9"></a>
@@ -11973,7 +11973,7 @@ document\dom\libdom\dom_html_input_element_set_default_value(input_input input_d
 
 Source: [html_input_element.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-210) · [html_input_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-23) · [LMX adapter: document.lm2:29587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29587)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:23 (libdom: dom_html_input_element_set_default_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-23) · [LMX adapter: document.lm2:29587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29587)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_931ef66083aee89a"></a>
@@ -12006,7 +12006,7 @@ document\dom\libdom\dom_html_input_element_set_disabled(input_input input_disabl
 
 Source: [html_input_element.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-117) · [html_input_element.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-68) · [LMX adapter: document.lm2:29516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29516)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:68 (libdom: dom_html_input_element_set_disabled)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-68) · [LMX adapter: document.lm2:29516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29516)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4758bbbf1a5d2fb2"></a>
@@ -12037,7 +12037,7 @@ document\dom\libdom\dom_html_input_element_set_max_length(input_input input_max_
 
 Source: [html_input_element.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-74) · [LMX adapter: document.lm2:29858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29858)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:74 (libdom: dom_html_input_element_set_max_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-74) · [LMX adapter: document.lm2:29858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29858)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b902b24ebb479cfd"></a>
@@ -12068,7 +12068,7 @@ document\dom\libdom\dom_html_input_element_set_name(input_input input_name)
 
 Source: [html_input_element.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-80) · [LMX adapter: document.lm2:29600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29600)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:80 (libdom: dom_html_input_element_set_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-80) · [LMX adapter: document.lm2:29600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29600)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_33674863fbfd973e"></a>
@@ -12101,7 +12101,7 @@ document\dom\libdom\dom_html_input_element_set_read_only(input_input input_read_
 
 Source: [html_input_element.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_input_element.c&lang=en#line-145) · [html_input_element.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-86) · [LMX adapter: document.lm2:29529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29529)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:86 (libdom: dom_html_input_element_set_read_only)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-86) · [LMX adapter: document.lm2:29529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29529)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d638dec61d6b0114"></a>
@@ -12144,7 +12144,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_input_element.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-92) · [LMX adapter: document.lm2:29478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29478)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:92 (libdom: dom_html_input_element_set_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-92) · [LMX adapter: document.lm2:29478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29478)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8b69e9358d3491e7"></a>
@@ -12175,7 +12175,7 @@ document\dom\libdom\dom_html_input_element_set_src(input_input input_src)
 
 Source: [html_input_element.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-98) · [LMX adapter: document.lm2:29611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29611)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:98 (libdom: dom_html_input_element_set_src)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-98) · [LMX adapter: document.lm2:29611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29611)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_801c60260a23a4a3"></a>
@@ -12206,7 +12206,7 @@ document\dom\libdom\dom_html_input_element_set_tab_index(input_input input_tab_i
 
 Source: [html_input_element.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-104) · [LMX adapter: document.lm2:29869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29869)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:104 (libdom: dom_html_input_element_set_tab_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-104) · [LMX adapter: document.lm2:29869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29869)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b16655879bbcc0ce"></a>
@@ -12237,7 +12237,7 @@ document\dom\libdom\dom_html_input_element_set_use_map(input_input input_use_map
 
 Source: [html_input_element.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-113) · [LMX adapter: document.lm2:29622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29622)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:113 (libdom: dom_html_input_element_set_use_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-113) · [LMX adapter: document.lm2:29622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29622)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3eeed90a8ad2a9a5"></a>
@@ -12268,7 +12268,7 @@ document\dom\libdom\dom_html_input_element_set_value(input_input input_value)
 
 Source: [html_input_element.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-119) · [LMX adapter: document.lm2:29633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29633)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_input_element.h:119 (libdom: dom_html_input_element_set_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_input_element.h&lang=en#line-119) · [LMX adapter: document.lm2:29633](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29633)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_47daf23bcb4b4c70"></a>
@@ -12301,7 +12301,7 @@ document\dom\libdom\dom_html_isindex_element_get_form(input_ele input_form)
 
 Source: [html_isindex_element.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_isindex_element.c&lang=en#line-188) · [html_isindex_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_isindex_element.h&lang=en#line-23) · [LMX adapter: document.lm2:29905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29905)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9293c2578e0adf88"></a>
@@ -12332,7 +12332,7 @@ document\dom\libdom\dom_html_isindex_element_get_prompt(input_ele input_prompt)
 
 Source: [html_isindex_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_isindex_element.h&lang=en#line-26) · [LMX adapter: document.lm2:29893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29893)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f2f515a745ad74de"></a>
@@ -12363,7 +12363,7 @@ document\dom\libdom\dom_html_isindex_element_set_prompt(input_ele input_prompt)
 
 Source: [html_isindex_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_isindex_element.h&lang=en#line-29) · [LMX adapter: document.lm2:29881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29881)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8be4cbea49bd8977"></a>
@@ -12394,7 +12394,7 @@ document\dom\libdom\dom_html_label_element_get_access_key(input_ele input_access
 
 Source: [html_label_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_label_element.h&lang=en#line-19) · [LMX adapter: document.lm2:29956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29956)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b42e50bc2d8e7d76"></a>
@@ -12439,7 +12439,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_label_element.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_label_element.c&lang=en#line-145) · [html_label_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_label_element.h&lang=en#line-29) · [LMX adapter: document.lm2:29942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29942)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_21dc87df11428144"></a>
@@ -12470,7 +12470,7 @@ document\dom\libdom\dom_html_label_element_get_html_for(input_ele input_html_for
 
 Source: [html_label_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_label_element.h&lang=en#line-24) · [LMX adapter: document.lm2:29967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29967)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_726bcc992c9cba30"></a>
@@ -12501,7 +12501,7 @@ document\dom\libdom\dom_html_label_element_set_access_key(input_ele input_access
 
 Source: [html_label_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_label_element.h&lang=en#line-21) · [LMX adapter: document.lm2:29919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29919)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9665f8ece46a1e88"></a>
@@ -12532,7 +12532,7 @@ document\dom\libdom\dom_html_label_element_set_html_for(input_ele input_html_for
 
 Source: [html_label_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_label_element.h&lang=en#line-26) · [LMX adapter: document.lm2:29930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29930)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b409000bba9f9df5"></a>
@@ -12563,7 +12563,7 @@ document\dom\libdom\dom_html_legend_element_get_access_key(input_element input_a
 
 Source: [html_legend_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_legend_element.h&lang=en#line-22) · [LMX adapter: document.lm2:30016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30016)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e46ffbce9863e02a"></a>
@@ -12594,7 +12594,7 @@ document\dom\libdom\dom_html_legend_element_get_align(input_element input_align)
 
 Source: [html_legend_element.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_legend_element.h&lang=en#line-28) · [LMX adapter: document.lm2:30027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30027)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c64015770f9fc4ec"></a>
@@ -12627,7 +12627,7 @@ document\dom\libdom\dom_html_legend_element_get_form(input_ele input_form)
 
 Source: [html_legend_element.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_legend_element.c&lang=en#line-89) · [html_legend_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_legend_element.h&lang=en#line-19) · [LMX adapter: document.lm2:30002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30002)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_70b2d557b411a381"></a>
@@ -12658,7 +12658,7 @@ document\dom\libdom\dom_html_legend_element_set_access_key(input_element input_a
 
 Source: [html_legend_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_legend_element.h&lang=en#line-25) · [LMX adapter: document.lm2:29990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29990)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_36d3b3942eee1b96"></a>
@@ -12689,7 +12689,7 @@ document\dom\libdom\dom_html_legend_element_set_align(input_ele input_align)
 
 Source: [html_legend_element.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_legend_element.h&lang=en#line-31) · [LMX adapter: document.lm2:29979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-29979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bb6078bd07e44dbf"></a>
@@ -12720,7 +12720,7 @@ document\dom\libdom\dom_html_li_element_get_type(input_ele input_type)
 
 Source: [html_li_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_li_element.h&lang=en#line-25) · [LMX adapter: document.lm2:30077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30077)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0521480ab0582fd7"></a>
@@ -12753,7 +12753,7 @@ document\dom\libdom\dom_html_li_element_get_value(input_ele input_value)
 
 Source: [html_li_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-87) · [html_li_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_li_element.h&lang=en#line-19) · [LMX adapter: document.lm2:30052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30052)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2cab307926b1f108"></a>
@@ -12784,7 +12784,7 @@ document\dom\libdom\dom_html_li_element_set_type(input_ele input_type)
 
 Source: [html_li_element.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_li_element.h&lang=en#line-28) · [LMX adapter: document.lm2:30065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30065)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0c1556691d23648a"></a>
@@ -12817,7 +12817,7 @@ document\dom\libdom\dom_html_li_element_set_value(input_ele input_value)
 
 Source: [html_li_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_li_element.c&lang=en#line-99) · [html_li_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_li_element.h&lang=en#line-22) · [LMX adapter: document.lm2:30039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30039)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ceb51e58f3a0c9b8"></a>
@@ -12848,7 +12848,7 @@ document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
 
 Source: [html_link_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-23) · [LMX adapter: document.lm2:30206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30206)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7da1ed8c9cd5c8e6"></a>
@@ -12881,7 +12881,7 @@ document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
 
 Source: [html_link_element.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-88) · [html_link_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-17) · [LMX adapter: document.lm2:30192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30192)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2a5d5be5f32e7f01"></a>
@@ -12912,7 +12912,7 @@ document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
 
 Source: [html_link_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-29) · [LMX adapter: document.lm2:30217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30217)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_52919d4f14701941"></a>
@@ -12943,7 +12943,7 @@ document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
 
 Source: [html_link_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-35) · [LMX adapter: document.lm2:30228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30228)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_aefe105bb496c3de"></a>
@@ -12974,7 +12974,7 @@ document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
 
 Source: [html_link_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-41) · [LMX adapter: document.lm2:30239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30239)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5f480c82c7595279"></a>
@@ -13005,7 +13005,7 @@ document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
 
 Source: [html_link_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-47) · [LMX adapter: document.lm2:30250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30250)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_75dbc5adb35feaef"></a>
@@ -13036,7 +13036,7 @@ document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
 
 Source: [html_link_element.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-53) · [LMX adapter: document.lm2:30261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30261)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c7125f17f4940eab"></a>
@@ -13067,7 +13067,7 @@ document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
 
 Source: [html_link_element.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-59) · [LMX adapter: document.lm2:30272](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30272)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4a1ce7a8f921027d"></a>
@@ -13098,7 +13098,7 @@ document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
 
 Source: [html_link_element.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-65) · [LMX adapter: document.lm2:30283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30283)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_abf16f58a7222a2f"></a>
@@ -13129,7 +13129,7 @@ document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
 
 Source: [html_link_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-26) · [LMX adapter: document.lm2:30103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30103)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_38a255db1e79acb2"></a>
@@ -13162,7 +13162,7 @@ document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
 
 Source: [html_link_element.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-102) · [html_link_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-20) · [LMX adapter: document.lm2:30089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30089)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_38a94e49a11de336"></a>
@@ -13193,7 +13193,7 @@ document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
 
 Source: [html_link_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-32) · [LMX adapter: document.lm2:30114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30114)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_96ad213cb6e9453a"></a>
@@ -13224,7 +13224,7 @@ document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
 
 Source: [html_link_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-38) · [LMX adapter: document.lm2:30125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30125)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f1cd2519116c12fe"></a>
@@ -13255,7 +13255,7 @@ document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
 
 Source: [html_link_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-44) · [LMX adapter: document.lm2:30136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30136)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9eb0e54bab615c21"></a>
@@ -13286,7 +13286,7 @@ document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
 
 Source: [html_link_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-50) · [LMX adapter: document.lm2:30147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30147)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a32e0766f7960cad"></a>
@@ -13317,7 +13317,7 @@ document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
 
 Source: [html_link_element.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-56) · [LMX adapter: document.lm2:30158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30158)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_23b282b9bf008455"></a>
@@ -13348,7 +13348,7 @@ document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
 
 Source: [html_link_element.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-62) · [LMX adapter: document.lm2:30169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_244a6647ebe9ec62"></a>
@@ -13379,7 +13379,7 @@ document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
 
 Source: [html_link_element.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_link_element.h&lang=en#line-68) · [LMX adapter: document.lm2:30180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30180)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d0798b1968b3f98f"></a>
@@ -13412,7 +13412,7 @@ document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
 
 Source: [html_map_element.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-205) · [html_map_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=en#line-25) · [LMX adapter: document.lm2:30307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30307)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6af88a98190ca9c8"></a>
@@ -13443,7 +13443,7 @@ document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
 
 Source: [html_map_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=en#line-19) · [LMX adapter: document.lm2:30321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30321)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cea96c66c5894016"></a>
@@ -13474,7 +13474,7 @@ document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
 
 Source: [html_map_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_map_element.h&lang=en#line-22) · [LMX adapter: document.lm2:30295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30295)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_31025f73f526ada3"></a>
@@ -13507,7 +13507,7 @@ document\dom\libdom\dom_html_menu_element_get_compact(input_ele input_compact)
 
 Source: [html_menu_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=en#line-87) · [html_menu_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_menu_element.h&lang=en#line-17) · [LMX adapter: document.lm2:30347](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30347)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6b3e802bbe7b39a0"></a>
@@ -13540,7 +13540,7 @@ document\dom\libdom\dom_html_menu_element_set_compact(input_ele input_compact)
 
 Source: [html_menu_element.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_menu_element.c&lang=en#line-101) · [html_menu_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_menu_element.h&lang=en#line-20) · [LMX adapter: document.lm2:30333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30333)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5af734f40497c23d"></a>
@@ -13571,7 +13571,7 @@ document\dom\libdom\dom_html_meta_element_get_content(input_ele input_content)
 
 Source: [html_meta_element.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-15) · [LMX adapter: document.lm2:30406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30406)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_004bc4421db0f779"></a>
@@ -13602,7 +13602,7 @@ document\dom\libdom\dom_html_meta_element_get_http_equiv(input_ele input_http_eq
 
 Source: [html_meta_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-21) · [LMX adapter: document.lm2:30417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30417)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7cbdca6dab67646a"></a>
@@ -13633,7 +13633,7 @@ document\dom\libdom\dom_html_meta_element_get_name(input_ele input_name)
 
 Source: [html_meta_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-27) · [LMX adapter: document.lm2:30428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30428)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_eb3171381a113d44"></a>
@@ -13664,7 +13664,7 @@ document\dom\libdom\dom_html_meta_element_get_scheme(input_ele input_scheme)
 
 Source: [html_meta_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-33) · [LMX adapter: document.lm2:30439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30439)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c119d16d02f9cb56"></a>
@@ -13695,7 +13695,7 @@ document\dom\libdom\dom_html_meta_element_set_content(input_ele input_content)
 
 Source: [html_meta_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-18) · [LMX adapter: document.lm2:30361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30361)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_64cab9d07cabad98"></a>
@@ -13726,7 +13726,7 @@ document\dom\libdom\dom_html_meta_element_set_http_equiv(input_ele input_http_eq
 
 Source: [html_meta_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-24) · [LMX adapter: document.lm2:30372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30372)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_25f46a2611f526b8"></a>
@@ -13757,7 +13757,7 @@ document\dom\libdom\dom_html_meta_element_set_name(input_ele input_name)
 
 Source: [html_meta_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-30) · [LMX adapter: document.lm2:30383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30383)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6f8d1c4c5877f752"></a>
@@ -13788,7 +13788,7 @@ document\dom\libdom\dom_html_meta_element_set_scheme(input_ele input_scheme)
 
 Source: [html_meta_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_meta_element.h&lang=en#line-36) · [LMX adapter: document.lm2:30394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30394)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_83bb31acadd4ec2f"></a>
@@ -13819,7 +13819,7 @@ document\dom\libdom\dom_html_mod_element_get_cite(input_ele input_cite)
 
 Source: [html_mod_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_mod_element.h&lang=en#line-17) · [LMX adapter: document.lm2:30474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30474)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e19d3891d29e9588"></a>
@@ -13850,7 +13850,7 @@ document\dom\libdom\dom_html_mod_element_get_date_time(input_ele input_date_time
 
 Source: [html_mod_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_mod_element.h&lang=en#line-23) · [LMX adapter: document.lm2:30485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30485)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b25532eca33301d4"></a>
@@ -13881,7 +13881,7 @@ document\dom\libdom\dom_html_mod_element_set_cite(input_ele input_cite)
 
 Source: [html_mod_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_mod_element.h&lang=en#line-20) · [LMX adapter: document.lm2:30451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30451)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c34e5c5b5f949d95"></a>
@@ -13912,7 +13912,7 @@ document\dom\libdom\dom_html_mod_element_set_date_time(input_ele input_date_time
 
 Source: [html_mod_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_mod_element.h&lang=en#line-26) · [LMX adapter: document.lm2:30462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30462)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a2842094c11291b9"></a>
@@ -13943,7 +13943,7 @@ document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
 
 Source: [html_object_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-30) · [LMX adapter: document.lm2:30724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30724)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:30 (libdom: dom_html_object_element_get_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-30) · [LMX adapter: document.lm2:30724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30724)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_13be4bffc367081e"></a>
@@ -13974,7 +13974,7 @@ document\dom\libdom\dom_html_object_element_get_archive(input_object input_archi
 
 Source: [html_object_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-36) · [LMX adapter: document.lm2:30735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30735)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:36 (libdom: dom_html_object_element_get_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-36) · [LMX adapter: document.lm2:30735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30735)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_398c693a057404de"></a>
@@ -14005,7 +14005,7 @@ document\dom\libdom\dom_html_object_element_get_border(input_object input_border
 
 Source: [html_object_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-42) · [LMX adapter: document.lm2:30746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30746)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:42 (libdom: dom_html_object_element_get_border)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-42) · [LMX adapter: document.lm2:30746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30746)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_55ede9614fdf5094"></a>
@@ -14036,7 +14036,7 @@ document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
 
 Source: [html_object_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-24) · [LMX adapter: document.lm2:30768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30768)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:24 (libdom: dom_html_object_element_get_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-24) · [LMX adapter: document.lm2:30768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30768)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_16950719823a6fa2"></a>
@@ -14067,7 +14067,7 @@ document\dom\libdom\dom_html_object_element_get_code_base(input_object input_cod
 
 Source: [html_object_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-48) · [LMX adapter: document.lm2:30757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30757)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:48 (libdom: dom_html_object_element_get_code_base)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-48) · [LMX adapter: document.lm2:30757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30757)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_17f4bd675617e476"></a>
@@ -14098,7 +14098,7 @@ document\dom\libdom\dom_html_object_element_get_code_type(input_object input_cod
 
 Source: [html_object_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-54) · [LMX adapter: document.lm2:30779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30779)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:54 (libdom: dom_html_object_element_get_code_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-54) · [LMX adapter: document.lm2:30779](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30779)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2be378bc177468d9"></a>
@@ -14129,7 +14129,7 @@ document\dom\libdom\dom_html_object_element_get_content_document(input_object in
 
 Source: [html_object_element.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-126) · [LMX adapter: document.lm2:30699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30699) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:30699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30699)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:126 (libdom: dom_html_object_element_get_content_document)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-126) · [LMX adapter: document.lm2:30699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30699)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0407533a87107d31"></a>
@@ -14160,7 +14160,7 @@ document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
 
 Source: [html_object_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-60) · [LMX adapter: document.lm2:30790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30790)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:60 (libdom: dom_html_object_element_get_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-60) · [LMX adapter: document.lm2:30790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30790)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c5c8ddff79c1b447"></a>
@@ -14191,7 +14191,7 @@ document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
 
 Source: [html_object_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-66) · [LMX adapter: document.lm2:30687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30687)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:66 (libdom: dom_html_object_element_get_declare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-66) · [LMX adapter: document.lm2:30687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30687)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_63617727dbe9cafd"></a>
@@ -14222,7 +14222,7 @@ document\dom\libdom\dom_html_object_element_get_form(input_ele input_form)
 
 Source: [html_object_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-21) · [LMX adapter: document.lm2:30712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30712)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:21 (libdom: dom_html_object_element_get_form)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-21) · [LMX adapter: document.lm2:30712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30712)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3a60761464e4e066"></a>
@@ -14253,7 +14253,7 @@ document\dom\libdom\dom_html_object_element_get_height(input_object input_height
 
 Source: [html_object_element.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-72) · [LMX adapter: document.lm2:30801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30801)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:72 (libdom: dom_html_object_element_get_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-72) · [LMX adapter: document.lm2:30801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30801)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cfe511fbca34bd21"></a>
@@ -14284,7 +14284,7 @@ document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace
 
 Source: [html_object_element.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-108) · [LMX adapter: document.lm2:30653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30653)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:108 (libdom: dom_html_object_element_get_hspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-108) · [LMX adapter: document.lm2:30653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30653)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f512721edaa8532e"></a>
@@ -14315,7 +14315,7 @@ document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
 
 Source: [html_object_element.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-78) · [LMX adapter: document.lm2:30812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:78 (libdom: dom_html_object_element_get_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-78) · [LMX adapter: document.lm2:30812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30812)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5c2c26b4e5336b81"></a>
@@ -14346,7 +14346,7 @@ document\dom\libdom\dom_html_object_element_get_standby(input_object input_stand
 
 Source: [html_object_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-84) · [LMX adapter: document.lm2:30823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30823)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:84 (libdom: dom_html_object_element_get_standby)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-84) · [LMX adapter: document.lm2:30823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30823)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d49732ad2012a1c5"></a>
@@ -14377,7 +14377,7 @@ document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab
 
 Source: [html_object_element.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-114) · [LMX adapter: document.lm2:30664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30664)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:114 (libdom: dom_html_object_element_get_tab_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-114) · [LMX adapter: document.lm2:30664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30664)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_259e17b97aa8432f"></a>
@@ -14408,7 +14408,7 @@ document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
 
 Source: [html_object_element.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-90) · [LMX adapter: document.lm2:30834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30834)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:90 (libdom: dom_html_object_element_get_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-90) · [LMX adapter: document.lm2:30834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30834)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fd53723288836a62"></a>
@@ -14439,7 +14439,7 @@ document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_m
 
 Source: [html_object_element.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-96) · [LMX adapter: document.lm2:30845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30845)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:96 (libdom: dom_html_object_element_get_use_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-96) · [LMX adapter: document.lm2:30845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30845)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_545d02f402d0fe8f"></a>
@@ -14470,7 +14470,7 @@ document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace
 
 Source: [html_object_element.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-120) · [LMX adapter: document.lm2:30675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30675)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:120 (libdom: dom_html_object_element_get_vspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-120) · [LMX adapter: document.lm2:30675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30675)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_320991ecd1590978"></a>
@@ -14501,7 +14501,7 @@ document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
 
 Source: [html_object_element.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-102) · [LMX adapter: document.lm2:30856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30856)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:102 (libdom: dom_html_object_element_get_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-102) · [LMX adapter: document.lm2:30856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30856)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_da5db566effda1d8"></a>
@@ -14532,7 +14532,7 @@ document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
 
 Source: [html_object_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-33) · [LMX adapter: document.lm2:30509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30509)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:33 (libdom: dom_html_object_element_set_align)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-33) · [LMX adapter: document.lm2:30509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30509)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f4fb71d98ea3ce46"></a>
@@ -14563,7 +14563,7 @@ document\dom\libdom\dom_html_object_element_set_archive(input_object input_archi
 
 Source: [html_object_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-39) · [LMX adapter: document.lm2:30520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30520)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:39 (libdom: dom_html_object_element_set_archive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-39) · [LMX adapter: document.lm2:30520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30520)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_92469c796b6ff96d"></a>
@@ -14594,7 +14594,7 @@ document\dom\libdom\dom_html_object_element_set_border(input_object input_border
 
 Source: [html_object_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-45) · [LMX adapter: document.lm2:30531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30531)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:45 (libdom: dom_html_object_element_set_border)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-45) · [LMX adapter: document.lm2:30531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30531)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a7215c826d99e40b"></a>
@@ -14625,7 +14625,7 @@ document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
 
 Source: [html_object_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-27) · [LMX adapter: document.lm2:30553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30553)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:27 (libdom: dom_html_object_element_set_code)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-27) · [LMX adapter: document.lm2:30553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30553)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_47f2b12cf3e0f2c4"></a>
@@ -14656,7 +14656,7 @@ document\dom\libdom\dom_html_object_element_set_code_base(input_object input_cod
 
 Source: [html_object_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-51) · [LMX adapter: document.lm2:30542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30542)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:51 (libdom: dom_html_object_element_set_code_base)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-51) · [LMX adapter: document.lm2:30542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30542)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8254ee7065b1c4ce"></a>
@@ -14687,7 +14687,7 @@ document\dom\libdom\dom_html_object_element_set_code_type(input_object input_cod
 
 Source: [html_object_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-57) · [LMX adapter: document.lm2:30564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30564)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:57 (libdom: dom_html_object_element_set_code_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-57) · [LMX adapter: document.lm2:30564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30564)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e40494dda87b8690"></a>
@@ -14718,7 +14718,7 @@ document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
 
 Source: [html_object_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-63) · [LMX adapter: document.lm2:30575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30575)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:63 (libdom: dom_html_object_element_set_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-63) · [LMX adapter: document.lm2:30575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30575)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_977989ab3a244f45"></a>
@@ -14749,7 +14749,7 @@ document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
 
 Source: [html_object_element.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-69) · [LMX adapter: document.lm2:30497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30497)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:69 (libdom: dom_html_object_element_set_declare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-69) · [LMX adapter: document.lm2:30497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30497)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d66c1efe398f7950"></a>
@@ -14780,7 +14780,7 @@ document\dom\libdom\dom_html_object_element_set_height(input_object input_height
 
 Source: [html_object_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-75) · [LMX adapter: document.lm2:30586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30586)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:75 (libdom: dom_html_object_element_set_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-75) · [LMX adapter: document.lm2:30586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30586)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6d43ed3cfdb9b044"></a>
@@ -14811,7 +14811,7 @@ document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace
 
 Source: [html_object_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-111) · [LMX adapter: document.lm2:30868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30868)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:111 (libdom: dom_html_object_element_set_hspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-111) · [LMX adapter: document.lm2:30868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30868)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ff4b325b906e02b8"></a>
@@ -14842,7 +14842,7 @@ document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
 
 Source: [html_object_element.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-81) · [LMX adapter: document.lm2:30597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30597)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:81 (libdom: dom_html_object_element_set_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-81) · [LMX adapter: document.lm2:30597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30597)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0f72ad3ccabdab38"></a>
@@ -14873,7 +14873,7 @@ document\dom\libdom\dom_html_object_element_set_standby(input_object input_stand
 
 Source: [html_object_element.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-87) · [LMX adapter: document.lm2:30608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30608)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:87 (libdom: dom_html_object_element_set_standby)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-87) · [LMX adapter: document.lm2:30608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30608)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_46c8aed4972cfabc"></a>
@@ -14904,7 +14904,7 @@ document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab
 
 Source: [html_object_element.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-117) · [LMX adapter: document.lm2:30879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30879)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:117 (libdom: dom_html_object_element_set_tab_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-117) · [LMX adapter: document.lm2:30879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30879)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_130cc9f7adec57be"></a>
@@ -14935,7 +14935,7 @@ document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
 
 Source: [html_object_element.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-93) · [LMX adapter: document.lm2:30619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30619)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:93 (libdom: dom_html_object_element_set_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-93) · [LMX adapter: document.lm2:30619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30619)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6cdd4867e13fad46"></a>
@@ -14966,7 +14966,7 @@ document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_m
 
 Source: [html_object_element.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-99) · [LMX adapter: document.lm2:30630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30630)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:99 (libdom: dom_html_object_element_set_use_map)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-99) · [LMX adapter: document.lm2:30630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30630)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e894325f432c4106"></a>
@@ -14997,7 +14997,7 @@ document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace
 
 Source: [html_object_element.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-123) · [LMX adapter: document.lm2:30890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30890)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:123 (libdom: dom_html_object_element_set_vspace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-123) · [LMX adapter: document.lm2:30890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30890)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_083c827596cc8a08"></a>
@@ -15028,7 +15028,7 @@ document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
 
 Source: [html_object_element.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-105) · [LMX adapter: document.lm2:30641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30641)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: html_object_element.h:105 (libdom: dom_html_object_element_set_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_object_element.h&lang=en#line-105) · [LMX adapter: document.lm2:30641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30641)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_627845216757a3d8"></a>
@@ -15061,7 +15061,7 @@ document\dom\libdom\dom_html_olist_element_get_compact(input_ele input_compact)
 
 Source: [html_olist_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-87) · [html_olist_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_olist_element.h&lang=en#line-18) · [LMX adapter: document.lm2:30953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30953)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_23a36ed829811be4"></a>
@@ -15094,7 +15094,7 @@ document\dom\libdom\dom_html_olist_element_get_start(input_ele input_start)
 
 Source: [html_olist_element.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-111) · [html_olist_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_olist_element.h&lang=en#line-24) · [LMX adapter: document.lm2:30928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30928)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_84c97fa240693846"></a>
@@ -15125,7 +15125,7 @@ document\dom\libdom\dom_html_olist_element_get_type(input_ele input_type)
 
 Source: [html_olist_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_olist_element.h&lang=en#line-30) · [LMX adapter: document.lm2:30966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30966)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8608881e7ec0779b"></a>
@@ -15158,7 +15158,7 @@ document\dom\libdom\dom_html_olist_element_set_compact(input_ele input_compact)
 
 Source: [html_olist_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-99) · [html_olist_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_olist_element.h&lang=en#line-21) · [LMX adapter: document.lm2:30915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30915)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8edcbe65c25e0f9e"></a>
@@ -15191,7 +15191,7 @@ document\dom\libdom\dom_html_olist_element_set_start(input_ele input_start)
 
 Source: [html_olist_element.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_olist_element.c&lang=en#line-123) · [html_olist_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_olist_element.h&lang=en#line-27) · [LMX adapter: document.lm2:30902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30902)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_56028b3332958680"></a>
@@ -15222,7 +15222,7 @@ document\dom\libdom\dom_html_olist_element_set_type(input_ele input_type)
 
 Source: [html_olist_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_olist_element.h&lang=en#line-33) · [LMX adapter: document.lm2:30941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30941)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2809e42120f79bc3"></a>
@@ -15255,7 +15255,7 @@ document\dom\libdom\dom_html_opt_group_element_get_disabled(input_opt_group inpu
 
 Source: [html_opt_group_element.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-90) · [html_opt_group_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_opt_group_element.h&lang=en#line-21) · [LMX adapter: document.lm2:31004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31004)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ddccbd493f1616c9"></a>
@@ -15280,7 +15280,7 @@ dom_exception dom_html_opt_group_element_get_form ( dom_html_opt_group_element *
 
 Source: [html_opt_group_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_opt_group_element.h&lang=en#line-18) · [LMX description: netsurf_extra_libdom.lmx:927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetsurf_extra_libdom.lmx&lang=en#line-927)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4d80d1b6826934ae"></a>
@@ -15311,7 +15311,7 @@ document\dom\libdom\dom_html_opt_group_element_get_label(input_opt_group input_l
 
 Source: [html_opt_group_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_opt_group_element.h&lang=en#line-27) · [LMX adapter: document.lm2:31018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31018)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_711d37fbaef524e9"></a>
@@ -15344,7 +15344,7 @@ document\dom\libdom\dom_html_opt_group_element_set_disabled(input_opt_group inpu
 
 Source: [html_opt_group_element.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_opt_group_element.c&lang=en#line-104) · [html_opt_group_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_opt_group_element.h&lang=en#line-24) · [LMX adapter: document.lm2:30978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30978)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0900db0ebfb5e66d"></a>
@@ -15375,7 +15375,7 @@ document\dom\libdom\dom_html_opt_group_element_set_label(input_opt_group input_l
 
 Source: [html_opt_group_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_opt_group_element.h&lang=en#line-30) · [LMX adapter: document.lm2:30992](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-30992)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6064da74e61ddc54"></a>
@@ -15408,7 +15408,7 @@ document\dom\libdom\dom_html_option_element_get_default_selected(input_option in
 
 Source: [html_option_element.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-123) · [html_option_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-21) · [LMX adapter: document.lm2:31111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31111)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_953bb1c777e43382"></a>
@@ -15441,7 +15441,7 @@ document\dom\libdom\dom_html_option_element_get_disabled(input_option input_disa
 
 Source: [html_option_element.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-274) · [html_option_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-33) · [LMX adapter: document.lm2:31124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31124)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_28613e4d7584f674"></a>
@@ -15474,7 +15474,7 @@ document\dom\libdom\dom_html_option_element_get_form(input_option input_form)
 
 Source: [html_option_element.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-93) · [html_option_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-18) · [LMX adapter: document.lm2:31151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31151)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c5a177184d7d8e78"></a>
@@ -15507,7 +15507,7 @@ document\dom\libdom\dom_html_option_element_get_index(input_option input_index)
 
 Source: [html_option_element.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-248) · [html_option_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-30) · [LMX adapter: document.lm2:31097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31097)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f37746753c57f07e"></a>
@@ -15540,7 +15540,7 @@ document\dom\libdom\dom_html_option_element_get_label(input_option input_label)
 
 Source: [html_option_element.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-302) · [html_option_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-39) · [LMX adapter: document.lm2:31164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31164)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6e42eb4232eee980"></a>
@@ -15573,7 +15573,7 @@ document\dom\libdom\dom_html_option_element_get_selected(input_option input_sele
 
 Source: [html_option_element.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-338) · [html_option_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-45) · [LMX adapter: document.lm2:31137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31137)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fc27b625ad228843"></a>
@@ -15606,7 +15606,7 @@ document\dom\libdom\dom_html_option_element_get_text(input_option input_text)
 
 Source: [html_option_element.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-234) · [html_option_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-27) · [LMX adapter: document.lm2:31177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31177)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ebb5b5fc905c9d34"></a>
@@ -15639,7 +15639,7 @@ document\dom\libdom\dom_html_option_element_get_value(input_option input_value)
 
 Source: [html_option_element.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-366) · [html_option_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-51) · [LMX adapter: document.lm2:31190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31190)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_df040ba60c044e13"></a>
@@ -15672,7 +15672,7 @@ document\dom\libdom\dom_html_option_element_set_default_selected(input_option in
 
 Source: [html_option_element.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-138) · [html_option_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-24) · [LMX adapter: document.lm2:31030](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31030)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fd1ee1bc775e5e4f"></a>
@@ -15705,7 +15705,7 @@ document\dom\libdom\dom_html_option_element_set_disabled(input_option input_disa
 
 Source: [html_option_element.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-288) · [html_option_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-36) · [LMX adapter: document.lm2:31043](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31043)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a4eee432c9262df7"></a>
@@ -15738,7 +15738,7 @@ document\dom\libdom\dom_html_option_element_set_label(input_option input_label)
 
 Source: [html_option_element.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-320) · [html_option_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-42) · [LMX adapter: document.lm2:31070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31070)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_19b85361600d53a0"></a>
@@ -15771,7 +15771,7 @@ document\dom\libdom\dom_html_option_element_set_selected(input_option input_sele
 
 Source: [html_option_element.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-352) · [html_option_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-48) · [LMX adapter: document.lm2:31056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31056)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3e97334399bfadd4"></a>
@@ -15804,7 +15804,7 @@ document\dom\libdom\dom_html_option_element_set_value(input_option input_value)
 
 Source: [html_option_element.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_option_element.c&lang=en#line-395) · [html_option_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_option_element.h&lang=en#line-54) · [LMX adapter: document.lm2:31083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31083)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b9cd26c0e24f905c"></a>
@@ -15837,7 +15837,7 @@ document\dom\libdom\dom_html_options_collection_get_length(input_col input_len)
 
 Source: [html_options_collection.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-90) · [html_options_collection.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_options_collection.h&lang=en#line-18) · [LMX adapter: document.lm2:31220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31220)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_efc58562932d9a07"></a>
@@ -15871,7 +15871,7 @@ document\dom\libdom\dom_html_options_collection_item(input_col input_index input
 
 Source: [html_options_collection.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-120) · [html_options_collection.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_options_collection.h&lang=en#line-22) · [LMX adapter: document.lm2:31248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31248)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_01728e8500111ac8"></a>
@@ -15905,7 +15905,7 @@ document\dom\libdom\dom_html_options_collection_named_item(input_col input_name 
 
 Source: [html_options_collection.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-134) · [html_options_collection.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_options_collection.h&lang=en#line-25) · [LMX adapter: document.lm2:31204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31204)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d182eee94abb5bfe"></a>
@@ -15942,7 +15942,7 @@ col  The collection object
 
 Source: [html_options_collection.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-214) · [html_options_collection.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_options_collection.h&lang=en#line-29) · [LMX adapter: document.lm2:35770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35770) · [html_options_collection.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-214)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f2f4baafd8a6c2be"></a>
@@ -15975,7 +15975,7 @@ document\dom\libdom\dom_html_options_collection_set_length(input_col input_len)
 
 Source: [html_options_collection.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-103) · [html_options_collection.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_options_collection.h&lang=en#line-20) · [LMX adapter: document.lm2:31234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31234)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1c8e692e399103c1"></a>
@@ -16012,7 +16012,7 @@ col  The collection object
 
 Source: [html_options_collection.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-227) · [html_options_collection.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_options_collection.h&lang=en#line-30) · [LMX adapter: document.lm2:35770](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35770) · [html_options_collection.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_options_collection.c&lang=en#line-227)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d331d9a9e74d1387"></a>
@@ -16043,7 +16043,7 @@ document\dom\libdom\dom_html_paragraph_element_get_align(input_element input_ali
 
 Source: [html_paragraph_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_paragraph_element.h&lang=en#line-17) · [LMX adapter: document.lm2:31276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31276)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_24853993c2922203"></a>
@@ -16074,7 +16074,7 @@ document\dom\libdom\dom_html_paragraph_element_set_align(input_element input_ali
 
 Source: [html_paragraph_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_paragraph_element.h&lang=en#line-20) · [LMX adapter: document.lm2:31264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31264)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_686bb1682e00f2a2"></a>
@@ -16105,7 +16105,7 @@ document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
 
 Source: [html_param_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-17) · [LMX adapter: document.lm2:31355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31355)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c5e9f4f3c793d490"></a>
@@ -16136,7 +16136,7 @@ document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
 
 Source: [html_param_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-23) · [LMX adapter: document.lm2:31366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31366)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ff15db6b376d8f6f"></a>
@@ -16167,7 +16167,7 @@ document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
 
 Source: [html_param_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-29) · [LMX adapter: document.lm2:31333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31333)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e7bd58ba8e5fd4af"></a>
@@ -16198,7 +16198,7 @@ document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_
 
 Source: [html_param_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-35) · [LMX adapter: document.lm2:31344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31344)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1fa0071ee2ee6958"></a>
@@ -16229,7 +16229,7 @@ document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
 
 Source: [html_param_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-20) · [LMX adapter: document.lm2:31321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31321)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e4a15f00f5a709c0"></a>
@@ -16260,7 +16260,7 @@ document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
 
 Source: [html_param_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-26) · [LMX adapter: document.lm2:31288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31288)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2d0c4450e4a2e349"></a>
@@ -16291,7 +16291,7 @@ document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
 
 Source: [html_param_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-32) · [LMX adapter: document.lm2:31299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31299)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_248a8758a30142cf"></a>
@@ -16322,7 +16322,7 @@ document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_
 
 Source: [html_param_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_param_element.h&lang=en#line-38) · [LMX adapter: document.lm2:31310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31310)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_59e9bc499e30e9f1"></a>
@@ -16355,7 +16355,7 @@ document\dom\libdom\dom_html_pre_element_get_width(input_element input_width)
 
 Source: [html_pre_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=en#line-87) · [html_pre_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_pre_element.h&lang=en#line-19) · [LMX adapter: document.lm2:31391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31391)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8e8e71714324d2a8"></a>
@@ -16388,7 +16388,7 @@ document\dom\libdom\dom_html_pre_element_set_width(input_element input_width)
 
 Source: [html_pre_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_pre_element.c&lang=en#line-99) · [html_pre_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_pre_element.h&lang=en#line-22) · [LMX adapter: document.lm2:31378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31378)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bf03b70c1c4007fe"></a>
@@ -16419,7 +16419,7 @@ document\dom\libdom\dom_html_quote_element_get_cite(input_element input_cite)
 
 Source: [html_quote_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_quote_element.h&lang=en#line-17) · [LMX adapter: document.lm2:31416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31416)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2e34944334faae38"></a>
@@ -16450,7 +16450,7 @@ document\dom\libdom\dom_html_quote_element_set_cite(input_element input_cite)
 
 Source: [html_quote_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_quote_element.h&lang=en#line-20) · [LMX adapter: document.lm2:31404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31404)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_14d70a3053cc4998"></a>
@@ -16483,7 +16483,7 @@ document\dom\libdom\dom_html_script_element_get_async(input_ele input_async)
 
 Source: [html_script_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-223) · [html_script_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-39) · [LMX adapter: document.lm2:31552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31552)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_140eb60c24f406d1"></a>
@@ -16514,7 +16514,7 @@ document\dom\libdom\dom_html_script_element_get_charset(input_ele input_charset)
 
 Source: [html_script_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-63) · [LMX adapter: document.lm2:31579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31579)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d91acd652e37defc"></a>
@@ -16547,7 +16547,7 @@ document\dom\libdom\dom_html_script_element_get_defer(input_ele input_defer)
 
 Source: [html_script_element.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-195) · [html_script_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-33) · [LMX adapter: document.lm2:31565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31565)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_50e8ebaebb4186e0"></a>
@@ -16578,7 +16578,7 @@ document\dom\libdom\dom_html_script_element_get_event(input_element input_event)
 
 Source: [html_script_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-57) · [LMX adapter: document.lm2:31612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31612)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0bebd2df0553fb1a"></a>
@@ -16611,7 +16611,7 @@ document\dom\libdom\dom_html_script_element_get_flags(input_ele input_flags)
 
 Source: [html_script_element.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-279) · [html_script_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-27) · [LMX adapter: document.lm2:31469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31469)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2efbf7ca99e61e2e"></a>
@@ -16642,7 +16642,7 @@ document\dom\libdom\dom_html_script_element_get_html_for(input_element input_htm
 
 Source: [html_script_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-51) · [LMX adapter: document.lm2:31623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31623)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c1a785346584cae6"></a>
@@ -16673,7 +16673,7 @@ document\dom\libdom\dom_html_script_element_get_src(input_ele input_src)
 
 Source: [html_script_element.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-69) · [LMX adapter: document.lm2:31590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31590)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a18aef44e8a5188b"></a>
@@ -16706,7 +16706,7 @@ document\dom\libdom\dom_html_script_element_get_text(input_element input_text)
 
 Source: [html_script_element.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-251) · [html_script_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-45) · [LMX adapter: document.lm2:31634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31634)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_35b32f9fbc35b974"></a>
@@ -16737,7 +16737,7 @@ document\dom\libdom\dom_html_script_element_get_type(input_ele input_type)
 
 Source: [html_script_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-75) · [LMX adapter: document.lm2:31601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31601)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9d7db2515ec738fa"></a>
@@ -16770,7 +16770,7 @@ document\dom\libdom\dom_html_script_element_set_async(input_ele input_async)
 
 Source: [html_script_element.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-237) · [html_script_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-42) · [LMX adapter: document.lm2:31442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31442)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_31d803238e17a5d8"></a>
@@ -16801,7 +16801,7 @@ document\dom\libdom\dom_html_script_element_set_charset(input_ele input_charset)
 
 Source: [html_script_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-66) · [LMX adapter: document.lm2:31483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31483)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_12478cd0f63b29a0"></a>
@@ -16834,7 +16834,7 @@ document\dom\libdom\dom_html_script_element_set_defer(input_ele input_defer)
 
 Source: [html_script_element.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-209) · [html_script_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-36) · [LMX adapter: document.lm2:31455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31455)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_09a5bb87eae0c804"></a>
@@ -16865,7 +16865,7 @@ document\dom\libdom\dom_html_script_element_set_event(input_ele input_event)
 
 Source: [html_script_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-60) · [LMX adapter: document.lm2:31494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31494)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: DOM event](https://en.wikipedia.org/wiki/DOM_event) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_13bcd835af4136e3"></a>
@@ -16898,7 +16898,7 @@ document\dom\libdom\dom_html_script_element_set_flags(input_ele input_flags)
 
 Source: [html_script_element.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-298) · [html_script_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-30) · [LMX adapter: document.lm2:31428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31428)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d8ec4c56e86144ff"></a>
@@ -16929,7 +16929,7 @@ document\dom\libdom\dom_html_script_element_set_html_for(input_element input_htm
 
 Source: [html_script_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-54) · [LMX adapter: document.lm2:31527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31527)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e9d73bd2799da372"></a>
@@ -16960,7 +16960,7 @@ document\dom\libdom\dom_html_script_element_set_src(input_ele input_src)
 
 Source: [html_script_element.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-72) · [LMX adapter: document.lm2:31505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31505)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ed7a68525e8bfe1b"></a>
@@ -16993,7 +16993,7 @@ document\dom\libdom\dom_html_script_element_set_text(input_element input_text)
 
 Source: [html_script_element.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_script_element.c&lang=en#line-265) · [html_script_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-48) · [LMX adapter: document.lm2:31538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31538)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8035f33ac346d87f"></a>
@@ -17024,7 +17024,7 @@ document\dom\libdom\dom_html_script_element_set_type(input_ele input_type)
 
 Source: [html_script_element.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_script_element.h&lang=en#line-78) · [LMX adapter: document.lm2:31516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31516)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ae2fef6cdc3bf79b"></a>
@@ -17056,7 +17056,7 @@ document\dom\libdom\dom_html_select_element_blur(input_ele)
 
 Source: [html_select_element.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-687) · [html_select_element.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-84) · [LMX adapter: document.lm2:35968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35968)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bff1061d97c5f181"></a>
@@ -17088,7 +17088,7 @@ document\dom\libdom\dom_html_select_element_focus(input_ele)
 
 Source: [html_select_element.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-707) · [html_select_element.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-85) · [LMX adapter: document.lm2:35968](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35968)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f6e2d958cf0e1ec0"></a>
@@ -17121,7 +17121,7 @@ document\dom\libdom\dom_html_select_element_get_disabled(input_ele input_disable
 
 Source: [html_select_element.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-490) · [html_select_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-50) · [LMX adapter: document.lm2:31788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31788)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2700b8990220d450"></a>
@@ -17154,7 +17154,7 @@ document\dom\libdom\dom_html_select_element_get_form(input_ele input_form)
 
 Source: [html_select_element.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-458) · [html_select_element.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-40) · [LMX adapter: document.lm2:31815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31815)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7dab384888552642"></a>
@@ -17187,7 +17187,7 @@ document\dom\libdom\dom_html_select_element_get_length(input_ele input_len)
 
 Source: [html_select_element.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-416) · [html_select_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-35) · [LMX adapter: document.lm2:31898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31898)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8a40ba97213a57e3"></a>
@@ -17220,7 +17220,7 @@ document\dom\libdom\dom_html_select_element_get_multiple(input_ele input_multipl
 
 Source: [html_select_element.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-518) · [html_select_element.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-55) · [LMX adapter: document.lm2:31801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31801)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_dbd2c5732153f61c"></a>
@@ -17253,7 +17253,7 @@ document\dom\libdom\dom_html_select_element_get_name(input_ele input_name)
 
 Source: [html_select_element.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-546) · [html_select_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-60) · [LMX adapter: document.lm2:31829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31829)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2db8606d1ad09627"></a>
@@ -17286,7 +17286,7 @@ document\dom\libdom\dom_html_select_element_get_selected_index(input_ele input_i
 
 Source: [html_select_element.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-199) · [html_select_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-25) · [LMX adapter: document.lm2:31748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31748)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2f7aac0e6793d12e"></a>
@@ -17319,7 +17319,7 @@ document\dom\libdom\dom_html_select_element_get_size(input_ele input_size)
 
 Source: [html_select_element.c:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-579) · [html_select_element.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-65) · [LMX adapter: document.lm2:31761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31761)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9c3174129deb0c8f"></a>
@@ -17352,7 +17352,7 @@ document\dom\libdom\dom_html_select_element_get_tab_index(input_ele input_tab_in
 
 Source: [html_select_element.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-607) · [html_select_element.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-70) · [LMX adapter: document.lm2:31774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31774)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e4f5fb370fb547a6"></a>
@@ -17385,7 +17385,7 @@ document\dom\libdom\dom_html_select_element_get_type(input_ele input_type)
 
 Source: [html_select_element.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-173) · [html_select_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-22) · [LMX adapter: document.lm2:31842](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31842)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7b009e187169dd64"></a>
@@ -17418,7 +17418,7 @@ document\dom\libdom\dom_html_select_element_get_value(input_ele input_value)
 
 Source: [html_select_element.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-296) · [html_select_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-30) · [LMX adapter: document.lm2:31855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31855)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f1c90ccabe7672af"></a>
@@ -17449,7 +17449,7 @@ document\dom\libdom\dom_html_select_element_remove(input_ele input_index)
 
 Source: [html_select_element.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-82) · [LMX adapter: document.lm2:31648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31648)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_313f2d68462bba87"></a>
@@ -17482,7 +17482,7 @@ document\dom\libdom\dom_html_select_element_set_disabled(input_ele input_disable
 
 Source: [html_select_element.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-504) · [html_select_element.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-52) · [LMX adapter: document.lm2:31694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31694)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9459654aa2d4df38"></a>
@@ -17517,7 +17517,7 @@ document\dom\libdom\dom_html_select_element_set_length(input_ele input_len)
 
 Source: [html_select_element.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-440) · [html_select_element.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-37) · [LMX adapter: document.lm2:31912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31912)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_aca48347373e92de"></a>
@@ -17550,7 +17550,7 @@ document\dom\libdom\dom_html_select_element_set_multiple(input_ele input_multipl
 
 Source: [html_select_element.c:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-532) · [html_select_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-57) · [LMX adapter: document.lm2:31707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31707)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_013cd27fd0d87091"></a>
@@ -17583,7 +17583,7 @@ document\dom\libdom\dom_html_select_element_set_name(input_ele input_name)
 
 Source: [html_select_element.c:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-562) · [html_select_element.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-62) · [LMX adapter: document.lm2:31721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31721)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_687b7f7b915f167a"></a>
@@ -17616,7 +17616,7 @@ document\dom\libdom\dom_html_select_element_set_selected_index(input_ele input_i
 
 Source: [html_select_element.c:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-257) · [html_select_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-27) · [LMX adapter: document.lm2:31648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31648)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3d4d14ddae1d214d"></a>
@@ -17661,7 +17661,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_select_element.c:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-593) · [html_select_element.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-67) · [LMX adapter: document.lm2:31667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31667)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_50893561f482bab5"></a>
@@ -17694,7 +17694,7 @@ document\dom\libdom\dom_html_select_element_set_tab_index(input_ele input_tab_in
 
 Source: [html_select_element.c:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-621) · [html_select_element.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-72) · [LMX adapter: document.lm2:31680](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31680)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_63bb3f731f5c16d9"></a>
@@ -17727,7 +17727,7 @@ document\dom\libdom\dom_html_select_element_set_value(input_ele input_value)
 
 Source: [html_select_element.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_select_element.c&lang=en#line-356) · [html_select_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_select_element.h&lang=en#line-32) · [LMX adapter: document.lm2:31734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31734)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a953227ae1c3ade5"></a>
@@ -17760,7 +17760,7 @@ document\dom\libdom\dom_html_style_element_get_disabled(input_ele input_disabled
 
 Source: [html_style_element.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-186) · [html_style_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_style_element.h&lang=en#line-17) · [LMX adapter: document.lm2:31963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31963)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ee8e0c707531e0a7"></a>
@@ -17791,7 +17791,7 @@ document\dom\libdom\dom_html_style_element_get_media(input_ele input_media)
 
 Source: [html_style_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_style_element.h&lang=en#line-23) · [LMX adapter: document.lm2:31977](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31977)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6dbfc8a4ece276c1"></a>
@@ -17822,7 +17822,7 @@ document\dom\libdom\dom_html_style_element_get_type(input_ele input_type)
 
 Source: [html_style_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_style_element.h&lang=en#line-29) · [LMX adapter: document.lm2:31988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31988)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a126254fad832068"></a>
@@ -17855,7 +17855,7 @@ document\dom\libdom\dom_html_style_element_set_disabled(input_ele input_disabled
 
 Source: [html_style_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_style_element.c&lang=en#line-200) · [html_style_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_style_element.h&lang=en#line-20) · [LMX adapter: document.lm2:31926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31926)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_83a5eb617cd907ac"></a>
@@ -17886,7 +17886,7 @@ document\dom\libdom\dom_html_style_element_set_media(input_ele input_media)
 
 Source: [html_style_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_style_element.h&lang=en#line-26) · [LMX adapter: document.lm2:31940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31940)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_89ed5f2db4086f3c"></a>
@@ -17917,7 +17917,7 @@ document\dom\libdom\dom_html_style_element_set_type(input_ele input_type)
 
 Source: [html_style_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_style_element.h&lang=en#line-32) · [LMX adapter: document.lm2:31951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-31951)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_92c26a22fb15da4d"></a>
@@ -17948,7 +17948,7 @@ document\dom\libdom\dom_html_table_caption_element_get_align(input_element input
 
 Source: [html_tablecaption_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecaption_element.h&lang=en#line-17) · [LMX adapter: document.lm2:32012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32012)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_37ceaa49e088f954"></a>
@@ -17979,7 +17979,7 @@ document\dom\libdom\dom_html_table_caption_element_set_align(input_element input
 
 Source: [html_tablecaption_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecaption_element.h&lang=en#line-20) · [LMX adapter: document.lm2:32000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32000)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a7d350bfe7d4102a"></a>
@@ -18010,7 +18010,7 @@ document\dom\libdom\dom_html_table_cell_element_get_abbr(input_table_cell input_
 
 Source: [html_tablecell_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-23) · [LMX adapter: document.lm2:32242](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32242)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f4cdfb9873347d45"></a>
@@ -18041,7 +18041,7 @@ document\dom\libdom\dom_html_table_cell_element_get_align(input_table_cell input
 
 Source: [html_tablecell_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-29) · [LMX adapter: document.lm2:32253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32253)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bfe2b16d7c54f89e"></a>
@@ -18072,7 +18072,7 @@ document\dom\libdom\dom_html_table_cell_element_get_axis(input_table_cell input_
 
 Source: [html_tablecell_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-35) · [LMX adapter: document.lm2:32264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32264)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_17590f593e60a8ce"></a>
@@ -18103,7 +18103,7 @@ document\dom\libdom\dom_html_table_cell_element_get_bg_color(input_table_cell in
 
 Source: [html_tablecell_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-41) · [LMX adapter: document.lm2:32275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32275)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_36bb363bc8925b74"></a>
@@ -18136,7 +18136,7 @@ document\dom\libdom\dom_html_table_cell_element_get_cell_index(input_table_cell 
 
 Source: [html_tablecell_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-200) · [html_tablecell_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-20) · [LMX adapter: document.lm2:32065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32065)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7f868f00aa2d40fb"></a>
@@ -18167,7 +18167,7 @@ document\dom\libdom\dom_html_table_cell_element_get_ch(input_table_cell input_ch
 
 Source: [html_tablecell_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-47) · [LMX adapter: document.lm2:32297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32297)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bfce7067d6a52461"></a>
@@ -18198,7 +18198,7 @@ document\dom\libdom\dom_html_table_cell_element_get_ch_off(input_table_cell inpu
 
 Source: [html_tablecell_element.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-53) · [LMX adapter: document.lm2:32286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32286)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_123dd34c02f75b50"></a>
@@ -18231,7 +18231,7 @@ document\dom\libdom\dom_html_table_cell_element_get_col_span(input_table_cell in
 
 Source: [html_tablecell_element.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-259) · [html_tablecell_element.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-89) · [LMX adapter: document.lm2:32201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32201)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cde79d56d0761f98"></a>
@@ -18262,7 +18262,7 @@ document\dom\libdom\dom_html_table_cell_element_get_headers(input_table_cell inp
 
 Source: [html_tablecell_element.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-59) · [LMX adapter: document.lm2:32308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32308)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_54a6e7774694bb5b"></a>
@@ -18293,7 +18293,7 @@ document\dom\libdom\dom_html_table_cell_element_get_height(input_table_cell inpu
 
 Source: [html_tablecell_element.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-65) · [LMX adapter: document.lm2:32319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32319)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8f0d2eda9a8362ba"></a>
@@ -18326,7 +18326,7 @@ document\dom\libdom\dom_html_table_cell_element_get_no_wrap(input_ele input_no_w
 
 Source: [html_tablecell_element.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-315) · [html_tablecell_element.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-101) · [LMX adapter: document.lm2:32228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32228)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2b2ddcda1f3bd3ea"></a>
@@ -18359,7 +18359,7 @@ document\dom\libdom\dom_html_table_cell_element_get_row_span(input_table_cell in
 
 Source: [html_tablecell_element.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-287) · [html_tablecell_element.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-95) · [LMX adapter: document.lm2:32214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32214)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_81c0fa5bb5b7616e"></a>
@@ -18390,7 +18390,7 @@ document\dom\libdom\dom_html_table_cell_element_get_scope(input_table_cell input
 
 Source: [html_tablecell_element.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-71) · [LMX adapter: document.lm2:32330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32330)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_951da6b1e9efd2ef"></a>
@@ -18421,7 +18421,7 @@ document\dom\libdom\dom_html_table_cell_element_get_v_align(input_table_cell inp
 
 Source: [html_tablecell_element.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-77) · [LMX adapter: document.lm2:32341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32341)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_86a09224c66186af"></a>
@@ -18464,7 +18464,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_tablecell_element.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-83) · [LMX adapter: document.lm2:32352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32352)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_16251a62351470e8"></a>
@@ -18495,7 +18495,7 @@ document\dom\libdom\dom_html_table_cell_element_set_abbr(input_table_cell input_
 
 Source: [html_tablecell_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-26) · [LMX adapter: document.lm2:32079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32079)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_761932a50f00ae73"></a>
@@ -18526,7 +18526,7 @@ document\dom\libdom\dom_html_table_cell_element_set_align(input_table_cell input
 
 Source: [html_tablecell_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-32) · [LMX adapter: document.lm2:32090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32090)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4b363352cd55f243"></a>
@@ -18557,7 +18557,7 @@ document\dom\libdom\dom_html_table_cell_element_set_axis(input_table_cell input_
 
 Source: [html_tablecell_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-38) · [LMX adapter: document.lm2:32101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32101)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cd55cbd896cf7ec8"></a>
@@ -18588,7 +18588,7 @@ document\dom\libdom\dom_html_table_cell_element_set_bg_color(input_table_cell in
 
 Source: [html_tablecell_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-44) · [LMX adapter: document.lm2:32112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32112)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c10295c2f1675b29"></a>
@@ -18619,7 +18619,7 @@ document\dom\libdom\dom_html_table_cell_element_set_ch(input_table_cell input_ch
 
 Source: [html_tablecell_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-50) · [LMX adapter: document.lm2:32134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32134)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_13906546941367b8"></a>
@@ -18650,7 +18650,7 @@ document\dom\libdom\dom_html_table_cell_element_set_ch_off(input_table_cell inpu
 
 Source: [html_tablecell_element.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-56) · [LMX adapter: document.lm2:32123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32123)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_159b4f81ac0ba10a"></a>
@@ -18683,7 +18683,7 @@ document\dom\libdom\dom_html_table_cell_element_set_col_span(input_table_cell in
 
 Source: [html_tablecell_element.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-273) · [html_tablecell_element.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-92) · [LMX adapter: document.lm2:32024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32024)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_370080f7cec285e7"></a>
@@ -18714,7 +18714,7 @@ document\dom\libdom\dom_html_table_cell_element_set_headers(input_table_cell inp
 
 Source: [html_tablecell_element.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-62) · [LMX adapter: document.lm2:32145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32145)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e85be3f2f20ce6e9"></a>
@@ -18745,7 +18745,7 @@ document\dom\libdom\dom_html_table_cell_element_set_height(input_table_cell inpu
 
 Source: [html_tablecell_element.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-68) · [LMX adapter: document.lm2:32156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32156)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cf6e827514eb137c"></a>
@@ -18778,7 +18778,7 @@ document\dom\libdom\dom_html_table_cell_element_set_no_wrap(input_ele input_no_w
 
 Source: [html_tablecell_element.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-329) · [html_tablecell_element.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-104) · [LMX adapter: document.lm2:32051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32051)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_be8b498e7419e589"></a>
@@ -18811,7 +18811,7 @@ document\dom\libdom\dom_html_table_cell_element_set_row_span(input_table_cell in
 
 Source: [html_tablecell_element.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecell_element.c&lang=en#line-301) · [html_tablecell_element.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-98) · [LMX adapter: document.lm2:32037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32037)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_df498e9ac430510c"></a>
@@ -18842,7 +18842,7 @@ document\dom\libdom\dom_html_table_cell_element_set_scope(input_table_cell input
 
 Source: [html_tablecell_element.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-74) · [LMX adapter: document.lm2:32167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32167)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8297dd3719a733f4"></a>
@@ -18873,7 +18873,7 @@ document\dom\libdom\dom_html_table_cell_element_set_v_align(input_table_cell inp
 
 Source: [html_tablecell_element.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-80) · [LMX adapter: document.lm2:32178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32178)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0c29e0f4cf591fcf"></a>
@@ -18904,7 +18904,7 @@ document\dom\libdom\dom_html_table_cell_element_set_width(input_table_cell input
 
 Source: [html_tablecell_element.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecell_element.h&lang=en#line-86) · [LMX adapter: document.lm2:32189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32189)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cf086ae0d6395a37"></a>
@@ -18935,7 +18935,7 @@ document\dom\libdom\dom_html_table_col_element_get_align(input_table_col input_a
 
 Source: [html_tablecol_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-18) · [LMX adapter: document.lm2:32433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32433)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c188e2f953473ffa"></a>
@@ -18966,7 +18966,7 @@ document\dom\libdom\dom_html_table_col_element_get_ch(input_table_col input_ch)
 
 Source: [html_tablecol_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-24) · [LMX adapter: document.lm2:32455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32455)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d1a97c9144dca986"></a>
@@ -18997,7 +18997,7 @@ document\dom\libdom\dom_html_table_col_element_get_ch_off(input_table_col input_
 
 Source: [html_tablecol_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-30) · [LMX adapter: document.lm2:32444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32444)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4be38122f1e9ea17"></a>
@@ -19030,7 +19030,7 @@ document\dom\libdom\dom_html_table_col_element_get_span(input_table_col input_sp
 
 Source: [html_tablecol_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-87) · [html_tablecol_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-48) · [LMX adapter: document.lm2:32420](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32420)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_34a9e439966816da"></a>
@@ -19061,7 +19061,7 @@ document\dom\libdom\dom_html_table_col_element_get_v_align(input_table_col input
 
 Source: [html_tablecol_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-36) · [LMX adapter: document.lm2:32466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32466)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_08845ddee151fd97"></a>
@@ -19104,7 +19104,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_tablecol_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-42) · [LMX adapter: document.lm2:32477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32477)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_24f7aa8afa3d9984"></a>
@@ -19135,7 +19135,7 @@ document\dom\libdom\dom_html_table_col_element_set_align(input_table_col input_a
 
 Source: [html_tablecol_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-21) · [LMX adapter: document.lm2:32364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32364)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7138dffad50a6383"></a>
@@ -19166,7 +19166,7 @@ document\dom\libdom\dom_html_table_col_element_set_ch(input_table_col input_ch)
 
 Source: [html_tablecol_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-27) · [LMX adapter: document.lm2:32386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32386)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2b1e2d6f4ee2d606"></a>
@@ -19197,7 +19197,7 @@ document\dom\libdom\dom_html_table_col_element_set_ch_off(input_table_col input_
 
 Source: [html_tablecol_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-33) · [LMX adapter: document.lm2:32375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32375)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_35be6466d55cf723"></a>
@@ -19230,7 +19230,7 @@ document\dom\libdom\dom_html_table_col_element_set_span(input_table_col input_sp
 
 Source: [html_tablecol_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablecol_element.c&lang=en#line-99) · [html_tablecol_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-51) · [LMX adapter: document.lm2:32489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32489)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7ae555027d82ab74"></a>
@@ -19261,7 +19261,7 @@ document\dom\libdom\dom_html_table_col_element_set_v_align(input_table_col input
 
 Source: [html_tablecol_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-39) · [LMX adapter: document.lm2:32397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32397)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ee5c98835baa2ed1"></a>
@@ -19292,7 +19292,7 @@ document\dom\libdom\dom_html_table_col_element_set_width(input_table_col input_w
 
 Source: [html_tablecol_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablecol_element.h&lang=en#line-45) · [LMX adapter: document.lm2:32408](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32408)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_187f090cba1fc744"></a>
@@ -19325,7 +19325,7 @@ document\dom\libdom\dom_html_table_element_create_caption(input_element input_ca
 
 Source: [html_table_element.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-445) · [html_table_element.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-100) · [LMX adapter: document.lm2:32697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32697)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cb193551fd4a003f"></a>
@@ -19358,7 +19358,7 @@ document\dom\libdom\dom_html_table_element_create_t_foot(input_element input_t_f
 
 Source: [html_table_element.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-518) · [html_table_element.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-114) · [LMX adapter: document.lm2:32710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32710)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0f8b6e8b5e9792ac"></a>
@@ -19391,7 +19391,7 @@ document\dom\libdom\dom_html_table_element_create_t_head(input_element input_t_h
 
 Source: [html_table_element.c:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-594) · [html_table_element.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-107) · [LMX adapter: document.lm2:32723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32723)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bc91010144783839"></a>
@@ -19423,7 +19423,7 @@ document\dom\libdom\dom_html_table_element_delete_caption(input_element)
 
 Source: [html_table_element.c:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-491) · [html_table_element.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-104) · [LMX adapter: document.lm2:35786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35786)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_087ff465031dc21e"></a>
@@ -19456,7 +19456,7 @@ document\dom\libdom\dom_html_table_element_delete_row(input_element input_index)
 
 Source: [html_table_element.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-903) · [html_table_element.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-125) · [LMX adapter: document.lm2:32502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32502) · [html_table_element.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-903)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_980c7403605c795e"></a>
@@ -19488,7 +19488,7 @@ document\dom\libdom\dom_html_table_element_delete_t_foot(input_element)
 
 Source: [html_table_element.c:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-567) · [html_table_element.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-118) · [LMX adapter: document.lm2:35786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35786)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4e0dc51d82d56e0c"></a>
@@ -19520,7 +19520,7 @@ document\dom\libdom\dom_html_table_element_delete_t_head(input_element)
 
 Source: [html_table_element.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-644) · [html_table_element.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-111) · [LMX adapter: document.lm2:35786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35786)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b473a89a2c0656dc"></a>
@@ -19551,7 +19551,7 @@ document\dom\libdom\dom_html_table_element_get_align(input_table input_align)
 
 Source: [html_table_element.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-46) · [LMX adapter: document.lm2:32775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32775)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fa1a17cafd19030d"></a>
@@ -19582,7 +19582,7 @@ document\dom\libdom\dom_html_table_element_get_bg_color(input_table input_bg_col
 
 Source: [html_table_element.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-52) · [LMX adapter: document.lm2:32786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32786)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_90388615679fec09"></a>
@@ -19613,7 +19613,7 @@ document\dom\libdom\dom_html_table_element_get_border(input_table input_border)
 
 Source: [html_table_element.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-58) · [LMX adapter: document.lm2:32797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32797)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8d1da6617797d345"></a>
@@ -19646,7 +19646,7 @@ document\dom\libdom\dom_html_table_element_get_caption(input_element input_capti
 
 Source: [html_table_element.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-200) · [html_table_element.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-22) · [LMX adapter: document.lm2:32737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32737)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9fd8d3487d0075ad"></a>
@@ -19677,7 +19677,7 @@ document\dom\libdom\dom_html_table_element_get_cell_padding(input_table input_ce
 
 Source: [html_table_element.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-64) · [LMX adapter: document.lm2:32808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32808)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e271bbf4f3079bac"></a>
@@ -19708,7 +19708,7 @@ document\dom\libdom\dom_html_table_element_get_cell_spacing(input_table input_ce
 
 Source: [html_table_element.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-70) · [LMX adapter: document.lm2:32819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32819)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0bd4003bc448b5b9"></a>
@@ -19739,7 +19739,7 @@ document\dom\libdom\dom_html_table_element_get_frame(input_table input_frame)
 
 Source: [html_table_element.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-76) · [LMX adapter: document.lm2:32830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32830)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_35a323ac58e0482d"></a>
@@ -19784,7 +19784,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_table_element.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-394) · [html_table_element.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-40) · [LMX adapter: document.lm2:32670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32670)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_db010afe0722d046"></a>
@@ -19815,7 +19815,7 @@ document\dom\libdom\dom_html_table_element_get_rules(input_table input_rules)
 
 Source: [html_table_element.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-82) · [LMX adapter: document.lm2:32841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32841)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8a2c8a5712c40c54"></a>
@@ -19846,7 +19846,7 @@ document\dom\libdom\dom_html_table_element_get_summary(input_table input_summary
 
 Source: [html_table_element.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-88) · [LMX adapter: document.lm2:32852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32852)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7a372078298c5183"></a>
@@ -19879,7 +19879,7 @@ document\dom\libdom\dom_html_table_element_get_t_bodies(input_element input_t_bo
 
 Source: [html_table_element.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-428) · [html_table_element.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-43) · [LMX adapter: document.lm2:32683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32683)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3c9bc747b814e911"></a>
@@ -19912,7 +19912,7 @@ document\dom\libdom\dom_html_table_element_get_t_foot(input_element input_t_foot
 
 Source: [html_table_element.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-317) · [html_table_element.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-34) · [LMX adapter: document.lm2:32750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32750)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ffcb674566d17226"></a>
@@ -19945,7 +19945,7 @@ document\dom\libdom\dom_html_table_element_get_t_head(input_element input_t_head
 
 Source: [html_table_element.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-259) · [html_table_element.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-28) · [LMX adapter: document.lm2:32762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32762)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1f627f46348f578d"></a>
@@ -19976,7 +19976,7 @@ document\dom\libdom\dom_html_table_element_get_width(input_table input_width)
 
 Source: [html_table_element.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-94) · [LMX adapter: document.lm2:32863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32863)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ff26a79e893e6a8b"></a>
@@ -20010,7 +20010,7 @@ document\dom\libdom\dom_html_table_element_insert_row(input_element input_index 
 
 Source: [html_table_element.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-730) · [html_table_element.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-121) · [LMX adapter: document.lm2:32516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32516) · [html_table_element.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-730)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9a401d3645173c02"></a>
@@ -20041,7 +20041,7 @@ document\dom\libdom\dom_html_table_element_set_align(input_table input_align)
 
 Source: [html_table_element.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-49) · [LMX adapter: document.lm2:32570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32570)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f174fe0a00aa70e8"></a>
@@ -20072,7 +20072,7 @@ document\dom\libdom\dom_html_table_element_set_bg_color(input_table input_bg_col
 
 Source: [html_table_element.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-55) · [LMX adapter: document.lm2:32581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32581)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_aa170241b3748787"></a>
@@ -20103,7 +20103,7 @@ document\dom\libdom\dom_html_table_element_set_border(input_table input_border)
 
 Source: [html_table_element.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-61) · [LMX adapter: document.lm2:32592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32592)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3e7f265a2a9f1dc4"></a>
@@ -20136,7 +20136,7 @@ document\dom\libdom\dom_html_table_element_set_caption(input_element input_capti
 
 Source: [html_table_element.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-227) · [html_table_element.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-25) · [LMX adapter: document.lm2:32532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32532)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e081becaa0e2ce3b"></a>
@@ -20167,7 +20167,7 @@ document\dom\libdom\dom_html_table_element_set_cell_padding(input_table input_ce
 
 Source: [html_table_element.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-67) · [LMX adapter: document.lm2:32603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32603)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e7c9642e4723831b"></a>
@@ -20198,7 +20198,7 @@ document\dom\libdom\dom_html_table_element_set_cell_spacing(input_table input_ce
 
 Source: [html_table_element.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-73) · [LMX adapter: document.lm2:32614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32614)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_34592fcfe5e17ddf"></a>
@@ -20229,7 +20229,7 @@ document\dom\libdom\dom_html_table_element_set_frame(input_table input_frame)
 
 Source: [html_table_element.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-79) · [LMX adapter: document.lm2:32625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32625)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cb8e3b130c8d8b36"></a>
@@ -20260,7 +20260,7 @@ document\dom\libdom\dom_html_table_element_set_rules(input_table input_rules)
 
 Source: [html_table_element.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-85) · [LMX adapter: document.lm2:32636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32636)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8eda634145b9bc91"></a>
@@ -20291,7 +20291,7 @@ document\dom\libdom\dom_html_table_element_set_summary(input_table input_summary
 
 Source: [html_table_element.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-91) · [LMX adapter: document.lm2:32647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32647)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5d850e5c0c7eb62e"></a>
@@ -20324,7 +20324,7 @@ document\dom\libdom\dom_html_table_element_set_t_foot(input_element input_t_foot
 
 Source: [html_table_element.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-344) · [html_table_element.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-37) · [LMX adapter: document.lm2:32545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32545)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0e37df86724cf993"></a>
@@ -20357,7 +20357,7 @@ document\dom\libdom\dom_html_table_element_set_t_head(input_element input_t_head
 
 Source: [html_table_element.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_table_element.c&lang=en#line-285) · [html_table_element.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-31) · [LMX adapter: document.lm2:32557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32557)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b730a65f92bf55cb"></a>
@@ -20388,7 +20388,7 @@ document\dom\libdom\dom_html_table_element_set_width(input_table input_width)
 
 Source: [html_table_element.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_table_element.h&lang=en#line-97) · [LMX adapter: document.lm2:32658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32658)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_efa90f303973d442"></a>
@@ -20421,7 +20421,7 @@ document\dom\libdom\dom_html_table_row_element_delete_cell(input_element input_i
 
 Source: [html_tablerow_element.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-426) · [html_tablerow_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-60) · [LMX adapter: document.lm2:32875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32875)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2703fab552c3eea1"></a>
@@ -20452,7 +20452,7 @@ document\dom\libdom\dom_html_table_row_element_get_align(input_table input_align
 
 Source: [html_tablerow_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-20) · [LMX adapter: document.lm2:33002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33002)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7c424fe25c67c51b"></a>
@@ -20483,7 +20483,7 @@ document\dom\libdom\dom_html_table_row_element_get_bg_color(input_table input_bg
 
 Source: [html_tablerow_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-26) · [LMX adapter: document.lm2:33013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33013)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_163e0611e5cfed46"></a>
@@ -20528,7 +20528,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_tablerow_element.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-343) · [html_tablerow_element.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-56) · [LMX adapter: document.lm2:32988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32988)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_973a6ba63d42786e"></a>
@@ -20559,7 +20559,7 @@ document\dom\libdom\dom_html_table_row_element_get_ch(input_table input_ch)
 
 Source: [html_tablerow_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-32) · [LMX adapter: document.lm2:33035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33035)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6d69ec8086a80cf5"></a>
@@ -20590,7 +20590,7 @@ document\dom\libdom\dom_html_table_row_element_get_ch_off(input_table input_ch_o
 
 Source: [html_tablerow_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-38) · [LMX adapter: document.lm2:33024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33024)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_50a83641e22ef8f6"></a>
@@ -20623,7 +20623,7 @@ document\dom\libdom\dom_html_table_row_element_get_row_index(input_table input_i
 
 Source: [html_tablerow_element.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-196) · [html_tablerow_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-50) · [LMX adapter: document.lm2:32961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32961)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_30c67cd5cb2e7ed8"></a>
@@ -20656,7 +20656,7 @@ document\dom\libdom\dom_html_table_row_element_get_section_row_index(input_table
 
 Source: [html_tablerow_element.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-293) · [html_tablerow_element.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-53) · [LMX adapter: document.lm2:32974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32974)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5c15b3d51787e78c"></a>
@@ -20687,7 +20687,7 @@ document\dom\libdom\dom_html_table_row_element_get_v_align(input_table input_v_a
 
 Source: [html_tablerow_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-44) · [LMX adapter: document.lm2:33046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33046)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cddb5d3527342110"></a>
@@ -20721,7 +20721,7 @@ document\dom\libdom\dom_html_table_row_element_insert_cell(input_element input_i
 
 Source: [html_tablerow_element.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-359) · [html_tablerow_element.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-64) · [LMX adapter: document.lm2:32889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32889) · [html_tablerow_element.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablerow_element.c&lang=en#line-359)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_39e3b69f1ab564c9"></a>
@@ -20752,7 +20752,7 @@ document\dom\libdom\dom_html_table_row_element_set_align(input_table input_align
 
 Source: [html_tablerow_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-23) · [LMX adapter: document.lm2:32905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32905)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_23a87d7bcefc3f20"></a>
@@ -20783,7 +20783,7 @@ document\dom\libdom\dom_html_table_row_element_set_bg_color(input_table input_bg
 
 Source: [html_tablerow_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-29) · [LMX adapter: document.lm2:32916](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32916)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6089a2411282165e"></a>
@@ -20814,7 +20814,7 @@ document\dom\libdom\dom_html_table_row_element_set_ch(input_table input_ch)
 
 Source: [html_tablerow_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-35) · [LMX adapter: document.lm2:32938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32938)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cde6fcf4f5237469"></a>
@@ -20845,7 +20845,7 @@ document\dom\libdom\dom_html_table_row_element_set_ch_off(input_table input_ch_o
 
 Source: [html_tablerow_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-41) · [LMX adapter: document.lm2:32927](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32927)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a3a978eaa11178fc"></a>
@@ -20876,7 +20876,7 @@ document\dom\libdom\dom_html_table_row_element_set_v_align(input_table input_v_a
 
 Source: [html_tablerow_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablerow_element.h&lang=en#line-47) · [LMX adapter: document.lm2:32949](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-32949)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4e3d4fee4b93ab51"></a>
@@ -20909,7 +20909,7 @@ document\dom\libdom\dom_html_table_section_element_delete_row(input_element inpu
 
 Source: [html_tablesection_element.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-290) · [html_tablesection_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-54) · [LMX adapter: document.lm2:33058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33058)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_20d7c17124f43f22"></a>
@@ -20940,7 +20940,7 @@ document\dom\libdom\dom_html_table_section_element_get_align(input_table_section
 
 Source: [html_tablesection_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-23) · [LMX adapter: document.lm2:33147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33147)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_986b151785d76786"></a>
@@ -20971,7 +20971,7 @@ document\dom\libdom\dom_html_table_section_element_get_ch(input_table_section in
 
 Source: [html_tablesection_element.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-29) · [LMX adapter: document.lm2:33169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33169)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_43d5d72ddba8fd81"></a>
@@ -21002,7 +21002,7 @@ document\dom\libdom\dom_html_table_section_element_get_ch_off(input_table_sectio
 
 Source: [html_tablesection_element.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-35) · [LMX adapter: document.lm2:33158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33158)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_93dd0a21d9ba0bc3"></a>
@@ -21035,7 +21035,7 @@ document\dom\libdom\dom_html_table_section_element_get_rows(input_table_section 
 
 Source: [html_tablesection_element.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-207) · [html_tablesection_element.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-47) · [LMX adapter: document.lm2:33133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33133)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8062387995cf464d"></a>
@@ -21066,7 +21066,7 @@ document\dom\libdom\dom_html_table_section_element_get_v_align(input_table_secti
 
 Source: [html_tablesection_element.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-41) · [LMX adapter: document.lm2:33180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33180)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e43615b82e8308ca"></a>
@@ -21100,7 +21100,7 @@ document\dom\libdom\dom_html_table_section_element_insert_row(input_element inpu
 
 Source: [html_tablesection_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-223) · [html_tablesection_element.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-50) · [LMX adapter: document.lm2:33072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33072) · [html_tablesection_element.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_tablesection_element.c&lang=en#line-223)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bfed6a2cdfc1bd76"></a>
@@ -21131,7 +21131,7 @@ document\dom\libdom\dom_html_table_section_element_set_align(input_table_section
 
 Source: [html_tablesection_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-26) · [LMX adapter: document.lm2:33088](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33088)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_73da1feecc841468"></a>
@@ -21162,7 +21162,7 @@ document\dom\libdom\dom_html_table_section_element_set_ch(input_table_section in
 
 Source: [html_tablesection_element.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-32) · [LMX adapter: document.lm2:33110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33110)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_97d0256dbb2d8e24"></a>
@@ -21193,7 +21193,7 @@ document\dom\libdom\dom_html_table_section_element_set_ch_off(input_table_sectio
 
 Source: [html_tablesection_element.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-38) · [LMX adapter: document.lm2:33099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33099)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a8f6ec26b6fe286b"></a>
@@ -21224,7 +21224,7 @@ document\dom\libdom\dom_html_table_section_element_set_v_align(input_table_secti
 
 Source: [html_tablesection_element.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_tablesection_element.h&lang=en#line-44) · [LMX adapter: document.lm2:33121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33121)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5834803e39f58b3d"></a>
@@ -21256,7 +21256,7 @@ document\dom\libdom\dom_html_text_area_element_blur(input_ele)
 
 Source: [html_text_area_element.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-464) · [html_text_area_element.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-78) · [LMX adapter: document.lm2:35812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_58fa931c5f79750b"></a>
@@ -21288,7 +21288,7 @@ document\dom\libdom\dom_html_text_area_element_focus(input_ele)
 
 Source: [html_text_area_element.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-484) · [html_text_area_element.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-79) · [LMX adapter: document.lm2:35812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3a4c98494b4f54d1"></a>
@@ -21319,7 +21319,7 @@ document\dom\libdom\dom_html_text_area_element_get_access_key(input_text_area in
 
 Source: [html_text_area_element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-27) · [LMX adapter: document.lm2:33341](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33341)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c5b12ee2bdf69728"></a>
@@ -21350,7 +21350,7 @@ document\dom\libdom\dom_html_text_area_element_get_cols(input_text_area input_co
 
 Source: [html_text_area_element.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-39) · [LMX adapter: document.lm2:33268](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33268)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e6ccc14cba74d18b"></a>
@@ -21383,7 +21383,7 @@ document\dom\libdom\dom_html_text_area_element_get_default_value(input_text_area
 
 Source: [html_text_area_element.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-164) · [html_text_area_element.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-18) · [LMX adapter: document.lm2:33352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33352)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_849548b24122d699"></a>
@@ -21416,7 +21416,7 @@ document\dom\libdom\dom_html_text_area_element_get_disabled(input_text_area inpu
 
 Source: [html_text_area_element.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-108) · [html_text_area_element.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-33) · [LMX adapter: document.lm2:33302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33302)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e0f4f75a52870ea2"></a>
@@ -21447,7 +21447,7 @@ document\dom\libdom\dom_html_text_area_element_get_form(input_text_area input_fo
 
 Source: [html_text_area_element.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-24) · [LMX adapter: document.lm2:33329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33329)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2aadcf3288c98bc1"></a>
@@ -21478,7 +21478,7 @@ document\dom\libdom\dom_html_text_area_element_get_name(input_text_area input_na
 
 Source: [html_text_area_element.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-51) · [LMX adapter: document.lm2:33365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33365)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1dffd820ec8353b1"></a>
@@ -21511,7 +21511,7 @@ document\dom\libdom\dom_html_text_area_element_get_read_only(input_text_area inp
 
 Source: [html_text_area_element.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-136) · [html_text_area_element.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-57) · [LMX adapter: document.lm2:33315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33315)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f87ca8e1ec325103"></a>
@@ -21554,7 +21554,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [html_text_area_element.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-45) · [LMX adapter: document.lm2:33279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33279)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9a15595e2059bbaa"></a>
@@ -21585,7 +21585,7 @@ document\dom\libdom\dom_html_text_area_element_get_tab_index(input_text_area inp
 
 Source: [html_text_area_element.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-63) · [LMX adapter: document.lm2:33290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33290)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ff68915e4fa87800"></a>
@@ -21616,7 +21616,7 @@ document\dom\libdom\dom_html_text_area_element_get_type(input_text_area input_ty
 
 Source: [html_text_area_element.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-69) · [LMX adapter: document.lm2:33376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33376)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_08a066ac532aea5a"></a>
@@ -21649,7 +21649,7 @@ document\dom\libdom\dom_html_text_area_element_get_value(input_text_area input_v
 
 Source: [html_text_area_element.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-214) · [html_text_area_element.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-72) · [LMX adapter: document.lm2:33387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33387)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d1ba941f6b32a98c"></a>
@@ -21681,7 +21681,7 @@ document\dom\libdom\dom_html_text_area_element_select(input_ele)
 
 Source: [html_text_area_element.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-504) · [html_text_area_element.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-80) · [LMX adapter: document.lm2:35812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35812)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3ced66a9ef5ea515"></a>
@@ -21712,7 +21712,7 @@ document\dom\libdom\dom_html_text_area_element_set_access_key(input_text_area in
 
 Source: [html_text_area_element.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-30) · [LMX adapter: document.lm2:33219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33219)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2671760ae9a61793"></a>
@@ -21743,7 +21743,7 @@ document\dom\libdom\dom_html_text_area_element_set_cols(input_text_area input_co
 
 Source: [html_text_area_element.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-42) · [LMX adapter: document.lm2:33401](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33401)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ebf24f00a2147ff0"></a>
@@ -21776,7 +21776,7 @@ document\dom\libdom\dom_html_text_area_element_set_default_value(input_text_area
 
 Source: [html_text_area_element.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-192) · [html_text_area_element.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-21) · [LMX adapter: document.lm2:33230](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33230)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_db061440ab21df20"></a>
@@ -21809,7 +21809,7 @@ document\dom\libdom\dom_html_text_area_element_set_disabled(input_text_area inpu
 
 Source: [html_text_area_element.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-122) · [html_text_area_element.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-36) · [LMX adapter: document.lm2:33192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33192)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f5fd45fda6412908"></a>
@@ -21840,7 +21840,7 @@ document\dom\libdom\dom_html_text_area_element_set_name(input_text_area input_na
 
 Source: [html_text_area_element.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-54) · [LMX adapter: document.lm2:33243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33243)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9063d959d5bb97d8"></a>
@@ -21873,7 +21873,7 @@ document\dom\libdom\dom_html_text_area_element_set_read_only(input_text_area inp
 
 Source: [html_text_area_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-150) · [html_text_area_element.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-60) · [LMX adapter: document.lm2:33205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33205)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_49fdcdefee9fc2d4"></a>
@@ -21904,7 +21904,7 @@ document\dom\libdom\dom_html_text_area_element_set_rows(input_text_area input_ro
 
 Source: [html_text_area_element.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-48) · [LMX adapter: document.lm2:33412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33412)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2b867f43a4314063"></a>
@@ -21935,7 +21935,7 @@ document\dom\libdom\dom_html_text_area_element_set_tab_index(input_text_area inp
 
 Source: [html_text_area_element.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-66) · [LMX adapter: document.lm2:33423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33423)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1193afdccb8e0d41"></a>
@@ -21968,7 +21968,7 @@ document\dom\libdom\dom_html_text_area_element_set_value(input_text_area input_v
 
 Source: [html_text_area_element.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_text_area_element.c&lang=en#line-247) · [html_text_area_element.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_text_area_element.h&lang=en#line-75) · [LMX adapter: document.lm2:33254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33254)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_69e11e43ba218a39"></a>
@@ -22001,7 +22001,7 @@ document\dom\libdom\dom_html_title_element_get_text(input_ele input_text)
 
 Source: [html_title_element.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_title_element.c&lang=en#line-150) · [html_title_element.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_title_element.h&lang=en#line-16) · [LMX adapter: document.lm2:33449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33449)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7bc11c7bdbc4f44a"></a>
@@ -22034,7 +22034,7 @@ document\dom\libdom\dom_html_title_element_set_text(input_ele input_text)
 
 Source: [html_title_element.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_title_element.c&lang=en#line-163) · [html_title_element.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_title_element.h&lang=en#line-19) · [LMX adapter: document.lm2:33435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33435)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5a21269799c0bc0f"></a>
@@ -22067,7 +22067,7 @@ document\dom\libdom\dom_html_u_list_element_get_compact(input_ele input_compact)
 
 Source: [html_ulist_element.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-87) · [html_ulist_element.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_ulist_element.h&lang=en#line-17) · [LMX adapter: document.lm2:33488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33488)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0b4dad24fbf5bdd1"></a>
@@ -22098,7 +22098,7 @@ document\dom\libdom\dom_html_u_list_element_get_type(input_ele input_type)
 
 Source: [html_ulist_element.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_ulist_element.h&lang=en#line-23) · [LMX adapter: document.lm2:33501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33501)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_421dbc6c33a34347"></a>
@@ -22131,7 +22131,7 @@ document\dom\libdom\dom_html_u_list_element_set_compact(input_ele input_compact)
 
 Source: [html_ulist_element.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_ulist_element.c&lang=en#line-99) · [html_ulist_element.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_ulist_element.h&lang=en#line-20) · [LMX adapter: document.lm2:33463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33463)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_99a536cc6e6a2cc9"></a>
@@ -22162,7 +22162,7 @@ document\dom\libdom\dom_html_u_list_element_set_type(input_ele input_type)
 
 Source: [html_ulist_element.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_ulist_element.h&lang=en#line-26) · [LMX adapter: document.lm2:33476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33476)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3c8fe2ca89d9eb33"></a>
@@ -22204,7 +22204,7 @@ Create a Hubbub parser instance
 
 Source: [parser.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-868) · [parser.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-73) · [LMX adapter: document.lm2:33557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33557) · [parser.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-74) · [LMX adapter: document.lm2:33557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33557) · [parser.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-868) · [parser.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-73) · [LMX adapter: document.lm2:33557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33557)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ab9d6a0f807683ea"></a>
@@ -22245,7 +22245,7 @@ Notify the parser to complete parsing
 
 Source: [parser.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1031) · [parser.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-90) · [LMX adapter: document.lm2:35838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35838) · [parser.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-91) · [LMX adapter: document.lm2:35838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35838)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_22dd82d4acca2ccb"></a>
@@ -22279,7 +22279,7 @@ document\dom\libdom\dom_hubbub_parser_create(input_params input_parser input_doc
 
 Source: [parser.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-741) · [parser.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-68) · [LMX adapter: document.lm2:33575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33575) · [parser.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-69) · [LMX adapter: document.lm2:33575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33575)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0df3eae5fc69d9d3"></a>
@@ -22309,7 +22309,7 @@ document\dom\libdom\dom_hubbub_parser_destroy(input_parser)
 
 Source: [parser.c:992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-992) · [parser.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-79) · [LMX adapter: document.lm2:35850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35850) · [parser.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-80) · [LMX adapter: document.lm2:35850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35850)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bf9fbe7b242b8392"></a>
@@ -22349,7 +22349,7 @@ Retrieve the encoding
 
 Source: [parser.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1055) · [parser.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-93) · [LMX adapter: document.lm2:33591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33591) · [parser.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-94) · [LMX adapter: document.lm2:33591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33591)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c371a6fadd00e001"></a>
@@ -22383,7 +22383,7 @@ document\dom\libdom\dom_hubbub_parser_insert_chunk(input_parser input_data input
 
 Source: [parser.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-86) · [LMX adapter: document.lm2:33528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33528) · [parser.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-87) · [LMX adapter: document.lm2:33528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33528) · [parser.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-86) · [LMX adapter: document.lm2:33528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33528)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b50c667beada9fea"></a>
@@ -22425,7 +22425,7 @@ Parse data with Hubbub parser
 
 Source: [parser.c:1010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.c&lang=en#line-1010) · [parser.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-82) · [LMX adapter: document.lm2:33513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33513) · [parser.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-83) · [LMX adapter: document.lm2:33513](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33513)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_20f78fe091e31cbc"></a>
@@ -22459,7 +22459,7 @@ document\dom\libdom\dom_hubbub_parser_pause(input_parser input_pause)
 
 Source: [parser.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-97) · [LMX adapter: document.lm2:33543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33543) · [parser.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fhubbub%2Fparser.h&lang=en#line-105) · [LMX adapter: document.lm2:33543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33543)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f40c68b8b1831ab1"></a>
@@ -22517,7 +22517,7 @@ document\dom\libdom\dom_implementation_create_document(input_impl_type input_nam
 
 Source: [implementation.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-123) · [implementation.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fimplementation.h&lang=en#line-41) · [LMX adapter: document.lm2:35547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35547) · [implementation.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-123)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4488c29556c01d7a"></a>
@@ -22562,7 +22562,7 @@ document\dom\libdom\dom_implementation_create_document_type(input_qname input_pu
 
 Source: [implementation.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-41) · [implementation.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fimplementation.h&lang=en#line-36) · [LMX adapter: document.lm2:26496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26496)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a9a5c73b94d1466f"></a>
@@ -22599,7 +22599,7 @@ document\dom\libdom\dom_implementation_get_feature(input_feature input_version i
 
 Source: [implementation.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-274) · [implementation.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fimplementation.h&lang=en#line-49) · [LMX adapter: document.lm2:26549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26549)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_57c64d260f55ed06"></a>
@@ -22633,7 +22633,7 @@ document\dom\libdom\dom_implementation_has_feature(input_feature input_version i
 
 Source: [implementation.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fimplementation.c&lang=en#line-21) · [implementation.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fimplementation.h&lang=en#line-32) · [LMX adapter: document.lm2:26534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26534)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a47c62e8957481e9"></a>
@@ -22676,7 +22676,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [namednodemap.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnamednodemap.h&lang=en#line-22) · [LMX adapter: document.lm2:34963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34963)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_67b8bb3e99d85297"></a>
@@ -22704,7 +22704,7 @@ document\dom\libdom\dom_namednodemap_ref(input_map)
 
 Source: [namednodemap.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnamednodemap.h&lang=en#line-19) · [LMX adapter: document.lm2:35987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35987)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f7ff4f9866357609"></a>
@@ -22732,7 +22732,7 @@ document\dom\libdom\dom_namednodemap_unref(input_map)
 
 Source: [namednodemap.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnamednodemap.h&lang=en#line-20) · [LMX adapter: document.lm2:35987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35987)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e1105d10562346f1"></a>
@@ -22769,7 +22769,7 @@ Finalise the namespace component
 
 Source: [namespace.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fnamespace.c&lang=en#line-80) · [dom.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fdom.h&lang=en#line-121) · [LMX adapter: document.lm2:35577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35577) · [dom.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fdom.h&lang=en#line-122) · [LMX adapter: document.lm2:35577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35577)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_571e8ede95aa0197"></a>
@@ -22801,7 +22801,7 @@ document\dom\libdom\dom_node_append_child(input_node input_new_child input_resul
 
 Source: [node.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-368) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35331) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35331)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:368 (libdom: dom_node_append_child)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-368) · [LMX adapter: document.lm2:35331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35331)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b36efe0bf5e2dcb2"></a>
@@ -22833,7 +22833,7 @@ document\dom\libdom\dom_node_clone_node(input_node input_deep input_result)
 
 Source: [node.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-389) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34975) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34975)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:389 (libdom: dom_node_clone_node)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-389) · [LMX adapter: document.lm2:34975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34975)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_56d8e780256e6cb9"></a>
@@ -22865,7 +22865,7 @@ document\dom\libdom\dom_node_compare_document_position(input_node input_other in
 
 Source: [node.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-466) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35397) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35397)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:466 (libdom: dom_node_compare_document_position)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-466) · [LMX adapter: document.lm2:35397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35397)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1d040cdf9138fd55"></a>
@@ -22896,7 +22896,7 @@ document\dom\libdom\dom_node_get_attributes(input_node input_result)
 
 Source: [node.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-310) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35281) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35281)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:310 (libdom: dom_node_get_attributes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-310) · [LMX adapter: document.lm2:35281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35281)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_57e039b328d099c5"></a>
@@ -22927,7 +22927,7 @@ document\dom\libdom\dom_node_get_base(input_node input_result)
 
 Source: [node.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-458) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:458 (libdom: dom_node_get_base)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-458) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_080387c3722b13e5"></a>
@@ -22958,7 +22958,7 @@ document\dom\libdom\dom_node_get_child_nodes(input_node input_result)
 
 Source: [node.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-260) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35294) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35294)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:260 (libdom: dom_node_get_child_nodes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-260) · [LMX adapter: document.lm2:35294](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35294)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fa8f78be67036c4d"></a>
@@ -22991,7 +22991,7 @@ document\dom\libdom\dom_node_get_feature(input_node input_feature input_version 
 
 Source: [node.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-548) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35079) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35079)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:548 (libdom: dom_node_get_feature)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-548) · [LMX adapter: document.lm2:35079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35079)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0cb5052cd6af8d82"></a>
@@ -23022,7 +23022,7 @@ document\dom\libdom\dom_node_get_first_child(input_node input_result)
 
 Source: [node.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-269) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:269 (libdom: dom_node_get_first_child)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-269) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ab493a2295c1daad"></a>
@@ -23053,7 +23053,7 @@ document\dom\libdom\dom_node_get_last_child(input_node input_result)
 
 Source: [node.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-279) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:279 (libdom: dom_node_get_last_child)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-279) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1b6d881c26fa5589"></a>
@@ -23084,7 +23084,7 @@ document\dom\libdom\dom_node_get_local_name(input_node input_result)
 
 Source: [node.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-441) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:441 (libdom: dom_node_get_local_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-441) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e71047728b35284c"></a>
@@ -23115,7 +23115,7 @@ document\dom\libdom\dom_node_get_namespace(input_node input_result)
 
 Source: [node.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-417) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:417 (libdom: dom_node_get_namespace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-417) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_093a9868c9a72bb2"></a>
@@ -23146,7 +23146,7 @@ document\dom\libdom\dom_node_get_next_sibling(input_node input_result)
 
 Source: [node.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-300) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:300 (libdom: dom_node_get_next_sibling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-300) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_210eafb45f91a1c5"></a>
@@ -23179,7 +23179,7 @@ document\dom\libdom\dom_node_get_node_name(input_node input_result)
 
 Source: [node.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-213) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-215) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:215 (libdom: dom_node_get_node_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-215) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_73715297532b9ccf"></a>
@@ -23210,7 +23210,7 @@ document\dom\libdom\dom_node_get_node_type(input_node input_result)
 
 Source: [node.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-241) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34991) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34991)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:241 (libdom: dom_node_get_node_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-241) · [LMX adapter: document.lm2:34991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34991)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fa3cabe12f7f5788"></a>
@@ -23241,7 +23241,7 @@ document\dom\libdom\dom_node_get_node_value(input_node input_result)
 
 Source: [node.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-223) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:223 (libdom: dom_node_get_node_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-223) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b110d6b32efc671e"></a>
@@ -23272,7 +23272,7 @@ document\dom\libdom\dom_node_get_owner_document(input_node input_result)
 
 Source: [node.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-319) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35267) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35267) · [document.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fdocument.h&lang=en#line-39) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35267)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:319 (libdom: dom_node_get_owner_document)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-319) · [LMX adapter: document.lm2:35267](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35267)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5a25f8615153a5fe"></a>
@@ -23303,7 +23303,7 @@ document\dom\libdom\dom_node_get_parent_node(input_node input_result)
 
 Source: [node.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-250) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:250 (libdom: dom_node_get_parent_node)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-250) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1ee5cc551640cbcc"></a>
@@ -23334,7 +23334,7 @@ document\dom\libdom\dom_node_get_prefix(input_node input_result)
 
 Source: [node.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-425) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:425 (libdom: dom_node_get_prefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-425) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f8d9980dde4276ee"></a>
@@ -23365,7 +23365,7 @@ document\dom\libdom\dom_node_get_previous_sibling(input_node input_result)
 
 Source: [node.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-289) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:289 (libdom: dom_node_get_previous_sibling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-289) · [LMX adapter: document.lm2:35165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35165)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b8c3e80beea1d95b"></a>
@@ -23396,7 +23396,7 @@ document\dom\libdom\dom_node_get_text_content(input_node input_result)
 
 Source: [node.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-479) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:479 (libdom: dom_node_get_text_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-479) · [LMX adapter: document.lm2:35211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35211)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0693377e376b43fe"></a>
@@ -23428,7 +23428,7 @@ document\dom\libdom\dom_node_get_user_data(input_node input_key input_result)
 
 Source: [node.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-570) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26663) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26663)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:570 (libdom: dom_node_get_user_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-570) · [LMX adapter: document.lm2:26663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26663)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_c606949e6cd29336"></a>
@@ -23459,7 +23459,7 @@ document\dom\libdom\dom_node_has_attributes(input_node input_result)
 
 Source: [node.h:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-449) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:449 (libdom: dom_node_has_attributes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-449) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_08e217eec0ca2921"></a>
@@ -23490,7 +23490,7 @@ document\dom\libdom\dom_node_has_child_nodes(input_node input_result)
 
 Source: [node.h:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-380) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:380 (libdom: dom_node_has_child_nodes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-380) · [LMX adapter: document.lm2:35145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35145)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_38b714e2c2f613c0"></a>
@@ -23523,7 +23523,7 @@ document\dom\libdom\dom_node_insert_before(input_node input_new_child input_ref_
 
 Source: [node.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-328) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35379) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35379)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:328 (libdom: dom_node_insert_before)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-328) · [LMX adapter: document.lm2:35379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35379)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_6256046e78004e45"></a>
@@ -23555,7 +23555,7 @@ document\dom\libdom\dom_node_is_default_namespace(input_node input_namespace inp
 
 Source: [node.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-517) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35097) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35097)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:517 (libdom: dom_node_is_default_namespace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-517) · [LMX adapter: document.lm2:35097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35097)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9d2b6275dd0e2497"></a>
@@ -23587,7 +23587,7 @@ document\dom\libdom\dom_node_is_equal(input_node input_other input_result)
 
 Source: [node.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-537) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:537 (libdom: dom_node_is_equal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-537) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b39dfce6d99f001d"></a>
@@ -23619,7 +23619,7 @@ document\dom\libdom\dom_node_is_same(input_node input_other input_result)
 
 Source: [node.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-497) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:497 (libdom: dom_node_is_same)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-497) · [LMX adapter: document.lm2:35307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35307)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2c168c97ae03f719"></a>
@@ -23652,7 +23652,7 @@ document\dom\libdom\dom_node_is_supported(input_node input_feature input_version
 
 Source: [node.h:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-406) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35061) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35061)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:406 (libdom: dom_node_is_supported)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-406) · [LMX adapter: document.lm2:35061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35061)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a94184cedc083eb4"></a>
@@ -23684,7 +23684,7 @@ document\dom\libdom\dom_node_lookup_namespace(input_node input_prefix input_resu
 
 Source: [node.h:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-528) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35129) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35129) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:528 (libdom: dom_node_lookup_namespace)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-528) · [LMX adapter: document.lm2:35129](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35129)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_1b974f96c24c5b2f"></a>
@@ -23716,7 +23716,7 @@ document\dom\libdom\dom_node_lookup_prefix(input_node input_namespace input_resu
 
 Source: [node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-508) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35113) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35113)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:508 (libdom: dom_node_lookup_prefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-508) · [LMX adapter: document.lm2:35113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35113)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2fbd6617412bfa2e"></a>
@@ -23746,7 +23746,7 @@ document\dom\libdom\dom_node_normalize(input_node)
 
 Source: [node.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-399) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36001) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36001)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:399 (libdom: dom_node_normalize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-399) · [LMX adapter: document.lm2:36001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36001)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_823b3836420dc3d7"></a>
@@ -23778,7 +23778,7 @@ document\dom\libdom\dom_node_ref(input_node)
 
 Source: [node.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-176) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35860) · [node.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-178) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35860) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35860)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:178 (libdom: dom_node_ref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-178) · [LMX adapter: document.lm2:35860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35860)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_19e327571e16c6d6"></a>
@@ -23810,7 +23810,7 @@ document\dom\libdom\dom_node_remove_child(input_node input_old_child input_resul
 
 Source: [node.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-356) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35346) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35346)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:356 (libdom: dom_node_remove_child)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-356) · [LMX adapter: document.lm2:35346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35346)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e02c5e957c94f6c1"></a>
@@ -23843,7 +23843,7 @@ document\dom\libdom\dom_node_replace_child(input_node input_new_child input_old_
 
 Source: [node.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-342) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35362) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35362)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:342 (libdom: dom_node_replace_child)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-342) · [LMX adapter: document.lm2:35362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35362)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_88cb3652d4196b50"></a>
@@ -23874,7 +23874,7 @@ document\dom\libdom\dom_node_set_node_value(input_node input_value)
 
 Source: [node.h:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-232) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35028) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35028)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:232 (libdom: dom_node_set_node_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-232) · [LMX adapter: document.lm2:35028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35028)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fdd8d890e9ca551b"></a>
@@ -23905,7 +23905,7 @@ document\dom\libdom\dom_node_set_prefix(input_node input_prefix)
 
 Source: [node.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-433) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35016) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35016)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:433 (libdom: dom_node_set_prefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-433) · [LMX adapter: document.lm2:35016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35016)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_55e6c234f11bfffb"></a>
@@ -23936,7 +23936,7 @@ document\dom\libdom\dom_node_set_text_content(input_node input_content)
 
 Source: [node.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-488) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35004) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35004)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:488 (libdom: dom_node_set_text_content)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-488) · [LMX adapter: document.lm2:35004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35004)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_97fea49bd15a7131"></a>
@@ -23970,7 +23970,7 @@ document\dom\libdom\dom_node_set_user_data(input_node input_key input_data input
 
 Source: [node.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-558) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35041) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35041)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:558 (libdom: dom_node_set_user_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-558) · [LMX adapter: document.lm2:35041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35041)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ade14346b2c68f1a"></a>
@@ -24000,7 +24000,7 @@ document\dom\libdom\dom_node_try_destroy(input_node)
 
 Source: [node.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-188) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35871) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35871)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:188 (libdom: dom_node_try_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-188) · [LMX adapter: document.lm2:35871](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35871)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_38cef618b3afd847"></a>
@@ -24028,7 +24028,7 @@ document\dom\libdom\dom_node_unref(input_node)
 
 Source: [node.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-195) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35881) · [node.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fnode.h&lang=en#line-50) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35881)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [C source: node.h:195 (libdom: dom_node_unref)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnode.h&lang=en#line-195) · [LMX adapter: document.lm2:35881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35881)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b5511ea8dacd187f"></a>
@@ -24071,7 +24071,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [nodelist.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnodelist.h&lang=en#line-20) · [LMX adapter: document.lm2:35413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35413)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_4acd69265d3223a8"></a>
@@ -24099,7 +24099,7 @@ document\dom\libdom\dom_nodelist_ref(input_list)
 
 Source: [nodelist.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnodelist.h&lang=en#line-17) · [LMX adapter: document.lm2:36012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36012)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_aa536c721f5306ff"></a>
@@ -24127,7 +24127,7 @@ document\dom\libdom\dom_nodelist_unref(input_list)
 
 Source: [nodelist.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fnodelist.h&lang=en#line-18) · [LMX adapter: document.lm2:36012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36012)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d1441c5225c1e03f"></a>
@@ -24168,7 +24168,7 @@ Get the UCS4 character at position index
 
 Source: [string.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-486) · [string.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-81) · [LMX adapter: document.lm2:33726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33726) · [string.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-84) · [LMX adapter: document.lm2:33726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33726) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_faf6f2a2f9a6c60e"></a>
@@ -24200,7 +24200,7 @@ document\dom\libdom\dom_string_byte_length(input_str)
 
 Source: [string.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-906) · [string.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-78) · [LMX adapter: document.lm2:35620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35620) · [string.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-79) · [LMX adapter: document.lm2:35620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35620)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f84968ec22e590a1"></a>
@@ -24233,7 +24233,7 @@ document\dom\libdom\dom_string_caseless_isequal(input_s1 input_s2)
 
 Source: [string.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-247) · [string.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-55) · [LMX adapter: document.lm2:35589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35589) · [string.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-56) · [LMX adapter: document.lm2:35589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35589)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d6c081f872517652"></a>
@@ -24275,7 +24275,7 @@ Case insensitively compare DOM string with lwc_string
 
 Source: [string.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-335) · [string.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-60) · [LMX adapter: document.lm2:26628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26628) · [string.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-61) · [LMX adapter: document.lm2:26628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26628)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_af30744b5e0f119f"></a>
@@ -24312,7 +24312,7 @@ document\dom\libdom\dom_string_concat(input_s1 input_s2 input_result)
 
 Source: [string.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-533) · [string.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-87) · [LMX adapter: document.lm2:33636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33636) · [string.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-88) · [LMX adapter: document.lm2:33636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33636)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 <a id="scenario-more_data_dom_unicode_string"></a>
 **Join DOM strings containing Unicode**
@@ -24382,7 +24382,7 @@ document\dom\libdom\dom_string_create(input_ptr input_len input_str)
 
 Source: [string.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-75) · [string.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-43) · [LMX adapter: document.lm2:26565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26565) · [string.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-44) · [LMX adapter: document.lm2:26565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26565)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_cdab38d0e4071443"></a>
@@ -24422,7 +24422,7 @@ document\dom\libdom\dom_string_create_interned(input_ptr input_len input_str)
 
 Source: [string.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-123) · [string.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-46) · [LMX adapter: document.lm2:26565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26565)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e3d8eec69efbb889"></a>
@@ -24454,7 +24454,7 @@ document\dom\libdom\dom_string_data(input_str)
 
 Source: [string.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-887) · [string.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-71) · [LMX adapter: document.lm2:35609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35609) · [string.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-76) · [LMX adapter: document.lm2:35609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35609)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_bc4cc39fb54a9833"></a>
@@ -24484,7 +24484,7 @@ document\dom\libdom\dom_string_destroy(input_str)
 
 Source: [string.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-32) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35919) · [string.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-33) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35919) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d7c906152f506317"></a>
@@ -24516,7 +24516,7 @@ document\dom\libdom\dom_string_hash(input_str)
 
 Source: [string.c:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-844) · [string.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-113) · [LMX adapter: document.lm2:35901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35901) · [string.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-114) · [LMX adapter: document.lm2:35901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35901)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_07ca2307c14f2321"></a>
@@ -24549,7 +24549,7 @@ document\dom\libdom\dom_string_index(input_str input_chr)
 
 Source: [string.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-384) · [string.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-63) · [LMX adapter: document.lm2:33704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33704) · [string.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-64) · [LMX adapter: document.lm2:33704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33704)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_113604229fad01e0"></a>
@@ -24589,7 +24589,7 @@ document\dom\libdom\dom_string_insert(input_target input_source input_offset inp
 
 Source: [string.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-647) · [string.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-95) · [LMX adapter: document.lm2:33652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33652) · [string.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-96) · [LMX adapter: document.lm2:33652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33652)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_95246c1e7b569256"></a>
@@ -24629,7 +24629,7 @@ Make the dom_string be interned
 
 Source: [string.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-166) · [string.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-49) · [LMX adapter: document.lm2:33690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33690) · [string.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-50) · [LMX adapter: document.lm2:33690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33690)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_456e4765f59dd6fd"></a>
@@ -24662,7 +24662,7 @@ document\dom\libdom\dom_string_isequal(input_s1 input_s2)
 
 Source: [string.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-200) · [string.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-53) · [LMX adapter: document.lm2:35589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35589) · [string.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-54) · [LMX adapter: document.lm2:35589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35589)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_5d0f532024de640c"></a>
@@ -24706,7 +24706,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [string.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-463) · [string.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-68) · [LMX adapter: document.lm2:35901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35901) · [string.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-69) · [LMX adapter: document.lm2:35901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35901)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f696c731d25c8f1e"></a>
@@ -24748,7 +24748,7 @@ Case sensitively compare DOM string with lwc_string
 
 Source: [string.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-300) · [string.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-58) · [LMX adapter: document.lm2:26628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26628) · [string.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-59) · [LMX adapter: document.lm2:26628](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26628)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_00e39f5757f8ffa0"></a>
@@ -24780,7 +24780,7 @@ document\dom\libdom\dom_string_ref(input_str)
 
 Source: [string.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-24) · [LMX adapter: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35891) · [string.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-25) · [LMX adapter: document.lm2:35891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35891) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_e879e4f0e423a822"></a>
@@ -24819,7 +24819,7 @@ document\dom\libdom\dom_string_replace(input_target input_source input_i1 input_
 
 Source: [string.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-741) · [string.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-100) · [LMX adapter: document.lm2:33671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33671) · [string.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-101) · [LMX adapter: document.lm2:33671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33671)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_2777e29a91c328b2"></a>
@@ -24852,7 +24852,7 @@ document\dom\libdom\dom_string_rindex(input_str input_chr)
 
 Source: [string.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-421) · [string.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-65) · [LMX adapter: document.lm2:33704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33704) · [string.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-66) · [LMX adapter: document.lm2:33704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33704)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_02a86612b8add1fc"></a>
@@ -24890,7 +24890,7 @@ document\dom\libdom\dom_string_substr(input_str input_i1 input_i2 input_result)
 
 Source: [string.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-588) · [string.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-91) · [LMX adapter: document.lm2:33743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33743) · [string.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-92) · [LMX adapter: document.lm2:33743](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33743)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0f06760317d0337b"></a>
@@ -24933,7 +24933,7 @@ note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
 
 Source: [string.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-966) · [string.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-109) · [LMX adapter: document.lm2:33605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33605) · [string.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-110) · [LMX adapter: document.lm2:33605](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33605) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_48bd23621b97dfda"></a>
@@ -24976,7 +24976,7 @@ note: Right now, will return DOM_NOT_SUPPORTED_ERR if ascii_only is false.
 
 Source: [string.c:920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-920) · [string.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-105) · [LMX adapter: document.lm2:33620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33620) · [string.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-106) · [LMX adapter: document.lm2:33620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33620) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_fa4f38dd0dab1857"></a>
@@ -25006,7 +25006,7 @@ document\dom\libdom\dom_string_unref(input_str)
 
 Source: [string.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-35) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35919) · [string.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Fstring.h&lang=en#line-36) · [LMX adapter: document.lm2:35919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35919) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3f378121215aeb05"></a>
@@ -25037,7 +25037,7 @@ document\dom\libdom\dom_text_get_is_element_content_whitespace(input_text input_
 
 Source: [text.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-42) · [LMX adapter: document.lm2:35441](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35441)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_7c86af1b45672283"></a>
@@ -25068,7 +25068,7 @@ document\dom\libdom\dom_text_get_whole_text(input_text input_result)
 
 Source: [text.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-53) · [LMX adapter: document.lm2:35454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35454)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_a8d42cd875f5abd9"></a>
@@ -25100,7 +25100,7 @@ document\dom\libdom\dom_text_replace_whole_text(input_text input_content input_r
 
 Source: [text.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-61) · [LMX adapter: document.lm2:35425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35425) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d04e245d860c7aed"></a>
@@ -25132,7 +25132,7 @@ document\dom\libdom\dom_text_split_text(input_text input_offset input_result)
 
 Source: [text.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftext.h&lang=en#line-33) · [LMX adapter: document.lm2:35467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35467)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_f3345fb6d84dfe3b"></a>
@@ -25163,7 +25163,7 @@ document\dom\libdom\dom_tokenlist_add(input_list input_value)
 
 Source: [tokenlist.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-39) · [LMX adapter: document.lm2:35494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35494) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_3e428d7161f9f2d4"></a>
@@ -25195,7 +25195,7 @@ document\dom\libdom\dom_tokenlist_contains(input_list input_value input_contains
 
 Source: [tokenlist.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-37) · [LMX adapter: document.lm2:35520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35520) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_9686a29f5088d874"></a>
@@ -25227,7 +25227,7 @@ document\dom\libdom\dom_tokenlist_create(input_ele input_attr input_list)
 
 Source: [tokenlist.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-21) · [LMX adapter: document.lm2:34777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34777) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32) · [element.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Felement.h&lang=en#line-27) · [LMX adapter: document.lm2:34777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-34777)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_83bfb8584b05765b"></a>
@@ -25258,7 +25258,7 @@ document\dom\libdom\dom_tokenlist_get_length(input_list input_length)
 
 Source: [tokenlist.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-23) · [LMX adapter: document.lm2:35535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35535)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_b730f70316d7ff2d"></a>
@@ -25289,7 +25289,7 @@ document\dom\libdom\dom_tokenlist_get_value(input_list input_value)
 
 Source: [tokenlist.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-31) · [LMX adapter: document.lm2:35482](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35482)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_530eef5206da1e52"></a>
@@ -25317,7 +25317,7 @@ document\dom\libdom\dom_tokenlist_ref(input_list)
 
 Source: [tokenlist.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-18) · [LMX adapter: document.lm2:36026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36026)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_ac9ab0a116bb9364"></a>
@@ -25348,7 +25348,7 @@ document\dom\libdom\dom_tokenlist_remove(input_list input_value)
 
 Source: [tokenlist.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-41) · [LMX adapter: document.lm2:35494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35494) · [string.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fcore%2Fstring.c&lang=en#line-32)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_d5388a42dd20bc23"></a>
@@ -25379,7 +25379,7 @@ document\dom\libdom\dom_tokenlist_set_value(input_list input_value)
 
 Source: [tokenlist.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-34) · [LMX adapter: document.lm2:35494](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35494)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_14d39661644dd59e"></a>
@@ -25407,7 +25407,7 @@ document\dom\libdom\dom_tokenlist_unref(input_list)
 
 Source: [tokenlist.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fcore%2Ftokenlist.h&lang=en#line-19) · [LMX adapter: document.lm2:36026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-36026)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_76fc9df448c63c6b"></a>
@@ -25456,7 +25456,7 @@ Calling `run` yields a `dom_xml_error` value that another method of the same inp
 
 Source: [expat_xmlparser.c:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-598) · [xmlparser.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-31) · [LMX adapter: document.lm2:35935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35935) · [xmlparser.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-32) · [LMX adapter: document.lm2:35935](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35935)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0540ac296697a9b0"></a>
@@ -25494,7 +25494,7 @@ document\dom\libdom\dom_xml_parser_create(input_enc input_int_enc input_msg inpu
 
 Source: [expat_xmlparser.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-466) · [xmlparser.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-20) · [LMX adapter: document.lm2:26515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26515) · [xmlparser.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-21) · [LMX adapter: document.lm2:26515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26515)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_0b769c88be061e49"></a>
@@ -25524,7 +25524,7 @@ document\dom\libdom\dom_xml_parser_destroy(input_parser)
 
 Source: [expat_xmlparser.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-560) · [xmlparser.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-24) · [LMX adapter: document.lm2:35947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35947) · [xmlparser.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-25) · [LMX adapter: document.lm2:35947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-35947)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_44c49a2d77b62056"></a>
@@ -25558,7 +25558,7 @@ document\dom\libdom\dom_xml_parser_parse_chunk(input_parser input_data input_len
 
 Source: [expat_xmlparser.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fexpat_xmlparser.c&lang=en#line-575) · [xmlparser.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-27) · [LMX adapter: document.lm2:33761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33761) · [xmlparser.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fbindings%2Fxml%2Fxmlparser.h&lang=en#line-28) · [LMX adapter: document.lm2:33761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-33761)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 
 <a id="method-capi_8a40613bca4daeaf"></a>
@@ -25600,4 +25600,4 @@ exported interface documented in include/dom/walk.h
 
 Source: [walk.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Futils%2Fwalk.c&lang=en#line-49) · [walk.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fwalk.h&lang=en#line-50) · [LMX adapter: document.lm2:26594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26594) · [walk.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fwalk.h&lang=en#line-59) · [LMX adapter: document.lm2:26594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-26594)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document Object Model](https://en.wikipedia.org/wiki/Document_Object_Model) · [Repository: libdom](https://github.com/netsurf-browser/libdom)
+[Explore: How markup, document trees and styles create a web page](../../../../html/read.html?doc=html/reading/html-dom.en.md&lang=en)

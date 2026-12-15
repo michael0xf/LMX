@@ -61,7 +61,7 @@ document\markup\yxml\yxml_eof(input_arg1)
 
 Source: [yxml.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-137) · [LMX adapter: document.lm2:68189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68189) · [yxml.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-143) · [LMX adapter: document.lm2:68189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68189) · [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-1053)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+[Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
 
 <a id="method-capi_9ebfdf3b6695c6fa"></a>
@@ -91,7 +91,7 @@ document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 
 Source: [yxml.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-131) · [LMX adapter: document.lm2:68175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68175) · [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-324)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+[Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
 
 <a id="method-capi_97192bcdb93d77e2"></a>
@@ -122,7 +122,7 @@ document\markup\yxml\yxml_parse(input_arg1 input_arg2)
 
 Source: [yxml.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-134) · [LMX adapter: document.lm2:68162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68162) · [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=en#line-335)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+[Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)
 
 <a id="scenario-data_yxml_stream"></a>
 **Read XML events one byte at a time**
@@ -210,4 +210,4 @@ document\markup\yxml\yxml_symlen(input_x input_s)
 
 Source: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-150) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68147) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=en#line-156) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68147)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+[Explore: How XML stores a document tree and lets you select its parts](../../../../html/read.html?doc=html/reading/xml.en.md&lang=en)

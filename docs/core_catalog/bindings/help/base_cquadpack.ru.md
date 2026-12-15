@@ -78,7 +78,7 @@ math\integrate\cquadpack\c99_quad_dqagi(input_func input_bound input_inf input_e
 
 Источник: [c99_quad.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-22) · [Адаптер LMX: math.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2920) · [c99_quad.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-23) · [Адаптер LMX: math.lm2:2920](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2920)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_38c8a21c4af2c115"></a>
@@ -117,7 +117,7 @@ math\integrate\cquadpack\c99_quad_dqags(input_func input_a input_b input_epsabs 
 
 Источник: [c99_quad.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-17) · [Адаптер LMX: math.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2880) · [c99_quad.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2880)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_54d41e5bca757aee"></a>
@@ -154,7 +154,7 @@ math\integrate\cquadpack\c99_quad_dqk21(input_func input_a input_b input_abserr 
 
 Источник: [c99_quad.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:2902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2902) · [c99_quad.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-26) · [Адаптер LMX: math.lm2:2902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2902)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_bfe184924f58ef50"></a>
@@ -202,7 +202,7 @@ double:
 
 Источник: [c99_quad.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2943) · [c99_quad.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_quad.h&lang=ru#line-34) · [Адаптер LMX: math.lm2:2943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2943)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_503910d32201e417"></a>
@@ -240,7 +240,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K15(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-11) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436) · [lmx_quadpack.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-12) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_4ad1d122c9cf0e29"></a>
@@ -280,7 +280,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K15I(input_f input_boun input_inf input_
 
 Источник: [lmx_quadpack.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-25) · [Адаптер LMX: math.lm2:3535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3535) · [lmx_quadpack.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-26) · [Адаптер LMX: math.lm2:3535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3535)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_e8c5411c6cf317f1"></a>
@@ -324,7 +324,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K15W(input_f input_w input_p1 input_p2 i
 
 Источник: [lmx_quadpack.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-29) · [Адаптер LMX: math.lm2:3559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3559) · [lmx_quadpack.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-30) · [Адаптер LMX: math.lm2:3559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3559)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_2e6d36976c9173b7"></a>
@@ -360,7 +360,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K21(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-14) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_eec263c026e1be57"></a>
@@ -396,7 +396,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K31(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-16) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_64922beb7488b62e"></a>
@@ -432,7 +432,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K41(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-18) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_dba2592ecfa43e3e"></a>
@@ -468,7 +468,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K51(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-20) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_eb980b36bb702032"></a>
@@ -504,7 +504,7 @@ math\integrate\cquadpack\lmx_quadpack_G_K61(input_f input_a input_b input_abserr
 
 Источник: [lmx_quadpack.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-22) · [Адаптер LMX: math.lm2:3436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3436)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_a382b3fa4037ba3e"></a>
@@ -543,7 +543,7 @@ math\integrate\cquadpack\lmx_quadpack_dqag(input_f input_a input_b input_epsabs 
 
 Источник: [lmx_quadpack.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-45) · [Адаптер LMX: math.lm2:3112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3112)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_219e355f12062827"></a>
@@ -583,7 +583,7 @@ math\integrate\cquadpack\lmx_quadpack_dqage(input_f input_a input_b input_epsabs
 
 Источник: [lmx_quadpack.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-47) · [Адаптер LMX: math.lm2:3136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3136)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_9389898cca6fcde1"></a>
@@ -621,7 +621,7 @@ math\integrate\cquadpack\lmx_quadpack_dqagi(input_f input_bound input_inf input_
 
 Источник: [lmx_quadpack.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-37) · [Адаптер LMX: math.lm2:3511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3511)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 <a id="scenario-more_science_infinite_decay_integral"></a>
 **Интеграл на бесконечном интервале**
@@ -686,7 +686,7 @@ math\integrate\cquadpack\lmx_quadpack_dqagp(input_f input_a input_b input_npts2 
 
 Источник: [lmx_quadpack.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-41) · [Адаптер LMX: math.lm2:3409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3409)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_81215fa712490452"></a>
@@ -724,7 +724,7 @@ math\integrate\cquadpack\lmx_quadpack_dqags(input_f input_a input_b input_epsabs
 
 Источник: [lmx_quadpack.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-39) · [Адаптер LMX: math.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3204)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_440b608fb8f9d7e0"></a>
@@ -763,7 +763,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawc(input_f input_a input_b input_c inpu
 
 Источник: [lmx_quadpack.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-82) · [Адаптер LMX: math.lm2:3044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3044)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_0f4ff5e7194ca835"></a>
@@ -802,7 +802,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawce(input_f input_a input_b input_c inp
 
 Источник: [lmx_quadpack.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-84) · [Адаптер LMX: math.lm2:3044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3044)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_1fbd99f93a607102"></a>
@@ -840,7 +840,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawf(input_f input_a input_omega input_in
 
 Источник: [lmx_quadpack.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-66) · [Адаптер LMX: math.lm2:3385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3385)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_aafa8fef1ef45378"></a>
@@ -884,7 +884,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawfe(input_f input_a input_omega input_i
 
 Источник: [lmx_quadpack.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-63) · [Адаптер LMX: math.lm2:3351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3351)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_e6e672d3c4396ba9"></a>
@@ -924,7 +924,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawo(input_f input_a input_b input_omega 
 
 Источник: [lmx_quadpack.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-68) · [Адаптер LMX: math.lm2:3271](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3271)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_a4952e18580db977"></a>
@@ -965,7 +965,7 @@ math\integrate\cquadpack\lmx_quadpack_dqaws(input_f input_a input_b input_alfa i
 
 Источник: [lmx_quadpack.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-70) · [Адаптер LMX: math.lm2:3161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3161)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_b02dabc0d587e44b"></a>
@@ -1006,7 +1006,7 @@ math\integrate\cquadpack\lmx_quadpack_dqawse(input_f input_a input_b input_alfa 
 
 Источник: [lmx_quadpack.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-72) · [Адаптер LMX: math.lm2:3161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3161)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_cd789348e974e9da"></a>
@@ -1043,7 +1043,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25c(input_f input_a input_b input_c inp
 
 Источник: [lmx_quadpack.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-80) · [Адаптер LMX: math.lm2:3329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3329)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_7aa5e37a0eea92f0"></a>
@@ -1087,7 +1087,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25o(input_f input_a input_b input_omega
 
 Источник: [lmx_quadpack.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-56) · [Адаптер LMX: math.lm2:3297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3297)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_ac5d8c554e2f2dc9"></a>
@@ -1132,7 +1132,7 @@ math\integrate\cquadpack\lmx_quadpack_dqc25s(input_f input_a input_b input_bl in
 
 Источник: [lmx_quadpack.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-77) · [Адаптер LMX: math.lm2:3081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3081)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_cc67f6ee532b4a27"></a>
@@ -1163,7 +1163,7 @@ math\integrate\cquadpack\lmx_quadpack_dqcheb(input_x input_fval input_cheb12 inp
 
 Источник: [lmx_quadpack.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-55) · [Адаптер LMX: math.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3607)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_77bfb95c3e90f9c8"></a>
@@ -1197,7 +1197,7 @@ math\integrate\cquadpack\lmx_quadpack_dqext(input_n input_epstab input_abserr in
 
 Источник: [lmx_quadpack.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-33) · [Адаптер LMX: math.lm2:3589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3589) · [dqext.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcquadpack%2Fsrc%2Fdqext.c&lang=ru#line-4)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_09e8995e5e6c6360"></a>
@@ -1241,7 +1241,7 @@ math\integrate\cquadpack\lmx_quadpack_dqfour(input_f input_a input_b input_omega
 
 Источник: [lmx_quadpack.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-59) · [Адаптер LMX: math.lm2:3239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3239)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_02c064fd694cb0a5"></a>
@@ -1275,7 +1275,7 @@ math\integrate\cquadpack\lmx_quadpack_dqmomo(input_alfa input_beta input_ri inpu
 
 Источник: [lmx_quadpack.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-75) · [Адаптер LMX: math.lm2:2961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2961)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_aae7fd6985114d60"></a>
@@ -1313,7 +1313,7 @@ math\integrate\cquadpack\lmx_quadpack_dqng(input_f input_a input_b input_epsabs 
 
 Источник: [lmx_quadpack.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-43) · [Адаптер LMX: math.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3204)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_60c93f9fa0e1d57b"></a>
@@ -1347,7 +1347,7 @@ math\integrate\cquadpack\lmx_quadpack_dqsort(input_limit input_last input_maxerr
 
 Источник: [lmx_quadpack.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-35) · [Адаптер LMX: math.lm2:3024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3024)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_1ac1cfcc2ebda39f"></a>
@@ -1390,7 +1390,7 @@ math\integrate\cquadpack\lmx_quadpack_dqwgtc(input_x input_c input_p2 input_p3 i
 
 Источник: [lmx_quadpack.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-49) · [Адаптер LMX: math.lm2:2993](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2993)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_fd00fcd6e99cabca"></a>
@@ -1425,7 +1425,7 @@ math\integrate\cquadpack\lmx_quadpack_dqwgto(input_x input_omega input_p2 input_
 
 Источник: [lmx_quadpack.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-51) · [Адаптер LMX: math.lm2:3008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-3008)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)
 
 
 <a id="method-capi_33fa07ad58d3ad1a"></a>
@@ -1460,4 +1460,4 @@ math\integrate\cquadpack\lmx_quadpack_dqwgts(input_x input_a input_b input_alpha
 
 Источник: [lmx_quadpack.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Flmx_quadpack.h&lang=ru#line-53) · [Адаптер LMX: math.lm2:2978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-2978)
 
-**По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: QUADPACK (англ.)](https://en.wikipedia.org/wiki/QUADPACK) · [Википедия: Численное интегрирование](https://ru.wikipedia.org/wiki/%D0%A7%D0%B8%D1%81%D0%BB%D0%B5%D0%BD%D0%BD%D0%BE%D0%B5_%D0%B8%D0%BD%D1%82%D0%B5%D0%B3%D1%80%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Репозиторий: cquadpack](https://github.com/ESSS/cquadpack)
+[По теме: Как numerical integration вычисляет накопленную величину по точкам](../../../../html/read.html?doc=html/reading/integration.ru.md&lang=ru)

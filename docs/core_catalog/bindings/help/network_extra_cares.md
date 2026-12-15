@@ -70,7 +70,7 @@ net\dns\cares\ares_cancel(input_channel)
 
 Source: [ares_cancel.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=en#line-29) · [ares.h:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-513) · [LMX adapter: net.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7045)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_d3385e7b78e22336"></a>
@@ -121,7 +121,7 @@ Status 0 yields a 29-byte packet. The final zero omits extension fields. Release
 
 **C implementation** [ares_create_query.c:66 (ares_create_query)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_create_query.c&lang=en#line-66)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_792ff55d21c6ae27"></a>
@@ -162,7 +162,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [ares.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-511) · [LMX adapter: net.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7045)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_091731932eef1916"></a>
@@ -190,7 +190,7 @@ net\dns\cares\ares_destroy_options(input_options)
 
 Source: [ares.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-505) · [LMX adapter: net.lm2:7237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7237)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_95809b6660a7f8f9"></a>
@@ -222,7 +222,7 @@ net\dns\cares\ares_dns_addr_to_ptr(input_addr)
 
 Source: [ares_dns_record.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-500) · [LMX adapter: net.lm2:7206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7206) · [ares_dns_record.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-505) · [LMX adapter: net.lm2:7206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7206)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_61f2a9a5a248f604"></a>
@@ -255,7 +255,7 @@ net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 
 Source: [ares_dns_record.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-461) · [LMX adapter: net.lm2:6314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6314) · [ares_dns_record.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-467) · [LMX adapter: net.lm2:6314](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6314)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_879a54335204b2d6"></a>
@@ -299,7 +299,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [ares_dns_record.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-433) · [LMX adapter: net.lm2:5692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5692) · [ares_dns_record.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-438) · [LMX adapter: net.lm2:5692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5692)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_98de33338fcca3e0"></a>
@@ -331,7 +331,7 @@ net\dns\cares\ares_dns_opcode_tostr(input_opcode)
 
 Source: [ares_dns_record.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-440) · [LMX adapter: net.lm2:5704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5704) · [ares_dns_record.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-445) · [LMX adapter: net.lm2:5704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5704)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_5e31b73e9347383e"></a>
@@ -364,7 +364,7 @@ net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 
 Source: [ares_dns_record.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-508) · [LMX adapter: net.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5829) · [ares_dns_record.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-517) · [LMX adapter: net.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5829)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_540c65abe4f2515c"></a>
@@ -397,7 +397,7 @@ net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
 
 Source: [ares_dns_record.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-519) · [LMX adapter: net.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5843) · [ares_dns_record.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-526) · [LMX adapter: net.lm2:5843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5843)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_9b15b418c478e2b5"></a>
@@ -432,7 +432,7 @@ net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 
 Source: [ares_dns_record.h:1079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1079) · [LMX adapter: net.lm2:5911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5911) · [ares_dns_record.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1088) · [LMX adapter: net.lm2:5911](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5911)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_96d1bd314071e312"></a>
@@ -466,7 +466,7 @@ net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 
 Source: [ares_dns_record.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-487) · [LMX adapter: net.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5858) · [ares_dns_record.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-497) · [LMX adapter: net.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5858)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_1ad890c4da890955"></a>
@@ -498,7 +498,7 @@ net\dns\cares\ares_dns_rcode_tostr(input_rcode)
 
 Source: [ares_dns_record.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-480) · [LMX adapter: net.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5716) · [ares_dns_record.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-485) · [LMX adapter: net.lm2:5716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5716)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_b3d075c874774e31"></a>
@@ -531,7 +531,7 @@ net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 
 Source: [ares_dns_record.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-470) · [LMX adapter: net.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6328) · [ares_dns_record.h:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-476) · [LMX adapter: net.lm2:6328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6328)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_49cb5484744d2db5"></a>
@@ -563,7 +563,7 @@ net\dns\cares\ares_dns_rec_type_tostr(input_type)
 
 Source: [ares_dns_record.h:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-426) · [LMX adapter: net.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5728) · [ares_dns_record.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-431) · [LMX adapter: net.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5728)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_d7c7020a8feffb51"></a>
@@ -611,7 +611,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [ares_dns_record.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-575) · [LMX adapter: net.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6929) · [ares_dns_record.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-587) · [LMX adapter: net.lm2:6929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6929)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_3a08efdb6d63d01c"></a>
@@ -654,7 +654,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [ares_dns_record.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-593) · [LMX adapter: net.lm2:7066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7066) · [ares_dns_record.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-597) · [LMX adapter: net.lm2:7066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7066)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e2c34a778b222905"></a>
@@ -686,7 +686,7 @@ net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
 
 Source: [ares_dns_record.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1104) · [LMX adapter: net.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7120) · [ares_dns_record.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1111) · [LMX adapter: net.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7120)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_2d64466ec580d39c"></a>
@@ -718,7 +718,7 @@ net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
 
 Source: [ares_dns_record.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-616) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7142) · [ares_dns_record.h:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-622) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7142)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_fbe2e96ca80ea351"></a>
@@ -750,7 +750,7 @@ net\dns\cares\ares_dns_record_get_id(input_dnsrec)
 
 Source: [ares_dns_record.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-599) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7142) · [ares_dns_record.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-605) · [LMX adapter: net.lm2:7142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7142)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_25afe6be428f43fe"></a>
@@ -782,7 +782,7 @@ net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 
 Source: [ares_dns_record.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-624) · [LMX adapter: net.lm2:7098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7098) · [ares_dns_record.h:630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-630) · [LMX adapter: net.lm2:7098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7098)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_11b9d00c9dbfb9d6"></a>
@@ -814,7 +814,7 @@ net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 
 Source: [ares_dns_record.h:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-632) · [LMX adapter: net.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7109) · [ares_dns_record.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-638) · [LMX adapter: net.lm2:7109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7109)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8f93739099bd771c"></a>
@@ -849,7 +849,7 @@ net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype inpu
 
 Source: [ares_dns_record.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-640) · [LMX adapter: net.lm2:6373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6373) · [ares_dns_record.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-649) · [LMX adapter: net.lm2:6373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6373)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_4218afbeac84ae3a"></a>
@@ -893,7 +893,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [ares_dns_record.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-680) · [LMX adapter: net.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7131) · [ares_dns_record.h:685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-685) · [LMX adapter: net.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7131)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_feb5df27859f4cd1"></a>
@@ -929,7 +929,7 @@ net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_
 
 Source: [ares_dns_record.h:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-687) · [LMX adapter: net.lm2:6698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6698) · [ares_dns_record.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-698) · [LMX adapter: net.lm2:6698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6698)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_7b3036322d12205c"></a>
@@ -983,7 +983,7 @@ ares_dns_record_query_get().
 
 Source: [ares_dns_record.h:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-654) · [LMX adapter: net.lm2:6409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6409) · [ares_dns_record.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-665) · [LMX adapter: net.lm2:6409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6409)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e1adc67dd016803f"></a>
@@ -1029,7 +1029,7 @@ Let `expectedStatus` hold the expected code of the same type. A match gives 1, i
 
 Source: [ares_dns_record.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-669) · [LMX adapter: net.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6392) · [ares_dns_record.h:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-677) · [LMX adapter: net.lm2:6392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6392)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_78cd562107992c9e"></a>
@@ -1067,7 +1067,7 @@ net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_
 
 Source: [ares_dns_record.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-712) · [LMX adapter: net.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6950) · [ares_dns_record.h:725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-725) · [LMX adapter: net.lm2:6950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6950)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_93fa1976bf4969f0"></a>
@@ -1100,7 +1100,7 @@ net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 
 Source: [ares_dns_record.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-702) · [LMX adapter: net.lm2:6651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6651) · [ares_dns_record.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-708) · [LMX adapter: net.lm2:6651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6651)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_358a6f7ab279bd96"></a>
@@ -1134,7 +1134,7 @@ net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 
 Source: [ares_dns_record.h:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-753) · [LMX adapter: net.lm2:6342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6342) · [ares_dns_record.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-760) · [LMX adapter: net.lm2:6342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6342)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_7945c9ae1a81faf1"></a>
@@ -1168,7 +1168,7 @@ net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 
 Source: [ares_dns_record.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-730) · [LMX adapter: net.lm2:6357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6357) · [ares_dns_record.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-737) · [LMX adapter: net.lm2:6357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6357)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c2cd2732de18ff7f"></a>
@@ -1202,7 +1202,7 @@ net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 
 Source: [ares_dns_record.h:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-741) · [LMX adapter: net.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6665) · [ares_dns_record.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-749) · [LMX adapter: net.lm2:6665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6665)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_94a9d522015c7d62"></a>
@@ -1251,7 +1251,7 @@ Calling `run` yields a `ares_bool_t` value that another method of the same input
 
 Source: [ares_dns_record.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-607) · [LMX adapter: net.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6425) · [ares_dns_record.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-613) · [LMX adapter: net.lm2:6425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6425)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_6da5cbfe3dd8e37a"></a>
@@ -1286,7 +1286,7 @@ net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 
 Source: [ares_dns_record.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-879) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6456) · [ares_dns_record.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-889) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6456)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_a4e765215250b1c0"></a>
@@ -1320,7 +1320,7 @@ net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 
 Source: [ares_dns_record.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-894) · [LMX adapter: net.lm2:6520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6520) · [ares_dns_record.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-903) · [LMX adapter: net.lm2:6520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6520)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_777c43a0f5fc5d04"></a>
@@ -1354,7 +1354,7 @@ net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 
 Source: [ares_dns_record.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-922) · [LMX adapter: net.lm2:6571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6571) · [ares_dns_record.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-929) · [LMX adapter: net.lm2:6571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6571)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8fbd989b9fbc671a"></a>
@@ -1389,7 +1389,7 @@ net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 
 Source: [ares_dns_record.h:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1017) · [LMX adapter: net.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6860) · [ares_dns_record.h:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1030) · [LMX adapter: net.lm2:6860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6860)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8a052f9607f2f9ec"></a>
@@ -1422,7 +1422,7 @@ net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1007) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6759) · [ares_dns_record.h:1014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1014) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6759)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_2204be01d024ac10"></a>
@@ -1455,7 +1455,7 @@ net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-933) · [LMX adapter: net.lm2:6746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6746) · [ares_dns_record.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-941) · [LMX adapter: net.lm2:6746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6746)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_d0a7c50d45265781"></a>
@@ -1488,7 +1488,7 @@ net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-943) · [LMX adapter: net.lm2:6733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6733) · [ares_dns_record.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-951) · [LMX adapter: net.lm2:6733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6733)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c8514c8a7bc40dc7"></a>
@@ -1522,7 +1522,7 @@ net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 
 Source: [ares_dns_record.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-993) · [LMX adapter: net.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6821) · [ares_dns_record.h:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1004) · [LMX adapter: net.lm2:6821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6821)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_1a51fa52f61f403b"></a>
@@ -1554,7 +1554,7 @@ net\dns\cares\ares_dns_rr_get_class(input_rr)
 
 Source: [ares_dns_record.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-779) · [LMX adapter: net.lm2:7161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7161) · [ares_dns_record.h:784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-784) · [LMX adapter: net.lm2:7161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7161)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_85f538d133a7931c"></a>
@@ -1587,7 +1587,7 @@ net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 
 Source: [ares_dns_record.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-530) · [LMX adapter: net.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5815) · [ares_dns_record.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-538) · [LMX adapter: net.lm2:5815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5815)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_4868370ad7e232c1"></a>
@@ -1619,7 +1619,7 @@ net\dns\cares\ares_dns_rr_get_name(input_rr)
 
 Source: [ares_dns_record.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-765) · [LMX adapter: net.lm2:7183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7183) · [ares_dns_record.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-770) · [LMX adapter: net.lm2:7183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7183)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_f9aed0058419a873"></a>
@@ -1655,7 +1655,7 @@ net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val inp
 
 Source: [ares_dns_record.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1043) · [LMX adapter: net.lm2:6839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6839) · [ares_dns_record.h:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1057) · [LMX adapter: net.lm2:6839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6839)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_68caaf0ae8f9f305"></a>
@@ -1691,7 +1691,7 @@ net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_va
 
 Source: [ares_dns_record.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1060) · [LMX adapter: net.lm2:6880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6880) · [ares_dns_record.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1073) · [LMX adapter: net.lm2:6880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6880)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_70f991f790b56231"></a>
@@ -1724,7 +1724,7 @@ net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1034) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6759) · [ares_dns_record.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1040) · [LMX adapter: net.lm2:6759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6759)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_a4adb4b74aeb9a31"></a>
@@ -1757,7 +1757,7 @@ net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-953) · [LMX adapter: net.lm2:6719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6719) · [ares_dns_record.h:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-960) · [LMX adapter: net.lm2:6719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6719)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_4226932c0c050588"></a>
@@ -1801,7 +1801,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [ares_dns_record.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-786) · [LMX adapter: net.lm2:7194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7194) · [ares_dns_record.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-791) · [LMX adapter: net.lm2:7194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7194)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_f70f85b99395bb80"></a>
@@ -1833,7 +1833,7 @@ net\dns\cares\ares_dns_rr_get_type(input_rr)
 
 Source: [ares_dns_record.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-772) · [LMX adapter: net.lm2:7172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7172) · [ares_dns_record.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-777) · [LMX adapter: net.lm2:7172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7172)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_68cb4a1d8764fbf1"></a>
@@ -1866,7 +1866,7 @@ net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-973) · [LMX adapter: net.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6807) · [ares_dns_record.h:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-980) · [LMX adapter: net.lm2:6807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6807)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_93ce5fc85bf98ea8"></a>
@@ -1899,7 +1899,7 @@ net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-983) · [LMX adapter: net.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6794) · [ares_dns_record.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-990) · [LMX adapter: net.lm2:6794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6794)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_4fdc58ba6fd48bd9"></a>
@@ -1932,7 +1932,7 @@ net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 
 Source: [ares_dns_record.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-963) · [LMX adapter: net.lm2:6781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6781) · [ares_dns_record.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-970) · [LMX adapter: net.lm2:6781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6781)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_f99422192939846c"></a>
@@ -1964,7 +1964,7 @@ net\dns\cares\ares_dns_rr_key_datatype(input_key)
 
 Source: [ares_dns_record.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-540) · [LMX adapter: net.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5740) · [ares_dns_record.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-546) · [LMX adapter: net.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5740)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e0cb70d9a0b6cc87"></a>
@@ -1996,7 +1996,7 @@ net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 
 Source: [ares_dns_record.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-548) · [LMX adapter: net.lm2:5751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5751) · [ares_dns_record.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-554) · [LMX adapter: net.lm2:5751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5751)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c128aed7d890fa57"></a>
@@ -2028,7 +2028,7 @@ net\dns\cares\ares_dns_rr_key_tostr(input_key)
 
 Source: [ares_dns_record.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-447) · [LMX adapter: net.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5762) · [ares_dns_record.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-452) · [LMX adapter: net.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5762)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_ea14c86843b97f38"></a>
@@ -2062,7 +2062,7 @@ net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 
 Source: [ares_dns_record.h:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-793) · [LMX adapter: net.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6503) · [ares_dns_record.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-801) · [LMX adapter: net.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6503)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e8a43ab044c688a9"></a>
@@ -2096,7 +2096,7 @@ net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 
 Source: [ares_dns_record.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-805) · [LMX adapter: net.lm2:6486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6486) · [ares_dns_record.h:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-814) · [LMX adapter: net.lm2:6486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6486)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_6ff1a0624ffafe35"></a>
@@ -2131,7 +2131,7 @@ net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 
 Source: [ares_dns_record.h:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-865) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6456) · [ares_dns_record.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-874) · [LMX adapter: net.lm2:6456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6456)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_2f32d2f215d6b02f"></a>
@@ -2167,7 +2167,7 @@ net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val inp
 
 Source: [ares_dns_record.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-907) · [LMX adapter: net.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6603) · [ares_dns_record.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-916) · [LMX adapter: net.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6603)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8c8b5e2d0478c77e"></a>
@@ -2201,7 +2201,7 @@ net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 
 Source: [ares_dns_record.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-817) · [LMX adapter: net.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6439) · [ares_dns_record.h:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-825) · [LMX adapter: net.lm2:6439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6439)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_f1f3015036ab5d79"></a>
@@ -2235,7 +2235,7 @@ net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 
 Source: [ares_dns_record.h:841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-841) · [LMX adapter: net.lm2:6586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6586) · [ares_dns_record.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-849) · [LMX adapter: net.lm2:6586](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6586)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_1d710394ee00f7a6"></a>
@@ -2269,7 +2269,7 @@ net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 
 Source: [ares_dns_record.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-853) · [LMX adapter: net.lm2:6554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6554) · [ares_dns_record.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-861) · [LMX adapter: net.lm2:6554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6554)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_394d3770ab292d20"></a>
@@ -2303,7 +2303,7 @@ net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 
 Source: [ares_dns_record.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-829) · [LMX adapter: net.lm2:6537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6537) · [ares_dns_record.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-837) · [LMX adapter: net.lm2:6537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6537)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_a83a786e726ddfe5"></a>
@@ -2335,7 +2335,7 @@ net\dns\cares\ares_dns_section_tostr(input_section)
 
 Source: [ares_dns_record.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-454) · [LMX adapter: net.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5774) · [ares_dns_record.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-459) · [LMX adapter: net.lm2:5774](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5774)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_9ee4bebf729fdf66"></a>
@@ -2369,7 +2369,7 @@ net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 
 Source: [ares_dns_record.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1092) · [LMX adapter: net.lm2:6681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6681) · [ares_dns_record.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares_dns_record.h&lang=en#line-1100) · [LMX adapter: net.lm2:6681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6681)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_15b5ce8c9d6d8513"></a>
@@ -2402,7 +2402,7 @@ net\dns\cares\ares_dup(input_dest input_src)
 
 Source: [ares_init.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-471) · [ares.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-507) · [LMX adapter: net.lm2:6901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6901)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_cdc4f4f22f9795a8"></a>
@@ -2436,7 +2436,7 @@ net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input
 
 Source: [ares.h:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-973) · [LMX adapter: net.lm2:5875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5875)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c486dcf8191f6586"></a>
@@ -2470,7 +2470,7 @@ net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s inp
 
 Source: [ares.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-977) · [LMX adapter: net.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5893)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_a0a0c8239d43796e"></a>
@@ -2496,7 +2496,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 Source: [ares.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-906) · [LMX description: network_extra_cares.lmx:188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-188)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_b1064b31d55f5f3a"></a>
@@ -2526,7 +2526,7 @@ net\dns\cares\ares_free_data(input_dataptr)
 
 Source: [ares_data.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=en#line-32) · [ares.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1149) · [LMX adapter: net.lm2:7006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7006)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_68fdf2dc52c98222"></a>
@@ -2554,7 +2554,7 @@ net\dns\cares\ares_free_hostent(input_host)
 
 Source: [ares.h:1147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1147) · [LMX adapter: net.lm2:7247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7247)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c49114d93684ea26"></a>
@@ -2582,7 +2582,7 @@ net\dns\cares\ares_free_string(input_str)
 
 Source: [ares.h:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1145) · [LMX adapter: net.lm2:7018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7018)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_5f018e78b7c0d450"></a>
@@ -2610,7 +2610,7 @@ net\dns\cares\ares_freeaddrinfo(input_ai)
 
 Source: [ares.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-556) · [LMX adapter: net.lm2:7228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7228)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_3a76d772a579a006"></a>
@@ -2635,7 +2635,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers 
 
 Source: [ares.h:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1191) · [LMX description: network_extra_cares.lmx:193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-193)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_d9e2d1f368565667"></a>
@@ -2665,7 +2665,7 @@ net\dns\cares\ares_get_servers_csv(input_channel)
 
 Source: [ares.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1189) · [LMX adapter: net.lm2:7076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7076)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_de6cfc047109d74b"></a>
@@ -2690,7 +2690,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_get_servers_csv ) int ares_get_servers_
 
 Source: [ares.h:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1196) · [LMX description: network_extra_cares.lmx:195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-195)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_15f3c8db47e42d04"></a>
@@ -2723,7 +2723,7 @@ net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hint
 
 Source: [ares.h:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-551) · [LMX adapter: net.lm2:6117](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6117)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_89577fdb87e71175"></a>
@@ -2756,7 +2756,7 @@ net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_fa
 
 Source: [ares.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-895) · [LMX adapter: net.lm2:6165](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6165)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8b4dcaf574db13d7"></a>
@@ -2784,7 +2784,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_getaddrinfo ) void ares_gethostbyname (
 
 Source: [ares.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-887) · [LMX description: network_extra_cares.lmx:198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-198)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_029ba1da4ebb3bdf"></a>
@@ -2817,7 +2817,7 @@ net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family inpu
 
 Source: [ares.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-891) · [LMX adapter: net.lm2:6137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6137)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e9c711fad2fb8f29"></a>
@@ -2850,7 +2850,7 @@ net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags in
 
 Source: [ares.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-899) · [LMX adapter: net.lm2:6281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6281)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_288ca4cd988aecea"></a>
@@ -2876,7 +2876,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ARES_OPT_EVENT_THREAD or ARES_OPT_SOCK_STATE
 
 Source: [ares.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-911) · [LMX description: network_extra_cares.lmx:201](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-201)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_2a1d5121729b5dcd"></a>
@@ -2925,7 +2925,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [inet_ntop.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_ntop.c&lang=en#line-56) · [ares.h:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1199) · [LMX adapter: net.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5965)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_fff5ee4c01044ed1"></a>
@@ -2961,7 +2961,7 @@ net\dns\cares\ares_inet_pton(input_af input_src input_dst)
 
 Source: [inet_net_pton.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-429) · [ares.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1202) · [LMX adapter: net.lm2:5946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5946)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_59e2ba490163eff2"></a>
@@ -2987,7 +2987,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_init_options ) int ares_init ( ares_cha
 
 Source: [ares_init.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-51) · [ares.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-495) · [LMX description: network_extra_cares.lmx:205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-205)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_991c18a082ed5e40"></a>
@@ -3019,7 +3019,7 @@ net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 
 Source: [ares.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-498) · [LMX adapter: net.lm2:6914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6914)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e8addecd50cc7713"></a>
@@ -3047,7 +3047,7 @@ net\dns\cares\ares_library_android_initialized()
 
 Source: [ares.h:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-483) · [LMX adapter: net.lm2:6984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6984)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_d80d92fb038d9e2e"></a>
@@ -3073,7 +3073,7 @@ net\dns\cares\ares_library_cleanup()
 
 Source: [ares.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-491) · [LMX adapter: net.lm2:6997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6997)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_3a55036aae11e3df"></a>
@@ -3114,7 +3114,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [ares.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-473) · [LMX adapter: net.lm2:5795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5795)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 <a id="scenario-more_systems_cares_dns_packet"></a>
 **Serialize and parse a DNS question offline**
@@ -3185,7 +3185,7 @@ net\dns\cares\ares_library_init_android(input_connectivity_manager)
 
 Source: [ares.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-482) · [LMX adapter: net.lm2:5805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5805)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_698a5eec775b2fb5"></a>
@@ -3213,7 +3213,7 @@ net\dns\cares\ares_library_init_jvm(input_jvm)
 
 Source: [ares.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-481) · [LMX adapter: net.lm2:7027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7027)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_fc92568cc42f1100"></a>
@@ -3246,7 +3246,7 @@ net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_
 
 Source: [ares.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-475) · [LMX adapter: net.lm2:5930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5930)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_cd8b686efdaccac9"></a>
@@ -3274,7 +3274,7 @@ net\dns\cares\ares_library_initialized()
 
 Source: [ares.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-489) · [LMX adapter: net.lm2:6984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6984)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_34f55336748dadb8"></a>
@@ -3304,7 +3304,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_record_create ) int ares_mkquery ( 
 
 Source: [ares.h:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-969) · [LMX description: network_extra_cares.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-214)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_444979bf6982a56c"></a>
@@ -3334,7 +3334,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_a_reply ( co
 
 Source: [ares.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1098) · [LMX description: network_extra_cares.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-216) · [ares.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1106) · [LMX description: network_extra_cares.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-216)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_ff85b05e2a514ba7"></a>
@@ -3362,7 +3362,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_aaaa_reply (
 
 Source: [ares.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1110) · [LMX description: network_extra_cares.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-217)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_4e93763143f1ac53"></a>
@@ -3388,7 +3388,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_caa_reply ( 
 
 Source: [ares.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1114) · [LMX description: network_extra_cares.lmx:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-218)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_2d2e1fe3150272c1"></a>
@@ -3414,7 +3414,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_mx_reply ( c
 
 Source: [ares.h:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1127) · [LMX description: network_extra_cares.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-219)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_865b1ce5110a50f5"></a>
@@ -3440,7 +3440,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_naptr_reply 
 
 Source: [ares.h:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1136) · [LMX description: network_extra_cares.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-220)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_d8c54d3ac76afb16"></a>
@@ -3466,7 +3466,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ns_reply ( c
 
 Source: [ares.h:1121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1121) · [LMX description: network_extra_cares.lmx:221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-221)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_b7ade3b482baad48"></a>
@@ -3495,7 +3495,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_ptr_reply ( 
 
 Source: [ares.h:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1117) · [LMX description: network_extra_cares.lmx:222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-222)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_fc4340bd09fcf4f5"></a>
@@ -3521,7 +3521,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_soa_reply ( 
 
 Source: [ares.h:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1139) · [LMX description: network_extra_cares.lmx:223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-223)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_944c47b59f462df1"></a>
@@ -3547,7 +3547,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_srv_reply ( 
 
 Source: [ares.h:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1124) · [LMX description: network_extra_cares.lmx:224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-224)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_905a01a7abffc3f0"></a>
@@ -3573,7 +3573,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply ( 
 
 Source: [ares.h:1130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1130) · [LMX description: network_extra_cares.lmx:225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-225)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_5731d24b8dfd6562"></a>
@@ -3599,7 +3599,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_txt_reply_ex
 
 Source: [ares.h:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1133) · [LMX description: network_extra_cares.lmx:226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-226)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c9145241c3e6e291"></a>
@@ -3625,7 +3625,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_dns_parse ) int ares_parse_uri_reply ( 
 
 Source: [ares.h:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1142) · [LMX description: network_extra_cares.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-227)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_86dbe5150ff40109"></a>
@@ -3653,7 +3653,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_process_fds ) void ares_process ( ares_
 
 Source: [ares_process.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-406) · [ares.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-918) · [LMX description: network_extra_cares.lmx:229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-229)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_3a37d80311d6830f"></a>
@@ -3683,7 +3683,7 @@ net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 
 Source: [ares.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-961) · [LMX adapter: net.lm2:6039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6039)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_b34497ee63110d14"></a>
@@ -3719,7 +3719,7 @@ net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_fl
 
 Source: [ares.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-943) · [LMX adapter: net.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6240) · [ares.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-957) · [LMX adapter: net.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6240)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_43e22a64386cf964"></a>
@@ -3747,7 +3747,7 @@ net\dns\cares\ares_process_pending_write(input_channel)
 
 Source: [ares.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-546) · [LMX adapter: net.lm2:7045](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7045)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_53cf74c128c6a1db"></a>
@@ -3776,7 +3776,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_query_dnsrec ) void ares_query ( ares_c
 
 Source: [ares.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-844) · [LMX description: network_extra_cares.lmx:233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-233)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_11409c9d5a38c999"></a>
@@ -3814,7 +3814,7 @@ net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_ty
 
 Source: [ares.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-848) · [LMX adapter: net.lm2:6092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6092) · [ares.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-860) · [LMX adapter: net.lm2:6092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6092)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_699c3c3096d1aba2"></a>
@@ -3846,7 +3846,7 @@ net\dns\cares\ares_queue_active_queries(input_channel)
 
 Source: [ares.h:1224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1224) · [LMX adapter: net.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7085) · [ares.h:1231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1231) · [LMX adapter: net.lm2:7085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7085)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_71af72266a23225e"></a>
@@ -3887,7 +3887,7 @@ Must not be holding a channel lock already, public function only
 
 Source: [ares_threads.c:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Futil%2Fares_threads.c&lang=en#line-550) · [ares.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1211) · [LMX adapter: net.lm2:6184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6184) · [ares.h:1220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1220) · [LMX adapter: net.lm2:6184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6184)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_741974da32c24070"></a>
@@ -3917,7 +3917,7 @@ net\dns\cares\ares_reinit(input_channel)
 
 Source: [ares.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-509) · [LMX adapter: net.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7036)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_7ebe9fafc20a6270"></a>
@@ -3949,7 +3949,7 @@ net\dns\cares\ares_save_options(input_channel input_options input_optmask)
 
 Source: [ares.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-502) · [LMX adapter: net.lm2:6623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6623)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_1e5f90fa5f6dcce2"></a>
@@ -3980,7 +3980,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_search_dnsrec ) void ares_search ( ares
 
 Source: [ares_search.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-428) · [ares.h:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-867) · [LMX description: network_extra_cares.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-239)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_02347021975fa015"></a>
@@ -4024,7 +4024,7 @@ Search for a DNS record. Wrapper around ares_search_int().
 
 Source: [ares_search.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_search.c&lang=en#line-477) · [ares.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-871) · [LMX adapter: net.lm2:6220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6220) · [ares.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-882) · [LMX adapter: net.lm2:6220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6220)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_46361b7488313b91"></a>
@@ -4052,7 +4052,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_send_dnsrec ) void ares_send ( ares_cha
 
 Source: [ares.h:824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-824) · [LMX description: network_extra_cares.lmx:241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-241)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_fe47db7a87993a61"></a>
@@ -4088,7 +4088,7 @@ net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_a
 
 Source: [ares.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-828) · [LMX adapter: net.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6199) · [ares.h:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-839) · [LMX adapter: net.lm2:6199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6199)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_14f8ddbc0fe0c1be"></a>
@@ -4119,7 +4119,7 @@ net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 
 Source: [ares_init.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-595) · [ares.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-526) · [LMX adapter: net.lm2:6051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6051) · [ares.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-527) · [LMX adapter: net.lm2:6051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6051)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c5996966a624fd1e"></a>
@@ -4150,7 +4150,7 @@ net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 
 Source: [ares.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-515) · [LMX adapter: net.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6301) · [ares.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-519) · [LMX adapter: net.lm2:6301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6301)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_5a81d39361521666"></a>
@@ -4181,7 +4181,7 @@ net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 
 Source: [ares_init.c:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-584) · [ares.h:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-522) · [LMX adapter: net.lm2:6153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6153) · [ares.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-523) · [LMX adapter: net.lm2:6153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6153)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_95ed920f8fd47384"></a>
@@ -4211,7 +4211,7 @@ net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_
 
 Source: [ares.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-542) · [LMX adapter: net.lm2:5983](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5983)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_b75362b8fd7ff0dd"></a>
@@ -4241,7 +4241,7 @@ net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_
 
 Source: [ares.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-538) · [LMX adapter: net.lm2:5997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5997)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_b1ad1ac624ed6bd5"></a>
@@ -4266,7 +4266,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_csv ) int ares_set_servers 
 
 Source: [ares.h:1176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1176) · [LMX description: network_extra_cares.lmx:249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-249)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_715108815d0e7412"></a>
@@ -4319,7 +4319,7 @@ We'll go ahead and honor ports anyhow
 
 Source: [ares_update_servers.c:1347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1347) · [ares.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1184) · [LMX adapter: net.lm2:6062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6062) · [ares.h:1185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1185) · [LMX adapter: net.lm2:6062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6062)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_9e7d233b6a4276af"></a>
@@ -4344,7 +4344,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_servers_ports_csv ) int ares_set_se
 
 Source: [ares.h:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1181) · [LMX description: network_extra_cares.lmx:251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-251)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_25b6328d8178cc30"></a>
@@ -4375,7 +4375,7 @@ net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 
 Source: [ares.h:1187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1187) · [LMX adapter: net.lm2:6062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6062)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8fdfc5ebc0e98255"></a>
@@ -4405,7 +4405,7 @@ net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_d
 
 Source: [ares.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-530) · [LMX adapter: net.lm2:6025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6025)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_e8f5e9ed10e6718d"></a>
@@ -4435,7 +4435,7 @@ net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback in
 
 Source: [ares.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-534) · [LMX adapter: net.lm2:6011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6011)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_6d43c933f0fe6dc6"></a>
@@ -4461,7 +4461,7 @@ CARES_EXTERN CARES_DEPRECATED_FOR ( ares_set_socket_functions_ex ) void ares_set
 
 Source: [ares.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-579) · [LMX description: network_extra_cares.lmx:255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fnetwork_extra_cares.lmx&lang=en#line-255)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_8ed3763acd42b9f5"></a>
@@ -4496,7 +4496,7 @@ net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_
 
 Source: [ares.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-805) · [LMX adapter: net.lm2:6262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6262) · [ares.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-819) · [LMX adapter: net.lm2:6262](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6262)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_2d16246768afc03b"></a>
@@ -4527,7 +4527,7 @@ net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
 
 Source: [ares.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-548) · [LMX adapter: net.lm2:6080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6080)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_62a605ecb60b1bde"></a>
@@ -4557,7 +4557,7 @@ net\dns\cares\ares_strerror(input_code)
 
 Source: [ares.h:1151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1151) · [LMX adapter: net.lm2:5786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-5786)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_a168d376a044b0de"></a>
@@ -4601,7 +4601,7 @@ Calling `run` yields a `ares_bool_t` value that another method of the same input
 
 Source: [ares.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1204) · [LMX adapter: net.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6974) · [ares.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-1208) · [LMX adapter: net.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6974)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_aba9e7c6d99a1a4c"></a>
@@ -4633,7 +4633,7 @@ net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 
 Source: [ares.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-914) · [LMX adapter: net.lm2:6638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-6638)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
 
 <a id="method-capi_c3ac82fe01cec1dd"></a>
@@ -4675,4 +4675,4 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [ares.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Finclude%2Fares.h&lang=en#line-493) · [LMX adapter: net.lm2:7218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-7218)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Domain Name System](https://en.wikipedia.org/wiki/Domain_Name_System) · [Repository: cares](https://github.com/c-ares/c-ares)
+[Explore: How DNS turns names into addresses and discovers nearby devices](../../../../html/read.html?doc=html/reading/names-addresses.en.md&lang=en)

@@ -53,7 +53,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_3204c87f4198c840).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_3204c87f4198c840"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68176)
 
@@ -71,7 +73,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_fdd599e080b05f82).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_fdd599e080b05f82"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67606)
 
@@ -89,7 +93,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b6c544d4c0221619).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_b6c544d4c0221619"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67624)
 
@@ -107,7 +113,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_91749a3286fe859c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_91749a3286fe859c"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L67586)
 
@@ -125,7 +133,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_299a4f1be02a42b0).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_299a4f1be02a42b0"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L67504)
 
@@ -143,7 +153,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7d7641b573db065d).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_7d7641b573db065d"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L68075)
 
@@ -161,7 +173,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_10a1fda2e3ec0ba4).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_10a1fda2e3ec0ba4"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L68199)
 
@@ -179,7 +193,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5524db8ae23c92ae).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_5524db8ae23c92ae"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L67534)
 
@@ -197,7 +213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8fd0075f38566ecf).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_8fd0075f38566ecf"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L68080)
 
@@ -213,7 +231,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_698356ffdf68dc4a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_698356ffdf68dc4a"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L68204)
 
@@ -229,7 +249,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_76f0738567f8ad79).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_76f0738567f8ad79"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L68090)
 
@@ -247,7 +269,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_20a1b105fc736cfa).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_20a1b105fc736cfa"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L68214)
 
@@ -265,7 +289,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ad8121c5f1924fc7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_ad8121c5f1924fc7"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67960)
 
@@ -303,7 +329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_63dd141c89e87558).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_63dd141c89e87558"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2555)
 
@@ -319,7 +347,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_4de055fe79192dc9).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:50 (gifdec: gd_close_gif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-50) · [Адаптер LMX: image.lm2:2551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2551)
+  <a id="reading-method-capi_4de055fe79192dc9"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2547)
 
@@ -337,7 +367,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_d4936fc32c91ea9e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:46 (gifdec: gd_get_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-46) · [Адаптер LMX: image.lm2:2541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2541)
+  <a id="reading-method-capi_d4936fc32c91ea9e"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2536)
 
@@ -353,7 +385,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_f3edcc8f2606fd75).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:48 (gifdec: gd_is_bgcolor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-48) · [Адаптер LMX: image.lm2:2529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2529)
+  <a id="reading-method-capi_f3edcc8f2606fd75"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2524)
 
@@ -369,7 +403,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_7201a249ce2ea2f3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:47 (gifdec: gd_render_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-47) · [Адаптер LMX: image.lm2:2518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2518)
+  <a id="reading-method-capi_7201a249ce2ea2f3"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2560)
 
@@ -385,7 +421,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_gifdec.ru.md#method-capi_873df9178571cf2c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: gifdec.h:49 (gifdec: gd_rewind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.h&lang=ru#line-49) · [Адаптер LMX: image.lm2:2551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-2551)
+  <a id="reading-method-capi_873df9178571cf2c"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L64405)
 
@@ -412,7 +450,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_98e336c155c20086).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:260 (libnsgif: nsgif_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-260) · [Адаптер LMX: image.lm2:64394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64394)
+  <a id="reading-method-capi_98e336c155c20086"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L64559)
 
@@ -441,7 +481,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_246cd58d9ad18755).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:321 (libnsgif: nsgif_data_complete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-321) · [Адаптер LMX: image.lm2:64554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64554)
+  <a id="reading-method-capi_246cd58d9ad18755"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L64484)
 
@@ -482,7 +524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_2c56dfa10ef8b568).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:301 (libnsgif: nsgif_data_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-301) · [Адаптер LMX: image.lm2:64473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64473)
+  <a id="reading-method-capi_2c56dfa10ef8b568"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L64565)
 
@@ -507,7 +551,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_f91738f806f53732).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:270 (libnsgif: nsgif_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-270) · [Адаптер LMX: image.lm2:64554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64554)
+  <a id="reading-method-capi_f91738f806f53732"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L64468)
 
@@ -538,7 +584,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_f79d51bb6df6f93e).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:342 (libnsgif: nsgif_frame_prepare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:64456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64456)
+  <a id="reading-method-capi_f79d51bb6df6f93e"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L64419)
 
@@ -565,7 +613,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_033b2f8e2b6ab4f6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:460 (libnsgif: nsgif_get_frame_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-460) · [Адаптер LMX: image.lm2:64410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64410)
+  <a id="reading-method-capi_033b2f8e2b6ab4f6"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L64538)
 
@@ -592,7 +642,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_ee651b4a8b37800a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:450 (libnsgif: nsgif_get_info)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-450) · [Адаптер LMX: image.lm2:64531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64531)
+  <a id="reading-method-capi_ee651b4a8b37800a"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L64433)
 
@@ -621,7 +673,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7ced7007f6340456).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:476 (libnsgif: nsgif_global_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-476) · [Адаптер LMX: image.lm2:64424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64424)
+  <a id="reading-method-capi_7ced7007f6340456"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L64451)
 
@@ -653,7 +707,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_7824027916fd19fc).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:495 (libnsgif: nsgif_local_palette)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-495) · [Адаптер LMX: image.lm2:64438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64438)
+  <a id="reading-method-capi_7824027916fd19fc"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L64550)
 
@@ -680,7 +736,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_5acdbee38771f57c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:375 (libnsgif: nsgif_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-375) · [Адаптер LMX: image.lm2:64543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64543)
+  <a id="reading-method-capi_5acdbee38771f57c"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L64497)
 
@@ -713,7 +771,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_d009b30a7b436657).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:527 (libnsgif: nsgif_set_frame_delay_behaviour)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-527) · [Адаптер LMX: image.lm2:64489](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64489)
+  <a id="reading-method-capi_d009b30a7b436657"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L64389)
 
@@ -740,7 +800,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_2c8edb29c9478e34).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:420 (libnsgif: nsgif_str_disposal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-420) · [Адаптер LMX: image.lm2:64382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64382)
+  <a id="reading-method-capi_2c8edb29c9478e34"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L64526)
 
@@ -767,7 +829,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libnsgif.ru.md#method-capi_8e35f8b1b5e35732).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: nsgif.h:249 (libnsgif: nsgif_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibnsgif%2Finclude%2Fnsgif.h&lang=ru#line-249) · [Адаптер LMX: image.lm2:64519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-64519)
+  <a id="reading-method-capi_8e35f8b1b5e35732"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 <a id="example-capi_f3edcc8f2606fd75"></a>
 #### Пример на LMX · `gd_is_bgcolor`
@@ -843,7 +907,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_b51b879aeb0dccae).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+  <a id="reading-method-capi_b51b879aeb0dccae"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64169)
 
@@ -859,7 +925,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_d0152a072505d0ae).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+  <a id="reading-method-capi_d0152a072505d0ae"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L64150)
 
@@ -875,7 +943,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_jo_gif.ru.md#method-capi_004a3b6330597532).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходники автора: jo_gif](https://www.jonolick.com/code.html)
+  <a id="reading-method-capi_004a3b6330597532"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
   <a id="scenario-more_systems_jo_gif_file"></a>
   **Записать кадр GIF с локальной палитрой**
@@ -937,7 +1007,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_a98b7ab22c3a203c).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:119 (msf_gif: msf_gif_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-119) · [Адаптер LMX: image.lm2:69910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
+  <a id="reading-method-capi_a98b7ab22c3a203c"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
   <a id="scenario-more_systems_msf_gif_memory"></a>
   **Собрать GIF в памяти и прочитать его кадр**
@@ -1005,7 +1077,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_e2465970a924a42c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:176 (msf_gif: msf_gif_begin_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:69924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69924)
+  <a id="reading-method-capi_e2465970a924a42c"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L69987)
 
@@ -1039,7 +1113,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_e362bf5394bf3291).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:144 (msf_gif: msf_gif_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-144) · [Адаптер LMX: image.lm2:69980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69980)
+  <a id="reading-method-capi_e362bf5394bf3291"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L69996)
 
@@ -1055,7 +1131,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_bfd93ef75c1c7915).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:178 (msf_gif: msf_gif_end_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-178) · [Адаптер LMX: image.lm2:69991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
+  <a id="reading-method-capi_bfd93ef75c1c7915"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L69966)
 
@@ -1073,7 +1151,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_3ceab790ef2a7849).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:138 (msf_gif: msf_gif_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:69945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
+  <a id="reading-method-capi_3ceab790ef2a7849"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L69975)
 
@@ -1089,7 +1169,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_9736a133ad7c4c13).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:177 (msf_gif: msf_gif_frame_to_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:69945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
+  <a id="reading-method-capi_9736a133ad7c4c13"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L69905)
 
@@ -1105,7 +1187,9 @@ HasLocalPalette:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_msf_gif.ru.md#method-capi_5cc2ad6823eafb44).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: GIF](https://ru.wikipedia.org/wiki/GIF) · [Исходник C: msf_gif.h:149 (msf_gif: msf_gif_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-149) · [Адаптер LMX: image.lm2:69901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)
+  <a id="reading-method-capi_5cc2ad6823eafb44"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 <a id="example-capi_004a3b6330597532"></a>
 #### Пример на LMX · `jo_gif_start`
@@ -1200,7 +1284,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_33279b1754e93e04).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_33279b1754e93e04"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L67517)
 
@@ -1218,7 +1304,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7144bfcf73b1bf73).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_7144bfcf73b1bf73"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L68119)
 
@@ -1269,7 +1357,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_ed404817c844e0d8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_ed404817c844e0d8"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 <a id="family-animation-container"></a>
 ### Кадры и части контейнера WebP
@@ -1328,7 +1418,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_876e6ad063c417b6).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_876e6ad063c417b6"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L67107)
 
@@ -1371,7 +1463,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_92cd8b0256c94397).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_92cd8b0256c94397"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L67472)
 
@@ -1412,7 +1506,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4e495e7a65bdb14b).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_4e495e7a65bdb14b"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L67487)
 
@@ -1430,7 +1526,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_c67f2c99f5ae8dc2).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_c67f2c99f5ae8dc2"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68242)
 
@@ -1468,7 +1566,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_4ae08005508cae8b).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_4ae08005508cae8b"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L67052)
 
@@ -1517,7 +1617,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7b617a39a3d0712a).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_7b617a39a3d0712a"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L67181)
 
@@ -1539,7 +1641,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b1f340c9d7d08b34).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_b1f340c9d7d08b34"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67762)
 
@@ -1581,7 +1685,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_0d295b5817b0c8a5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_0d295b5817b0c8a5"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67780)
 
@@ -1623,7 +1729,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_2e8cb8d63b3f2d90).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_2e8cb8d63b3f2d90"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67746)
 
@@ -1665,7 +1773,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_52e3cd93051553c8).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_52e3cd93051553c8"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L67799)
 
@@ -1707,7 +1817,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_8f8c59b620975263).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_8f8c59b620975263"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67820)
 
@@ -1751,7 +1863,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_546caf516e3a1cb7).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_546caf516e3a1cb7"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L67983)
 
@@ -1792,7 +1906,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_98e2050dd796478f).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_98e2050dd796478f"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L67725)
 
@@ -1833,7 +1949,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_553417cff9b70485).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_553417cff9b70485"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L67165)
 
@@ -1884,7 +2002,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_b86c576fa2d14c62).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_b86c576fa2d14c62"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67144)
 
@@ -1926,7 +2046,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_e2f8107d9aa69ed5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_e2f8107d9aa69ed5"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67089)
 
@@ -1973,7 +2095,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_71108fe4dc023c97).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_71108fe4dc023c97"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L67073)
 
@@ -2033,7 +2157,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_55e09cd02e043d3a).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_55e09cd02e043d3a"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L67128)
 
@@ -2084,7 +2210,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_7d7fc335f32bad84).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_7d7fc335f32bad84"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 - [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L66218)
 
@@ -2100,7 +2228,9 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_libwebp.ru.md#method-capi_5e113a2544a5e9d5).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: WebP](https://ru.wikipedia.org/wiki/WebP) · [Репозиторий: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_5e113a2544a5e9d5"></a>
+
+  [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 <a id="family-animation-frame"></a>
 ### Рисование прямоугольной рамки
@@ -2141,6 +2271,8 @@ StartAnimation:
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_olive.ru.md#method-capi_e48062f17698344a).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:421 (olive: olivec_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-421)
+  <a id="reading-method-capi_e48062f17698344a"></a>
+
+  [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md) · [Изображения](image.ru.md)

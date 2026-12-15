@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">An illustrative similarity space</title>
+<desc id="description">Point groups illustrate proximity; this is a teaching projection, not measured embeddings from a specific model.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">An illustrative similarity space</tspan>
+</text>
+<line x1="95" y1="385" x2="825" y2="385" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="385" x2="95" y2="135" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<circle cx="170" cy="175" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<circle cx="230" cy="215" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<circle cx="195" cy="290" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<circle cx="290" cy="330" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<circle cx="690" cy="155" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<circle cx="765" cy="210" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<circle cx="735" cy="345" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
+<line x1="520" y1="210" x2="470" y2="210" stroke="#9cab9b" stroke-width="2" stroke-dasharray="9 12"/>
+<circle cx="470" cy="210" r="11" fill="#8bd47b" stroke="#24324a" stroke-width="4"/>
+<line x1="520" y1="210" x2="515" y2="260" stroke="#9cab9b" stroke-width="2" stroke-dasharray="9 12"/>
+<circle cx="515" cy="260" r="11" fill="#8bd47b" stroke="#24324a" stroke-width="4"/>
+<line x1="520" y1="210" x2="570" y2="210" stroke="#9cab9b" stroke-width="2" stroke-dasharray="9 12"/>
+<circle cx="570" cy="210" r="11" fill="#8bd47b" stroke="#24324a" stroke-width="4"/>
+<circle cx="520" cy="210" r="13" fill="#ef7774" stroke="#24324a" stroke-width="4"/>
+<text x="230" y="135" text-anchor="middle" font-size="22" fill="#24324a">
+<tspan x="230" dy="0">Objects</tspan>
+</text>
+<text x="520" y="155" text-anchor="middle" font-size="22" fill="#24324a">
+<tspan x="520" dy="0">Query</tspan>
+</text>
+<text x="540" y="325" text-anchor="middle" font-size="22" fill="#24324a">
+<tspan x="540" dy="0">Nearest</tspan>
+</text>
+<text x="460" y="446" text-anchor="middle" font-size="21" fill="#24324a">
+<tspan x="460" dy="0">schematic · not measured data</tspan>
+</text>
+</g>
+</svg>

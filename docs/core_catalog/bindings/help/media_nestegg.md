@@ -61,7 +61,7 @@ video\nestegg\nestegg_destroy(input_context)
 
 Source: [nestegg.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-231) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2865) · [nestegg.h:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-233) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2865)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:233 (nestegg: nestegg_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-233) · [LMX adapter: video.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2865)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_bf4e76c6c116bd73"></a>
@@ -95,7 +95,7 @@ video\nestegg\nestegg_duration(input_context input_duration)
 
 Source: [nestegg.h:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-235) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580) · [nestegg.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-240) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:240 (nestegg: nestegg_duration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-240) · [LMX adapter: video.lm2:2580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2580)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_143237ad0fb250a4"></a>
@@ -125,7 +125,7 @@ video\nestegg\nestegg_free_packet(input_packet)
 
 Source: [nestegg.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-421) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2898) · [nestegg.h:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-423) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2898)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:423 (nestegg: nestegg_free_packet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-423) · [LMX adapter: video.lm2:2898](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2898)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9d7e3bfa6b458193"></a>
@@ -163,7 +163,7 @@ video\nestegg\nestegg_get_cue_point(input_context input_cluster_num input_max_of
 
 Source: [nestegg.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-258) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689) · [nestegg.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-268) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:268 (nestegg: nestegg_get_cue_point)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-268) · [LMX adapter: video.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2689)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_17acc50677033048"></a>
@@ -196,7 +196,7 @@ video\nestegg\nestegg_has_cues(input_context)
 
 Source: [nestegg.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-548) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847) · [nestegg.h:552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-552) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:552 (nestegg: nestegg_has_cues)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-552) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e5ab1d9446f52ebb"></a>
@@ -232,7 +232,7 @@ video\nestegg\nestegg_init(input_context input_io input_callback input_max_offse
 
 Source: [nestegg.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-220) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2828) · [nestegg.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-229) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2828)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:229 (nestegg: nestegg_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-229) · [LMX adapter: video.lm2:2828](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2828)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_b8c46b23489e6e1d"></a>
@@ -266,7 +266,7 @@ video\nestegg\nestegg_offset_seek(input_context input_offset)
 
 Source: [nestegg.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-272) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2655) · [nestegg.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-279) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2655)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:279 (nestegg: nestegg_offset_seek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-279) · [LMX adapter: video.lm2:2655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2655)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_9def6d9d2205e8dc"></a>
@@ -302,7 +302,7 @@ video\nestegg\nestegg_packet_additional_data(input_packet input_id input_data in
 
 Source: [nestegg.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-472) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511) · [nestegg.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-482) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:482 (nestegg: nestegg_packet_additional_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-482) · [LMX adapter: video.lm2:2511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2511)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_4c74fcf8cb812ce7"></a>
@@ -336,7 +336,7 @@ video\nestegg\nestegg_packet_count(input_packet input_count)
 
 Source: [nestegg.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-454) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2457) · [nestegg.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-459) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2457)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:459 (nestegg: nestegg_packet_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-459) · [LMX adapter: video.lm2:2457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2457)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_737b85f7fb38af76"></a>
@@ -372,7 +372,7 @@ video\nestegg\nestegg_packet_data(input_packet input_item input_data input_lengt
 
 Source: [nestegg.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-461) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2531) · [nestegg.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-469) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2531)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:469 (nestegg: nestegg_packet_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-469) · [LMX adapter: video.lm2:2531](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2531)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_d49d119ea0ff5c8e"></a>
@@ -406,7 +406,7 @@ video\nestegg\nestegg_packet_discard_padding(input_packet input_discard_padding)
 
 Source: [nestegg.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-485) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2415) · [nestegg.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-490) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2415)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:490 (nestegg: nestegg_packet_discard_padding)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-490) · [LMX adapter: video.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2415)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_78230c810cfe533b"></a>
@@ -440,7 +440,7 @@ video\nestegg\nestegg_packet_duration(input_packet input_duration)
 
 Source: [nestegg.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-447) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2484) · [nestegg.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-452) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2484)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:452 (nestegg: nestegg_packet_duration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-452) · [LMX adapter: video.lm2:2484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2484)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_fb7e74564808676f"></a>
@@ -480,7 +480,7 @@ video\nestegg\nestegg_packet_encryption(input_packet)
 
 Source: [nestegg.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-493) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875) · [nestegg.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-504) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:504 (nestegg: nestegg_packet_encryption)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-504) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_2a6d5f4302b3a832"></a>
@@ -514,7 +514,7 @@ video\nestegg\nestegg_packet_end_offset(input_packet input_end_offset)
 
 Source: [nestegg.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-538) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2428) · [nestegg.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-546) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2428)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:546 (nestegg: nestegg_packet_end_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-546) · [LMX adapter: video.lm2:2428](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2428)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_f1fc0486dabc6791"></a>
@@ -549,7 +549,7 @@ video\nestegg\nestegg_packet_has_keyframe(input_packet)
 
 Source: [nestegg.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-425) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875) · [nestegg.h:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-431) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:431 (nestegg: nestegg_packet_has_keyframe)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-431) · [LMX adapter: video.lm2:2875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2875)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_c4695af0858ffc8b"></a>
@@ -584,7 +584,7 @@ video\nestegg\nestegg_packet_iv(input_packet input_iv input_length)
 
 Source: [nestegg.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-506) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2381) · [nestegg.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-515) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2381)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:515 (nestegg: nestegg_packet_iv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-515) · [LMX adapter: video.lm2:2381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2381)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_8d69ba33acb9ce16"></a>
@@ -619,7 +619,7 @@ video\nestegg\nestegg_packet_offsets(input_packet input_partition_offsets input_
 
 Source: [nestegg.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-518) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2398) · [nestegg.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-526) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2398)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:526 (nestegg: nestegg_packet_offsets)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-526) · [LMX adapter: video.lm2:2398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2398)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_423ff4390deb92b0"></a>
@@ -653,7 +653,7 @@ video\nestegg\nestegg_packet_reference_block(input_packet input_reference_block)
 
 Source: [nestegg.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-530) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2443) · [nestegg.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-535) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2443)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:535 (nestegg: nestegg_packet_reference_block)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-535) · [LMX adapter: video.lm2:2443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2443)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e53b4d7e411647eb"></a>
@@ -687,7 +687,7 @@ video\nestegg\nestegg_packet_track(input_packet input_track)
 
 Source: [nestegg.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-433) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2470) · [nestegg.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-438) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2470)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:438 (nestegg: nestegg_packet_track)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-438) · [LMX adapter: video.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2470)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_7340c45ae49c9152"></a>
@@ -721,7 +721,7 @@ video\nestegg\nestegg_packet_tstamp(input_packet input_tstamp)
 
 Source: [nestegg.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-440) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2497) · [nestegg.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-445) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2497)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:445 (nestegg: nestegg_packet_tstamp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-445) · [LMX adapter: video.lm2:2497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2497)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_84009f994768b882"></a>
@@ -756,7 +756,7 @@ video\nestegg\nestegg_read_last_packet(input_context input_track input_packet)
 
 Source: [nestegg.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-403) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2742) · [nestegg.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-409) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2742)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:409 (nestegg: nestegg_read_last_packet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-409) · [LMX adapter: video.lm2:2742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2742)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_18b563ab2e1eae7f"></a>
@@ -791,7 +791,7 @@ video\nestegg\nestegg_read_packet(input_context input_packet)
 
 Source: [nestegg.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-392) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2550) · [nestegg.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-401) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2550)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:401 (nestegg: nestegg_read_packet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-401) · [LMX adapter: video.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2550)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e6da36f56a9a2c5a"></a>
@@ -835,7 +835,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [nestegg.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-386) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847) · [nestegg.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-390) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:390 (nestegg: nestegg_read_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-390) · [LMX adapter: video.lm2:2847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2847)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_2aefd2c70e0dc63b"></a>
@@ -869,7 +869,7 @@ video\nestegg\nestegg_read_total_frames_count(input_context input_frames_out)
 
 Source: [nestegg.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-413) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593) · [nestegg.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-419) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:419 (nestegg: nestegg_read_total_frames_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-419) · [LMX adapter: video.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2593)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_66f52b7e9b1664f1"></a>
@@ -903,7 +903,7 @@ video\nestegg\nestegg_sniff_mkv(input_buffer input_length)
 
 Source: [nestegg.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-561) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359) · [nestegg.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-566) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:566 (nestegg: nestegg_sniff_mkv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-566) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_10edd758cdb5fa82"></a>
@@ -937,7 +937,7 @@ video\nestegg\nestegg_sniff_webm(input_buffer input_length)
 
 Source: [nestegg.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-554) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359) · [nestegg.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-559) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:559 (nestegg: nestegg_sniff_webm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-559) · [LMX adapter: video.lm2:2359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2359)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 <a id="scenario-more_systems_webm_signature"></a>
 **Identify WebM from its EBML header**
@@ -996,7 +996,7 @@ video\nestegg\nestegg_track_audio_params(input_context input_track input_params)
 
 Source: [nestegg.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-345) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2710) · [nestegg.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-351) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2710)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:351 (nestegg: nestegg_track_audio_params)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-351) · [LMX adapter: video.lm2:2710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2710)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_0026c79e2638eb9e"></a>
@@ -1033,7 +1033,7 @@ video\nestegg\nestegg_track_codec_data(input_context input_track input_item inpu
 
 Source: [nestegg.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-323) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2809) · [nestegg.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-333) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2809)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:333 (nestegg: nestegg_track_codec_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-333) · [LMX adapter: video.lm2:2809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2809)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_671b2b4e6b37e393"></a>
@@ -1068,7 +1068,7 @@ video\nestegg\nestegg_track_codec_data_count(input_context input_track input_cou
 
 Source: [nestegg.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-312) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2758) · [nestegg.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-320) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2758)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:320 (nestegg: nestegg_track_codec_data_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-320) · [LMX adapter: video.lm2:2758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2758)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_78dc994acee1cd41"></a>
@@ -1107,7 +1107,7 @@ video\nestegg\nestegg_track_codec_id(input_context input_track)
 
 Source: [nestegg.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-300) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621) · [nestegg.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-310) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:310 (nestegg: nestegg_track_codec_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-310) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_539a23147bacaa97"></a>
@@ -1143,7 +1143,7 @@ video\nestegg\nestegg_track_content_enc_key_id(input_context input_track input_c
 
 Source: [nestegg.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-363) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2670) · [nestegg.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-372) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2670)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:372 (nestegg: nestegg_track_content_enc_key_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-372) · [LMX adapter: video.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2670)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_733291c55bf38748"></a>
@@ -1177,7 +1177,7 @@ video\nestegg\nestegg_track_count(input_context input_tracks)
 
 Source: [nestegg.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-251) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566) · [nestegg.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-256) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:256 (nestegg: nestegg_track_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-256) · [LMX adapter: video.lm2:2566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2566)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_7822adac378c2a23"></a>
@@ -1212,7 +1212,7 @@ video\nestegg\nestegg_track_default_duration(input_context input_track input_dur
 
 Source: [nestegg.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-376) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2775) · [nestegg.h:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-383) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2775)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:383 (nestegg: nestegg_track_default_duration)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-383) · [LMX adapter: video.lm2:2775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2775)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_2841089fd82ca616"></a>
@@ -1247,7 +1247,7 @@ video\nestegg\nestegg_track_encoding(input_context input_track)
 
 Source: [nestegg.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-354) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621) · [nestegg.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-361) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:361 (nestegg: nestegg_track_encoding)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-361) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_3e7869317e00aff3"></a>
@@ -1282,7 +1282,7 @@ video\nestegg\nestegg_track_seek(input_context input_track input_tstamp)
 
 Source: [nestegg.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-281) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2792) · [nestegg.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-289) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2792)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:289 (nestegg: nestegg_track_seek)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-289) · [LMX adapter: video.lm2:2792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2792)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_8c60cd4a03dcbfe9"></a>
@@ -1318,7 +1318,7 @@ video\nestegg\nestegg_track_type(input_context input_track)
 
 Source: [nestegg.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-291) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621) · [nestegg.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-298) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:298 (nestegg: nestegg_track_type)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-298) · [LMX adapter: video.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2621)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_086d87a73a2b1579"></a>
@@ -1353,7 +1353,7 @@ video\nestegg\nestegg_track_video_params(input_context input_track input_params)
 
 Source: [nestegg.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-336) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2726) · [nestegg.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-342) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2726)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:342 (nestegg: nestegg_track_video_params)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-342) · [LMX adapter: video.lm2:2726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2726)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)
 
 
 <a id="method-capi_e8192bcbe59db5ff"></a>
@@ -1395,4 +1395,4 @@ before presentation to the caller.
 
 Source: [nestegg.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-242) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607) · [nestegg.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-249) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebM](https://en.wikipedia.org/wiki/WebM) · [C source: nestegg.h:249 (nestegg: nestegg_tstamp_scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnestegg%2Finclude%2Fnestegg%2Fnestegg.h&lang=en#line-249) · [LMX adapter: video.lm2:2607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-2607)
+[Explore: How audio and video formats store sequences of samples and frames](../../../../html/read.html?doc=html/reading/audio-formats.en.md&lang=en)

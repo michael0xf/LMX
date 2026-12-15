@@ -45,7 +45,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0bc0c6425b59a728).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:294 (cminpack: lmstr1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-294) · [LMX adapter: math.lm2:2333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2333)
+  <a id="reading-method-capi_0bc0c6425b59a728"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\lmstr`](../../docs/core_catalog/bindings/math.lm2#L2404)
 
@@ -59,7 +61,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_b23100bb9a977a8d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:302 (cminpack: lmstr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-302) · [LMX adapter: math.lm2:2363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2363)
+  <a id="reading-method-capi_b23100bb9a977a8d"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\hybrj1`](../../docs/core_catalog/bindings/math.lm2#L2281)
 
@@ -73,7 +77,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7369ca7ac0515fd8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:233 (cminpack: hybrj1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-233) · [LMX adapter: math.lm2:2259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2259)
+  <a id="reading-method-capi_7369ca7ac0515fd8"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\hybrj`](../../docs/core_catalog/bindings/math.lm2#L2328)
 
@@ -87,7 +93,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_8171e2837f370054).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:241 (cminpack: hybrj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-241) · [LMX adapter: math.lm2:2286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2286)
+  <a id="reading-method-capi_8171e2837f370054"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\hybrd1`](../../docs/core_catalog/bindings/math.lm2#L2178)
 
@@ -114,7 +122,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_2ba09feffb6cabc4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:215 (cminpack: hybrd1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-215) · [LMX adapter: math.lm2:2160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2160)
+  <a id="reading-method-capi_2ba09feffb6cabc4"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
   <a id="scenario-more_science_nonlinear_square_root"></a>
   **A root of a nonlinear equation**
@@ -156,7 +166,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ac25b6f8d8f3096c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:223 (cminpack: hybrd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-223) · [LMX adapter: math.lm2:2110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2110)
+  <a id="reading-method-capi_ac25b6f8d8f3096c"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\lmder`](../../docs/core_catalog/bindings/math.lm2#L2254)
 
@@ -170,7 +182,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_145d7be088dce97c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:282 (cminpack: lmder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-282) · [LMX adapter: math.lm2:2213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2213)
+  <a id="reading-method-capi_145d7be088dce97c"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\lmder1`](../../docs/core_catalog/bindings/math.lm2#L2208)
 
@@ -184,7 +198,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_426e4f1dc54bb345).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:273 (cminpack: lmder1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-273) · [LMX adapter: math.lm2:2183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2183)
+  <a id="reading-method-capi_426e4f1dc54bb345"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\lmdif`](../../docs/core_catalog/bindings/math.lm2#L2050)
 
@@ -198,7 +214,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_ebba22cf594ca118).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:261 (cminpack: lmdif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-261) · [LMX adapter: math.lm2:2007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2007)
+  <a id="reading-method-capi_ebba22cf594ca118"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\lmdif1`](../../docs/core_catalog/bindings/math.lm2#L2076)
 
@@ -212,7 +230,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cedcb3f6954005a6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:252 (cminpack: lmdif1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-252) · [LMX adapter: math.lm2:2055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2055)
+  <a id="reading-method-capi_cedcb3f6954005a6"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\mpfit`](../../docs/core_catalog/bindings/math.lm2#L2784)
 
@@ -443,7 +463,9 @@ Provide an initial estimate and a residual method for parameter fitting. `lmdif`
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_cmpfit.md#method-capi_093ab4309a828439).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
+  <a id="reading-method-capi_093ab4309a828439"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
   <a id="scenario-more_science_fit_calibration_line"></a>
   **Fitting a calibration line**
@@ -526,7 +548,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_7774c65c31c0e1dd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:311 (cminpack: chkder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-311) · [LMX adapter: math.lm2:2443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2443)
+  <a id="reading-method-capi_7774c65c31c0e1dd"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\covar`](../../docs/core_catalog/bindings/math.lm2#L2654)
 
@@ -542,7 +566,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_124d7695c502971c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:343 (cminpack: covar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-343) · [LMX adapter: math.lm2:2640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2640)
+  <a id="reading-method-capi_124d7695c502971c"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\covar1`](../../docs/core_catalog/bindings/math.lm2#L2487)
 
@@ -558,7 +584,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_87fc9bbdeb00a280).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:354 (cminpack: covar1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-354) · [LMX adapter: math.lm2:2469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2469)
+  <a id="reading-method-capi_87fc9bbdeb00a280"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\dogleg`](../../docs/core_catalog/bindings/math.lm2#L2438)
 
@@ -574,7 +602,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_cdfb1223f9c4875b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:359 (cminpack: dogleg)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-359) · [LMX adapter: math.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2421)
+  <a id="reading-method-capi_cdfb1223f9c4875b"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\dpmpar`](../../docs/core_catalog/bindings/math.lm2#L1975)
 
@@ -602,7 +632,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_aa549ecdc1e6355d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:316 (cminpack: dpmpar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-316) · [LMX adapter: math.lm2:1969](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1969)
+  <a id="reading-method-capi_aa549ecdc1e6355d"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\enorm`](../../docs/core_catalog/bindings/math.lm2#L2416)
 
@@ -618,7 +650,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a3b86c2a6774e584).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:319 (cminpack: enorm)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-319) · [LMX adapter: math.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2409)
+  <a id="reading-method-capi_a3b86c2a6774e584"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\fdjac1`](../../docs/core_catalog/bindings/math.lm2#L2105)
 
@@ -632,7 +666,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0938c6c6897a4a61).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:334 (cminpack: fdjac1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-334) · [LMX adapter: math.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2081)
+  <a id="reading-method-capi_0938c6c6897a4a61"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\fdjac2`](../../docs/core_catalog/bindings/math.lm2#L2002)
 
@@ -646,7 +682,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_6597ddabd45c6292).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:325 (cminpack: fdjac2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-325) · [LMX adapter: math.lm2:1980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-1980)
+  <a id="reading-method-capi_6597ddabd45c6292"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\lmpar`](../../docs/core_catalog/bindings/math.lm2#L2612)
 
@@ -662,7 +700,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_18d5e629fc8b1c52).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:380 (cminpack: lmpar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-380) · [LMX adapter: math.lm2:2589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2589)
+  <a id="reading-method-capi_18d5e629fc8b1c52"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\qform`](../../docs/core_catalog/bindings/math.lm2#L2564)
 
@@ -678,7 +718,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_c2c36b97ffc4f9f5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:371 (cminpack: qform)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-371) · [LMX adapter: math.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2553)
+  <a id="reading-method-capi_c2c36b97ffc4f9f5"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\qrfac`](../../docs/core_catalog/bindings/math.lm2#L2548)
 
@@ -694,7 +736,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_a50d792843e5bdbb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:363 (cminpack: qrfac)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-363) · [LMX adapter: math.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2530)
+  <a id="reading-method-capi_a50d792843e5bdbb"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\qrsolv`](../../docs/core_catalog/bindings/math.lm2#L2635)
 
@@ -710,7 +754,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_1c4b0c1a60bf29d9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:367 (cminpack: qrsolv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-367) · [LMX adapter: math.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_1c4b0c1a60bf29d9"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\r1mpyq`](../../docs/core_catalog/bindings/math.lm2#L2504)
 
@@ -726,7 +772,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_51818d7d8ba22d95).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:377 (cminpack: r1mpyq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-377) · [LMX adapter: math.lm2:2492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2492)
+  <a id="reading-method-capi_51818d7d8ba22d95"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\r1updt`](../../docs/core_catalog/bindings/math.lm2#L2525)
 
@@ -742,7 +790,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_714df8fa0032c0f6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:374 (cminpack: r1updt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-374) · [LMX adapter: math.lm2:2509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2509)
+  <a id="reading-method-capi_714df8fa0032c0f6"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\fit\rwupdt`](../../docs/core_catalog/bindings/math.lm2#L2584)
 
@@ -758,7 +808,9 @@ Workspace size depends on the number of parameters and residuals. Tolerances def
 
   [Full method reference](../../docs/core_catalog/bindings/help/numeric_extra_cminpack.md#method-capi_0ae54311ed6ae7be).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [C source: cminpack.h:385 (cminpack: rwupdt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcminpack%2Finclude%2Fcminpack.h&lang=en#line-385) · [LMX adapter: math.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2569)
+  <a id="reading-method-capi_0ae54311ed6ae7be"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 <a id="example-capi_a3b86c2a6774e584"></a>
 ### LMX example · `enorm`

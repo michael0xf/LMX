@@ -35,7 +35,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_ed587c8c4b279f1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [Repository: sqlite_vec](https://github.com/asg017/sqlite-vec)
+  <a id="reading-method-capi_ed587c8c4b279f1f"></a>
+
+  [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
   <a id="scenario-more_data_sqlite_vec_distance"></a>
   **Compute vector distance in SQLite**
@@ -93,7 +95,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_5cbd69000ecd14bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [C source: sqlite-vec.c:10149 (sqlite_vec: sqlite3_vec_numpy_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10149)
+  <a id="reading-method-capi_5cbd69000ecd14bb"></a>
+
+  [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
 - [`db\sql\vector\sqlite3_vec_static_blobs_init`](../../docs/core_catalog/bindings/db.lm2#L31131)
 
@@ -109,7 +113,9 @@ Initializing sqlite-vec adds vector functions and virtual tables to an SQLite co
 
   [Full method reference](../../docs/core_catalog/bindings/help/sqlite_vec_sqlite_vec.md#method-capi_76a7ef813c7b5a8c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Object storage](https://en.wikipedia.org/wiki/Object_storage) · [Wikipedia: Vector database](https://en.wikipedia.org/wiki/Vector_database) · [Wikipedia: Database](https://en.wikipedia.org/wiki/Database) · [C source: sqlite-vec.c:10167 (sqlite_vec: sqlite3_vec_static_blobs_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite_vec_amalgamation%2Fsqlite-vec.c&lang=en#line-10167)
+  <a id="reading-method-capi_76a7ef813c7b5a8c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 <a id="example-capi_ed587c8c4b279f1f"></a>
 ### LMX example · `sqlite3_vec_init`

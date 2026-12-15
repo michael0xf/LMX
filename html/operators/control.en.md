@@ -51,7 +51,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_3b81ddd5a532c191).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:36 (pid: PIDController_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-36) · [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-32)
+  <a id="reading-method-capi_3b81ddd5a532c191"></a>
+
+  [Explore: How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en)
 
 - [`control\PIDController_Update`](../../docs/core_catalog/bindings/control.lm2#L27)
 
@@ -67,7 +69,9 @@ A PID controller retains state between measurements. Set its gains, sample perio
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_pid.md#method-capi_939f3e869425716a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: PID controller](https://en.wikipedia.org/wiki/PID_controller) · [C source: PID.h:37 (pid: PIDController_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=en#line-37) · [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=en#line-18)
+  <a id="reading-method-capi_939f3e869425716a"></a>
+
+  [Explore: How feedback guides a system towards a target](../read.html?doc=html/reading/feedback-control.en.md&lang=en)
 
   <a id="scenario-more_science_bounded_heater_control"></a>
   **A bounded heater control signal**

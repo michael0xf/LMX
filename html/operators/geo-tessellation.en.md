@@ -43,7 +43,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_978eb2430789b8f5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:208 (libtess2: tessAddContour)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-208) · [LMX adapter: geo.lm2:5339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5339)
+  <a id="reading-method-capi_978eb2430789b8f5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessDeleteTess`](../../docs/core_catalog/bindings/geo.lm2#L5475)
 
@@ -61,7 +63,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_5e43d201f0e80eea).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:198 (libtess2: tessDeleteTess)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-198) · [LMX adapter: geo.lm2:5470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5470)
+  <a id="reading-method-capi_5e43d201f0e80eea"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessGetElementCount`](../../docs/core_catalog/bindings/geo.lm2#L5428)
 
@@ -79,7 +83,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_91d3e09bf582cb8b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:242 (libtess2: tessGetElementCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-242) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421)
+  <a id="reading-method-capi_91d3e09bf582cb8b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessGetElements`](../../docs/core_catalog/bindings/geo.lm2#L5446)
 
@@ -97,7 +103,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_79947d17440aa25a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:245 (libtess2: tessGetElements)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-245) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439)
+  <a id="reading-method-capi_79947d17440aa25a"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessGetStatus`](../../docs/core_catalog/bindings/geo.lm2#L5417)
 
@@ -115,7 +123,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_491fe1e976dbd214).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:257 (libtess2: tessGetStatus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-257) · [LMX adapter: geo.lm2:5408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5408)
+  <a id="reading-method-capi_491fe1e976dbd214"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessGetVertexCount`](../../docs/core_catalog/bindings/geo.lm2#L5435)
 
@@ -146,7 +156,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_26428dc780dcabde).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:230 (libtess2: tessGetVertexCount)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-230) · [LMX adapter: geo.lm2:5421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5421)
+  <a id="reading-method-capi_26428dc780dcabde"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessGetVertexIndices`](../../docs/core_catalog/bindings/geo.lm2#L5455)
 
@@ -164,7 +176,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_23b1ed6ae05fe9de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:239 (libtess2: tessGetVertexIndices)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-239) · [LMX adapter: geo.lm2:5439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5439)
+  <a id="reading-method-capi_23b1ed6ae05fe9de"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessGetVertices`](../../docs/core_catalog/bindings/geo.lm2#L5466)
 
@@ -182,7 +196,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_837d0492d29616a5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:233 (libtess2: tessGetVertices)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-233) · [LMX adapter: geo.lm2:5459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5459)
+  <a id="reading-method-capi_837d0492d29616a5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessNewTess`](../../docs/core_catalog/bindings/geo.lm2#L5403)
 
@@ -212,7 +228,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_0523c7767eee8e2b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:193 (libtess2: tessNewTess)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-193) · [LMX adapter: geo.lm2:5396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5396)
+  <a id="reading-method-capi_0523c7767eee8e2b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessSetOption`](../../docs/core_catalog/bindings/geo.lm2#L5369)
 
@@ -230,7 +248,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_62ed488404da0ee2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:214 (libtess2: tessSetOption)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-214) · [LMX adapter: geo.lm2:5359](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5359)
+  <a id="reading-method-capi_62ed488404da0ee2"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\tessellation\tessTesselate`](../../docs/core_catalog/bindings/geo.lm2#L5391)
 
@@ -251,7 +271,9 @@ Tessellation turns contours into vertices and element indexes. Create a tessella
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libtess2.md#method-capi_c8e1f5868b0f5b0f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Polygon triangulation](https://en.wikipedia.org/wiki/Polygon_triangulation) · [C source: tesselator.h:227 (libtess2: tessTesselate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FInclude%2Ftesselator.h&lang=en#line-227) · [LMX adapter: geo.lm2:5374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-5374)
+  <a id="reading-method-capi_c8e1f5868b0f5b0f"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
   <a id="scenario-more_science_square_triangulation"></a>
   **Triangulating a square**

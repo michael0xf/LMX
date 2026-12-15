@@ -57,7 +57,9 @@ Frames enter a transmit queue or receive processing with an identifier and paylo
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_458b5233f44f5823).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:429 (libcanard: canard_ingest_frame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-429) · [LMX adapter: net.lm2:1600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1600)
+  <a id="reading-method-capi_458b5233f44f5823"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 <a id="purpose-filters"></a>
 ## Filters and addressing
@@ -96,7 +98,9 @@ A filter selects accepted identifiers; addressing associates frames with nodes a
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_746362f4d7058aec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:409 (libcanard: canard_set_node_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-409) · [LMX adapter: net.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1745)
+  <a id="reading-method-capi_746362f4d7058aec"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 <a id="purpose-connection"></a>
 ## Channels and options
@@ -138,7 +142,9 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_6517eaa0e95eb228).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:402 (libcanard: canard_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-402) · [LMX adapter: net.lm2:1192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1192)
+  <a id="reading-method-capi_6517eaa0e95eb228"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 ### Operations on working state
 
@@ -169,7 +175,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_73fbbec55f05cc4f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:542 (libcanard: canard_find_subscription)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-542) · [LMX adapter: net.lm2:1777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1777)
+  <a id="reading-method-capi_73fbbec55f05cc4f"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_pending_ifaces`](../../docs/core_catalog/bindings/net.lm2#L1235)
 
@@ -187,7 +195,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_f2b5fba630c4bf1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:420 (libcanard: canard_pending_ifaces)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-420) · [LMX adapter: net.lm2:1228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1228)
+  <a id="reading-method-capi_f2b5fba630c4bf1f"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_poll`](../../docs/core_catalog/bindings/net.lm2#L1772)
 
@@ -205,7 +215,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_0fa886432a59bebe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:417 (libcanard: canard_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-417) · [LMX adapter: net.lm2:1761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1761)
+  <a id="reading-method-capi_0fa886432a59bebe"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\can\canard_publish_13b`](../../docs/core_catalog/bindings/net.lm2#L1650)
 
@@ -221,7 +233,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_8a00fee45bf17b3d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:465 (libcanard: canard_publish_13b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-465) · [LMX adapter: net.lm2:1623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
+  <a id="reading-method-capi_8a00fee45bf17b3d"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_publish_16b`](../../docs/core_catalog/bindings/net.lm2#L1674)
 
@@ -251,7 +265,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e58831eb81f471a7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:457 (libcanard: canard_publish_16b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-457) · [LMX adapter: net.lm2:1623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1623)
+  <a id="reading-method-capi_e58831eb81f471a7"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_refcount_dec`](../../docs/core_catalog/bindings/net.lm2#L1465)
 
@@ -282,7 +298,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e3ddba7cf40ddc84).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:442 (libcanard: canard_refcount_dec)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-442) · [LMX adapter: net.lm2:1456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1456)
+  <a id="reading-method-capi_e3ddba7cf40ddc84"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_refcount_inc`](../../docs/core_catalog/bindings/net.lm2#L1212)
 
@@ -300,7 +318,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e575c723ba17d47c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:438 (libcanard: canard_refcount_inc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-438) · [LMX adapter: net.lm2:1205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1205)
+  <a id="reading-method-capi_e575c723ba17d47c"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_request`](../../docs/core_catalog/bindings/net.lm2#L1528)
 
@@ -318,7 +338,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_f80451e2c334d396).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:475 (libcanard: canard_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-475) · [LMX adapter: net.lm2:1501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1501)
+  <a id="reading-method-capi_f80451e2c334d396"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_respond`](../../docs/core_catalog/bindings/net.lm2#L1497)
 
@@ -336,7 +358,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_ad6fb6be0c2e7b5c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:485 (libcanard: canard_respond)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-485) · [LMX adapter: net.lm2:1470](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1470)
+  <a id="reading-method-capi_ad6fb6be0c2e7b5c"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_subscribe_13b`](../../docs/core_catalog/bindings/net.lm2#L1318)
 
@@ -352,7 +376,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_429562ab10d6ee24).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:510 (libcanard: canard_subscribe_13b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-510) · [LMX adapter: net.lm2:1297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
+  <a id="reading-method-capi_429562ab10d6ee24"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_subscribe_16b`](../../docs/core_catalog/bindings/net.lm2#L1337)
 
@@ -382,7 +408,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_9818ddd012a577a6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:504 (libcanard: canard_subscribe_16b)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-504) · [LMX adapter: net.lm2:1297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1297)
+  <a id="reading-method-capi_9818ddd012a577a6"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1293)
 
@@ -400,7 +428,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_33b0b9606b7943bd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:523 (libcanard: canard_subscribe_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-523) · [LMX adapter: net.lm2:1268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1268)
+  <a id="reading-method-capi_33b0b9606b7943bd"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1393)
 
@@ -418,7 +448,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_9b821bbc59d88c26).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:534 (libcanard: canard_subscribe_response)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-534) · [LMX adapter: net.lm2:1372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1372)
+  <a id="reading-method-capi_9b821bbc59d88c26"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L1263)
 
@@ -436,7 +468,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_273567bd55378b53).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:548 (libcanard: canard_unsubscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-548) · [LMX adapter: net.lm2:1253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1253)
+  <a id="reading-method-capi_273567bd55378b53"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_crc_seed_from_data_type_signature`](../../docs/core_catalog/bindings/net.lm2#L1248)
 
@@ -454,7 +488,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_15f79afcd27ddaef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:657 (libcanard: canard_v0_crc_seed_from_data_type_signature)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-657) · [LMX adapter: net.lm2:1240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1240)
+  <a id="reading-method-capi_15f79afcd27ddaef"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_publish`](../../docs/core_catalog/bindings/net.lm2#L1709)
 
@@ -513,7 +549,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_27e9f985243c6dff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:587 (libcanard: canard_v0_publish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-587) · [LMX adapter: net.lm2:1679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1679)
+  <a id="reading-method-capi_27e9f985243c6dff"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_request`](../../docs/core_catalog/bindings/net.lm2#L1595)
 
@@ -531,7 +569,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_83b69a62541fde90).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:599 (libcanard: canard_v0_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-599) · [LMX adapter: net.lm2:1566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1566)
+  <a id="reading-method-capi_83b69a62541fde90"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_respond`](../../docs/core_catalog/bindings/net.lm2#L1562)
 
@@ -549,7 +589,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_c407748969543ebf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:611 (libcanard: canard_v0_respond)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-611) · [LMX adapter: net.lm2:1533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1533)
+  <a id="reading-method-capi_c407748969543ebf"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_subscribe`](../../docs/core_catalog/bindings/net.lm2#L1367)
 
@@ -567,7 +609,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_e5d59546f2ec7acf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:625 (libcanard: canard_v0_subscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-625) · [LMX adapter: net.lm2:1342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1342)
+  <a id="reading-method-capi_e5d59546f2ec7acf"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_subscribe_request`](../../docs/core_catalog/bindings/net.lm2#L1423)
 
@@ -585,7 +629,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_73faa8fb783953bc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:636 (libcanard: canard_v0_subscribe_request)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-636) · [LMX adapter: net.lm2:1398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1398)
+  <a id="reading-method-capi_73faa8fb783953bc"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 - [`net\can\canard_v0_subscribe_response`](../../docs/core_catalog/bindings/net.lm2#L1451)
 
@@ -603,7 +649,9 @@ The following methods operate on the selected family’s state and data.
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_842d7fafd0c42c74).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:648 (libcanard: canard_v0_subscribe_response)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-648) · [LMX adapter: net.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1428)
+  <a id="reading-method-capi_842d7fafd0c42c74"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 <a id="example-capi_15f79afcd27ddaef"></a>
 #### LMX example · `canard_v0_crc_seed_from_data_type_signature`
@@ -661,7 +709,9 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_0429dec83766e5b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:107 (libcanard: canard_kind_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-107) · [LMX adapter: net.lm2:1217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1217)
+  <a id="reading-method-capi_0429dec83766e5b5"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
 ### State preparation and reset
 
@@ -734,7 +784,9 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_libcanard.md#method-capi_076a70152a96d111).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Cyphal](https://en.wikipedia.org/wiki/Cyphal) · [Wikipedia: CAN bus](https://en.wikipedia.org/wiki/CAN_bus) · [C source: canard.h:391 (libcanard: canard_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibcanard%2Flibcanard%2Fcanard.h&lang=en#line-391) · [LMX adapter: net.lm2:1714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-1714)
+  <a id="reading-method-capi_076a70152a96d111"></a>
+
+  [Explore: How controllers exchange compact messages over a shared bus](../read.html?doc=html/reading/fieldbus.en.md&lang=en)
 
   <a id="scenario-more_systems_canard_frame"></a>
   **Serialize a short message into a CAN frame**

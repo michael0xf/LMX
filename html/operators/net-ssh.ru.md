@@ -64,7 +64,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_922b44198dec93cf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_keepalive_config](https://libssh2.org/libssh2_keepalive_config.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_922b44198dec93cf"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175)
 
@@ -95,7 +97,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d49326b6895bfa61).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_banner_set](https://libssh2.org/libssh2_session_banner_set.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_d49326b6895bfa61"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd)
 
@@ -109,7 +113,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d434939f4decbffd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_callback_set](https://libssh2.org/libssh2_session_callback_set.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_d434939f4decbffd"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527)
 
@@ -134,7 +140,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_41d2708655d39350).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_callback_set2](https://libssh2.org/libssh2_session_callback_set2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_41d2708655d39350"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414)
 
@@ -179,7 +187,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dec40dc1cf20fe86).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_blocking](https://libssh2.org/libssh2_session_set_blocking.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_dec40dc1cf20fe86"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453)
 
@@ -206,7 +216,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_08db38349e9ff476).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_last_error](https://libssh2.org/libssh2_session_set_last_error.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_08db38349e9ff476"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567)
 
@@ -231,7 +243,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_206ddc39c1b4d003).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_read_timeout](https://libssh2.org/libssh2_session_set_read_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_206ddc39c1b4d003"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574)
 
@@ -256,7 +270,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3c73ef10426fa31a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_set_timeout](https://libssh2.org/libssh2_session_set_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_3c73ef10426fa31a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Операции над рабочим состоянием
 
@@ -292,7 +308,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b3e06160e6e38e7b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_keepalive_send](https://libssh2.org/libssh2_keepalive_send.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b3e06160e6e38e7b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245)
 
@@ -310,7 +328,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_47aa38ff0fa10c0f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_abstract](https://libssh2.org/libssh2_session_abstract.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_47aa38ff0fa10c0f"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483)
 
@@ -328,7 +348,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2a6c5a7294a0702).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_disconnect_ex](https://libssh2.org/libssh2_session_disconnect_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b2a6c5a7294a0702"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512)
 
@@ -355,7 +377,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b1ea56fab3b87cda).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_flag](https://libssh2.org/libssh2_session_flag.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b1ea56fab3b87cda"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555)
 
@@ -406,7 +430,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0f77e79cdd32c328).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_handshake](https://libssh2.org/libssh2_session_handshake.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_0f77e79cdd32c328"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172)
 
@@ -451,7 +477,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3ec512da8f82916d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_last_errno](https://libssh2.org/libssh2_session_last_errno.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_3ec512da8f82916d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643)
 
@@ -496,7 +524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0ce0e800cd9a0091).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_last_error](https://libssh2.org/libssh2_session_last_error.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_0ce0e800cd9a0091"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467)
 
@@ -514,7 +544,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_719b0229e833d928).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_method_pref](https://libssh2.org/libssh2_session_method_pref.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_719b0229e833d928"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438)
 
@@ -541,7 +573,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_acda8a99e838a70d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_methods](https://libssh2.org/libssh2_session_methods.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_acda8a99e838a70d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_startup`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a)
 
@@ -564,7 +598,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2e7e2cc2bee2615a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_startup](https://libssh2.org/libssh2_session_startup.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_2e7e2cc2bee2615a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498)
 
@@ -593,7 +629,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cfa87105ea531c6e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_supported_algs](https://libssh2.org/libssh2_session_supported_algs.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_cfa87105ea531c6e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -629,7 +667,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6e6338cbe1ee54d4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_banner_get](https://libssh2.org/libssh2_session_banner_get.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_6e6338cbe1ee54d4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166)
 
@@ -654,7 +694,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a6a231b558cfc21e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_get_blocking](https://libssh2.org/libssh2_session_get_blocking.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_a6a231b558cfc21e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189)
 
@@ -679,7 +721,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4b844768fb82112d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_get_read_timeout](https://libssh2.org/libssh2_session_get_read_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_4b844768fb82112d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195)
 
@@ -704,7 +748,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_9804452fd85ac2ba).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_get_timeout](https://libssh2.org/libssh2_session_get_timeout.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_9804452fd85ac2ba"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="example-capi_a6a231b558cfc21e"></a>
 #### Пример на LMX · `libssh2_session_get_blocking`
@@ -788,7 +834,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b648ae195fcbd073).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_free](https://libssh2.org/libssh2_session_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b648ae195fcbd073"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Создание сеанса SSH
 
@@ -820,7 +868,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1db83bfcf9a7d16e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_init_ex](https://libssh2.org/libssh2_session_init_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_1db83bfcf9a7d16e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-authentication"></a>
 ## Аутентификация и ключи
@@ -873,7 +923,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f4a34fad7704030c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_connect](https://libssh2.org/libssh2_agent_connect.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_f4a34fad7704030c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022)
 
@@ -906,7 +958,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ecb223bb7401e6e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_disconnect](https://libssh2.org/libssh2_agent_disconnect.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_1ecb223bb7401e6e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028)
 
@@ -939,7 +993,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3b175b5881bd333f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_list_identities](https://libssh2.org/libssh2_agent_list_identities.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_3b175b5881bd333f"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621)
 
@@ -972,7 +1028,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c14b67e02db40f2d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_sign](https://libssh2.org/libssh2_agent_sign.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_c14b67e02db40f2d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580)
 
@@ -1005,7 +1063,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cef5e4bd797a009c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_userauth](https://libssh2.org/libssh2_agent_userauth.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_cef5e4bd797a009c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072)
 
@@ -1030,7 +1090,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1a92a97867dee381).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_request_auth_agent](https://libssh2.org/libssh2_channel_request_auth_agent.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_1a92a97867dee381"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426)
 
@@ -1075,7 +1137,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b29d195275c1b6a0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_hostkey_hash](https://libssh2.org/libssh2_hostkey_hash.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b29d195275c1b6a0"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926)
 
@@ -1111,7 +1175,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_25c6910a61a3edcb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_add](https://libssh2.org/libssh2_knownhost_add.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_25c6910a61a3edcb"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905)
 
@@ -1167,7 +1233,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b36be01363a6c0ad).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_addc](https://libssh2.org/libssh2_knownhost_addc.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b36be01363a6c0ad"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949)
 
@@ -1216,7 +1284,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_7dabfdfc1ca7606c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_check](https://libssh2.org/libssh2_knownhost_check.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_7dabfdfc1ca7606c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999)
 
@@ -1276,7 +1346,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bf9e2b984771692).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_checkp](https://libssh2.org/libssh2_knownhost_checkp.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_4bf9e2b984771692"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047)
 
@@ -1305,7 +1377,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2bfbf83ba1fdf475).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_del](https://libssh2.org/libssh2_knownhost_del.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_2bfbf83ba1fdf475"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964)
 
@@ -1360,7 +1434,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_fb03d0be8dc139a2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_readfile](https://libssh2.org/libssh2_knownhost_readfile.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_fb03d0be8dc139a2"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016)
 
@@ -1411,7 +1487,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3d2af56b34609659).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_readline](https://libssh2.org/libssh2_knownhost_readline.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_3d2af56b34609659"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972)
 
@@ -1462,7 +1540,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2c138bfd0cd9a675).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_writefile](https://libssh2.org/libssh2_knownhost_writefile.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_2c138bfd0cd9a675"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069)
 
@@ -1491,7 +1571,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_959f615e4685c70b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_writeline](https://libssh2.org/libssh2_knownhost_writeline.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_959f615e4685c70b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112)
 
@@ -1516,7 +1598,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c8fc0a4d736106dd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_add_ex](https://libssh2.org/libssh2_publickey_add_ex.html) · [Исходник C: libssh2_publickey.h:90 (libssh2: libssh2_publickey_add_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-90) · [Адаптер LMX: net.lm2:30090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30090)
+  <a id="reading-method-capi_c8fc0a4d736106dd"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162)
 
@@ -1534,7 +1618,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b5dba35622047202).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_list_fetch](https://libssh2.org/libssh2_publickey_list_fetch.html) · [Исходник C: libssh2_publickey.h:115 (libssh2: libssh2_publickey_list_fetch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-115) · [Адаптер LMX: net.lm2:30151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30151)
+  <a id="reading-method-capi_b5dba35622047202"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133)
 
@@ -1552,7 +1638,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_787cf16e0a8d3973).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_remove_ex](https://libssh2.org/libssh2_publickey_remove_ex.html) · [Исходник C: libssh2_publickey.h:104 (libssh2: libssh2_publickey_remove_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-104) · [Адаптер LMX: net.lm2:30117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30117)
+  <a id="reading-method-capi_787cf16e0a8d3973"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697)
 
@@ -1597,7 +1685,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ca62bf4663872fe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_hostkey](https://libssh2.org/libssh2_session_hostkey.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_1ca62bf4663872fe"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179)
 
@@ -1630,7 +1720,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dcbe8b7dab6343f5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_authenticated](https://libssh2.org/libssh2_userauth_authenticated.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_dcbe8b7dab6343f5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626)
 
@@ -1656,7 +1748,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2f63f6fe3c1e96a0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_banner](https://libssh2.org/libssh2_userauth_banner.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_2f63f6fe3c1e96a0"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369)
 
@@ -1674,7 +1768,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_7f2103dcb411aac4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_hostbased_fromfile_ex](https://libssh2.org/libssh2_userauth_hostbased_fromfile_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_7f2103dcb411aac4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69)
 
@@ -1697,7 +1793,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5c25bd71c5fa0b69).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_keyboard_interactive_ex](https://libssh2.org/libssh2_userauth_keyboard_interactive_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_5c25bd71c5fa0b69"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324)
 
@@ -1744,7 +1842,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_39c7acb5656ff490).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_list](https://libssh2.org/libssh2_userauth_list.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_39c7acb5656ff490"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253)
 
@@ -1765,7 +1865,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6d47999b1b28d253).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_password_ex](https://libssh2.org/libssh2_userauth_password_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_6d47999b1b28d253"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1)
 
@@ -1779,7 +1881,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_80c74a563918c3b1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey](https://libssh2.org/libssh2_userauth_publickey.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_80c74a563918c3b1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343)
 
@@ -1797,7 +1901,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4c6e8a25c016e258).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey_fromfile_ex](https://libssh2.org/libssh2_userauth_publickey_fromfile_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_4c6e8a25c016e258"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309)
 
@@ -1815,7 +1921,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_53d7382f4479ca49).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey_frommemory](https://libssh2.org/libssh2_userauth_publickey_frommemory.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_53d7382f4479ca49"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005)
 
@@ -1836,7 +1944,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_440751f915e4f005).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_userauth_publickey_sk](https://libssh2.org/libssh2_userauth_publickey_sk.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_440751f915e4f005"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Завершение и освобождение
 
@@ -1874,7 +1984,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a612651f2d8bd1a7).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_free](https://libssh2.org/libssh2_agent_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_a612651f2d8bd1a7"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100)
 
@@ -1923,7 +2035,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_16a9392296e547b5).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_free](https://libssh2.org/libssh2_knownhost_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_16a9392296e547b5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146)
 
@@ -1941,7 +2055,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_12c83ff6bd789d63).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_list_free](https://libssh2.org/libssh2_publickey_list_free.html) · [Исходник C: libssh2_publickey.h:119 (libssh2: libssh2_publickey_list_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-119) · [Адаптер LMX: net.lm2:30138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30138)
+  <a id="reading-method-capi_12c83ff6bd789d63"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133)
 
@@ -1970,7 +2086,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4a312f4dbe0b3300).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_shutdown](https://libssh2.org/libssh2_publickey_shutdown.html) · [Исходник C: libssh2_publickey.h:122 (libssh2: libssh2_publickey_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-122) · [Адаптер LMX: net.lm2:31126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31126)
+  <a id="reading-method-capi_4a312f4dbe0b3300"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -2011,7 +2129,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c8fb2fa8cd8e04e5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_get_identity](https://libssh2.org/libssh2_agent_get_identity.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_c8fb2fa8cd8e04e5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006)
 
@@ -2052,7 +2172,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6278d81e00628fa5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_get_identity_path](https://libssh2.org/libssh2_agent_get_identity_path.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_6278d81e00628fa5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033)
 
@@ -2084,7 +2206,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_df235e6d19d02f1c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_get](https://libssh2.org/libssh2_knownhost_get.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_df235e6d19d02f1c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Подготовка и сброс состояния
 
@@ -2131,7 +2255,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_227f387c01fc0796).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_init](https://libssh2.org/libssh2_agent_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_227f387c01fc0796"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215)
 
@@ -2180,7 +2306,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6c838e22d303555a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_knownhost_init](https://libssh2.org/libssh2_knownhost_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_6c838e22d303555a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225)
 
@@ -2207,7 +2335,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_46bcbc15085bfab4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_publickey_init](https://libssh2.org/libssh2_publickey_init.html) · [Исходник C: libssh2_publickey.h:87 (libssh2: libssh2_publickey_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-87) · [Адаптер LMX: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31219)
+  <a id="reading-method-capi_46bcbc15085bfab4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Настройки и обработчики
 
@@ -2255,7 +2385,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ac1ee00684dbfb77).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_agent_set_identity_path](https://libssh2.org/libssh2_agent_set_identity_path.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_ac1ee00684dbfb77"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-channels"></a>
 ## Каналы и команды
@@ -2311,7 +2443,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_29cb60341dd84180).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_close](https://libssh2.org/libssh2_channel_close.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_29cb60341dd84180"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060)
 
@@ -2369,7 +2503,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f1699f30b1988a24).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_free](https://libssh2.org/libssh2_channel_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_f1699f30b1988a24"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084)
 
@@ -2394,7 +2530,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bc98da778b57d7d3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_wait_closed](https://libssh2.org/libssh2_channel_wait_closed.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_bc98da778b57d7d3"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Операции над рабочим состоянием
 
@@ -2433,7 +2571,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5b4de338abe80f04).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_direct_streamlocal_ex](https://libssh2.org/libssh2_channel_direct_streamlocal_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_5b4de338abe80f04"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210)
 
@@ -2458,7 +2598,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0d07ae9c9df07499).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: TCP](https://ru.wikipedia.org/wiki/TCP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_direct_tcpip_ex](https://libssh2.org/libssh2_channel_direct_tcpip_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_0d07ae9c9df07499"></a>
+
+  [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
 - [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054)
 
@@ -2494,7 +2636,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bbed693c5d12453).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_eof](https://libssh2.org/libssh2_channel_eof.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_4bbed693c5d12453"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744)
 
@@ -2519,7 +2663,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c7a3771913413b26).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_flush_ex](https://libssh2.org/libssh2_channel_flush_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_c7a3771913413b26"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121)
 
@@ -2544,7 +2690,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a7569e0363015ed4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_forward_accept](https://libssh2.org/libssh2_channel_forward_accept.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_a7569e0363015ed4"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111)
 
@@ -2571,7 +2719,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_84ab3728bf1adf4e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_forward_cancel](https://libssh2.org/libssh2_channel_forward_cancel.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_84ab3728bf1adf4e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249)
 
@@ -2596,7 +2746,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_646dc8de5f49b8cb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_forward_listen_ex](https://libssh2.org/libssh2_channel_forward_listen_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_646dc8de5f49b8cb"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239)
 
@@ -2620,7 +2772,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a327227147429239).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_handle_extended_data](https://libssh2.org/libssh2_channel_handle_extended_data.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_a327227147429239"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732)
 
@@ -2638,7 +2792,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_efdfa59577d4b8a1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_handle_extended_data2](https://libssh2.org/libssh2_channel_handle_extended_data2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_efdfa59577d4b8a1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390)
 
@@ -2665,7 +2821,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8795cf0e3701a886).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_open_ex](https://libssh2.org/libssh2_channel_open_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_8795cf0e3701a886"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654)
 
@@ -2690,7 +2848,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ae41489e08b6da18).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_process_startup](https://libssh2.org/libssh2_channel_process_startup.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_ae41489e08b6da18"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811)
 
@@ -2720,7 +2880,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_201906a64d697ce9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_read_ex](https://libssh2.org/libssh2_channel_read_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_201906a64d697ce9"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710)
 
@@ -2744,7 +2906,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6aca0076577e2710).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_receive_window_adjust](https://libssh2.org/libssh2_channel_receive_window_adjust.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_6aca0076577e2710"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880)
 
@@ -2773,7 +2937,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_557b5bc57d5cd720).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_receive_window_adjust2](https://libssh2.org/libssh2_channel_receive_window_adjust2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_557b5bc57d5cd720"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696)
 
@@ -2791,7 +2957,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d46838c0bd6285d1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_request_pty_ex](https://libssh2.org/libssh2_channel_request_pty_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_d46838c0bd6285d1"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078)
 
@@ -2816,7 +2984,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c7dea1e9c895aacf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_send_eof](https://libssh2.org/libssh2_channel_send_eof.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_c7dea1e9c895aacf"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635)
 
@@ -2832,7 +3002,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_617e229cdc8a9574).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_signal_ex](https://libssh2.org/libssh2_channel_signal_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_617e229cdc8a9574"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090)
 
@@ -2857,7 +3029,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f4f7fb14a0a26456).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_wait_eof](https://libssh2.org/libssh2_channel_wait_eof.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_f4f7fb14a0a26456"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862)
 
@@ -2873,7 +3047,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_00a091b3db677d48).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_window_read_ex](https://libssh2.org/libssh2_channel_window_read_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_00a091b3db677d48"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848)
 
@@ -2898,7 +3074,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_98c75183f8d2440e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_window_write_ex](https://libssh2.org/libssh2_channel_window_write_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_98c75183f8d2440e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779)
 
@@ -2923,7 +3101,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_33ed26c8697e55d6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_write_ex](https://libssh2.org/libssh2_channel_write_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_33ed26c8697e55d6"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762)
 
@@ -2941,7 +3121,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_313bc317232d20b7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_x11_req_ex](https://libssh2.org/libssh2_channel_x11_req_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_313bc317232d20b7"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720)
 
@@ -2966,7 +3148,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ced40319b1b973c0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_poll_channel_read](https://libssh2.org/libssh2_poll_channel_read.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_ced40319b1b973c0"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -3022,7 +3206,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c869d83719fe01ea).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_get_exit_signal](https://libssh2.org/libssh2_channel_get_exit_signal.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_c869d83719fe01ea"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066)
 
@@ -3067,7 +3253,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8c6a767239004f0c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_get_exit_status](https://libssh2.org/libssh2_channel_get_exit_status.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_8c6a767239004f0c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794)
 
@@ -3083,7 +3271,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b28aafd557264b20).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_request_pty_size_ex](https://libssh2.org/libssh2_channel_request_pty_size_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b28aafd557264b20"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266)
 
@@ -3113,7 +3303,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1f9eb3e647267e4f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_get_channel](https://libssh2.org/libssh2_sftp_get_channel.html) · [Исходник C: libssh2_sftp.h:226 (libssh2: libssh2_sftp_get_channel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-226) · [Адаптер LMX: net.lm2:31260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31260)
+  <a id="reading-method-capi_1f9eb3e647267e4f"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Настройки и обработчики
 
@@ -3160,7 +3352,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_076f159eff9774af).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_set_blocking](https://libssh2.org/libssh2_channel_set_blocking.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_076f159eff9774af"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672)
 
@@ -3185,7 +3379,9 @@ IsNonblocking:
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a893b43d8abf410e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_channel_setenv_ex](https://libssh2.org/libssh2_channel_setenv_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_a893b43d8abf410e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-files"></a>
 ## Передача файлов
@@ -3226,7 +3422,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f28f18025ebd8d5b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_recv](https://libssh2.org/libssh2_scp_recv.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_f28f18025ebd8d5b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284)
 
@@ -3253,7 +3451,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_10b582d6f0c5d488).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_recv2](https://libssh2.org/libssh2_scp_recv2.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_10b582d6f0c5d488"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230)
 
@@ -3278,7 +3478,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f7c5ff43bfaa6a6e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_send64](https://libssh2.org/libssh2_scp_send64.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_f7c5ff43bfaa6a6e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269)
 
@@ -3303,7 +3505,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bdd56adb547cf008).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SCP (утилита)](https://ru.wikipedia.org/wiki/SCP_%28%D1%83%D1%82%D0%B8%D0%BB%D0%B8%D1%82%D0%B0%29) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_scp_send_ex](https://libssh2.org/libssh2_scp_send_ex.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_bdd56adb547cf008"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154)
 
@@ -3348,7 +3552,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_155648a6f97585a5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_session_block_directions](https://libssh2.org/libssh2_session_block_directions.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_155648a6f97585a5"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740)
 
@@ -3366,7 +3572,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bcd4fd3e5b3d0d83).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_fstat_ex](https://libssh2.org/libssh2_sftp_fstat_ex.html) · [Исходник C: libssh2_sftp.h:283 (libssh2: libssh2_sftp_fstat_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-283) · [Адаптер LMX: net.lm2:30729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30729)
+  <a id="reading-method-capi_bcd4fd3e5b3d0d83"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755)
 
@@ -3384,7 +3592,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4271df1d8bf7937a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_fstatvfs](https://libssh2.org/libssh2_sftp_fstatvfs.html) · [Исходник C: libssh2_sftp.h:321 (libssh2: libssh2_sftp_fstatvfs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30745)
+  <a id="reading-method-capi_4271df1d8bf7937a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293)
 
@@ -3402,7 +3612,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_e5b955b2b6204c5a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_fsync](https://libssh2.org/libssh2_sftp_fsync.html) · [Исходник C: libssh2_sftp.h:269 (libssh2: libssh2_sftp_fsync)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-269) · [Адаптер LMX: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31281)
+  <a id="reading-method-capi_e5b955b2b6204c5a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276)
 
@@ -3440,7 +3652,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2179e8f3ca5e952b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_last_error](https://libssh2.org/libssh2_sftp_last_error.html) · [Исходник C: libssh2_sftp.h:225 (libssh2: libssh2_sftp_last_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-225) · [Адаптер LMX: net.lm2:31270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31270)
+  <a id="reading-method-capi_2179e8f3ca5e952b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934)
 
@@ -3458,7 +3672,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4b193c5b48d3f857).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_mkdir_ex](https://libssh2.org/libssh2_sftp_mkdir_ex.html) · [Исходник C: libssh2_sftp.h:329 (libssh2: libssh2_sftp_mkdir_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-329) · [Адаптер LMX: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30922)
+  <a id="reading-method-capi_4b193c5b48d3f857"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978)
 
@@ -3483,7 +3699,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_447cc4fe1e29752f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_open_ex](https://libssh2.org/libssh2_sftp_open_ex.html) · [Исходник C: libssh2_sftp.h:230 (libssh2: libssh2_sftp_open_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-230) · [Адаптер LMX: net.lm2:30961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30961)
+  <a id="reading-method-capi_447cc4fe1e29752f"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846)
 
@@ -3501,7 +3719,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_85130bc48d4a9b2e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_open_ex_r](https://libssh2.org/libssh2_sftp_open_ex_r.html) · [Исходник C: libssh2_sftp.h:244 (libssh2: libssh2_sftp_open_ex_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-244) · [Адаптер LMX: net.lm2:30826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30826)
+  <a id="reading-method-capi_85130bc48d4a9b2e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802)
 
@@ -3519,7 +3739,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_825dc0350b0b3808).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_posix_rename_ex](https://libssh2.org/libssh2_sftp_posix_rename_ex.html) · [Исходник C: libssh2_sftp.h:306 (libssh2: libssh2_sftp_posix_rename_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-306) · [Адаптер LMX: net.lm2:30787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30787)
+  <a id="reading-method-capi_825dc0350b0b3808"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770)
 
@@ -3557,7 +3779,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_93a9ba4deae5aca9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_read](https://libssh2.org/libssh2_sftp_read.html) · [Исходник C: libssh2_sftp.h:255 (libssh2: libssh2_sftp_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-255) · [Адаптер LMX: net.lm2:30760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30760)
+  <a id="reading-method-capi_93a9ba4deae5aca9"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
 
@@ -3569,7 +3793,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_57278a8942ada1d9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_readdir_ex](https://libssh2.org/libssh2_sftp_readdir_ex.html) · [Исходник C: libssh2_sftp.h:258 (libssh2: libssh2_sftp_readdir_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-258) · [Описание LMX: systems_libssh2.lmx:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_libssh2.lmx&lang=ru#line-240)
+  <a id="reading-method-capi_57278a8942ada1d9"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897)
 
@@ -3594,7 +3820,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0a968e5e684d38e2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_rename_ex](https://libssh2.org/libssh2_sftp_rename_ex.html) · [Исходник C: libssh2_sftp.h:292 (libssh2: libssh2_sftp_rename_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-292) · [Адаптер LMX: net.lm2:30880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30880)
+  <a id="reading-method-capi_0a968e5e684d38e2"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875)
 
@@ -3612,7 +3840,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4ad12504d74337fe).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_rmdir_ex](https://libssh2.org/libssh2_sftp_rmdir_ex.html) · [Исходник C: libssh2_sftp.h:335 (libssh2: libssh2_sftp_rmdir_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-335) · [Адаптер LMX: net.lm2:30865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30865)
+  <a id="reading-method-capi_4ad12504d74337fe"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782)
 
@@ -3630,7 +3860,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b6a32bd3b0c4746a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_seek](https://libssh2.org/libssh2_sftp_seek.html) · [Исходник C: libssh2_sftp.h:275 (libssh2: libssh2_sftp_seek)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-275) · [Адаптер LMX: net.lm2:30775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30775)
+  <a id="reading-method-capi_b6a32bd3b0c4746a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724)
 
@@ -3648,7 +3880,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5d90aa1cc207e87c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_seek64](https://libssh2.org/libssh2_sftp_seek64.html) · [Исходник C: libssh2_sftp.h:276 (libssh2: libssh2_sftp_seek64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-276) · [Адаптер LMX: net.lm2:30717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30717)
+  <a id="reading-method-capi_5d90aa1cc207e87c"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917)
 
@@ -3666,7 +3900,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5ba3b6e6b339c446).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_stat_ex](https://libssh2.org/libssh2_sftp_stat_ex.html) · [Исходник C: libssh2_sftp.h:341 (libssh2: libssh2_sftp_stat_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30902)
+  <a id="reading-method-capi_5ba3b6e6b339c446"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821)
 
@@ -3684,7 +3920,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_84afa6da9808c7ce).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_statvfs](https://libssh2.org/libssh2_sftp_statvfs.html) · [Исходник C: libssh2_sftp.h:324 (libssh2: libssh2_sftp_statvfs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:30807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30807)
+  <a id="reading-method-capi_84afa6da9808c7ce"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956)
 
@@ -3702,7 +3940,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a3007cba8463940d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_symlink_ex](https://libssh2.org/libssh2_sftp_symlink_ex.html) · [Исходник C: libssh2_sftp.h:356 (libssh2: libssh2_sftp_symlink_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-356) · [Адаптер LMX: net.lm2:30939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30939)
+  <a id="reading-method-capi_a3007cba8463940d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313)
 
@@ -3732,7 +3972,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_94d3e65703ee3026).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_tell](https://libssh2.org/libssh2_sftp_tell.html) · [Исходник C: libssh2_sftp.h:280 (libssh2: libssh2_sftp_tell)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-280) · [Адаптер LMX: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31307)
+  <a id="reading-method-capi_94d3e65703ee3026"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303)
 
@@ -3750,7 +3992,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b507f35658462b24).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_tell64](https://libssh2.org/libssh2_sftp_tell64.html) · [Исходник C: libssh2_sftp.h:281 (libssh2: libssh2_sftp_tell64)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-281) · [Адаптер LMX: net.lm2:31297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31297)
+  <a id="reading-method-capi_b507f35658462b24"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861)
 
@@ -3768,7 +4012,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c5b364146b72541b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_unlink_ex](https://libssh2.org/libssh2_sftp_unlink_ex.html) · [Исходник C: libssh2_sftp.h:315 (libssh2: libssh2_sftp_unlink_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-315) · [Адаптер LMX: net.lm2:30851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30851)
+  <a id="reading-method-capi_c5b364146b72541b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712)
 
@@ -3786,7 +4032,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f73e2d46aa018fb8).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_write](https://libssh2.org/libssh2_sftp_write.html) · [Исходник C: libssh2_sftp.h:267 (libssh2: libssh2_sftp_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-267) · [Адаптер LMX: net.lm2:30702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30702)
+  <a id="reading-method-capi_f73e2d46aa018fb8"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Завершение и освобождение
 
@@ -3817,7 +4065,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_e16496f5ee64722b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_close_handle](https://libssh2.org/libssh2_sftp_close_handle.html) · [Исходник C: libssh2_sftp.h:271 (libssh2: libssh2_sftp_close_handle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-271) · [Адаптер LMX: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31281)
+  <a id="reading-method-capi_e16496f5ee64722b"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256)
 
@@ -3866,7 +4116,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_366f8f706ec4ad61).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_shutdown](https://libssh2.org/libssh2_sftp_shutdown.html) · [Исходник C: libssh2_sftp.h:224 (libssh2: libssh2_sftp_shutdown)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-224) · [Адаптер LMX: net.lm2:31250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31250)
+  <a id="reading-method-capi_366f8f706ec4ad61"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 ### Подготовка и сброс состояния
 
@@ -3929,7 +4181,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dcb0478dd26d6763).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SFTP](https://ru.wikipedia.org/wiki/SFTP) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sftp_init](https://libssh2.org/libssh2_sftp_init.html) · [Исходник C: libssh2_sftp.h:223 (libssh2: libssh2_sftp_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-223) · [Адаптер LMX: net.lm2:31229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31229)
+  <a id="reading-method-capi_dcb0478dd26d6763"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 <a id="purpose-resources"></a>
 ## Настройка, ресурсы и диагностика
@@ -3956,7 +4210,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cdf0133956abeb3e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_banner_set](https://libssh2.org/libssh2_banner_set.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_cdf0133956abeb3e"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662)
 
@@ -3983,7 +4239,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cf3ddf31bace3461).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Base64](https://ru.wikipedia.org/wiki/Base64) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_base64_decode](https://libssh2.org/libssh2_base64_decode.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_cf3ddf31bace3461"></a>
+
+  [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
 - [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987)
 
@@ -3999,7 +4257,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2ae6c00b02086bd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_crypto_engine](https://libssh2.org/libssh2_crypto_engine.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_d2ae6c00b02086bd"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L30995)
 
@@ -4044,7 +4304,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1b35217636878d6a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_exit](https://libssh2.org/libssh2_exit.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_1b35217636878d6a"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L30586)
 
@@ -4071,7 +4333,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_09cc2e799c91c792).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_free](https://libssh2.org/libssh2_free.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_09cc2e799c91c792"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L29544)
 
@@ -4122,7 +4386,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2e2a72555aba9ee).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_init](https://libssh2.org/libssh2_init.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_d2e2a72555aba9ee"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
   <a id="scenario-more_systems_ssh_known_host"></a>
   **Проверить ключ узла по списку known_hosts**
@@ -4183,7 +4449,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_11a50de4e7a9fece).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Событийно-ориентированное программирование](https://ru.wikipedia.org/wiki/%D0%A1%D0%BE%D0%B1%D1%8B%D1%82%D0%B8%D0%B9%D0%BD%D0%BE-%D0%BE%D1%80%D0%B8%D0%B5%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D0%BE%D0%B5_%D0%BF%D1%80%D0%BE%D0%B3%D1%80%D0%B0%D0%BC%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_poll](https://libssh2.org/libssh2_poll.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_11a50de4e7a9fece"></a>
+
+  [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
 - [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682)
 
@@ -4199,7 +4467,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bab9f4e3f5f3c953).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_sign_sk](https://libssh2.org/libssh2_sign_sk.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_bab9f4e3f5f3c953"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30403)
 
@@ -4237,7 +4507,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2920da4f2ecf27d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_trace](https://libssh2.org/libssh2_trace.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_b2920da4f2ecf27d"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600)
 
@@ -4253,7 +4525,9 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d3d7d932e64b5a15).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_trace_sethandler](https://libssh2.org/libssh2_trace_sethandler.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_d3d7d932e64b5a15"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 - [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L29553)
 
@@ -4281,6 +4555,8 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_9de08b4af9d25c94).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SSH](https://ru.wikipedia.org/wiki/SSH) · [Документация: libssh2_version](https://libssh2.org/libssh2_version.html) · [Репозиторий: libssh2](https://github.com/libssh2/libssh2)
+  <a id="reading-method-capi_9de08b4af9d25c94"></a>
+
+  [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

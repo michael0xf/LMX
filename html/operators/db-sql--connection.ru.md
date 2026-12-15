@@ -51,7 +51,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_a0999f2735e6cf5f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a0999f2735e6cf5f"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389)
 
@@ -89,7 +91,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_40aedac9b316bbf2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_40aedac9b316bbf2"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807)
 
@@ -122,7 +126,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_eef84ccdc21c5c80).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_eef84ccdc21c5c80"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814)
 
@@ -180,7 +186,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2ddfc3605fd1818d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2ddfc3605fd1818d"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698)
 
@@ -196,7 +204,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c3a619e8250a7eeb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c3a619e8250a7eeb"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703)
 
@@ -212,7 +222,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_3567d8859dfc4107).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_3567d8859dfc4107"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708)
 
@@ -228,7 +240,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fd90d2e5a36024f0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fd90d2e5a36024f0"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019)
 
@@ -246,7 +260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1848d80ca12651af).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1848d80ca12651af"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572)
 
@@ -291,7 +307,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_135fd64ce24116bc).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_135fd64ce24116bc"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871)
 
@@ -316,7 +334,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9a93daf5c6108986).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9a93daf5c6108986"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578)
 
@@ -341,7 +361,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_2a5e68a16c1c201c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2a5e68a16c1c201c"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395)
 
@@ -359,7 +381,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c1e3bbf5e177a551).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c1e3bbf5e177a551"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470)
 
@@ -385,7 +409,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fb6b9afa7f627f9e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fb6b9afa7f627f9e"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269)
 
@@ -418,7 +444,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1574e6bb85dda079).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1574e6bb85dda079"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784)
 
@@ -434,7 +462,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_841abab3e29dbefb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_841abab3e29dbefb"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072)
 
@@ -454,7 +484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_a0419a6ef21d4ade).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_a0419a6ef21d4ade"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206)
 
@@ -481,7 +513,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_1dc9920e6c348060).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_1dc9920e6c348060"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188)
 
@@ -515,7 +549,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_75d9368837832de1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_75d9368837832de1"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28372)
 
@@ -560,7 +596,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cb59b44b1ad13b08).
 
-  **По теме:** [DevDocs: sqlite3_close](https://devdocs.io/sqlite/c3ref/close) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_close](https://www.sqlite.org/c3ref/close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cb59b44b1ad13b08"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378)
 
@@ -576,7 +614,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f934fefe31fd494d).
 
-  **По теме:** [DevDocs: sqlite3_close_v2](https://devdocs.io/sqlite/c3ref/close) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_close_v2](https://www.sqlite.org/c3ref/close.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f934fefe31fd494d"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L24497)
 
@@ -709,7 +749,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b1344ff538ee4437).
 
-  **По теме:** [DevDocs: sqlite3_open](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b1344ff538ee4437"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24539)
 
@@ -727,7 +769,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f3f4e2577c4c258b).
 
-  **По теме:** [DevDocs: sqlite3_open16](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open16](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f3f4e2577c4c258b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513)
 
@@ -743,7 +787,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_bfa0ea99e1c243fe).
 
-  **По теме:** [DevDocs: sqlite3_open_v2](https://devdocs.io/sqlite/c3ref/open) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_open_v2](https://www.sqlite.org/c3ref/open.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bfa0ea99e1c243fe"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 ### Параметры соединения и доступа
 
@@ -768,7 +814,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_8dde6bdd53981b7c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_8dde6bdd53981b7c"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563)
 
@@ -793,7 +841,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6cf3398d17f83664).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6cf3398d17f83664"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620)
 
@@ -811,7 +861,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_52121c86e83cf04b).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_52121c86e83cf04b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979)
 
@@ -843,7 +895,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_40dd27759e00f603).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_40dd27759e00f603"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
   <a id="scenario-more_data_libpq_conninfo"></a>
   **Проверить параметры PostgreSQL без соединения**
@@ -907,7 +961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_eb9f0e6c4b851751).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_eb9f0e6c4b851751"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767)
 
@@ -923,7 +979,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_659cd3481e2a06ac).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_659cd3481e2a06ac"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232)
 
@@ -939,7 +997,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_c0ec5f7560a1f09c).
 
-  **По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c0ec5f7560a1f09c"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221)
 
@@ -955,7 +1015,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_e13bce1f165db1d9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_e13bce1f165db1d9"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404)
 
@@ -971,7 +1033,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_168a90da81afb603).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_168a90da81afb603"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495)
 
@@ -989,7 +1053,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6437f8275ec19391).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6437f8275ec19391"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385)
 
@@ -1005,7 +1071,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_ebbc602c948bdeef).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_ebbc602c948bdeef"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007)
 
@@ -1051,7 +1119,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fe74d2bb7cd96f4d).
 
-  **По теме:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fe74d2bb7cd96f4d"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396)
 
@@ -1087,7 +1157,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_38df05db6916d7dd).
 
-  **По теме:** [DevDocs: sqlite3_busy_timeout](https://devdocs.io/sqlite/c3ref/busy_timeout) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_busy_timeout](https://www.sqlite.org/c3ref/busy_timeout.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_38df05db6916d7dd"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331)
 
@@ -1117,7 +1189,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5ef40bfcfae99a6b).
 
-  **По теме:** [DevDocs: sqlite3_compileoption_get](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_compileoption_get](https://www.sqlite.org/c3ref/compileoption_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5ef40bfcfae99a6b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286)
 
@@ -1156,7 +1230,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_741f8af29f4db37b).
 
-  **По теме:** [DevDocs: sqlite3_compileoption_used](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_compileoption_used](https://www.sqlite.org/c3ref/compileoption_get.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_741f8af29f4db37b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
@@ -1187,7 +1263,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ef68998fd2592423).
 
-  **По теме:** [DevDocs: sqlite3_config](https://devdocs.io/sqlite/c3ref/config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_config](https://www.sqlite.org/c3ref/config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ef68998fd2592423"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
@@ -1214,7 +1292,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_807cf0845ec7fe13).
 
-  **По теме:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_807cf0845ec7fe13"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513)
 
@@ -1249,7 +1329,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_e62820e6929cc853).
 
-  **По теме:** [DevDocs: sqlite3_setlk_timeout](https://devdocs.io/sqlite/c3ref/setlk_timeout) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_setlk_timeout](https://www.sqlite.org/c3ref/setlk_timeout.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e62820e6929cc853"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 ### Сведения о соединении и ресурсах
 
@@ -1291,7 +1373,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9a1e18835fd02f0a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9a1e18835fd02f0a"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747)
 
@@ -1316,7 +1400,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_800110ccae66107f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_800110ccae66107f"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446)
 
@@ -1341,7 +1427,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_22504fbe18361486).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_22504fbe18361486"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757)
 
@@ -1357,7 +1445,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fa1a70c2384010a5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fa1a70c2384010a5"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762)
 
@@ -1373,7 +1463,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_f345c1bfb592b769).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_f345c1bfb592b769"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772)
 
@@ -1389,7 +1481,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_fe7ea39cdccb8474).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fe7ea39cdccb8474"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21796)
 
@@ -1414,7 +1508,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_6e2d3baf67cf8618).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6e2d3baf67cf8618"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23777)
 
@@ -1430,7 +1526,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_608f8b8d54740278).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_608f8b8d54740278"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724)
 
@@ -1446,7 +1544,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_1536917162c64970).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1536917162c64970"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729)
 
@@ -1462,7 +1562,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_49d20a699dab8821).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_49d20a699dab8821"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851)
 
@@ -1492,7 +1594,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_07cb86e3c1e643f5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_07cb86e3c1e643f5"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737)
 
@@ -1530,7 +1634,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_0973d5d1bdfcd4a4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_0973d5d1bdfcd4a4"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024)
 
@@ -1559,7 +1665,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_7c0046fbe1bb1c37).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_7c0046fbe1bb1c37"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661)
 
@@ -1595,7 +1703,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_9b2050117e282cc1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9b2050117e282cc1"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783)
 
@@ -1613,7 +1723,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_accd3a7c7c3ee010).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_accd3a7c7c3ee010"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788)
 
@@ -1629,7 +1741,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.ru.md#method-capi_d1d4ae74e15e059b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: PostgreSQL](https://ru.wikipedia.org/wiki/PostgreSQL) · [Документация: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Репозиторий: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_d1d4ae74e15e059b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242)
 
@@ -1649,7 +1763,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_ec09b7891bd18b77).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ec09b7891bd18b77"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260)
 
@@ -1669,7 +1785,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_614a4ae39d730047).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Apache Portable Runtime](https://ru.wikipedia.org/wiki/Apache_Portable_Runtime) · [Репозиторий: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_614a4ae39d730047"></a>
+
+  [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
 - [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692)
 
@@ -1705,7 +1823,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_4e030dfc1904c4ae).
 
-  **По теме:** [DevDocs: sqlite3_context_db_handle](https://devdocs.io/sqlite/c3ref/context_db_handle) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_context_db_handle](https://www.sqlite.org/c3ref/context_db_handle.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4e030dfc1904c4ae"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441)
 
@@ -1758,7 +1878,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b0e2c4b8eee4cad2).
 
-  **По теме:** [DevDocs: sqlite3_create_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_create_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b0e2c4b8eee4cad2"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388)
 
@@ -1796,7 +1918,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ff01cf500b14c235).
 
-  **По теме:** [DevDocs: sqlite3_db_cacheflush](https://devdocs.io/sqlite/c3ref/db_cacheflush) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_cacheflush](https://www.sqlite.org/c3ref/db_cacheflush.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ff01cf500b14c235"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263)
 
@@ -1839,7 +1963,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8fbf4fc0ef0a09ef).
 
-  **По теме:** [DevDocs: sqlite3_db_filename](https://devdocs.io/sqlite/c3ref/db_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_filename](https://www.sqlite.org/c3ref/db_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8fbf4fc0ef0a09ef"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945)
 
@@ -1871,7 +1997,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_ee27609a8233fe47).
 
-  **По теме:** [DevDocs: sqlite3_db_handle](https://devdocs.io/sqlite/c3ref/db_handle) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_handle](https://www.sqlite.org/c3ref/db_handle.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ee27609a8233fe47"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481)
 
@@ -1900,7 +2028,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_8467ada5f9df7b03).
 
-  **По теме:** [DevDocs: sqlite3_db_mutex](https://devdocs.io/sqlite/c3ref/db_mutex) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_mutex](https://www.sqlite.org/c3ref/db_mutex.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8467ada5f9df7b03"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26428)
 
@@ -1932,7 +2062,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_053651a828523ed2).
 
-  **По теме:** [DevDocs: sqlite3_db_name](https://devdocs.io/sqlite/c3ref/db_name) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_name](https://www.sqlite.org/c3ref/db_name.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_053651a828523ed2"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247)
 
@@ -1962,7 +2094,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_cd46868aab6f2840).
 
-  **По теме:** [DevDocs: sqlite3_db_readonly](https://devdocs.io/sqlite/c3ref/db_readonly) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_readonly](https://www.sqlite.org/c3ref/db_readonly.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cd46868aab6f2840"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398)
 
@@ -1994,7 +2128,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_b467eea7e8963018).
 
-  **По теме:** [DevDocs: sqlite3_db_release_memory](https://devdocs.io/sqlite/c3ref/db_release_memory) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_release_memory](https://www.sqlite.org/c3ref/db_release_memory.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b467eea7e8963018"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26615)
 
@@ -2029,7 +2165,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3a057499e65c4bea).
 
-  **По теме:** [DevDocs: sqlite3_db_status](https://devdocs.io/sqlite/c3ref/db_status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_status](https://www.sqlite.org/c3ref/db_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3a057499e65c4bea"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661)
 
@@ -2045,7 +2183,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_0c0ccfdab8d73ac1).
 
-  **По теме:** [DevDocs: sqlite3_db_status64](https://devdocs.io/sqlite/c3ref/db_status) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_db_status64](https://www.sqlite.org/c3ref/db_status.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_0c0ccfdab8d73ac1"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355)
 
@@ -2094,7 +2234,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_a5f8e0423f9f73ca).
 
-  **По теме:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a5f8e0423f9f73ca"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312)
 
@@ -2129,7 +2271,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_3105247726da05c6).
 
-  **По теме:** [DevDocs: sqlite3_filename_database](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_database](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3105247726da05c6"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318)
 
@@ -2145,7 +2289,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_7a44ff40296cf362).
 
-  **По теме:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7a44ff40296cf362"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324)
 
@@ -2173,7 +2319,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_81d7b9ac367ec0c9).
 
-  **По теме:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Википедия: Упреждающая журнализация](https://ru.wikipedia.org/wiki/%D0%A3%D0%BF%D1%80%D0%B5%D0%B6%D0%B4%D0%B0%D1%8E%D1%89%D0%B0%D1%8F_%D0%B6%D1%83%D1%80%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_81d7b9ac367ec0c9"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333)
 
@@ -2189,7 +2337,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_1ec15449ce437cb1).
 
-  **По теме:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1ec15449ce437cb1"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347)
 
@@ -2207,7 +2357,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_96addae727b9c47b).
 
-  **По теме:** [DevDocs: sqlite3_hard_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_hard_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_96addae727b9c47b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26496)
 
@@ -2253,7 +2405,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_55cb1f20c8f9f1e2).
 
-  **По теме:** [DevDocs: sqlite3_limit](https://devdocs.io/sqlite/c3ref/limit) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_limit](https://www.sqlite.org/c3ref/limit.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_55cb1f20c8f9f1e2"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342)
 
@@ -2280,7 +2434,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_51f30e3e2f6cc9a5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_51f30e3e2f6cc9a5"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356)
 
@@ -2338,7 +2494,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f5f0c1e1305103c7).
 
-  **По теме:** [DevDocs: sqlite3_soft_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_soft_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f5f0c1e1305103c7"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018)
 
@@ -2354,7 +2512,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_5900abc2d7735c9b).
 
-  **По теме:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5900abc2d7735c9b"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034)
 
@@ -2370,7 +2530,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_fb2baf64b4c94840).
 
-  **По теме:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fb2baf64b4c94840"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 - [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047)
 
@@ -2386,6 +2548,8 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_sqlite3.ru.md#method-capi_f8e6219babec8ef6).
 
-  **По теме:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Википедия: SQLite](https://ru.wikipedia.org/wiki/SQLite) · [Документация: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Репозиторий: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f8e6219babec8ef6"></a>
+
+  [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md) · [Базы данных SQL](db-sql.ru.md)

@@ -53,7 +53,9 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_2d81a5a9e0f0d3cc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+  <a id="reading-method-capi_2d81a5a9e0f0d3cc"></a>
+
+  [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
 - [`ml\embedding\lmx_static_embeddings_encode_ids`](../../docs/core_catalog/bindings/ml.lm2#L244)
 
@@ -89,7 +91,9 @@ Rows are selected from a prepared vector table by ID and averaged. The `normaliz
 
   [Full method reference](../../docs/core_catalog/bindings/help/embeddings_static_embeddings.md#method-capi_1366d11eaa6d7b12).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Word embedding](https://en.wikipedia.org/wiki/Word_embedding) · [Repository: static_embeddings](https://github.com/michael0xf/LMX/tree/39f65b1c0ce8ab1a2abaa27292e1d296ae6ecd4d/third_party/lmx_c99_compact/extensions/embeddings)
+  <a id="reading-method-capi_1366d11eaa6d7b12"></a>
+
+  [Explore: How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
   <a id="scenario-more_science_mean_token_vector"></a>
   **Mean pooling of token vectors**

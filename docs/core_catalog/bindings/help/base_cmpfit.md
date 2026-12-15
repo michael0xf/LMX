@@ -286,7 +286,7 @@ burton s. garbow, kenneth e. hillstrom, jorge j. more
 
 Source: [mpfit.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.c&lang=en#line-62) · [mpfit.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-171) · [LMX adapter: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2761) · [mpfit.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmpfit%2Fmpfit.h&lang=en#line-172) · [LMX adapter: math.lm2:2761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-2761)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Levenberg–Marquardt algorithm](https://en.wikipedia.org/wiki/Levenberg%E2%80%93Marquardt_algorithm) · [Author's source: cmpfit](https://pages.physics.wisc.edu/~craigm/idl/cmpfit.html)
+[Explore: How optimisation fits parameters and reduces error step by step](../../../../html/read.html?doc=html/reading/optimization.en.md&lang=en)
 
 <a id="scenario-more_science_fit_calibration_line"></a>
 **Fitting a calibration line**

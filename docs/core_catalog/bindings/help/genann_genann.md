@@ -65,7 +65,7 @@ ml\genann\genann_act_linear(input_ann input_a)
 
 Source: [genann.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-101) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:101 (genann: genann_act_linear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-101) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2d8e8e01ac4b3902"></a>
@@ -96,7 +96,7 @@ ml\genann\genann_act_relu(input_ann input_a)
 
 Source: [genann.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-103) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [C source: genann.h:103 (genann: genann_act_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-103) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_4d937a0997541b3b"></a>
@@ -127,7 +127,7 @@ ml\genann\genann_act_sigmoid(input_ann input_a)
 
 Source: [genann.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-98) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:98 (genann: genann_act_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-98) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_bb1da0ca84abfe93"></a>
@@ -158,7 +158,7 @@ ml\genann\genann_act_sigmoid_cached(input_ann input_a)
 
 Source: [genann.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-99) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:99 (genann: genann_act_sigmoid_cached)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-99) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_6160f40b0554ee01"></a>
@@ -189,7 +189,7 @@ ml\genann\genann_act_tanh(input_ann input_a)
 
 Source: [genann.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-102) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:102 (genann: genann_act_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-102) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e22b8ec1b9ecb5b1"></a>
@@ -220,7 +220,7 @@ ml\genann\genann_act_threshold(input_ann input_a)
 
 Source: [genann.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-100) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:100 (genann: genann_act_threshold)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-100) · [LMX adapter: ml.lm2:291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-291)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2abeb2ab6b304ac7"></a>
@@ -252,7 +252,7 @@ ml\genann\genann_copy(input_ann)
 
 Source: [genann.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-82) · [LMX adapter: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-409) · [genann.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-83) · [LMX adapter: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-409)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:83 (genann: genann_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-83) · [LMX adapter: ml.lm2:409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-409)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="scenario-genann-independent-copy"></a>
 **An independent network copy**
@@ -335,7 +335,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [genann.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-85) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-393) · [genann.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-86) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-393)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:86 (genann: genann_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-86) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-393)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_43af6dcbdac5233e"></a>
@@ -370,7 +370,7 @@ ml\genann\genann_init(input_inputs input_hidden_layers input_hidden input_output
 
 Source: [genann.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-73) · [LMX adapter: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-277) · [genann.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-74) · [LMX adapter: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-277)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:74 (genann: genann_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-74) · [LMX adapter: ml.lm2:277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-277)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_8a2901250e3e59f5"></a>
@@ -398,7 +398,7 @@ ml\genann\genann_init_sigmoid_lookup(input_ann)
 
 Source: [genann.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-97) · [LMX adapter: ml.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-384)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:97 (genann: genann_init_sigmoid_lookup)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-97) · [LMX adapter: ml.lm2:384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-384)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2b9e20c496f495a8"></a>
@@ -428,7 +428,7 @@ ml\genann\genann_randomize(input_ann)
 
 Source: [genann.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-79) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-393) · [genann.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-80) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-393)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:80 (genann: genann_randomize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-80) · [LMX adapter: ml.lm2:393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-393)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_1065de2c0e707572"></a>
@@ -472,7 +472,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [genann.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-76) · [LMX adapter: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-373) · [genann.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-77) · [LMX adapter: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-373)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:77 (genann: genann_read)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-77) · [LMX adapter: ml.lm2:373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-373)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_572c79736224574c"></a>
@@ -505,7 +505,7 @@ ml\genann\genann_run(input_ann input_inputs)
 
 Source: [genann.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-88) · [LMX adapter: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-333) · [genann.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-89) · [LMX adapter: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-333)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:89 (genann: genann_run)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-89) · [LMX adapter: ml.lm2:333](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-333)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_eccad1895adfca02"></a>
@@ -538,7 +538,7 @@ ml\genann\genann_train(input_ann input_inputs input_desired_outputs input_learni
 
 Source: [genann.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-91) · [LMX adapter: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-346) · [genann.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-92) · [LMX adapter: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-346)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Backpropagation](https://en.wikipedia.org/wiki/Backpropagation) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:92 (genann: genann_train)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-92) · [LMX adapter: ml.lm2:346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-346)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="scenario-genann-one-learning-step"></a>
 **One learning step for a linear neuron**
@@ -608,4 +608,4 @@ ml\genann\genann_write(input_ann input_out)
 
 Source: [genann.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-94) · [LMX adapter: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-361) · [genann.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-95) · [LMX adapter: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-361)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: genann.h:95 (genann: genann_write)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgenann%2Fgenann.h&lang=en#line-95) · [LMX adapter: ml.lm2:361](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=en#line-361)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)

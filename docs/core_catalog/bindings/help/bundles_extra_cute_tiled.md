@@ -62,7 +62,7 @@ document\map\cute_tiled\cute_tiled_free_external_tileset(input_tileset)
 
 Source: [cute_tiled.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-186) · [LMX adapter: document.lm2:66123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66123) · [cute_tiled.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-189) · [LMX adapter: document.lm2:66123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66123)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_b46b2bb3d9a209b6"></a>
@@ -105,7 +105,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [cute_tiled.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-162) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105) · [cute_tiled.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-165) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_0a9c35c8175b407f"></a>
@@ -138,7 +138,7 @@ document\map\cute_tiled\cute_tiled_get_flags(input_tile_data_gid input_flip_hori
 
 Source: [cute_tiled.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-324) · [LMX adapter: document.lm2:66090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66090) · [cute_tiled.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-328) · [LMX adapter: document.lm2:66090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66090)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_bacd8d415d2c5c6e"></a>
@@ -180,7 +180,7 @@ load tilesets externally from your map. If so, please also consider defining
 
 Source: [cute_tiled.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-167) · [LMX adapter: document.lm2:66047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66047) · [cute_tiled.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-175) · [LMX adapter: document.lm2:66047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66047)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_f7d52b32b7b8e664"></a>
@@ -223,7 +223,7 @@ load tilesets externally from your map. If so, please also consider defining
 
 Source: [cute_tiled.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-177) · [LMX adapter: document.lm2:66075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66075) · [cute_tiled.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-184) · [LMX adapter: document.lm2:66075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66075)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_30a34d217c53af01"></a>
@@ -256,7 +256,7 @@ document\map\cute_tiled\cute_tiled_load_map_from_file(input_path input_mem_ctx)
 
 Source: [cute_tiled.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-146) · [LMX adapter: document.lm2:66034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66034) · [cute_tiled.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-150) · [LMX adapter: document.lm2:66034](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66034)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_597aeaa91faaf2d4"></a>
@@ -290,7 +290,7 @@ document\map\cute_tiled\cute_tiled_load_map_from_memory(input_memory input_size_
 
 Source: [cute_tiled.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-152) · [LMX adapter: document.lm2:66061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66061) · [cute_tiled.h:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-155) · [LMX adapter: document.lm2:66061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66061)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 <a id="scenario-more_systems_tiled_map"></a>
 **Read a tile layer from a Tiled map**
@@ -347,7 +347,7 @@ document\map\cute_tiled\cute_tiled_reverse_layers(input_map)
 
 Source: [cute_tiled.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-157) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105) · [cute_tiled.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-160) · [LMX adapter: document.lm2:66105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66105)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)
 
 
 <a id="method-capi_1ff8f679298e1845"></a>
@@ -387,4 +387,4 @@ document\map\cute_tiled\cute_tiled_unset_flags(input_tile_data_gid)
 
 Source: [cute_tiled.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-314) · [LMX adapter: document.lm2:66022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66022) · [cute_tiled.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_tiled.h&lang=en#line-318) · [LMX adapter: document.lm2:66022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-66022)
 
-**Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Tile-based video game](https://en.wikipedia.org/wiki/Tile-based_video_game) · [Wikipedia: Video game](https://en.wikipedia.org/wiki/Video_game) · [Repository: cute_tiled](https://github.com/RandyGaul/cute_headers)
+[Explore: How a tile map builds a game world from cells, layers and objects](../../../../html/read.html?doc=html/reading/tilemaps.en.md&lang=en)

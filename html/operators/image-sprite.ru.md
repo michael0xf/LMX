@@ -68,7 +68,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_d9a2f8c667816cf8).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_d9a2f8c667816cf8"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 <a id="purpose-sprites"></a>
 ## Спрайты и анимация
@@ -98,7 +100,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_eb71cc28916198ee).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_eb71cc28916198ee"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
 
@@ -114,7 +118,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_b2567857a78fadec).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b2567857a78fadec"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
 
@@ -130,7 +136,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_aseprite.ru.md#method-capi_99b452c5565428c3).
 
-  **По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_99b452c5565428c3"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
   <a id="scenario-more_systems_aseprite_pixel"></a>
   **Прочитать слой и пиксель Aseprite**
@@ -176,7 +184,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_4ed153e8708e1d06).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4ed153e8708e1d06"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
 
@@ -203,7 +213,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_fecf3aa8bb805184).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_fecf3aa8bb805184"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
 
@@ -221,7 +233,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_2192b2a42c554c8c).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_2192b2a42c554c8c"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
 
@@ -239,7 +253,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_edf027e54d5ea7ce).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_edf027e54d5ea7ce"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
 
@@ -255,7 +271,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_a71dca423fcf2f97).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a71dca423fcf2f97"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
 
@@ -280,7 +298,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_65f09563ddaca1b9).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_65f09563ddaca1b9"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
 
@@ -298,7 +318,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_30fa220f414eded9).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_30fa220f414eded9"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
 
@@ -316,7 +338,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_91dda54fc45d72ef).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_91dda54fc45d72ef"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
 
@@ -334,7 +358,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_a4cd6d1af5ae1d8f).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a4cd6d1af5ae1d8f"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
 
@@ -352,7 +378,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_ae053d8d071335f5).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_ae053d8d071335f5"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
   <a id="scenario-more_systems_spritebatch_reuse"></a>
   **Собрать три спрайта с общей текстурой**
@@ -409,7 +437,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_5465e17ef7c86d30).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5465e17ef7c86d30"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 - [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
 
@@ -440,7 +470,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/bundles_extra_cute_spritebatch.ru.md#method-capi_14dc1957bc8d46f2).
 
-  **По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_spritebatch](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_14dc1957bc8d46f2"></a>
+
+  [По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 <a id="example-capi_b2567857a78fadec"></a>
 ### Пример на LMX · `cute_aseprite_load_from_file`

@@ -54,7 +54,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_62bdea1956fd1b3b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_62bdea1956fd1b3b"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
 
@@ -79,7 +81,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_23f1404b2baccebe).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_23f1404b2baccebe"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
@@ -128,7 +132,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_0bc89ff60791ba18).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_0bc89ff60791ba18"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
 
@@ -148,7 +154,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_c3526c350f5e7f2a).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_c3526c350f5e7f2a"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
@@ -168,7 +176,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_73592af256724ed5).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_73592af256724ed5"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
 
@@ -188,7 +198,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_237f5b0c5033445d).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_237f5b0c5033445d"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
 
@@ -215,7 +227,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7208cb418400d258).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_7208cb418400d258"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
 
@@ -240,7 +254,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_d28005bff9ff7151).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_d28005bff9ff7151"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
 
@@ -268,7 +284,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_791506cf277c7a8a).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_791506cf277c7a8a"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
 
@@ -298,7 +316,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_239ec5a73ac5ce57).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_239ec5a73ac5ce57"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
 
@@ -327,7 +347,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_cd8ffccbfb291340).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_cd8ffccbfb291340"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
 
@@ -347,7 +369,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_04da0cb78b52aa8b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_04da0cb78b52aa8b"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
 
@@ -374,7 +398,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_9c415487db8ccc25).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_9c415487db8ccc25"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
 
@@ -409,7 +435,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_566426dd470ad09a).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_566426dd470ad09a"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
 
@@ -436,7 +464,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7a91f8e86d57b5b4).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_7a91f8e86d57b5b4"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
 
@@ -463,7 +493,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_1d71c3566bddee65).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_1d71c3566bddee65"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
 
@@ -490,7 +522,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f2d2e7cebbf0bc28).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_f2d2e7cebbf0bc28"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
 
@@ -517,7 +551,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_3f3a7e3d35995321).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_3f3a7e3d35995321"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
 
@@ -546,7 +582,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_33d85b3493421b06).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_33d85b3493421b06"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
 
@@ -574,7 +612,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_177def12c9bebcc3).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_177def12c9bebcc3"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
 
@@ -599,7 +639,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_e2d36f969794f612).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_e2d36f969794f612"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
 
@@ -626,7 +668,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_bf36a80a4343004e).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_bf36a80a4343004e"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
 
@@ -653,7 +697,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_31f6e2ce10ae92fc).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_31f6e2ce10ae92fc"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
 
@@ -680,7 +726,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f90828da1c2361cb).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_f90828da1c2361cb"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
 
@@ -707,7 +755,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_9873043966bb4106).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_9873043966bb4106"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
 
@@ -734,7 +784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_b00ed6a7aa741087).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_b00ed6a7aa741087"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
 
@@ -761,7 +813,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_220bffe162dc5319).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_220bffe162dc5319"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
 
@@ -788,7 +842,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a07a016d3b1b45d7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a07a016d3b1b45d7"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
 
@@ -817,7 +873,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_ffb737e24610a0ad).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_ffb737e24610a0ad"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
 
@@ -845,7 +903,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_66feeedd1079788b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_66feeedd1079788b"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
 
@@ -872,7 +932,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_0af762344c187dc4).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_0af762344c187dc4"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
 
@@ -899,7 +961,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_2316a516b93fd30b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_2316a516b93fd30b"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
 
@@ -926,7 +990,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_910c71733fbca6f6).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_910c71733fbca6f6"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
 
@@ -954,7 +1020,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a687c0f2eaeb2bc7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a687c0f2eaeb2bc7"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
   <a id="scenario-more_data_matio_matrix"></a>
   **Сохранить матрицу в MAT-файл**
@@ -1018,7 +1086,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_f8f3ed7c2c0ac8c4).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_f8f3ed7c2c0ac8c4"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
 
@@ -1048,7 +1118,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_dc8135c294f75046).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_dc8135c294f75046"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
 
@@ -1079,7 +1151,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_8fe1b55b76e3e58b).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_8fe1b55b76e3e58b"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 <a id="purpose-files"></a>
 ## Файлы и параметры
@@ -1121,7 +1195,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_4b7870784a51d670).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_4b7870784a51d670"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
 
@@ -1149,7 +1225,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_1bb3065c6ee5943c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_1bb3065c6ee5943c"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
 
@@ -1177,7 +1255,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_8495062b4e612b53).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_8495062b4e612b53"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
 
@@ -1205,7 +1285,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_08e99f1257bce819).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_08e99f1257bce819"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
 
@@ -1232,7 +1314,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_970060d7a2afaa63).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_970060d7a2afaa63"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
 
@@ -1262,7 +1346,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_892d5a89fbe4c2b6).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_892d5a89fbe4c2b6"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
 
@@ -1274,7 +1360,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_764572380f522dcf).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_764572380f522dcf"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
 
@@ -1286,7 +1374,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_92577a2fdaafba24).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_92577a2fdaafba24"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
 
@@ -1298,7 +1388,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_726c9349a840d28c).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_726c9349a840d28c"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
 
@@ -1325,7 +1417,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_7aace6b0c4141e69).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_7aace6b0c4141e69"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
 
@@ -1352,7 +1446,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_628668d4fc2e7f43).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_628668d4fc2e7f43"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
 
@@ -1379,7 +1475,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_c40510c58bb2f1c4).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_c40510c58bb2f1c4"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
@@ -1406,7 +1504,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_5e27162d17a3dbe7).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_5e27162d17a3dbe7"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
 
@@ -1433,7 +1533,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_6e2028f0726b0831).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_6e2028f0726b0831"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
 
@@ -1460,7 +1562,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_dac68f6e93d5db8a).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_dac68f6e93d5db8a"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
 
@@ -1492,7 +1596,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_14a09d69a1866858).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_14a09d69a1866858"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
 
@@ -1510,7 +1616,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_145845907154d34d).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_145845907154d34d"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
 
@@ -1530,7 +1638,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_d8c13f6aae912530).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_d8c13f6aae912530"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
 
@@ -1550,7 +1660,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_ccef6c225b427574).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_ccef6c225b427574"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
 
@@ -1562,7 +1674,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_34106572540ce0cb).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_34106572540ce0cb"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
 
@@ -1589,7 +1703,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a87a9710926dc74f).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a87a9710926dc74f"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
 
@@ -1616,7 +1732,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_e4a0fd5db1f648b0).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_e4a0fd5db1f648b0"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
 
@@ -1641,7 +1759,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_455163f1ae540e99).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_455163f1ae540e99"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
 
@@ -1668,7 +1788,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_a48212b0db5c35bb).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_a48212b0db5c35bb"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
 
@@ -1703,7 +1825,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_3ded817195ca9354).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_3ded817195ca9354"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
@@ -1730,7 +1854,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_27196d4aa267f7d1).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_27196d4aa267f7d1"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
 
@@ -1742,7 +1868,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_48e5e6df4d812756).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_48e5e6df4d812756"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 - [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
 
@@ -1754,7 +1882,9 @@ MAT-файл открывают, читают или записывают пер
 
   [Полная справка](../../docs/core_catalog/bindings/help/knowledge_extra_matio.ru.md#method-capi_73704d8df1bc3a3e).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: MATLAB](https://ru.wikipedia.org/wiki/MATLAB) · [Репозиторий: matio](https://github.com/tbeu/matio)
+  <a id="reading-method-capi_73704d8df1bc3a3e"></a>
+
+  [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
 <a id="example-capi_4b7870784a51d670"></a>
 ### Пример на LMX · `Mat_CalcSingleSubscript`

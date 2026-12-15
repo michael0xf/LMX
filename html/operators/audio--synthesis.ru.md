@@ -43,7 +43,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_39f3a812761e4cfe).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_39f3a812761e4cfe"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L43078)
 
@@ -78,7 +80,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_4d1b4a52fac46de4).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_4d1b4a52fac46de4"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_init`](../../docs/core_catalog/bindings/audio.lm2#L43064)
 
@@ -94,7 +98,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b63af06c97c87273).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_b63af06c97c87273"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L43047)
 
@@ -110,7 +116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d75ae6c6e28e6147).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_d75ae6c6e28e6147"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46614)
 
@@ -126,7 +134,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_2043e1b98b3b57b2).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_2043e1b98b3b57b2"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L46569)
 
@@ -142,7 +152,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5061d543b941e1bf).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_5061d543b941e1bf"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_set_seed`](../../docs/core_catalog/bindings/audio.lm2#L46582)
 
@@ -158,7 +170,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f24c13d834a3ae71).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_f24c13d834a3ae71"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_set_type`](../../docs/core_catalog/bindings/audio.lm2#L46595)
 
@@ -174,7 +188,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f914d289859ad340).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_f914d289859ad340"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_noise_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46627)
 
@@ -190,7 +206,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bc5fc8bb98bba6dd).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_bc5fc8bb98bba6dd"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40306)
 
@@ -206,7 +224,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_5e3dd68d78d68e24).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_5e3dd68d78d68e24"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_init`](../../docs/core_catalog/bindings/audio.lm2#L43271)
 
@@ -222,7 +242,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_c88d38cc4dd9d0e9).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_c88d38cc4dd9d0e9"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47099)
 
@@ -238,7 +260,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d95b41a6c83e81c1).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_d95b41a6c83e81c1"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47080)
 
@@ -254,7 +278,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_f490689842db5ed9).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_f490689842db5ed9"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L47030)
 
@@ -270,7 +296,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bea1be8423bd48ba).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_bea1be8423bd48ba"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_set_duty_cycle`](../../docs/core_catalog/bindings/audio.lm2#L47042)
 
@@ -286,7 +314,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_fea31f121856cbb0).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_fea31f121856cbb0"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L47054)
 
@@ -302,7 +332,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_a96626e101492f65).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_a96626e101492f65"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L47067)
 
@@ -318,7 +350,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_8201a5286eb08bfe).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_8201a5286eb08bfe"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_pulsewave_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51540)
 
@@ -334,7 +368,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_d2f944f150cf1b45).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_d2f944f150cf1b45"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40496)
 
@@ -370,7 +406,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_30a2834eef0f36b1).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_30a2834eef0f36b1"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_init`](../../docs/core_catalog/bindings/audio.lm2#L43686)
 
@@ -406,7 +444,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_bfdcb24fd0614b79).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_bfdcb24fd0614b79"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49545)
 
@@ -442,7 +482,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_84ccfad02287a219).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_84ccfad02287a219"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L49513)
 
@@ -458,7 +500,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_72fdfbde4ca0887d).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Импульсно-кодовая модуляция](https://ru.wikipedia.org/wiki/%D0%98%D0%BC%D0%BF%D1%83%D0%BB%D1%8C%D1%81%D0%BD%D0%BE-%D0%BA%D0%BE%D0%B4%D0%BE%D0%B2%D0%B0%D1%8F_%D0%BC%D0%BE%D0%B4%D1%83%D0%BB%D1%8F%D1%86%D0%B8%D1%8F) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_72fdfbde4ca0887d"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_set_amplitude`](../../docs/core_catalog/bindings/audio.lm2#L49475)
 
@@ -474,7 +518,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_ad84aa0fa174d073).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_ad84aa0fa174d073"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L49487)
 
@@ -490,7 +536,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_b21cdb4b57877e97).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_b21cdb4b57877e97"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49500)
 
@@ -506,7 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_9e94555a637e9a31).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_9e94555a637e9a31"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_set_type`](../../docs/core_catalog/bindings/audio.lm2#L49526)
 
@@ -522,7 +572,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_6c351ae7be280c68).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_6c351ae7be280c68"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\ma_waveform_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51831)
 
@@ -556,7 +608,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_miniaudio.ru.md#method-capi_de1dac66376a8279).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Digital audio (англ.)](https://en.wikipedia.org/wiki/Digital_audio) · [Википедия: Цифровая звукозапись](https://ru.wikipedia.org/wiki/%D0%A6%D0%B8%D1%84%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B7%D0%B2%D1%83%D0%BA%D0%BE%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D1%8C) · [Репозиторий: miniaudio](https://github.com/mackron/miniaudio)
+  <a id="reading-method-capi_de1dac66376a8279"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 <a id="family-audio-midi"></a>
 ### Сообщения MIDI
@@ -584,7 +638,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_5afbbd2e0744d75a).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_5afbbd2e0744d75a"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tml_get_info`](../../docs/core_catalog/bindings/audio.lm2#L199)
 
@@ -602,7 +658,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_4ad8a8d6d2152512).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_4ad8a8d6d2152512"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tml_get_tempo_value`](../../docs/core_catalog/bindings/audio.lm2#L663)
 
@@ -620,7 +678,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7a84557756d9192b).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_7a84557756d9192b"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tml_load`](../../docs/core_catalog/bindings/audio.lm2#L619)
 
@@ -638,7 +698,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ddc63b9a40b06947).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_ddc63b9a40b06947"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tml_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L104)
 
@@ -668,7 +730,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_c493c7a42dd2b68f).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_c493c7a42dd2b68f"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tml_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L127)
 
@@ -686,7 +750,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_8f224458342e90f4).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_8f224458342e90f4"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
   <a id="scenario-more_systems_midi_note_duration"></a>
   **Прочитать длительность ноты из MIDI**
@@ -739,7 +805,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_89daeabab65789da).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_89daeabab65789da"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 <a id="example-capi_8f224458342e90f4"></a>
 #### Пример на LMX · `tml_load_memory`
@@ -790,7 +858,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_f2e9ece13cafbdf3).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_f2e9ece13cafbdf3"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_bank_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L179)
 
@@ -808,7 +878,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_85175a4c92ab2315).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_85175a4c92ab2315"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_bank_note_off`](../../docs/core_catalog/bindings/audio.lm2#L500)
 
@@ -824,7 +896,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ffac70403c7a305e).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_ffac70403c7a305e"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_bank_note_on`](../../docs/core_catalog/bindings/audio.lm2#L558)
 
@@ -840,7 +914,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ca5d802ff3da1cf9).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_ca5d802ff3da1cf9"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_pan`](../../docs/core_catalog/bindings/audio.lm2#L242)
 
@@ -856,7 +932,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_b8797dd94873af92).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_b8797dd94873af92"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L248)
 
@@ -872,7 +950,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_0b936e162d73bae2).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_0b936e162d73bae2"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L271)
 
@@ -888,7 +968,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7177723fd49006ad).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_7177723fd49006ad"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_preset_bank`](../../docs/core_catalog/bindings/audio.lm2#L277)
 
@@ -904,7 +986,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_c05fcbbcaabccced).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_c05fcbbcaabccced"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_preset_index`](../../docs/core_catalog/bindings/audio.lm2#L284)
 
@@ -922,7 +1006,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_e497da609bd35e47).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_e497da609bd35e47"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_preset_number`](../../docs/core_catalog/bindings/audio.lm2#L290)
 
@@ -938,7 +1024,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_054e2cf4591ee664).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_054e2cf4591ee664"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_tuning`](../../docs/core_catalog/bindings/audio.lm2#L254)
 
@@ -954,7 +1042,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_a22cdae3eeaf4418).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_a22cdae3eeaf4418"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L260)
 
@@ -970,7 +1060,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_4be8b14810c9ad54).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_4be8b14810c9ad54"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_midi_control`](../../docs/core_catalog/bindings/audio.lm2#L526)
 
@@ -986,7 +1078,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_c6546233be2c9254).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_c6546233be2c9254"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_note_off`](../../docs/core_catalog/bindings/audio.lm2#L411)
 
@@ -1002,7 +1096,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_194ec59560ebb39f).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_194ec59560ebb39f"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L301)
 
@@ -1018,7 +1114,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_3c0f79d2ff75cf11).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_3c0f79d2ff75cf11"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_note_on`](../../docs/core_catalog/bindings/audio.lm2#L469)
 
@@ -1036,7 +1134,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_b32accd926dcfba4).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_b32accd926dcfba4"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_bank`](../../docs/core_catalog/bindings/audio.lm2#L387)
 
@@ -1052,7 +1152,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_4e5ebb1de501f411).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_4e5ebb1de501f411"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_bank_preset`](../../docs/core_catalog/bindings/audio.lm2#L513)
 
@@ -1068,7 +1170,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_a524fcfe5fcab86e).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_a524fcfe5fcab86e"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_pan`](../../docs/core_catalog/bindings/audio.lm2#L335)
 
@@ -1084,7 +1188,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_04728fc46dade23e).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_04728fc46dade23e"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_pitchrange`](../../docs/core_catalog/bindings/audio.lm2#L348)
 
@@ -1100,7 +1206,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_85d6991570e2b95d).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_85d6991570e2b95d"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_pitchwheel`](../../docs/core_catalog/bindings/audio.lm2#L423)
 
@@ -1116,7 +1224,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_146b47c5e1f98ed6).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_146b47c5e1f98ed6"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L439)
 
@@ -1143,7 +1253,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_3516db733864dbaa).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_3516db733864dbaa"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_presetnumber`](../../docs/core_catalog/bindings/audio.lm2#L542)
 
@@ -1159,7 +1271,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_d6e4eae2c1006f2f).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_d6e4eae2c1006f2f"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_sustain`](../../docs/core_catalog/bindings/audio.lm2#L399)
 
@@ -1175,7 +1289,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_1bde72d49baceb0f).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_1bde72d49baceb0f"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_tuning`](../../docs/core_catalog/bindings/audio.lm2#L361)
 
@@ -1191,7 +1307,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_881b6b9fbdd9bf25).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_881b6b9fbdd9bf25"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L374)
 
@@ -1207,7 +1325,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_e0247e4e8de2c29a).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_e0247e4e8de2c29a"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_channel_sounds_off_all`](../../docs/core_catalog/bindings/audio.lm2#L307)
 
@@ -1223,7 +1343,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_de912829bc4d2845).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: Стереофония](https://ru.wikipedia.org/wiki/%D0%A1%D1%82%D0%B5%D1%80%D0%B5%D0%BE%D1%84%D0%BE%D0%BD%D0%B8%D1%8F) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_de912829bc4d2845"></a>
+
+  [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
 - [`audio\tsf_close`](../../docs/core_catalog/bindings/audio.lm2#L684)
 
@@ -1241,7 +1363,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_25392c31f14654c5).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_25392c31f14654c5"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_copy`](../../docs/core_catalog/bindings/audio.lm2#L708)
 
@@ -1259,7 +1383,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_df9a966c4510b295).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_df9a966c4510b295"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_get_presetcount`](../../docs/core_catalog/bindings/audio.lm2#L608)
 
@@ -1292,7 +1418,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_1c8aa7870cef8a56).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_1c8aa7870cef8a56"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_get_presetindex`](../../docs/core_catalog/bindings/audio.lm2#L166)
 
@@ -1310,7 +1438,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_486b056f147d2cf9).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_486b056f147d2cf9"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_get_presetname`](../../docs/core_catalog/bindings/audio.lm2#L152)
 
@@ -1328,7 +1458,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_8a4eb5f102dd917f).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_8a4eb5f102dd917f"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_load`](../../docs/core_catalog/bindings/audio.lm2#L641)
 
@@ -1346,7 +1478,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_2d1cec361388f64c).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_2d1cec361388f64c"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_load_filename`](../../docs/core_catalog/bindings/audio.lm2#L114)
 
@@ -1364,7 +1498,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_eff01f1da4cf7ae6).
 
-  **По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_eff01f1da4cf7ae6"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_load_memory`](../../docs/core_catalog/bindings/audio.lm2#L139)
 
@@ -1382,7 +1518,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_bc1551804c844b00).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_bc1551804c844b00"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_note_off`](../../docs/core_catalog/bindings/audio.lm2#L452)
 
@@ -1400,7 +1538,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_e7488aa46dd5910f).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_e7488aa46dd5910f"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_note_off_all`](../../docs/core_catalog/bindings/audio.lm2#L690)
 
@@ -1418,7 +1558,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7b29f6374cd9f265).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_7b29f6374cd9f265"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_note_on`](../../docs/core_catalog/bindings/audio.lm2#L486)
 
@@ -1436,7 +1578,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_ed4d04c2447d0540).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_ed4d04c2447d0540"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_render_float`](../../docs/core_catalog/bindings/audio.lm2#L577)
 
@@ -1452,7 +1596,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_eb73428d6a125c45).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_eb73428d6a125c45"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_render_short`](../../docs/core_catalog/bindings/audio.lm2#L597)
 
@@ -1470,7 +1616,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_35a64b7fc0b0dff8).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_35a64b7fc0b0dff8"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_reset`](../../docs/core_catalog/bindings/audio.lm2#L696)
 
@@ -1488,7 +1636,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_67ce18d22980401c).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_67ce18d22980401c"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_set_max_voices`](../../docs/core_catalog/bindings/audio.lm2#L321)
 
@@ -1506,7 +1656,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_bcd2e06d1ba68838).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_bcd2e06d1ba68838"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_set_output`](../../docs/core_catalog/bindings/audio.lm2#L217)
 
@@ -1541,7 +1693,9 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_7119b990a0e5d12c).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_7119b990a0e5d12c"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 - [`audio\tsf_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L230)
 
@@ -1559,6 +1713,8 @@ ReadMidiHeader:
 
   [Полная справка](../../docs/core_catalog/bindings/help/media_TinySoundFont.ru.md#method-capi_0427211921e9adb4).
 
-  **По теме:** [DevDocs: Арифметические типы C](https://devdocs.io/c/language/arithmetic_types) · [Википедия: SoundFont (англ.)](https://en.wikipedia.org/wiki/SoundFont) · [Википедия: MIDI](https://ru.wikipedia.org/wiki/MIDI) · [Репозиторий: TinySoundFont](https://github.com/schellingb/TinySoundFont)
+  <a id="reading-method-capi_0427211921e9adb4"></a>
+
+  [По теме: Как MIDI events и sound banks превращаются в музыку](../read.html?doc=html/reading/music-synthesis.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md) · [Звук](audio.ru.md)

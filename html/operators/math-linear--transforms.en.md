@@ -44,7 +44,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee4e3350297a7afc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ee4e3350297a7afc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L17689)
 
@@ -62,7 +64,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0750098ddcf7d710).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0750098ddcf7d710"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L17764)
 
@@ -80,7 +84,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_765c65b6bb15f26e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_765c65b6bb15f26e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_decompose`](../../docs/core_catalog/bindings/math.lm2#L18052)
 
@@ -96,7 +102,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3236caa3369e151c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3236caa3369e151c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L17696)
 
@@ -112,7 +120,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_98925863688f663d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_98925863688f663d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L17770)
 
@@ -128,7 +138,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf7337b30664a723).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cf7337b30664a723"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_decompose`](../../docs/core_catalog/bindings/math.lm2#L19034)
 
@@ -146,7 +158,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3966b093b128b866).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3966b093b128b866"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_decompose_rs`](../../docs/core_catalog/bindings/math.lm2#L18870)
 
@@ -164,7 +178,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c354b7e8d10cf671).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c354b7e8d10cf671"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_decompose_scalev`](../../docs/core_catalog/bindings/math.lm2#L12587)
 
@@ -199,7 +215,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b88a7bfc8221aa22).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b88a7bfc8221aa22"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-rotation"></a>
 ### Rotation
@@ -228,7 +246,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b5a142f8a83dc26).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5b5a142f8a83dc26"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_angles`](../../docs/core_catalog/bindings/math.lm2#L17747)
 
@@ -246,7 +266,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e2bac74ff3f0483).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6e2bac74ff3f0483"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L20706)
 
@@ -264,7 +286,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_25b0fb5a8eeaa8f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_25b0fb5a8eeaa8f2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_order`](../../docs/core_catalog/bindings/math.lm2#L9873)
 
@@ -307,7 +331,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2367eaea45e994ce).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2367eaea45e994ce"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L20769)
 
@@ -325,7 +351,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cd73a15c2f8d075c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cd73a15c2f8d075c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L20776)
 
@@ -343,7 +371,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3151f28edabae23f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3151f28edabae23f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L20783)
 
@@ -361,7 +391,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d61e19178f28b2ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d61e19178f28b2ac"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L20790)
 
@@ -379,7 +411,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f12ffc562ae2e325).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f12ffc562ae2e325"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L20797)
 
@@ -397,7 +431,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_134aadb293e1d4c4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_134aadb293e1d4c4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L20804)
 
@@ -415,7 +451,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3d5f2c6009e708c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3d5f2c6009e708c3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate`](../../docs/core_catalog/bindings/math.lm2#L17489)
 
@@ -455,7 +493,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_674e797456f0faf7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_674e797456f0faf7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate2d`](../../docs/core_catalog/bindings/math.lm2#L15753)
 
@@ -473,7 +513,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f9961a304b5c67f7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f9961a304b5c67f7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L15760)
 
@@ -491,7 +533,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3010c38543d4eac7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3010c38543d4eac7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L15877)
 
@@ -509,7 +553,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca370cce394b41f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ca370cce394b41f2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate_at`](../../docs/core_catalog/bindings/math.lm2#L17880)
 
@@ -527,7 +573,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_260c78ee7f12c095).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_260c78ee7f12c095"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L17889)
 
@@ -555,7 +603,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_994e77361ae3db02).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_994e77361ae3db02"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate_make`](../../docs/core_catalog/bindings/math.lm2#L17497)
 
@@ -580,7 +630,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b1ec7a8aa41339ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b1ec7a8aa41339ef"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate_x`](../../docs/core_catalog/bindings/math.lm2#L16859)
 
@@ -598,7 +650,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8e8c1251aace1671).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8e8c1251aace1671"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate_y`](../../docs/core_catalog/bindings/math.lm2#L16867)
 
@@ -616,7 +670,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_45dfe06757905527).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_45dfe06757905527"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotate_z`](../../docs/core_catalog/bindings/math.lm2#L16875)
 
@@ -634,7 +690,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4b7f12150a81bf3d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4b7f12150a81bf3d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotated`](../../docs/core_catalog/bindings/math.lm2#L17505)
 
@@ -659,7 +717,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_848fc83c8915ade9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_848fc83c8915ade9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotated2d`](../../docs/core_catalog/bindings/math.lm2#L15767)
 
@@ -684,7 +744,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_604e23129874b13a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_604e23129874b13a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotated_at`](../../docs/core_catalog/bindings/math.lm2#L17898)
 
@@ -709,7 +771,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c8cd8e0db8076921).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c8cd8e0db8076921"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotated_x`](../../docs/core_catalog/bindings/math.lm2#L16883)
 
@@ -734,7 +798,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ced4a3765ba1660c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ced4a3765ba1660c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotated_y`](../../docs/core_catalog/bindings/math.lm2#L16891)
 
@@ -759,7 +825,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c082ad52be71356).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4c082ad52be71356"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\rotated_z`](../../docs/core_catalog/bindings/math.lm2#L16899)
 
@@ -784,7 +852,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7c3f3854b4b6eec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e7c3f3854b4b6eec"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\spin`](../../docs/core_catalog/bindings/math.lm2#L17513)
 
@@ -802,7 +872,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f188d36ef0d6a7e4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f188d36ef0d6a7e4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\spinned`](../../docs/core_catalog/bindings/math.lm2#L17521)
 
@@ -827,7 +899,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79f97dce923f2325).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_79f97dce923f2325"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler`](../../docs/core_catalog/bindings/math.lm2#L20810)
 
@@ -843,7 +917,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24490ebfaa3b79b8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_24490ebfaa3b79b8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L17753)
 
@@ -859,7 +935,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bb82a22e4078e6d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7bb82a22e4078e6d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L20693)
 
@@ -875,7 +953,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13687b33e6dd1e01).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_13687b33e6dd1e01"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L20816)
 
@@ -891,7 +971,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3b94690fd3109323).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3b94690fd3109323"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L20822)
 
@@ -907,7 +989,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7cf29b3cc93f5966).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7cf29b3cc93f5966"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L20828)
 
@@ -923,7 +1007,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_089e817ecfbdadfd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_089e817ecfbdadfd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L20834)
 
@@ -939,7 +1025,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e5c23f59835ffd5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7e5c23f59835ffd5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L20840)
 
@@ -955,7 +1043,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c9743ec23174a74f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c9743ec23174a74f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L20846)
 
@@ -971,7 +1061,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_687f287b1d6a5af8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_687f287b1d6a5af8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate`](../../docs/core_catalog/bindings/math.lm2#L17453)
 
@@ -987,7 +1079,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_504c959727116bc2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_504c959727116bc2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L15740)
 
@@ -1003,7 +1097,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7fde0eb18d3f0bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b7fde0eb18d3f0bd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L15746)
 
@@ -1019,7 +1115,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c8bcac42bcc748a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9c8bcac42bcc748a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L15869)
 
@@ -1035,7 +1133,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d229b74c5f2ac8a3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d229b74c5f2ac8a3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L17855)
 
@@ -1051,7 +1151,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_808010da50ff98e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_808010da50ff98e3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L17863)
 
@@ -1067,7 +1169,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e9a2e88d2151de5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6e9a2e88d2151de5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L17460)
 
@@ -1083,7 +1187,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1963a26a41ea9ba4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1963a26a41ea9ba4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L16911)
 
@@ -1099,7 +1205,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3e1eb07abd48f16).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3e1eb07abd48f16"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L16918)
 
@@ -1115,7 +1223,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0c57e5bc4feafa26).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0c57e5bc4feafa26"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L16925)
 
@@ -1131,7 +1241,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_448f311b0c170f38).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_448f311b0c170f38"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotated`](../../docs/core_catalog/bindings/math.lm2#L17467)
 
@@ -1147,7 +1259,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2d7ee7b4be4a50c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2d7ee7b4be4a50c5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L17871)
 
@@ -1163,7 +1277,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c7bc5e0d695c0cb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2c7bc5e0d695c0cb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L16837)
 
@@ -1179,7 +1295,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7f55c5a33a8f718).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e7f55c5a33a8f718"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L16844)
 
@@ -1195,7 +1313,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1131a1cd357db59a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1131a1cd357db59a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L16851)
 
@@ -1211,7 +1331,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_faa3770f45edd9cc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_faa3770f45edd9cc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_spin`](../../docs/core_catalog/bindings/math.lm2#L17474)
 
@@ -1227,7 +1349,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53088fc0066ffbd7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_53088fc0066ffbd7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_spinned`](../../docs/core_catalog/bindings/math.lm2#L17481)
 
@@ -1243,7 +1367,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_00ba0b6d639fe725).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_00ba0b6d639fe725"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_angles`](../../docs/core_catalog/bindings/math.lm2#L12594)
 
@@ -1263,7 +1389,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_03bd77ff589b850d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_03bd77ff589b850d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_by_order`](../../docs/core_catalog/bindings/math.lm2#L22188)
 
@@ -1283,7 +1411,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f1e22124add70ee9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f1e22124add70ee9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_xyz`](../../docs/core_catalog/bindings/math.lm2#L26522)
 
@@ -1318,7 +1448,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8aa101906f5ff035).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8aa101906f5ff035"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_xzy`](../../docs/core_catalog/bindings/math.lm2#L26529)
 
@@ -1338,7 +1470,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_487f4d552ff46034).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_487f4d552ff46034"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_yxz`](../../docs/core_catalog/bindings/math.lm2#L26536)
 
@@ -1358,7 +1492,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_404231bc66f827bc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_404231bc66f827bc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_yzx`](../../docs/core_catalog/bindings/math.lm2#L26543)
 
@@ -1378,7 +1514,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2f5e3d9d504a6c62).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2f5e3d9d504a6c62"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_zxy`](../../docs/core_catalog/bindings/math.lm2#L26550)
 
@@ -1398,7 +1536,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d25f7221f4843e6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1d25f7221f4843e6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_euler_zyx`](../../docs/core_catalog/bindings/math.lm2#L26557)
 
@@ -1418,7 +1558,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4dca3d499e2d8e29).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4dca3d499e2d8e29"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate`](../../docs/core_catalog/bindings/math.lm2#L18800)
 
@@ -1438,7 +1580,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_79c1de3a9c9c3825).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_79c1de3a9c9c3825"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate2d`](../../docs/core_catalog/bindings/math.lm2#L16137)
 
@@ -1458,7 +1602,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1761efb7885599e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1761efb7885599e9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate2d_make`](../../docs/core_catalog/bindings/math.lm2#L8842)
 
@@ -1485,7 +1631,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3acabfab1c23df1f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3acabfab1c23df1f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16145)
 
@@ -1505,7 +1653,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0d3c88112b76ab2d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0d3c88112b76ab2d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate_at`](../../docs/core_catalog/bindings/math.lm2#L18971)
 
@@ -1525,7 +1675,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d1bf53f7ceb2572).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6d1bf53f7ceb2572"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate_atm`](../../docs/core_catalog/bindings/math.lm2#L22158)
 
@@ -1555,7 +1707,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d03a608364ab0b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8d03a608364ab0b2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate_make`](../../docs/core_catalog/bindings/math.lm2#L14020)
 
@@ -1582,7 +1736,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_abc30726c7edb673).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_abc30726c7edb673"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate_x`](../../docs/core_catalog/bindings/math.lm2#L18181)
 
@@ -1602,7 +1758,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_640cac6493bc0d69).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_640cac6493bc0d69"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate_y`](../../docs/core_catalog/bindings/math.lm2#L18189)
 
@@ -1622,7 +1780,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4ad2dadf2660013d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4ad2dadf2660013d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotate_z`](../../docs/core_catalog/bindings/math.lm2#L18197)
 
@@ -1642,7 +1802,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7dce83d7b211f764).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7dce83d7b211f764"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotated`](../../docs/core_catalog/bindings/math.lm2#L18809)
 
@@ -1662,7 +1824,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f4738b9e1ffee8c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5f4738b9e1ffee8c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotated_at`](../../docs/core_catalog/bindings/math.lm2#L18981)
 
@@ -1682,7 +1846,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f78dacd289a42016).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f78dacd289a42016"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotated_x`](../../docs/core_catalog/bindings/math.lm2#L18205)
 
@@ -1702,7 +1868,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_95cb96c9ffc1b0a5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_95cb96c9ffc1b0a5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotated_y`](../../docs/core_catalog/bindings/math.lm2#L18213)
 
@@ -1722,7 +1890,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fccbb0076ad6baf4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fccbb0076ad6baf4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_rotated_z`](../../docs/core_catalog/bindings/math.lm2#L18221)
 
@@ -1742,7 +1912,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e3d114dbc78b828).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7e3d114dbc78b828"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_spin`](../../docs/core_catalog/bindings/math.lm2#L18818)
 
@@ -1762,7 +1934,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_26a958d89488bff9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_26a958d89488bff9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_spinned`](../../docs/core_catalog/bindings/math.lm2#L18827)
 
@@ -1782,7 +1956,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0071dd236521fa80).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0071dd236521fa80"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-composition"></a>
 ### Composing and inverting transforms
@@ -1816,7 +1992,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_19e57f9925f5bc06).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_19e57f9925f5bc06"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mul`](../../docs/core_catalog/bindings/math.lm2#L12180)
 
@@ -1848,7 +2026,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_abb128b2e2eccbd4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_abb128b2e2eccbd4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12188)
 
@@ -1880,7 +2060,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b22350a52c100b7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8b22350a52c100b7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12361)
 
@@ -1896,7 +2078,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0b5fd4429197724).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a0b5fd4429197724"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mul`](../../docs/core_catalog/bindings/math.lm2#L12157)
 
@@ -1914,7 +2098,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_467db865ea87fa70).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_467db865ea87fa70"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12164)
 
@@ -1930,7 +2116,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d60c1167076b0276).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d60c1167076b0276"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_inv_tr`](../../docs/core_catalog/bindings/math.lm2#L12520)
 
@@ -1972,7 +2160,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d67d01b3093a633).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4d67d01b3093a633"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mul`](../../docs/core_catalog/bindings/math.lm2#L12543)
 
@@ -2006,7 +2196,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b3d8c2fae79ca6db).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b3d8c2fae79ca6db"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_mul_rot`](../../docs/core_catalog/bindings/math.lm2#L12551)
 
@@ -2040,7 +2232,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9694c76070b73a7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9694c76070b73a7d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-scaling"></a>
 ### Scaling
@@ -2067,7 +2261,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_53c148b2166e98da).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_53c148b2166e98da"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale2d`](../../docs/core_catalog/bindings/math.lm2#L15988)
 
@@ -2085,7 +2281,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af764a2fede23380).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_af764a2fede23380"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L15995)
 
@@ -2103,7 +2301,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f612b2ae40f1dfd9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f612b2ae40f1dfd9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16051)
 
@@ -2121,7 +2321,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_644c881e932eb184).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_644c881e932eb184"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L15813)
 
@@ -2139,7 +2341,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a02c47a1c0722a2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9a02c47a1c0722a2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale_make`](../../docs/core_catalog/bindings/math.lm2#L17819)
 
@@ -2157,7 +2361,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1806d00676d6abb3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1806d00676d6abb3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale_to`](../../docs/core_catalog/bindings/math.lm2#L17956)
 
@@ -2175,7 +2381,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa01f282a4e5bb3d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa01f282a4e5bb3d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scale_uni`](../../docs/core_catalog/bindings/math.lm2#L16605)
 
@@ -2193,7 +2401,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d9e31e8b46e60768).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d9e31e8b46e60768"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scaled2d`](../../docs/core_catalog/bindings/math.lm2#L16002)
 
@@ -2218,7 +2428,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_61f65cd24444f256).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_61f65cd24444f256"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\scaled2d_uni`](../../docs/core_catalog/bindings/math.lm2#L15820)
 
@@ -2243,7 +2455,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e36ea5fbefbd1031).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e36ea5fbefbd1031"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12215)
 
@@ -2263,7 +2477,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7929aedc1cfbbc4a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7929aedc1cfbbc4a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale`](../../docs/core_catalog/bindings/math.lm2#L17780)
 
@@ -2279,7 +2495,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a432ef5d8e387e80).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a432ef5d8e387e80"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale2d`](../../docs/core_catalog/bindings/math.lm2#L15963)
 
@@ -2295,7 +2513,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_81f8ab0a30082520).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_81f8ab0a30082520"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L15969)
 
@@ -2311,7 +2531,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c9ed47d4995d312).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2c9ed47d4995d312"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale2d_to`](../../docs/core_catalog/bindings/math.lm2#L16036)
 
@@ -2327,7 +2549,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0ebec7ec98570fd7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0ebec7ec98570fd7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L15799)
 
@@ -2343,7 +2567,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0236246fc67a950c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0236246fc67a950c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale_make`](../../docs/core_catalog/bindings/math.lm2#L17786)
 
@@ -2359,7 +2585,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_24ef697dae90c37c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_24ef697dae90c37c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale_to`](../../docs/core_catalog/bindings/math.lm2#L17934)
 
@@ -2375,7 +2603,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fe216667d0ac2873).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fe216667d0ac2873"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L16584)
 
@@ -2391,7 +2621,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a472e6c47cfed6bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a472e6c47cfed6bd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12250)
 
@@ -2421,7 +2653,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_195f22cde9da583d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_195f22cde9da583d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_scale`](../../docs/core_catalog/bindings/math.lm2#L18909)
 
@@ -2441,7 +2675,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fed5eb83a6784dbf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fed5eb83a6784dbf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_scale2d`](../../docs/core_catalog/bindings/math.lm2#L16259)
 
@@ -2461,7 +2697,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_82d880d21bb4516a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_82d880d21bb4516a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_scale2d_make`](../../docs/core_catalog/bindings/math.lm2#L25233)
 
@@ -2481,7 +2719,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f04a5aa719e6c3c2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f04a5aa719e6c3c2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_scale2d_uni`](../../docs/core_catalog/bindings/math.lm2#L16164)
 
@@ -2501,7 +2741,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85a6d8baf3b65bf6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_85a6d8baf3b65bf6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_scale_make`](../../docs/core_catalog/bindings/math.lm2#L27051)
 
@@ -2521,7 +2763,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5f169d768f25403c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5f169d768f25403c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_scale_uni`](../../docs/core_catalog/bindings/math.lm2#L18246)
 
@@ -2541,7 +2785,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_04121f8d10bfe9b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_04121f8d10bfe9b5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_uniscaled`](../../docs/core_catalog/bindings/math.lm2#L12562)
 
@@ -2561,7 +2807,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0cfef64aeab8a4a4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0cfef64aeab8a4a4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-translation"></a>
 ### Translation
@@ -2588,7 +2836,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d6eba2295d625e1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6d6eba2295d625e1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate2d`](../../docs/core_catalog/bindings/math.lm2#L16009)
 
@@ -2606,7 +2856,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf53858322cb7a59).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bf53858322cb7a59"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L16016)
 
@@ -2624,7 +2876,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c32cb9303e1c645a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c32cb9303e1c645a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16059)
 
@@ -2649,7 +2903,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2f67c42317f5a28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e2f67c42317f5a28"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L15831)
 
@@ -2667,7 +2923,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_12a1f0b3e72f4dd9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_12a1f0b3e72f4dd9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L15849)
 
@@ -2685,7 +2943,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ab024df03c027cd9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ab024df03c027cd9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate_make`](../../docs/core_catalog/bindings/math.lm2#L17833)
 
@@ -2703,7 +2963,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_269d58050d17e405).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_269d58050d17e405"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate_to`](../../docs/core_catalog/bindings/math.lm2#L17964)
 
@@ -2728,7 +2990,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5905c7f19f905f37).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5905c7f19f905f37"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate_x`](../../docs/core_catalog/bindings/math.lm2#L16622)
 
@@ -2746,7 +3010,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96053cbb0178f46e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_96053cbb0178f46e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate_y`](../../docs/core_catalog/bindings/math.lm2#L16646)
 
@@ -2764,7 +3030,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0309d1552b5e9b6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e0309d1552b5e9b6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translate_z`](../../docs/core_catalog/bindings/math.lm2#L16670)
 
@@ -2782,7 +3050,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_869f8c2fa412b8ac).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_869f8c2fa412b8ac"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated`](../../docs/core_catalog/bindings/math.lm2#L17840)
 
@@ -2807,7 +3077,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b77c48ea2eda439).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8b77c48ea2eda439"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated2d`](../../docs/core_catalog/bindings/math.lm2#L16023)
 
@@ -2832,7 +3104,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_622923ed467b06ed).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_622923ed467b06ed"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated2d_x`](../../docs/core_catalog/bindings/math.lm2#L15838)
 
@@ -2857,7 +3131,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7bc28884ff3271e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7bc28884ff3271e9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated2d_y`](../../docs/core_catalog/bindings/math.lm2#L15856)
 
@@ -2882,7 +3158,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f31467360826740e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f31467360826740e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated_to`](../../docs/core_catalog/bindings/math.lm2#L17972)
 
@@ -2909,7 +3187,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a2879d0e2e9fb865).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a2879d0e2e9fb865"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated_x`](../../docs/core_catalog/bindings/math.lm2#L16629)
 
@@ -2934,7 +3214,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cf8e2fbdadb74f6c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cf8e2fbdadb74f6c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated_y`](../../docs/core_catalog/bindings/math.lm2#L16653)
 
@@ -2959,7 +3241,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa5a1f8259f59dff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa5a1f8259f59dff"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\translated_z`](../../docs/core_catalog/bindings/math.lm2#L16677)
 
@@ -2984,7 +3268,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aaacc16b130be81d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aaacc16b130be81d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate`](../../docs/core_catalog/bindings/math.lm2#L17792)
 
@@ -3000,7 +3286,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cc07e9b43767bd3e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cc07e9b43767bd3e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate2d`](../../docs/core_catalog/bindings/math.lm2#L15975)
 
@@ -3016,7 +3304,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1edda1cfe74a2ec9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1edda1cfe74a2ec9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L15981)
 
@@ -3032,7 +3322,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e57098fa87b3d7c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9e57098fa87b3d7c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate2d_to`](../../docs/core_catalog/bindings/math.lm2#L16043)
 
@@ -3048,7 +3340,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2448c015c737cf0d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2448c015c737cf0d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L15777)
 
@@ -3064,7 +3358,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1abaf2af04240436).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1abaf2af04240436"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L15783)
 
@@ -3080,7 +3376,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3650a98de0db1ae2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3650a98de0db1ae2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate_make`](../../docs/core_catalog/bindings/math.lm2#L17798)
 
@@ -3096,7 +3394,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c06d15c43334fa7b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c06d15c43334fa7b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate_to`](../../docs/core_catalog/bindings/math.lm2#L17941)
 
@@ -3112,7 +3412,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2c44fcfa634d90e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2c44fcfa634d90e3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate_x`](../../docs/core_catalog/bindings/math.lm2#L16550)
 
@@ -3128,7 +3430,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a269feda1b43e05).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9a269feda1b43e05"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate_y`](../../docs/core_catalog/bindings/math.lm2#L16556)
 
@@ -3144,7 +3448,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_93989e2951d06c47).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_93989e2951d06c47"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translate_z`](../../docs/core_catalog/bindings/math.lm2#L16562)
 
@@ -3160,7 +3466,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9ee71809b0b329ca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9ee71809b0b329ca"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translated`](../../docs/core_catalog/bindings/math.lm2#L17805)
 
@@ -3178,7 +3486,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1e6670757ec7485a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1e6670757ec7485a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translated_to`](../../docs/core_catalog/bindings/math.lm2#L17948)
 
@@ -3194,7 +3504,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c99153b3189874a9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c99153b3189874a9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translated_x`](../../docs/core_catalog/bindings/math.lm2#L16615)
 
@@ -3210,7 +3522,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3d8a343d7b275064).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3d8a343d7b275064"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translated_y`](../../docs/core_catalog/bindings/math.lm2#L16639)
 
@@ -3226,7 +3540,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c543366b2ec1334c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c543366b2ec1334c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_translated_z`](../../docs/core_catalog/bindings/math.lm2#L16663)
 
@@ -3242,7 +3558,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_153af0186915b98a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_153af0186915b98a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate`](../../docs/core_catalog/bindings/math.lm2#L18917)
 
@@ -3262,7 +3580,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d01a2e10164b7ff6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d01a2e10164b7ff6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate2d`](../../docs/core_catalog/bindings/math.lm2#L16267)
 
@@ -3282,7 +3602,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_86988cb2dbcd8703).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_86988cb2dbcd8703"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate2d_make`](../../docs/core_catalog/bindings/math.lm2#L25240)
 
@@ -3302,7 +3624,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c62b9eb5c544293).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5c62b9eb5c544293"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate2d_x`](../../docs/core_catalog/bindings/math.lm2#L16177)
 
@@ -3322,7 +3646,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e55aa34951ca891d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e55aa34951ca891d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate2d_y`](../../docs/core_catalog/bindings/math.lm2#L16190)
 
@@ -3342,7 +3668,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cbeaf44c40af8181).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cbeaf44c40af8181"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate_make`](../../docs/core_catalog/bindings/math.lm2#L27058)
 
@@ -3377,7 +3705,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e49c93bffbd907de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e49c93bffbd907de"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate_x`](../../docs/core_catalog/bindings/math.lm2#L18259)
 
@@ -3397,7 +3727,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_243df55e019c91d6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_243df55e019c91d6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate_y`](../../docs/core_catalog/bindings/math.lm2#L18280)
 
@@ -3417,7 +3749,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_129aaeb9b483c224).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_129aaeb9b483c224"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translate_z`](../../docs/core_catalog/bindings/math.lm2#L18301)
 
@@ -3437,7 +3771,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85193743e88f4089).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_85193743e88f4089"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translated`](../../docs/core_catalog/bindings/math.lm2#L18925)
 
@@ -3457,7 +3793,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6e26d4ad76d05854).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6e26d4ad76d05854"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translated_x`](../../docs/core_catalog/bindings/math.lm2#L18267)
 
@@ -3477,7 +3815,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a54bd45f8d4f5004).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a54bd45f8d4f5004"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translated_y`](../../docs/core_catalog/bindings/math.lm2#L18288)
 
@@ -3497,7 +3837,9 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57c8221e2cd33fb9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_57c8221e2cd33fb9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_translated_z`](../../docs/core_catalog/bindings/math.lm2#L18309)
 
@@ -3517,6 +3859,8 @@ Affine transformations and their translation, rotation and scale components.
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b7783bbbafc73ef7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b7783bbbafc73ef7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

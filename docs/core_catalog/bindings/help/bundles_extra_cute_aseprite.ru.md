@@ -57,7 +57,7 @@ image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
 
 Источник: [cute_aseprite.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-109) · [Адаптер LMX: image.lm2:73430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73430)
 
-**По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../../../../html/read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 
 <a id="method-capi_b2567857a78fadec"></a>
@@ -88,7 +88,7 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx
 
 Источник: [cute_aseprite.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-107) · [Адаптер LMX: image.lm2:73404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73404)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../../../../html/read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 
 <a id="method-capi_99b452c5565428c3"></a>
@@ -120,7 +120,7 @@ image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_siz
 
 Источник: [cute_aseprite.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=ru#line-108) · [Адаптер LMX: image.lm2:73416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73416)
 
-**По теме:** [DevDocs: Массивы: представление данных в C](https://devdocs.io/c/language/array) · [Википедия: Спрайт (компьютерная графика)](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D1%80%D0%B0%D0%B9%D1%82_%28%D0%BA%D0%BE%D0%BC%D0%BF%D1%8C%D1%8E%D1%82%D0%B5%D1%80%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0%29) · [Репозиторий: cute_aseprite](https://github.com/RandyGaul/cute_headers)
+[По теме: Как sprites образуют движущуюся сцену и рисуются через batching](../../../../html/read.html?doc=html/reading/sprites.ru.md&lang=ru)
 
 <a id="scenario-more_systems_aseprite_pixel"></a>
 **Прочитать слой и пиксель Aseprite**

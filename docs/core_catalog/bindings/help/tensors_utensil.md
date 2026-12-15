@@ -72,7 +72,7 @@ tensor\utensil\ew_add(input_out input_a input_b input_n)
 
 Source: [utensil.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1155) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1155 (utensil: ew_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1155) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_085c65e734954d94"></a>
@@ -110,7 +110,7 @@ tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
 
 Source: [utensil.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1182) · [LMX adapter: tensor.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2047)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1182 (utensil: ew_binary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1182) · [LMX adapter: tensor.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2047)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_4fd522c4c1c363b1"></a>
@@ -146,7 +146,7 @@ tensor\utensil\ew_div(input_out input_a input_b input_n)
 
 Source: [utensil.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1164) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1164 (utensil: ew_div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1164) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_6dd67b0735212499"></a>
@@ -181,7 +181,7 @@ tensor\utensil\ew_exp(input_out input_a input_n)
 
 Source: [utensil.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1134) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1134 (utensil: ew_exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1134) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_865df414a4cd29bf"></a>
@@ -216,7 +216,7 @@ tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
 
 Source: [utensil.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1149) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1149 (utensil: ew_hardsigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1149) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2d6ff3fb9a1a2678"></a>
@@ -251,7 +251,7 @@ tensor\utensil\ew_hardswish(input_out input_a input_n)
 
 Source: [utensil.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1152) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1152 (utensil: ew_hardswish)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1152) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_02ce32afc8026286"></a>
@@ -287,7 +287,7 @@ tensor\utensil\ew_mul(input_out input_a input_b input_n)
 
 Source: [utensil.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1161) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1161 (utensil: ew_mul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1161) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_267b0ee571ca14e8"></a>
@@ -322,7 +322,7 @@ tensor\utensil\ew_neg(input_out input_a input_n)
 
 Source: [utensil.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1131) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1131 (utensil: ew_neg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1131) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_cc68fae88512fecc"></a>
@@ -357,7 +357,7 @@ tensor\utensil\ew_relu(input_out input_a input_n)
 
 Source: [utensil.h:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1143) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1143 (utensil: ew_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1143) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_0ad7f5b083f9a609"></a>
@@ -392,7 +392,7 @@ tensor\utensil\ew_relu6(input_out input_a input_n)
 
 Source: [utensil.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1146) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1146 (utensil: ew_relu6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1146) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_0c60b894c8c18922"></a>
@@ -427,7 +427,7 @@ tensor\utensil\ew_sigmoid(input_out input_a input_n)
 
 Source: [utensil.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1137) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1137 (utensil: ew_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1137) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_6f1f2850407cd481"></a>
@@ -463,7 +463,7 @@ tensor\utensil\ew_sub(input_out input_a input_b input_n)
 
 Source: [utensil.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1158) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1158 (utensil: ew_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1158) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_c105a1a0a4fdc4f8"></a>
@@ -498,7 +498,7 @@ tensor\utensil\ew_tanh(input_out input_a input_n)
 
 Source: [utensil.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1140) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1140 (utensil: ew_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1140) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2b46ff4a774d494d"></a>
@@ -535,7 +535,7 @@ tensor\utensil\ew_unary(input_a input_kern input_fn)
 
 Source: [utensil.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1167) · [LMX adapter: tensor.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1811)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1167 (utensil: ew_unary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1167) · [LMX adapter: tensor.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1811)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_0b91f3608b77d01b"></a>
@@ -575,7 +575,7 @@ tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta inp
 
 Source: [utensil.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1235) · [LMX adapter: tensor.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-989)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1235 (utensil: gemm)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1235) · [LMX adapter: tensor.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-989)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e73600adbdf136ec"></a>
@@ -616,7 +616,7 @@ tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_bet
 
 Source: [utensil.h:2879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2879) · [LMX adapter: tensor.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1391)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2879 (utensil: ut_adam_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2879) · [LMX adapter: tensor.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1391)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_aa9ef598a469c5a3"></a>
@@ -649,7 +649,7 @@ tensor\utensil\ut_adam_free(input_o)
 
 Source: [utensil.h:2924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2924) · [LMX adapter: tensor.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2125)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2924 (utensil: ut_adam_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2924) · [LMX adapter: tensor.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2125)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9e39a0f2c0dd62a4"></a>
@@ -683,7 +683,7 @@ tensor\utensil\ut_adam_step(input_o input_clip)
 
 Source: [utensil.h:2898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2898) · [LMX adapter: tensor.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1413)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2898 (utensil: ut_adam_step)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2898) · [LMX adapter: tensor.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1413)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_52be36968b5e4ae4"></a>
@@ -719,7 +719,7 @@ tensor\utensil\ut_add(input_a input_b)
 
 Source: [utensil.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1209) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1209 (utensil: ut_add)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1209) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_59c8723362d40f5e"></a>
@@ -756,7 +756,7 @@ tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
 
 Source: [utensil.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-993) · [LMX adapter: tensor.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1048)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:993 (utensil: ut_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-993) · [LMX adapter: tensor.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1048)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_34f7cef6fb928adb"></a>
@@ -797,7 +797,7 @@ tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 
 Source: [utensil.h:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2689) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947) · [utensil.h:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2691) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2691 (utensil: ut_avgpool2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2691) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_4da17210055bc61b"></a>
@@ -840,7 +840,7 @@ tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H inpu
 
 Source: [utensil.h:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2713) · [LMX adapter: tensor.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2002)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2713 (utensil: ut_avgpool2d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2713) · [LMX adapter: tensor.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2002)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9455cd4b18870b14"></a>
@@ -876,7 +876,7 @@ tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
 
 Source: [utensil.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2373) · [LMX adapter: tensor.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1193)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2373 (utensil: ut_batchnorm2d_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2373) · [LMX adapter: tensor.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1193)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_95f7ded0bddf847a"></a>
@@ -915,7 +915,7 @@ tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_
 
 Source: [utensil.h:2497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2497) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1429) · [utensil.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-112) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1429) · [utensil.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-103) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1429)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2497 (utensil: ut_batchnorm2d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2497) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1429)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9e0f2c10238c9127"></a>
@@ -948,7 +948,7 @@ tensor\utensil\ut_batchnorm2d_cache_free(input_c)
 
 Source: [utensil.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2573) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2153) · [utensil.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-112) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2153)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2573 (utensil: ut_batchnorm2d_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2573) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2153)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_1b32303707fde3df"></a>
@@ -988,7 +988,7 @@ tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache
 
 Source: [utensil.h:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2389) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1451) · [utensil.h:2392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2392) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1451) · [utensil.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-112) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1451) · [utensil.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-103) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1451)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2392 (utensil: ut_batchnorm2d_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2392) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1451)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_92d0513e387a6138"></a>
@@ -1021,7 +1021,7 @@ tensor\utensil\ut_batchnorm2d_free(input_l)
 
 Source: [utensil.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2577) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2139) · [utensil.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-103) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2139)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2577 (utensil: ut_batchnorm2d_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2577) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2139)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_8dbff3b9f9b59fd7"></a>
@@ -1068,7 +1068,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [utensil.h:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1027) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2535)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1027 (utensil: ut_clone)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1027) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2535)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_ee8ebacd9ad53d8f"></a>
@@ -1111,7 +1111,7 @@ tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh inpu
 
 Source: [utensil.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1636) · [LMX adapter: tensor.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1980)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1636 (utensil: ut_col2im)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1636) · [LMX adapter: tensor.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1980)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_557e3be547b1ed3f"></a>
@@ -1152,7 +1152,7 @@ tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride inpu
 
 Source: [utensil.h:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1676) · [LMX adapter: tensor.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1110)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1676 (utensil: ut_conv1d_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1676) · [LMX adapter: tensor.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1110)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_8b44ac173c4d995f"></a>
@@ -1191,7 +1191,7 @@ tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW in
 
 Source: [utensil.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1723) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1476) · [utensil.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-57) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1476) · [utensil.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-51) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1476)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1723 (utensil: ut_conv1d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1723) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1476)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_0d8abb8b15a44573"></a>
@@ -1224,7 +1224,7 @@ tensor\utensil\ut_conv1d_cache_free(input_c)
 
 Source: [utensil.h:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1768) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2181) · [utensil.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-57) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2181)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1768 (utensil: ut_conv1d_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1768) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2181)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_3eddd40cbd8da0e2"></a>
@@ -1261,7 +1261,7 @@ tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
 
 Source: [utensil.h:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1684) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1497) · [utensil.h:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1685) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1497) · [utensil.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-57) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1497) · [utensil.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-51) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1497)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1685 (utensil: ut_conv1d_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1685) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1497)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_47ec9aefa7976e52"></a>
@@ -1294,7 +1294,7 @@ tensor\utensil\ut_conv1d_free(input_l)
 
 Source: [utensil.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1772) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2167) · [utensil.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-51) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2167)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1772 (utensil: ut_conv1d_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1772) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2167)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_fe64cd1b5f868859"></a>
@@ -1336,7 +1336,7 @@ tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_st
 
 Source: [utensil.h:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2023) · [LMX adapter: tensor.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1066)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2023 (utensil: ut_conv2d_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2023) · [LMX adapter: tensor.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1066)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_502e0fcc8455fd43"></a>
@@ -1375,7 +1375,7 @@ tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW in
 
 Source: [utensil.h:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2110) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1516) · [utensil.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-88) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1516) · [utensil.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-81) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1516)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2110 (utensil: ut_conv2d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2110) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1516)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_420418002bd240ae"></a>
@@ -1408,7 +1408,7 @@ tensor\utensil\ut_conv2d_cache_free(input_c)
 
 Source: [utensil.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2196) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2208) · [utensil.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-88) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2208)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2196 (utensil: ut_conv2d_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2196) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2208)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_b77568783e1ab562"></a>
@@ -1445,7 +1445,7 @@ tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
 
 Source: [utensil.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2032) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1537) · [utensil.h:2033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2033) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1537) · [utensil.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-88) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1537) · [utensil.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-81) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1537)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2033 (utensil: ut_conv2d_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2033) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1537)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_7ec4c9b337a87d2c"></a>
@@ -1478,7 +1478,7 @@ tensor\utensil\ut_conv2d_free(input_l)
 
 Source: [utensil.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2201) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2194) · [utensil.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-81) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2194)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2201 (utensil: ut_conv2d_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2201) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2194)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_856e80e7a2f7330e"></a>
@@ -1515,7 +1515,7 @@ tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
 
 Source: [utensil.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2784) · [LMX adapter: tensor.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1830)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2784 (utensil: ut_cross_entropy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2784) · [LMX adapter: tensor.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1830)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_45efe6caa18951e8"></a>
@@ -1551,7 +1551,7 @@ tensor\utensil\ut_div(input_a input_b)
 
 Source: [utensil.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1212) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1212 (utensil: ut_div)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1212) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_118ec78122f0629f"></a>
@@ -1592,7 +1592,7 @@ tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pa
 
 Source: [utensil.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2213) · [LMX adapter: tensor.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1089)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2213 (utensil: ut_dwconv2d_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2213) · [LMX adapter: tensor.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1089)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_4d4dbabf530717a9"></a>
@@ -1631,7 +1631,7 @@ tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW 
 
 Source: [utensil.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2283) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1556) · [utensil.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-99) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1556) · [utensil.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-93) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1556)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2283 (utensil: ut_dwconv2d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2283) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1556)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_cfc95059a5a34f0b"></a>
@@ -1664,7 +1664,7 @@ tensor\utensil\ut_dwconv2d_cache_free(input_c)
 
 Source: [utensil.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2361) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2234) · [utensil.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-99) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2234)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2361 (utensil: ut_dwconv2d_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2361) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2234)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_fcf75e38df77fecc"></a>
@@ -1703,7 +1703,7 @@ tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 
 Source: [utensil.h:2221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2221) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1576) · [utensil.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2224) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1576) · [utensil.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-99) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1576) · [utensil.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-93) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1576)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2224 (utensil: ut_dwconv2d_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2224) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1576)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e9fd67eabb07f27e"></a>
@@ -1736,7 +1736,7 @@ tensor\utensil\ut_dwconv2d_free(input_l)
 
 Source: [utensil.h:2365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2365) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2221) · [utensil.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-93) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2221)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2365 (utensil: ut_dwconv2d_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2365) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2221)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_f00218bf6cf6b71e"></a>
@@ -1771,7 +1771,7 @@ tensor\utensil\ut_exp(input_a)
 
 Source: [utensil.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1202) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: exp (related C operation)](https://devdocs.io/c/numeric/math/exp) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1202 (utensil: ut_exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1202) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_14e57780f153cdb9"></a>
@@ -1804,7 +1804,7 @@ tensor\utensil\ut_free(input_t)
 
 Source: [utensil.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1035) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1035 (utensil: ut_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1035) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9c43ada477b4cb96"></a>
@@ -1842,7 +1842,7 @@ tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
 
 Source: [utensil.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1020) · [LMX adapter: tensor.lm2:1028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1028)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1020 (utensil: ut_from_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1020) · [LMX adapter: tensor.lm2:1028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1028)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_5c1951294be48454"></a>
@@ -1898,7 +1898,7 @@ only needs H,W, which the caller already has from x's own shape.
 
 Source: [utensil.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2582) · [LMX adapter: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2587) · [utensil.h:2588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2588) · [LMX adapter: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2587)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2588 (utensil: ut_global_avgpool2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2588) · [LMX adapter: tensor.lm2:2587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2587)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9c242de238dfd36b"></a>
@@ -1935,7 +1935,7 @@ tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
 
 Source: [utensil.h:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2615) · [LMX adapter: tensor.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1914)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2615 (utensil: ut_global_avgpool2d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2615) · [LMX adapter: tensor.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1914)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_ba790c753ff5b3f2"></a>
@@ -1970,7 +1970,7 @@ tensor\utensil\ut_hardsigmoid(input_a)
 
 Source: [utensil.h:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1207) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1207 (utensil: ut_hardsigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1207) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e65bfe2bdcff6716"></a>
@@ -2005,7 +2005,7 @@ tensor\utensil\ut_hardswish(input_a)
 
 Source: [utensil.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1208) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1208 (utensil: ut_hardswish)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1208) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_671ce4019116b561"></a>
@@ -2044,7 +2044,7 @@ tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
 
 Source: [utensil.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1598) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1598 (utensil: ut_im2col)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1598) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_14388960473b2af6"></a>
@@ -2080,7 +2080,7 @@ tensor\utensil\ut_index(input_s input_idx)
 
 Source: [utensil.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-938) · [LMX adapter: tensor.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2100)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:938 (utensil: ut_index)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-938) · [LMX adapter: tensor.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2100)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_8149f5151d020171"></a>
@@ -2132,7 +2132,7 @@ Calling `run` yields a `ut_layernorm` value that another method of the same inpu
 
 Source: [utensil.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1430) · [LMX adapter: tensor.lm2:1208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1208)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1430 (utensil: ut_layernorm_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1430) · [LMX adapter: tensor.lm2:1208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1208)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2c490674af9c2e3a"></a>
@@ -2171,7 +2171,7 @@ tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW
 
 Source: [utensil.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1526) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1596) · [utensil.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-45) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1596) · [utensil.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-38) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1596)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1526 (utensil: ut_layernorm_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1526) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1596)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_458ae397d6beaa55"></a>
@@ -2204,7 +2204,7 @@ tensor\utensil\ut_layernorm_cache_free(input_c)
 
 Source: [utensil.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1585) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2261) · [utensil.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-45) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2261)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1585 (utensil: ut_layernorm_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1585) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2261)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2fb3e217e8d528e9"></a>
@@ -2241,7 +2241,7 @@ tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
 
 Source: [utensil.h:1445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1445) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1618) · [utensil.h:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1446) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1618) · [utensil.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-45) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1618) · [utensil.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-38) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1618)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1446 (utensil: ut_layernorm_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1446) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1618)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_57c2ad3a41a5a528"></a>
@@ -2274,7 +2274,7 @@ tensor\utensil\ut_layernorm_free(input_l)
 
 Source: [utensil.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1589) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2247) · [utensil.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-38) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2247)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1589 (utensil: ut_layernorm_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1589) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2247)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_c3b73b76ae911add"></a>
@@ -2312,7 +2312,7 @@ tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 
 Source: [utensil.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1330) · [LMX adapter: tensor.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1132)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1330 (utensil: ut_linear_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1330) · [LMX adapter: tensor.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1132)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_6eb76c8d41b7d9f8"></a>
@@ -2351,7 +2351,7 @@ tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_
 
 Source: [utensil.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1362) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1655) · [utensil.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-32) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1655)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1362 (utensil: ut_linear_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1362) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1655)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_8f9847aea7bbb0c2"></a>
@@ -2401,7 +2401,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [utensil.h:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1337) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1638) · [utensil.h:1339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1339) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1638) · [utensil.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-32) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1638)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1339 (utensil: ut_linear_forward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1339) · [LMX adapter: tensor.lm2:1638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1638)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_11f1a742d3eaf85c"></a>
@@ -2434,7 +2434,7 @@ tensor\utensil\ut_linear_free(input_l)
 
 Source: [utensil.h:1385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1385) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2275) · [utensil.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-32) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2275)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1385 (utensil: ut_linear_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1385) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2275)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_59216c3c357f44e1"></a>
@@ -2473,7 +2473,7 @@ tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 
 Source: [utensil.h:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1777) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1151) · [utensil.h:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1787) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1151)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1787 (utensil: ut_lstm_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1787) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1151)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_86807652916e09e0"></a>
@@ -2517,7 +2517,7 @@ tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih in
 
 Source: [utensil.h:1859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1859) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1674) · [utensil.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1864) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1674) · [utensil.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-71) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1674) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-62) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1674)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1864 (utensil: ut_lstm_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1864) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1674)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_a6c1bf189d0b1acc"></a>
@@ -2559,7 +2559,7 @@ tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_d
 
 Source: [utensil.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1981) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1702) · [utensil.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1985) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1702) · [utensil.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-76) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1702) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-62) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1702)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1985 (utensil: ut_lstm_backward_seq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1985) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1702)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_7bc12295fea6f554"></a>
@@ -2592,7 +2592,7 @@ tensor\utensil\ut_lstm_cache_free(input_c)
 
 Source: [utensil.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1931) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2302) · [utensil.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-71) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2302)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1931 (utensil: ut_lstm_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1931) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2302)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_a4d096f293fd92fe"></a>
@@ -2635,7 +2635,7 @@ tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_c
 
 Source: [utensil.h:1941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1941) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1751) · [utensil.h:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1946) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1751) · [utensil.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-76) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1751) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-62) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1751)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1946 (utensil: ut_lstm_forward_seq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1946) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1751)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_92ec5eff87bb8ad3"></a>
@@ -2681,7 +2681,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [utensil.h:1936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1936) · [LMX adapter: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2288) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-62) · [LMX adapter: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2288)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1936 (utensil: ut_lstm_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1936) · [LMX adapter: tensor.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2288)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9825136145cf75b9"></a>
@@ -2714,7 +2714,7 @@ tensor\utensil\ut_lstm_seq_cache_free(input_c)
 
 Source: [utensil.h:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2013) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2315) · [utensil.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-76) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2315)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2013 (utensil: ut_lstm_seq_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2013) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2315)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_8122b140bc2822c5"></a>
@@ -2756,7 +2756,7 @@ tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_ou
 
 Source: [utensil.h:1801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1801) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1726) · [utensil.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1804) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1726) · [utensil.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-71) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1726) · [utensil.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-62) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1726)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Long short-term memory](https://en.wikipedia.org/wiki/Long_short-term_memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1804 (utensil: ut_lstm_step)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1804) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1726)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e277d14a04d4b4e4"></a>
@@ -2792,7 +2792,7 @@ tensor\utensil\ut_matmul(input_a input_b)
 
 Source: [utensil.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1250) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1250 (utensil: ut_matmul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1250) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 <a id="scenario-more_science_utensil_matrix_product"></a>
 **An Utensil matrix product**
@@ -2869,7 +2869,7 @@ tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
 
 Source: [utensil.h:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1301) · [LMX adapter: tensor.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2067)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1301 (utensil: ut_matmul_t)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1301) · [LMX adapter: tensor.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2067)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e8dccb2903cea976"></a>
@@ -2909,7 +2909,7 @@ tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad inp
 
 Source: [utensil.h:2642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2642) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2025) · [utensil.h:2643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2643) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2025) · [utensil.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-117) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2025)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2643 (utensil: ut_maxpool2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2643) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2025)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_ba29f2833046dda4"></a>
@@ -2945,7 +2945,7 @@ tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 
 Source: [utensil.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2675) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1778) · [utensil.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-117) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1778)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2675 (utensil: ut_maxpool2d_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2675) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1778)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_2da7a865648580f4"></a>
@@ -2978,7 +2978,7 @@ tensor\utensil\ut_maxpool2d_cache_free(input_c)
 
 Source: [utensil.h:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2684) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2328) · [utensil.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-117) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2328)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Pooling layer](https://en.wikipedia.org/wiki/Pooling_layer) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Convolutional neural network](https://en.wikipedia.org/wiki/Convolutional_neural_network) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2684 (utensil: ut_maxpool2d_cache_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2684) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2328)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_91e37f5c9f132766"></a>
@@ -3006,7 +3006,7 @@ tensor\utensil\ut_metal_ctx()
 
 Source: [utensil.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-887) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2115)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:887 (utensil: ut_metal_ctx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-887) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2115)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_39f1c95ba963d9cb"></a>
@@ -3043,7 +3043,7 @@ tensor\utensil\ut_mse(input_pred input_target input_grad_in)
 
 Source: [utensil.h:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2808) · [LMX adapter: tensor.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2520)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2808 (utensil: ut_mse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2808) · [LMX adapter: tensor.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2520)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_c7ddaab11bb2a9e5"></a>
@@ -3079,7 +3079,7 @@ tensor\utensil\ut_mul(input_a input_b)
 
 Source: [utensil.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1211) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1211 (utensil: ut_mul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1211) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_09ef332fb7fb77ea"></a>
@@ -3114,7 +3114,7 @@ tensor\utensil\ut_neg(input_a)
 
 Source: [utensil.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1201) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1201 (utensil: ut_neg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1201) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_b6beaacb0d6c64bb"></a>
@@ -3165,7 +3165,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [utensil.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1007) · [LMX adapter: tensor.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1172)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1007 (utensil: ut_randn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1007) · [LMX adapter: tensor.lm2:1172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1172)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_0311d7424c879691"></a>
@@ -3200,7 +3200,7 @@ tensor\utensil\ut_relu(input_a)
 
 Source: [utensil.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1205) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1205 (utensil: ut_relu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1205) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_1b06f42dcac6781d"></a>
@@ -3235,7 +3235,7 @@ tensor\utensil\ut_relu6(input_a)
 
 Source: [utensil.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1206) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1206 (utensil: ut_relu6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1206) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_7415e2194fd7b8de"></a>
@@ -3271,7 +3271,7 @@ tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
 
 Source: [utensil.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1409) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2496)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1409 (utensil: ut_relu6_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1409) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2496)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_971eb252d9239dbf"></a>
@@ -3307,7 +3307,7 @@ tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
 
 Source: [utensil.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1390) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2496)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Rectified linear unit](https://en.wikipedia.org/wiki/Rectified_linear_unit) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Activation function](https://en.wikipedia.org/wiki/Activation_function) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1390 (utensil: ut_relu_backward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1390) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2496)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_37b2071d37fb5f49"></a>
@@ -3342,7 +3342,7 @@ tensor\utensil\ut_reshape(input_t input_ndim input_dims)
 
 Source: [utensil.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1067) · [LMX adapter: tensor.lm2:1897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1897)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1067 (utensil: ut_reshape)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1067) · [LMX adapter: tensor.lm2:1897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1897)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_e856da260d74f016"></a>
@@ -3377,7 +3377,7 @@ tensor\utensil\ut_retain(input_t)
 
 Source: [utensil.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1052) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2535)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1052 (utensil: ut_retain)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1052) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2535)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_baa56d9d476e3853"></a>
@@ -3413,7 +3413,7 @@ tensor\utensil\ut_scale(input_a input_s)
 
 Source: [utensil.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1213) · [LMX adapter: tensor.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1848)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1213 (utensil: ut_scale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1213) · [LMX adapter: tensor.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1848)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_5512d57b6417827d"></a>
@@ -3451,7 +3451,7 @@ tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
 
 Source: [utensil.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2826) · [LMX adapter: tensor.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1372)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2826 (utensil: ut_sgd_alloc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2826) · [LMX adapter: tensor.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1372)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_3272f0466d3f1099"></a>
@@ -3497,7 +3497,7 @@ The owner sets `releasePending` after acquiring the resource. A second pass with
 
 Source: [utensil.h:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2869) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2342)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2869 (utensil: ut_sgd_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2869) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2342)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_c74cadd544333d6f"></a>
@@ -3531,7 +3531,7 @@ tensor\utensil\ut_sgd_step(input_o input_clip)
 
 Source: [utensil.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2849) · [LMX adapter: tensor.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1795)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2849 (utensil: ut_sgd_step)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2849) · [LMX adapter: tensor.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1795)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_c623ee54b426341b"></a>
@@ -3564,7 +3564,7 @@ tensor\utensil\ut_sgd_zero(input_o)
 
 Source: [utensil.h:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2844) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2342)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2844 (utensil: ut_sgd_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2844) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2342)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_dcdb4f3d7d3283e1"></a>
@@ -3600,7 +3600,7 @@ tensor\utensil\ut_shape_new(input_ndim input_dim)
 
 Source: [utensil.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-932) · [LMX adapter: tensor.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1012)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:932 (utensil: ut_shape_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-932) · [LMX adapter: tensor.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1012)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_ca8baa0b3489ccb5"></a>
@@ -3635,7 +3635,7 @@ tensor\utensil\ut_sigmoid(input_a)
 
 Source: [utensil.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1203) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1203 (utensil: ut_sigmoid)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1203) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_6b31a9e74566d319"></a>
@@ -3671,7 +3671,7 @@ tensor\utensil\ut_softmax(input_t input_dim)
 
 Source: [utensil.h:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2739) · [LMX adapter: tensor.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1864)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Softmax function](https://en.wikipedia.org/wiki/Softmax_function) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:2739 (utensil: ut_softmax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2739) · [LMX adapter: tensor.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1864)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_cc64f09763cab961"></a>
@@ -3707,7 +3707,7 @@ tensor\utensil\ut_sub(input_a input_b)
 
 Source: [utensil.h:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1210) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1210 (utensil: ut_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1210) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_16a0c5871a4194d9"></a>
@@ -3740,7 +3740,7 @@ tensor\utensil\ut_sync_cpu(input_t)
 
 Source: [utensil.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-944) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:944 (utensil: ut_sync_cpu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-944) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_f86d061c889c1f2e"></a>
@@ -3773,7 +3773,7 @@ tensor\utensil\ut_sync_gpu(input_t)
 
 Source: [utensil.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-959) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:959 (utensil: ut_sync_gpu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-959) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_702e99d31a2cff30"></a>
@@ -3808,7 +3808,7 @@ tensor\utensil\ut_tanh(input_a)
 
 Source: [utensil.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1204) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1204 (utensil: ut_tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1204) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_67a6f7bf3b9345ba"></a>
@@ -3842,7 +3842,7 @@ tensor\utensil\ut_to_device(input_t input_dev)
 
 Source: [utensil.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-965) · [LMX adapter: tensor.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2085)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:965 (utensil: ut_to_device)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-965) · [LMX adapter: tensor.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2085)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_9f400dfdb6cb70cf"></a>
@@ -3879,7 +3879,7 @@ tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
 
 Source: [utensil.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1073) · [LMX adapter: tensor.lm2:1930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1930)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1073 (utensil: ut_transpose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1073) · [LMX adapter: tensor.lm2:1930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1930)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)
 
 
 <a id="method-capi_28e70ff3070ea79c"></a>
@@ -3916,4 +3916,4 @@ tensor\utensil\ut_view(input_t input_ndim input_dim)
 
 Source: [utensil.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1054) · [LMX adapter: tensor.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1880)
 
-**Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Tensor (machine learning)](https://en.wikipedia.org/wiki/Tensor_%28machine_learning%29) · [Wikipedia: Neural network (machine learning)](https://en.wikipedia.org/wiki/Neural_network_%28machine_learning%29) · [C source: utensil.h:1054 (utensil: ut_view)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1054) · [LMX adapter: tensor.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1880)
+[Explore: How tensors, layers and learning turn examples into neural-network answers](../../../../html/read.html?doc=html/reading/neural-networks.en.md&lang=en)

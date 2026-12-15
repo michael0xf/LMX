@@ -46,7 +46,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_3d736e02188a006b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:46 (flashdb: fdb_blob_read)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-46) · [LMX adapter: db.lm2:15621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15621)
+  <a id="reading-method-capi_3d736e02188a006b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15684)
 
@@ -74,7 +76,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_3fc2f12d82f1df10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:50 (flashdb: fdb_kv_get)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-50) · [LMX adapter: db.lm2:15675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15675)
+  <a id="reading-method-capi_3fc2f12d82f1df10"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15749)
 
@@ -94,7 +98,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_1b5fc2e51410825f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:52 (flashdb: fdb_kv_get_blob)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-52) · [LMX adapter: db.lm2:15738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15738)
+  <a id="reading-method-capi_1b5fc2e51410825f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15765)
 
@@ -114,7 +120,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_35b1e5bc84f6024a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:54 (flashdb: fdb_kv_get_obj)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-54) · [LMX adapter: db.lm2:15754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15754)
+  <a id="reading-method-capi_35b1e5bc84f6024a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15792)
 
@@ -147,7 +155,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_2ad149b4b16779bc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:59 (flashdb: fdb_kv_iterate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-59) · [LMX adapter: db.lm2:15783](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15783)
+  <a id="reading-method-capi_2ad149b4b16779bc"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15779)
 
@@ -167,7 +177,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_815edbea5ceb9f87).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:58 (flashdb: fdb_kv_iterator_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-58) · [LMX adapter: db.lm2:15770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15770)
+  <a id="reading-method-capi_815edbea5ceb9f87"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15906)
 
@@ -185,7 +197,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6895792beda91572).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:64 (flashdb: fdb_tsl_iter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-64) · [LMX adapter: db.lm2:15897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15897)
+  <a id="reading-method-capi_6895792beda91572"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15876)
 
@@ -203,7 +217,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_7079b27bf2efbd99).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:66 (flashdb: fdb_tsl_iter_by_time)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-66) · [LMX adapter: db.lm2:15863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15863)
+  <a id="reading-method-capi_7079b27bf2efbd99"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15914)
 
@@ -221,7 +237,9 @@ FlashDB supports key lookup and iteration over timestamped records. Blob reads t
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6eb072a33ab15218).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:65 (flashdb: fdb_tsl_iter_reverse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-65) · [LMX adapter: db.lm2:15897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15897)
+  <a id="reading-method-capi_6eb072a33ab15218"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="purpose-write"></a>
 ## Writing and deletion
@@ -260,7 +278,9 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_06c2c98d9b511577).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:49 (flashdb: fdb_kv_set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-49) · [LMX adapter: db.lm2:15689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15689)
+  <a id="reading-method-capi_06c2c98d9b511577"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
   <a id="scenario-more_data_flashdb_key"></a>
   **Keep a FlashDB setting across reopenings**
@@ -329,7 +349,9 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_70bb472b684b63b9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:51 (flashdb: fdb_kv_set_blob)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-51) · [LMX adapter: db.lm2:15723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15723)
+  <a id="reading-method-capi_70bb472b684b63b9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15544)
 
@@ -361,7 +383,9 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_628fca2eb651acab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:56 (flashdb: fdb_kv_set_default)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-56) · [LMX adapter: db.lm2:15537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+  <a id="reading-method-capi_628fca2eb651acab"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15930)
 
@@ -381,7 +405,9 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_42139e95233cfaf0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:69 (flashdb: fdb_tsl_set_status)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-69) · [LMX adapter: db.lm2:15919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15919)
+  <a id="reading-method-capi_42139e95233cfaf0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15643)
 
@@ -399,7 +425,9 @@ Keys are updated with values or blobs. Log records have a separate status that c
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_7623fd8e8d7d9abc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [Repository: flashdb](https://github.com/armink/FlashDB)
+  <a id="reading-method-capi_7623fd8e8d7d9abc"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="purpose-storage"></a>
 ## Storage opening and options
@@ -437,7 +465,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_4a16a46d0f1341e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:45 (flashdb: fdb_blob_make)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-45) · [LMX adapter: db.lm2:15605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15605)
+  <a id="reading-method-capi_4a16a46d0f1341e9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15974)
 
@@ -464,7 +494,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_53cb14645e095a52).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:74 (flashdb: fdb_calc_crc32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-74) · [LMX adapter: db.lm2:15963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15963)
+  <a id="reading-method-capi_53cb14645e095a52"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15671)
 
@@ -484,7 +516,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_98e496e51cb69bb3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:53 (flashdb: fdb_kv_del)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-53) · [LMX adapter: db.lm2:15662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15662)
+  <a id="reading-method-capi_98e496e51cb69bb3"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15567)
 
@@ -502,7 +536,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_d2bff7ccd8c25c97).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:57 (flashdb: fdb_kv_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-57) · [LMX adapter: db.lm2:15562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15562)
+  <a id="reading-method-capi_d2bff7ccd8c25c97"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15657)
 
@@ -522,7 +558,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_c205c0f8b5997740).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:55 (flashdb: fdb_kv_to_blob)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-55) · [LMX adapter: db.lm2:15648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15648)
+  <a id="reading-method-capi_c205c0f8b5997740"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15551)
 
@@ -542,7 +580,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_779431ee1686438b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:37 (flashdb: fdb_kvdb_check)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-37) · [LMX adapter: db.lm2:15537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+  <a id="reading-method-capi_779431ee1686438b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15806)
 
@@ -560,7 +600,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_a5f7f34f4267829a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:36 (flashdb: fdb_kvdb_control)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-36) · [LMX adapter: db.lm2:15797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15797)
+  <a id="reading-method-capi_a5f7f34f4267829a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15558)
 
@@ -580,7 +622,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6806010c766cf349).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:38 (flashdb: fdb_kvdb_deinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-38) · [LMX adapter: db.lm2:15537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15537)
+  <a id="reading-method-capi_6806010c766cf349"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15718)
 
@@ -607,7 +651,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_8a77e48d180e5fbd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:34 (flashdb: fdb_kvdb_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-34) · [LMX adapter: db.lm2:15704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15704)
+  <a id="reading-method-capi_8a77e48d180e5fbd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15944)
 
@@ -625,7 +671,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_53d690312f4cd225).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:41 (flashdb: fdb_tsdb_control)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-41) · [LMX adapter: db.lm2:15935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15935)
+  <a id="reading-method-capi_53d690312f4cd225"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15579)
 
@@ -645,7 +693,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_f2202867f1de65bf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:42 (flashdb: fdb_tsdb_deinit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-42) · [LMX adapter: db.lm2:15572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15572)
+  <a id="reading-method-capi_f2202867f1de65bf"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15827)
 
@@ -665,7 +715,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_ca803d6e3eef0857).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:39 (flashdb: fdb_tsdb_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-39) · [LMX adapter: db.lm2:15811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15811)
+  <a id="reading-method-capi_ca803d6e3eef0857"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15841)
 
@@ -692,7 +744,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_623cac68d2242bb3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:62 (flashdb: fdb_tsl_append)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-62) · [LMX adapter: db.lm2:15832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15832)
+  <a id="reading-method-capi_623cac68d2242bb3"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15858)
 
@@ -712,7 +766,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_6bd71d10c64285be).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:63 (flashdb: fdb_tsl_append_with_ts)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-63) · [LMX adapter: db.lm2:15846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15846)
+  <a id="reading-method-capi_6bd71d10c64285be"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15600)
 
@@ -737,7 +793,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_ab0d367b26e8894d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:70 (flashdb: fdb_tsl_clean)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-70) · [LMX adapter: db.lm2:15595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15595)
+  <a id="reading-method-capi_ab0d367b26e8894d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15591)
 
@@ -769,7 +827,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_f546146fef060058).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:68 (flashdb: fdb_tsl_max_blob_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-68) · [LMX adapter: db.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15583)
+  <a id="reading-method-capi_f546146fef060058"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15892)
 
@@ -787,7 +847,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_bd98824c7c76f034).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:67 (flashdb: fdb_tsl_query_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-67) · [LMX adapter: db.lm2:15881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15881)
+  <a id="reading-method-capi_bd98824c7c76f034"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15958)
 
@@ -807,7 +869,9 @@ KVDB stores key–value pairs; TSDB stores timestamped records. Initialize each 
 
   [Full method reference](../../docs/core_catalog/bindings/help/storage_extra_flashdb.md#method-capi_b78d80e43a83c1f6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Key–value database](https://en.wikipedia.org/wiki/Key%E2%80%93value_database) · [C source: flashdb.h:71 (flashdb: fdb_tsl_to_blob)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Finc%2Fflashdb.h&lang=en#line-71) · [LMX adapter: db.lm2:15949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-15949)
+  <a id="reading-method-capi_b78d80e43a83c1f6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="example-capi_53cb14645e095a52"></a>
 ### LMX example · `fdb_calc_crc32`

@@ -42,7 +42,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fd7f67a20ae99302).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_fd7f67a20ae99302"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_create_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5983)
 
@@ -58,7 +60,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e7e22eab893f95).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_a2e7e22eab893f95"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_destroy`](../../docs/core_catalog/bindings/db.lm2#L11020)
 
@@ -93,7 +97,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0cd4e4a96e2dd26).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c0cd4e4a96e2dd26"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_drop`](../../docs/core_catalog/bindings/db.lm2#L5525)
 
@@ -109,7 +115,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8588330d9e8f8fa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_d8588330d9e8f8fa"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_drop_index`](../../docs/core_catalog/bindings/db.lm2#L5402)
 
@@ -125,7 +133,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_750f8a87e87ad38a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_750f8a87e87ad38a"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_drop_index_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5421)
 
@@ -141,7 +151,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3ace2abaf5f4cb55).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_3ace2abaf5f4cb55"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_drop_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5569)
 
@@ -157,7 +169,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f52463ee5c7e1ad7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f52463ee5c7e1ad7"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_find_indexes_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5552)
 
@@ -173,7 +187,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b82d4ce4786cab77).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_b82d4ce4786cab77"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_get_name`](../../docs/core_catalog/bindings/db.lm2#L11011)
 
@@ -207,7 +223,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_14466b09d72fa534).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_14466b09d72fa534"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_get_read_concern`](../../docs/core_catalog/bindings/db.lm2#L9621)
 
@@ -241,7 +259,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5885c6e619e25411).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_5885c6e619e25411"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_get_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L9634)
 
@@ -275,7 +295,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_136eda23b76304a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_136eda23b76304a8"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_get_write_concern`](../../docs/core_catalog/bindings/db.lm2#L9647)
 
@@ -309,7 +331,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7ba6dab70c4b3741).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_7ba6dab70c4b3741"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_rename`](../../docs/core_catalog/bindings/db.lm2#L5386)
 
@@ -350,7 +374,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c127ac709206c0e0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c127ac709206c0e0"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_rename_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5365)
 
@@ -366,7 +392,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cfdabd16fd76989f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_cfdabd16fd76989f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_database_aggregate`](../../docs/core_catalog/bindings/db.lm2#L6312)
 
@@ -382,7 +410,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c8dfb6b7dc1fd17e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data aggregation](https://en.wikipedia.org/wiki/Data_aggregation) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c8dfb6b7dc1fd17e"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_database_create_collection`](../../docs/core_catalog/bindings/db.lm2#L6200)
 
@@ -398,7 +428,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_571f663c3f157749).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_571f663c3f157749"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_database_find_collections_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6238)
 
@@ -414,7 +446,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8ccf32bd97d59620).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_8ccf32bd97d59620"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_database_get_collection`](../../docs/core_catalog/bindings/db.lm2#L6126)
 
@@ -430,7 +464,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6a78f48cd47bb473).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_6a78f48cd47bb473"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_database_get_collection_names_with_opts`](../../docs/core_catalog/bindings/db.lm2#L6271)
 
@@ -446,7 +482,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_625d53ef0f618e9f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_625d53ef0f618e9f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_database_has_collection`](../../docs/core_catalog/bindings/db.lm2#L6166)
 
@@ -480,7 +518,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1e8a8612928f6ae1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_1e8a8612928f6ae1"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 ### Finding, counting and aggregating
 
@@ -505,7 +545,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7d8e01bb101c8e66).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Data aggregation](https://en.wikipedia.org/wiki/Data_aggregation) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_7d8e01bb101c8e66"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_count_documents`](../../docs/core_catalog/bindings/db.lm2#L5767)
 
@@ -521,7 +563,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f8a90be440a19139).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f8a90be440a19139"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_find_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5786)
 
@@ -594,7 +638,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bdd1c714b8d57024).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_bdd1c714b8d57024"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5854)
 
@@ -610,7 +656,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5be267366dcaa4e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_d5be267366dcaa4e"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_watch`](../../docs/core_catalog/bindings/db.lm2#L1844)
 
@@ -626,7 +674,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc0f99ebb7520254).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_fc0f99ebb7520254"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 ### Document changes and commands
 
@@ -651,7 +701,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_379a7666e9677e70).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_379a7666e9677e70"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5838)
 
@@ -667,7 +719,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f179eb750c3f18ac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f179eb750c3f18ac"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_delete_many`](../../docs/core_catalog/bindings/db.lm2#L5632)
 
@@ -683,7 +737,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4a7d53ae31706d30).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_4a7d53ae31706d30"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_delete_one`](../../docs/core_catalog/bindings/db.lm2#L5646)
 
@@ -699,7 +755,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_147e588cf5cb33f6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_147e588cf5cb33f6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_estimated_document_count`](../../docs/core_catalog/bindings/db.lm2#L5892)
 
@@ -715,7 +773,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0a424a2b5b91b7fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_0a424a2b5b91b7fd"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_insert`](../../docs/core_catalog/bindings/db.lm2#L5443)
 
@@ -731,7 +791,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c31a6b5f41419a5b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c31a6b5f41419a5b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_insert_many`](../../docs/core_catalog/bindings/db.lm2#L6007)
 
@@ -768,7 +830,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9f05639f94bd7562).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_9f05639f94bd7562"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_insert_one`](../../docs/core_catalog/bindings/db.lm2#L5611)
 
@@ -839,7 +903,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_53b6480514cd2f3c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_53b6480514cd2f3c"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_keys_to_index_string`](../../docs/core_catalog/bindings/db.lm2#L8493)
 
@@ -855,7 +921,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_106cb4dd1eae1d1b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_106cb4dd1eae1d1b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5869)
 
@@ -871,7 +939,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b6b12792ce7f2cf6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_b6b12792ce7f2cf6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_remove`](../../docs/core_catalog/bindings/db.lm2#L5487)
 
@@ -887,7 +957,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_019ba0aa544c5f7b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_019ba0aa544c5f7b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_replace_one`](../../docs/core_catalog/bindings/db.lm2#L5670)
 
@@ -903,7 +975,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0502345d9ecf6db6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_0502345d9ecf6db6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_set_read_concern`](../../docs/core_catalog/bindings/db.lm2#L5929)
 
@@ -937,7 +1011,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4be05e724b7e5959).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_4be05e724b7e5959"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_set_read_prefs`](../../docs/core_catalog/bindings/db.lm2#L5944)
 
@@ -971,7 +1047,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a8920181325acf9b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_a8920181325acf9b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_set_write_concern`](../../docs/core_catalog/bindings/db.lm2#L5959)
 
@@ -1005,7 +1083,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e2f71d6fc130c937).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_e2f71d6fc130c937"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_update`](../../docs/core_catalog/bindings/db.lm2#L5511)
 
@@ -1021,7 +1101,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5ea07ffe7656b5ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_5ea07ffe7656b5ab"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_update_many`](../../docs/core_catalog/bindings/db.lm2#L5693)
 
@@ -1037,7 +1119,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c1ae6cf2719c4f49).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c1ae6cf2719c4f49"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_update_one`](../../docs/core_catalog/bindings/db.lm2#L5709)
 
@@ -1053,7 +1137,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_54d2ca4a5d5bc1db).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_54d2ca4a5d5bc1db"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_collection_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5591)
 
@@ -1069,7 +1155,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_33acb8e83776ed9b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_33acb8e83776ed9b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 ### Collection names in the protocol
 
@@ -1097,7 +1185,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_11dd6b980bb010e3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_11dd6b980bb010e3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_nsinfo_as_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L8506)
 
@@ -1115,7 +1205,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3308f9c0108fe50d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_3308f9c0108fe50d"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_nsinfo_destroy`](../../docs/core_catalog/bindings/db.lm2#L10632)
 
@@ -1131,7 +1223,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f24b74c5159371bb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f24b74c5159371bb"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_nsinfo_find`](../../docs/core_catalog/bindings/db.lm2#L1566)
 
@@ -1149,7 +1243,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_293aca10b712cad6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_293aca10b712cad6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_nsinfo_get_bson_size`](../../docs/core_catalog/bindings/db.lm2#L1198)
 
@@ -1167,7 +1263,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_95514dafe1643416).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: BSON](https://en.wikipedia.org/wiki/BSON) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_95514dafe1643416"></a>
+
+  [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
 - [`db\document\mcd_nsinfo_new`](../../docs/core_catalog/bindings/db.lm2#L8138)
 
@@ -1183,7 +1281,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0039d14144e7123b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_0039d14144e7123b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_delete_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8517)
 
@@ -1208,7 +1308,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dfd563d066c3b7c6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:683 (mongo_c_driver: mcd_rpc_op_delete_get_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-683) · [LMX adapter: db.lm2:8511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8511)
+  <a id="reading-method-capi_dfd563d066c3b7c6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_delete_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2359)
 
@@ -1233,7 +1335,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c462d916907393e3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:701 (mongo_c_driver: mcd_rpc_op_delete_set_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-701) · [LMX adapter: db.lm2:2351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2351)
+  <a id="reading-method-capi_c462d916907393e3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_get_more_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8523)
 
@@ -1258,7 +1362,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e8c4ad0149297feb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:646 (mongo_c_driver: mcd_rpc_op_get_more_get_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-646) · [LMX adapter: db.lm2:8511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8511)
+  <a id="reading-method-capi_e8c4ad0149297feb"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_get_more_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2366)
 
@@ -1283,7 +1389,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3879d3a0054a6f06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:664 (mongo_c_driver: mcd_rpc_op_get_more_set_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-664) · [LMX adapter: db.lm2:2351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2351)
+  <a id="reading-method-capi_3879d3a0054a6f06"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8529)
 
@@ -1308,7 +1416,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5c77408985b61824).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:528 (mongo_c_driver: mcd_rpc_op_insert_get_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-528) · [LMX adapter: db.lm2:8511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8511)
+  <a id="reading-method-capi_5c77408985b61824"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2373)
 
@@ -1333,7 +1443,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ef7d20b524abdcf4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:554 (mongo_c_driver: mcd_rpc_op_insert_set_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-554) · [LMX adapter: db.lm2:2351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2351)
+  <a id="reading-method-capi_ef7d20b524abdcf4"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8683)
 
@@ -1358,7 +1470,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7766e991e4ec1ead).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:569 (mongo_c_driver: mcd_rpc_op_query_get_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-569) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_7766e991e4ec1ead"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8535)
 
@@ -1383,7 +1497,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df657d0de1f5d564).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:575 (mongo_c_driver: mcd_rpc_op_query_get_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-575) · [LMX adapter: db.lm2:8511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8511)
+  <a id="reading-method-capi_df657d0de1f5d564"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8689)
 
@@ -1408,7 +1524,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7792a88b1c7a549a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:587 (mongo_c_driver: mcd_rpc_op_query_get_number_to_return)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-587) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_7792a88b1c7a549a"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_get_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L8695)
 
@@ -1445,7 +1563,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_39d3eb84ff82a0b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:581 (mongo_c_driver: mcd_rpc_op_query_get_number_to_skip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-581) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_39d3eb84ff82a0b4"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_get_query`](../../docs/core_catalog/bindings/db.lm2#L8589)
 
@@ -1470,7 +1590,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_55f15d9c1d4a0828).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:593 (mongo_c_driver: mcd_rpc_op_query_get_query)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-593) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_55f15d9c1d4a0828"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_get_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L8595)
 
@@ -1497,7 +1619,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6dca7e1f96cc5c2b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:601 (mongo_c_driver: mcd_rpc_op_query_get_return_fields_selector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-601) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_6dca7e1f96cc5c2b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2540)
 
@@ -1522,7 +1646,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8cb5c4493e20b9b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:607 (mongo_c_driver: mcd_rpc_op_query_set_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-607) · [LMX adapter: db.lm2:2518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2518)
+  <a id="reading-method-capi_8cb5c4493e20b9b5"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2380)
 
@@ -1547,7 +1673,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d35c63e3e85decd2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:613 (mongo_c_driver: mcd_rpc_op_query_set_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-613) · [LMX adapter: db.lm2:2351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2351)
+  <a id="reading-method-capi_d35c63e3e85decd2"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2590)
 
@@ -1572,7 +1700,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_84b081522fe08a7c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:625 (mongo_c_driver: mcd_rpc_op_query_set_number_to_return)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-625) · [LMX adapter: db.lm2:2575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2575)
+  <a id="reading-method-capi_84b081522fe08a7c"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_set_number_to_skip`](../../docs/core_catalog/bindings/db.lm2#L2602)
 
@@ -1597,7 +1727,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9f9e6fd085bb0249).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:619 (mongo_c_driver: mcd_rpc_op_query_set_number_to_skip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-619) · [LMX adapter: db.lm2:2594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2594)
+  <a id="reading-method-capi_9f9e6fd085bb0249"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_set_query`](../../docs/core_catalog/bindings/db.lm2#L2416)
 
@@ -1622,7 +1754,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3e59abedf8179333).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:631 (mongo_c_driver: mcd_rpc_op_query_set_query)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-631) · [LMX adapter: db.lm2:2408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2408)
+  <a id="reading-method-capi_3e59abedf8179333"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_query_set_return_fields_selector`](../../docs/core_catalog/bindings/db.lm2#L2428)
 
@@ -1649,7 +1783,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_93b150f35d970918).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:639 (mongo_c_driver: mcd_rpc_op_query_set_return_fields_selector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-639) · [LMX adapter: db.lm2:2420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2420)
+  <a id="reading-method-capi_93b150f35d970918"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_get_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L8541)
 
@@ -1674,7 +1810,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f9f71a58c7b69ddb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:473 (mongo_c_driver: mcd_rpc_op_update_get_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-473) · [LMX adapter: db.lm2:8511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8511)
+  <a id="reading-method-capi_f9f71a58c7b69ddb"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_set_full_collection_name`](../../docs/core_catalog/bindings/db.lm2#L2387)
 
@@ -1699,7 +1837,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fb933726aad8ee19).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:497 (mongo_c_driver: mcd_rpc_op_update_set_full_collection_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-497) · [LMX adapter: db.lm2:2351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2351)
+  <a id="reading-method-capi_fb933726aad8ee19"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_client_get_collection`](../../docs/core_catalog/bindings/db.lm2#L4868)
 
@@ -1762,7 +1902,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b475af40113d07e6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_b475af40113d07e6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_index_model_destroy`](../../docs/core_catalog/bindings/db.lm2#L11231)
 
@@ -1778,7 +1920,9 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1eab66b5cb25b881).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_1eab66b5cb25b881"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_index_model_new`](../../docs/core_catalog/bindings/db.lm2#L8483)
 
@@ -1794,6 +1938,8 @@ Obtain a collection from a client or database. Queries select documents, update 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_921a5cdff5cc8b6e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_921a5cdff5cc8b6e"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Document databases](db-document.en.md)

@@ -48,7 +48,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c0746902cd2ae0dd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_c0746902cd2ae0dd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_Parse`](../../docs/core_catalog/bindings/document.lm2#L66942)
 
@@ -64,7 +66,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_05824a9ffe42e3ee).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_05824a9ffe42e3ee"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
   <a id="scenario-more_data_expat_events"></a>
   **Read XML through Expat events**
@@ -112,7 +116,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e8706ef1c7c4a01).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_5e8706ef1c7c4a01"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParseBuffer`](../../docs/core_catalog/bindings/document.lm2#L67121)
 
@@ -128,7 +134,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0b4f821583baddb2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_0b4f821583baddb2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParseBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67265)
 
@@ -164,7 +172,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_49d7a904d935c5d9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_49d7a904d935c5d9"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParserCreate`](../../docs/core_catalog/bindings/document.lm2#L67351)
 
@@ -200,7 +210,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4ee9f74c4d42665e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_4ee9f74c4d42665e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParserCreateNS`](../../docs/core_catalog/bindings/document.lm2#L67299)
 
@@ -216,7 +228,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_86661bd30cfac284).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_86661bd30cfac284"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParserCreate_MM`](../../docs/core_catalog/bindings/document.lm2#L67315)
 
@@ -232,7 +246,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62bc54b9f78c93c4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_62bc54b9f78c93c4"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParserFree`](../../docs/core_catalog/bindings/document.lm2#L66571)
 
@@ -268,7 +284,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f0c0f3421de2450d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_f0c0f3421de2450d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ParserReset`](../../docs/core_catalog/bindings/document.lm2#L67198)
 
@@ -284,7 +302,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_4d8855cb3ef63ed4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_4d8855cb3ef63ed4"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ResumeParser`](../../docs/core_catalog/bindings/document.lm2#L66507)
 
@@ -300,7 +320,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_fb0a37ff6a66a134).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_fb0a37ff6a66a134"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetReparseDeferralEnabled`](../../docs/core_catalog/bindings/document.lm2#L66610)
 
@@ -316,7 +338,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8bf773e1af9d9c4d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_8bf773e1af9d9c4d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetUnparsedEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66915)
 
@@ -332,7 +356,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5ea75af69220e706).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_5ea75af69220e706"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_StopParser`](../../docs/core_catalog/bindings/document.lm2#L66621)
 
@@ -368,7 +394,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0295af201fc02376).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_0295af201fc02376"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_UseParserAsHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L66576)
 
@@ -384,7 +412,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8720628062353ae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_e8720628062353ae"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_parse_fd`](../../docs/core_catalog/bindings/document.lm2#L67624)
 
@@ -402,7 +432,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e05c0ef009c8dde9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_e05c0ef009c8dde9"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L67562)
 
@@ -442,7 +474,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_465a455d60beba97).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_465a455d60beba97"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_parse_fp`](../../docs/core_catalog/bindings/document.lm2#L67772)
 
@@ -460,7 +494,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_1db9d26b8a0fa878).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_1db9d26b8a0fa878"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_parse_str`](../../docs/core_catalog/bindings/document.lm2#L67760)
 
@@ -485,7 +521,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_fda3a8e750816438).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_fda3a8e750816438"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\gumbo_parse`](../../docs/core_catalog/bindings/document.lm2#L67904)
 
@@ -510,7 +548,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_c9ebbb232ddc24bc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:655 (gumbo: gumbo_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-655) · [LMX adapter: document.lm2:67897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67897)
+  <a id="reading-method-capi_c9ebbb232ddc24bc"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
   <a id="scenario-more_data_gumbo_html"></a>
   **Read an attribute from a repaired HTML tree**
@@ -579,7 +619,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_53d532c4109be566).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:661 (gumbo: gumbo_parse_with_options)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-661) · [LMX adapter: document.lm2:67946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67946)
+  <a id="reading-method-capi_53d532c4109be566"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\md_parse`](../../docs/core_catalog/bindings/document.lm2#L68126)
 
@@ -610,7 +652,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_30bf1b1fd3228f1f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [C source: md4c.h:488 (md4c: md_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-488) · [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68111)
+  <a id="reading-method-capi_30bf1b1fd3228f1f"></a>
+
+  [Explore: How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en)
 
 - [`document\markup\yxml_parse`](../../docs/core_catalog/bindings/document.lm2#L68170)
 
@@ -626,7 +670,9 @@ Expat and yxml parse XML, MD4C parses Markdown, and Gumbo parses HTML. Streaming
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_97192bcdb93d77e2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+  <a id="reading-method-capi_97192bcdb93d77e2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
   <a id="scenario-data_yxml_stream"></a>
   **Read XML events one byte at a time**
@@ -731,7 +777,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_11b025eec4a97283).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_11b025eec4a97283"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetAttlistDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66597)
 
@@ -747,7 +795,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e8787e17092ed803).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_e8787e17092ed803"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_add_child`](../../docs/core_catalog/bindings/document.lm2#L67704)
 
@@ -765,7 +815,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_5e5993d402406093).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_5e5993d402406093"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
   <a id="scenario-data_ezxml_roundtrip"></a>
   **Build an XML tree and preserve its text**
@@ -846,7 +898,9 @@ An ezXML tree supports finding or adding child elements. Expat reports attribute
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_992928b90745f64e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_992928b90745f64e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 <a id="purpose-rendering"></a>
 ## Handlers, text and positions
@@ -875,7 +929,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_5e236de9a4cbdf48).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_5e236de9a4cbdf48"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetAllocTrackerActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67278)
 
@@ -891,7 +947,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a767b61602670e98).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_a767b61602670e98"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetAllocTrackerMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67080)
 
@@ -907,7 +965,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2592bf059f378030).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_2592bf059f378030"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetBase`](../../docs/core_catalog/bindings/document.lm2#L67186)
 
@@ -923,7 +983,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_aaffce21d516dc3e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_aaffce21d516dc3e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetBillionLaughsAttackProtectionActivationThreshold`](../../docs/core_catalog/bindings/document.lm2#L67285)
 
@@ -939,7 +1001,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_48901735b112caa2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_48901735b112caa2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetBillionLaughsAttackProtectionMaximumAmplification`](../../docs/core_catalog/bindings/document.lm2#L67086)
 
@@ -955,7 +1019,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_40989275a185221d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_40989275a185221d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66818)
 
@@ -971,7 +1037,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_728d60d2550eb950).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_728d60d2550eb950"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetCharacterDataHandler`](../../docs/core_catalog/bindings/document.lm2#L66644)
 
@@ -987,7 +1055,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c6799fae3f8c5fa1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_c6799fae3f8c5fa1"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetCommentHandler`](../../docs/core_catalog/bindings/document.lm2#L66655)
 
@@ -1003,7 +1073,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_be0afb9d2301c46f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_be0afb9d2301c46f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetDefaultHandler`](../../docs/core_catalog/bindings/document.lm2#L66666)
 
@@ -1019,7 +1091,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd25818782d71bf5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_dd25818782d71bf5"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetDefaultHandlerExpand`](../../docs/core_catalog/bindings/document.lm2#L66672)
 
@@ -1035,7 +1109,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1336f1937a8971c3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_1336f1937a8971c3"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66842)
 
@@ -1051,7 +1127,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ebb3ba4a5a246bc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_7ebb3ba4a5a246bc"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetElementDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66683)
 
@@ -1087,7 +1165,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3bfa2aea74fd02d2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_3bfa2aea74fd02d2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66866)
 
@@ -1123,7 +1203,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e2aa41854eb3787).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_2e2aa41854eb3787"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetEncoding`](../../docs/core_catalog/bindings/document.lm2#L67210)
 
@@ -1139,7 +1221,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f6690b77df546973).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_f6690b77df546973"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetEndCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66694)
 
@@ -1155,7 +1239,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dee98d1c89ec874d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_dee98d1c89ec874d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetEndDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66705)
 
@@ -1171,7 +1257,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a6c38536e31815c5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_a6c38536e31815c5"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetEndElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66716)
 
@@ -1187,7 +1275,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0d0ec409060bdff5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_0d0ec409060bdff5"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetEndNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66727)
 
@@ -1203,7 +1293,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_484ddf04e0aaf05d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_484ddf04e0aaf05d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetEntityDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66738)
 
@@ -1219,7 +1311,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_965075ee6f9785fd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_965075ee6f9785fd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetExternalEntityRefHandler`](../../docs/core_catalog/bindings/document.lm2#L66749)
 
@@ -1235,7 +1329,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b25eff3919e44acf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_b25eff3919e44acf"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetExternalEntityRefHandlerArg`](../../docs/core_catalog/bindings/document.lm2#L67132)
 
@@ -1251,7 +1347,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1c22ae0285a72254).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_1c22ae0285a72254"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetHashSalt`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e)
 
@@ -1265,7 +1363,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e3adcb4782dc1a7e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_e3adcb4782dc1a7e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetHashSalt16Bytes`](../../docs/core_catalog/bindings/document.lm2#L66970)
 
@@ -1297,7 +1397,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b6cc821d0286eb16).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_b6cc821d0286eb16"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66890)
 
@@ -1313,7 +1415,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b250b4e07ab4975a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_b250b4e07ab4975a"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetNotStandaloneHandler`](../../docs/core_catalog/bindings/document.lm2#L66761)
 
@@ -1329,7 +1433,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_efdc3dc869b1a84d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_efdc3dc869b1a84d"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetNotationDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66772)
 
@@ -1345,7 +1451,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ce7de13d8d9cda3a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_ce7de13d8d9cda3a"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetParamEntityParsing`](../../docs/core_catalog/bindings/document.lm2#L66983)
 
@@ -1361,7 +1469,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_62c9b326f1331e78).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_62c9b326f1331e78"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetProcessingInstructionHandler`](../../docs/core_catalog/bindings/document.lm2#L66783)
 
@@ -1377,7 +1487,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_eabd178e02e3e11f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_eabd178e02e3e11f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L66997)
 
@@ -1393,7 +1505,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_f7993c84d3164ab8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_f7993c84d3164ab8"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67011)
 
@@ -1409,7 +1523,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47372c1b3b48b66b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_47372c1b3b48b66b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67067)
 
@@ -1425,7 +1541,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b64ff9a5959b8413).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_b64ff9a5959b8413"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetReturnNSTriplet`](../../docs/core_catalog/bindings/document.lm2#L67097)
 
@@ -1441,7 +1559,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1eeb86dc0a90d0ba).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_1eeb86dc0a90d0ba"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetSkippedEntityHandler`](../../docs/core_catalog/bindings/document.lm2#L66794)
 
@@ -1457,7 +1577,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffeabc04a4a77d5b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_ffeabc04a4a77d5b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetStartCdataSectionHandler`](../../docs/core_catalog/bindings/document.lm2#L66805)
 
@@ -1473,7 +1595,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_08500afb4606471b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_08500afb4606471b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetStartDoctypeDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66829)
 
@@ -1489,7 +1613,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_854408799efbcc16).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_854408799efbcc16"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetStartElementHandler`](../../docs/core_catalog/bindings/document.lm2#L66853)
 
@@ -1505,7 +1631,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_28d1d33903a48ba3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_28d1d33903a48ba3"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetStartNamespaceDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66877)
 
@@ -1521,7 +1649,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_a8d752857e97365f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_a8d752857e97365f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetUnknownEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L66904)
 
@@ -1537,7 +1667,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ffa691af2a3a42cc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_ffa691af2a3a42cc"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetUserData`](../../docs/core_catalog/bindings/document.lm2#L67152)
 
@@ -1573,7 +1705,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_80fe0daacd35fea2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_80fe0daacd35fea2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_SetXmlDeclHandler`](../../docs/core_catalog/bindings/document.lm2#L66927)
 
@@ -1589,7 +1723,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_ef0ebe7d44df20aa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_ef0ebe7d44df20aa"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_UseForeignDTD`](../../docs/core_catalog/bindings/document.lm2#L66633)
 
@@ -1605,7 +1741,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_b343026eaf45adf0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_b343026eaf45adf0"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 ### Positions, errors and parse state
 
@@ -1648,7 +1786,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_47aa5b7890ac2eb4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_47aa5b7890ac2eb4"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ExpatVersion`](../../docs/core_catalog/bindings/document.lm2#L67340)
 
@@ -1664,7 +1804,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_580f9c57f65d092f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_580f9c57f65d092f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_ExpatVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L67324)
 
@@ -1680,7 +1822,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_0206c199f66d1c0f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_0206c199f66d1c0f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentByteCount`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a)
 
@@ -1694,7 +1838,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_3c8b73831a16ce0a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_3c8b73831a16ce0a"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentByteCount64`](../../docs/core_catalog/bindings/document.lm2#L66548)
 
@@ -1722,7 +1868,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_fa19884b4c447a37).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_fa19884b4c447a37"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentByteIndex`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea)
 
@@ -1736,7 +1884,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_2e5126f02e2cb4ea).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_2e5126f02e2cb4ea"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentByteIndex64`](../../docs/core_catalog/bindings/document.lm2#L66530)
 
@@ -1752,7 +1902,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd08d162f8255bfd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_dd08d162f8255bfd"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentColumnNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca)
 
@@ -1766,7 +1918,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_8f61b7318e3fdeca).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_8f61b7318e3fdeca"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentColumnNumber64`](../../docs/core_catalog/bindings/document.lm2#L66553)
 
@@ -1782,7 +1936,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_c03f745c58a8484e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_c03f745c58a8484e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentLineNumber`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b)
 
@@ -1796,7 +1952,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_1ad544854b5b006b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_1ad544854b5b006b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetCurrentLineNumber64`](../../docs/core_catalog/bindings/document.lm2#L66558)
 
@@ -1832,7 +1990,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_34b7ef32abb4b031).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_34b7ef32abb4b031"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetErrorCode`](../../docs/core_catalog/bindings/document.lm2#L66498)
 
@@ -1868,7 +2028,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_73a8f7b613882994).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_73a8f7b613882994"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetParsingStatus`](../../docs/core_catalog/bindings/document.lm2#L67174)
 
@@ -1884,7 +2046,9 @@ Expat handlers receive parsing events, while position and error queries describe
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_e4b7490eea144f01).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_e4b7490eea144f01"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 <a id="example-capi_34b7ef32abb4b031"></a>
 #### LMX example · `XML_GetCurrentLineNumber64`
@@ -1949,7 +2113,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_87474315b2bf15c3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_87474315b2bf15c3"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetBase`](../../docs/core_catalog/bindings/document.lm2#L66539)
 
@@ -1965,7 +2131,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_373d980f444c88ae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_373d980f444c88ae"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetBuffer`](../../docs/core_catalog/bindings/document.lm2#L67108)
 
@@ -2001,7 +2169,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bb3ecd4e78be4eec).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_bb3ecd4e78be4eec"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetBuffer64`](../../docs/core_catalog/bindings/document.lm2#L67251)
 
@@ -2017,7 +2187,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_98c2d91e795620fc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_98c2d91e795620fc"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetIdAttributeIndex`](../../docs/core_catalog/bindings/document.lm2#L66516)
 
@@ -2033,7 +2205,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_85a480f05b1d394b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_85a480f05b1d394b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetInputContext`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c)
 
@@ -2047,7 +2221,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_bac70aff323f748c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_bac70aff323f748c"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetInputContext64`](../../docs/core_catalog/bindings/document.lm2#L67239)
 
@@ -2063,7 +2239,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_dd8288bf54fed455).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_dd8288bf54fed455"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetPropertyBool`](../../docs/core_catalog/bindings/document.lm2#L67025)
 
@@ -2079,7 +2257,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_714bed509313ae45).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_714bed509313ae45"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetPropertyDouble`](../../docs/core_catalog/bindings/document.lm2#L67039)
 
@@ -2095,7 +2275,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_10a19c4c3251c35f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_10a19c4c3251c35f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetPropertyUInt64`](../../docs/core_catalog/bindings/document.lm2#L67053)
 
@@ -2111,7 +2293,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_165a7bd9809470a1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_165a7bd9809470a1"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_GetSpecifiedAttributeCount`](../../docs/core_catalog/bindings/document.lm2#L66521)
 
@@ -2140,7 +2324,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7ecae66ef4559ba7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_7ecae66ef4559ba7"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_MemFree`](../../docs/core_catalog/bindings/document.lm2#L67142)
 
@@ -2156,7 +2342,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7704fc04908fea29).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_7704fc04908fea29"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_MemMalloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8)
 
@@ -2168,7 +2356,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_d7a9b4b51bc49ae8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_d7a9b4b51bc49ae8"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\XML_MemRealloc`](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8)
 
@@ -2180,7 +2370,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_expat.md#method-capi_7bd378b9cde779d8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Expat (software)](https://en.wikipedia.org/wiki/Expat_%28software%29) · [Repository: expat](https://github.com/libexpat/libexpat)
+  <a id="reading-method-capi_7bd378b9cde779d8"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 ### Text, names and tree operations
 
@@ -2213,7 +2405,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d40db43917262b03).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_d40db43917262b03"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_cut`](../../docs/core_catalog/bindings/document.lm2#L67583)
 
@@ -2246,7 +2440,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_23e3cb58bf89e52b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_23e3cb58bf89e52b"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_error`](../../docs/core_catalog/bindings/document.lm2#L67593)
 
@@ -2271,7 +2467,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_faee904cba24c597).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_faee904cba24c597"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_free`](../../docs/core_catalog/bindings/document.lm2#L67612)
 
@@ -2296,7 +2494,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_29727c81456c35c2).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_29727c81456c35c2"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_get`](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e)
 
@@ -2310,7 +2510,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e15635c914c8e95e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_e15635c914c8e95e"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_idx`](../../docs/core_catalog/bindings/document.lm2#L67732)
 
@@ -2336,7 +2538,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_e808c9fb7010b0a3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_e808c9fb7010b0a3"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_insert`](../../docs/core_catalog/bindings/document.lm2#L67718)
 
@@ -2354,7 +2558,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_6f2046823b043242).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_6f2046823b043242"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_new`](../../docs/core_catalog/bindings/document.lm2#L67572)
 
@@ -2372,7 +2578,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_9bc2d779acaa09fb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_9bc2d779acaa09fb"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_pi`](../../docs/core_catalog/bindings/document.lm2#L67661)
 
@@ -2398,7 +2606,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_98090be0e798bf9f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_98090be0e798bf9f"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_set_attr`](../../docs/core_catalog/bindings/document.lm2#L67688)
 
@@ -2416,7 +2626,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_de5b4a1fa60dd301).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_de5b4a1fa60dd301"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_set_flag`](../../docs/core_catalog/bindings/document.lm2#L67745)
 
@@ -2434,7 +2646,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_bbe2b58e6c125af7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_bbe2b58e6c125af7"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_set_txt`](../../docs/core_catalog/bindings/document.lm2#L67673)
 
@@ -2452,7 +2666,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_d1e703225cac16c7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_d1e703225cac16c7"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\ezxml_toxml`](../../docs/core_catalog/bindings/document.lm2#L67603)
 
@@ -2470,7 +2686,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_ezxml.md#method-capi_3f78ca0b18a71760).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Author's source: ezxml](https://sourceforge.net/projects/ezxml/files/)
+  <a id="reading-method-capi_3f78ca0b18a71760"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\md_html`](../../docs/core_catalog/bindings/document.lm2#L68106)
 
@@ -2527,7 +2745,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_md4c.md#method-capi_cc00007eea7cd145).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown) · [C source: md4c-html.h:59 (md4c: md_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-59) · [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68090)
+  <a id="reading-method-capi_cc00007eea7cd145"></a>
+
+  [Explore: How lightweight markup helps write connected documents](../read.html?doc=html/reading/markdown.en.md&lang=en)
 
   <a id="scenario-more_data_md4c_html"></a>
   **Convert Markdown to HTML**
@@ -2571,7 +2791,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_23a6863cfadd7c26).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+  <a id="reading-method-capi_23a6863cfadd7c26"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\yxml_init`](../../docs/core_catalog/bindings/document.lm2#L68184)
 
@@ -2587,7 +2809,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_9ebfdf3b6695c6fa).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+  <a id="reading-method-capi_9ebfdf3b6695c6fa"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 - [`document\markup\yxml_symlen`](../../docs/core_catalog/bindings/document.lm2#L68157)
 
@@ -2605,7 +2829,9 @@ Line numbering starts at one. The current line after the closing tag is 3.
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_yxml.md#method-capi_0a12629201f8dfec).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: XML](https://en.wikipedia.org/wiki/XML) · [Repository: yxml](https://g.blicky.net/yxml.git/)
+  <a id="reading-method-capi_0a12629201f8dfec"></a>
+
+  [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
 <a id="example-capi_d40db43917262b03"></a>
 #### LMX example · `ezxml_attr`
@@ -2692,7 +2918,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_be734616003b04fd).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:665 (gumbo: gumbo_destroy_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-665) · [LMX adapter: document.lm2:67962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67962)
+  <a id="reading-method-capi_be734616003b04fd"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_get_attribute`](../../docs/core_catalog/bindings/document.lm2#L67984)
 
@@ -2710,7 +2938,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_ae6679635bb5e163).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:285 (gumbo: gumbo_get_attribute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-285) · [LMX adapter: document.lm2:67975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67975)
+  <a id="reading-method-capi_ae6679635bb5e163"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_normalize_svg_tagname`](../../docs/core_catalog/bindings/document.lm2#L68030)
 
@@ -2735,7 +2965,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_dd70a688154d68a9).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:198 (gumbo: gumbo_normalize_svg_tagname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-198) · [LMX adapter: document.lm2:68020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68020)
+  <a id="reading-method-capi_dd70a688154d68a9"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_normalized_tagname`](../../docs/core_catalog/bindings/document.lm2#L67892)
 
@@ -2753,7 +2985,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_0e1e4b31c44256f7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:172 (gumbo: gumbo_normalized_tagname)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-172) · [LMX adapter: document.lm2:67885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67885)
+  <a id="reading-method-capi_0e1e4b31c44256f7"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_string_equals`](../../docs/core_catalog/bindings/document.lm2#L68009)
 
@@ -2771,7 +3005,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_cafcbfab56552dae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:103 (gumbo: gumbo_string_equals)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-103) · [LMX adapter: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
+  <a id="reading-method-capi_cafcbfab56552dae"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_string_equals_ignore_case`](../../docs/core_catalog/bindings/document.lm2#L68016)
 
@@ -2789,7 +3025,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b28737df7f011191).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:110 (gumbo: gumbo_string_equals_ignore_case)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-110) · [LMX adapter: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68002)
+  <a id="reading-method-capi_b28737df7f011191"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_tag_enum`](../../docs/core_catalog/bindings/document.lm2#L67915)
 
@@ -2822,7 +3060,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_1e16ec3fea535930).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:204 (gumbo: gumbo_tag_enum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-204) · [LMX adapter: document.lm2:67908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67908)
+  <a id="reading-method-capi_1e16ec3fea535930"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_tag_from_original_text`](../../docs/core_catalog/bindings/document.lm2#L67997)
 
@@ -2840,7 +3080,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_7888b70b8f37675f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:184 (gumbo: gumbo_tag_from_original_text)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-184) · [LMX adapter: document.lm2:67989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67989)
+  <a id="reading-method-capi_7888b70b8f37675f"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_tagn_enum`](../../docs/core_catalog/bindings/document.lm2#L67927)
 
@@ -2856,7 +3098,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_b63b50c074d02711).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:205 (gumbo: gumbo_tagn_enum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-205) · [LMX adapter: document.lm2:67920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67920)
+  <a id="reading-method-capi_b63b50c074d02711"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 - [`document\markup\gumbo_vector_index_of`](../../docs/core_catalog/bindings/document.lm2#L67941)
 
@@ -2874,7 +3118,9 @@ Gumbo distinguishes original tag spelling from normalized names. String slices r
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_gumbo.md#method-capi_2671948aec07e0bd).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: HTML](https://en.wikipedia.org/wiki/HTML) · [C source: gumbo.h:142 (gumbo: gumbo_vector_index_of)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=en#line-142) · [LMX adapter: document.lm2:67932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67932)
+  <a id="reading-method-capi_2671948aec07e0bd"></a>
+
+  [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
 <a id="example-capi_cafcbfab56552dae"></a>
 ### LMX example · `gumbo_string_equals`

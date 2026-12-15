@@ -61,7 +61,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8f3ad8110823e84).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d8f3ad8110823e84"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum`](../../docs/core_catalog/bindings/math.lm2#L13051)
 
@@ -79,7 +81,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ac22bf1b147665fe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ac22bf1b147665fe"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_box`](../../docs/core_catalog/bindings/math.lm2#L22501)
 
@@ -97,7 +101,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5f52dd163d0b847).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d5f52dd163d0b847"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_center`](../../docs/core_catalog/bindings/math.lm2#L22520)
 
@@ -115,7 +121,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b35fa9020eaebc03).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b35fa9020eaebc03"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L18022)
 
@@ -155,7 +163,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_040d92d452dccbe4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_040d92d452dccbe4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L22479)
 
@@ -182,7 +192,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8bc8345847424a56).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8bc8345847424a56"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13063)
 
@@ -200,7 +212,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d5e6e87827a2946).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4d5e6e87827a2946"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13075)
 
@@ -218,7 +232,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_732973e5b9786f0b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_732973e5b9786f0b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L18004)
 
@@ -252,7 +268,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_843dd914354301dd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_843dd914354301dd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13087)
 
@@ -270,7 +288,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6ea71e90f9c76050).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6ea71e90f9c76050"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13099)
 
@@ -288,7 +308,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ccc8316aa183c9ff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ccc8316aa183c9ff"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L16718)
 
@@ -313,7 +335,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_341aa9f3bead5391).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_341aa9f3bead5391"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16726)
 
@@ -338,7 +362,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_82337247923c953a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_82337247923c953a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16734)
 
@@ -363,7 +389,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_786df3d8fe20b7d8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_786df3d8fe20b7d8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16742)
 
@@ -388,7 +416,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_57858236b6d9a642).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_57858236b6d9a642"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16750)
 
@@ -413,7 +443,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7523249a534f1ad7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7523249a534f1ad7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective`](../../docs/core_catalog/bindings/math.lm2#L13385)
 
@@ -431,7 +463,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6545221e52f076ab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6545221e52f076ab"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default`](../../docs/core_catalog/bindings/math.lm2#L13732)
 
@@ -449,7 +483,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21958ac5cf7302d2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_21958ac5cf7302d2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L13739)
 
@@ -467,7 +503,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c2881cd2f356dcf3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c2881cd2f356dcf3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_infinite_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13747)
 
@@ -485,7 +523,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f3665eea07e42a83).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f3665eea07e42a83"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_infinite_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13755)
 
@@ -503,7 +543,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0d9b45be416e5240).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0d9b45be416e5240"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_infinite_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13763)
 
@@ -521,7 +563,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4417c4fae0e99283).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4417c4fae0e99283"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_infinite_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13771)
 
@@ -539,7 +583,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3e58f8b0028d1679).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3e58f8b0028d1679"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13779)
 
@@ -557,7 +603,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9388c568f9f8abc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e9388c568f9f8abc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13787)
 
@@ -575,7 +623,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d72d757134efc03).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1d72d757134efc03"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13795)
 
@@ -593,7 +643,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d204f949635a30b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1d204f949635a30b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13803)
 
@@ -611,7 +663,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aecd997912fb65e2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aecd997912fb65e2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L13447)
 
@@ -629,7 +683,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5405e15cb64c37c0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5405e15cb64c37c0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_infinite_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13456)
 
@@ -647,7 +703,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_73e65ac9733866a5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_73e65ac9733866a5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_infinite_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13465)
 
@@ -665,7 +723,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5ed40277063ad9c7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5ed40277063ad9c7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_infinite_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13474)
 
@@ -683,7 +743,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d143fea10dad88c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9d143fea10dad88c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_infinite_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13483)
 
@@ -701,7 +763,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_94365d9f6fb7a044).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_94365d9f6fb7a044"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13395)
 
@@ -719,7 +783,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_49aa166c871b6e60).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_49aa166c871b6e60"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13405)
 
@@ -737,7 +803,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_054e053bec04ce21).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_054e053bec04ce21"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L13845)
 
@@ -768,7 +836,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6d0eec64aebcedf7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6d0eec64aebcedf7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13853)
 
@@ -786,7 +856,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_89609f84d9c19df9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_89609f84d9c19df9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13861)
 
@@ -804,7 +876,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f1034e9245063997).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f1034e9245063997"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13869)
 
@@ -822,7 +896,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7da8acd62cad6f02).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7da8acd62cad6f02"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13877)
 
@@ -840,7 +916,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_83613593b4780730).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_83613593b4780730"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13415)
 
@@ -858,7 +936,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3ee546d476f0ac13).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3ee546d476f0ac13"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13425)
 
@@ -876,7 +956,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ca180f438d646ab3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ca180f438d646ab3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L20356)
 
@@ -892,7 +974,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1d1434935fdf4747).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1d1434935fdf4747"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum`](../../docs/core_catalog/bindings/math.lm2#L13110)
 
@@ -908,7 +992,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_21e5d6fb9cc03775).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_21e5d6fb9cc03775"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L22508)
 
@@ -924,7 +1010,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eb193ae2c8ca590b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_eb193ae2c8ca590b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L22526)
 
@@ -940,7 +1028,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_20b00c93d452ec63).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_20b00c93d452ec63"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L18028)
 
@@ -956,7 +1046,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d1eb8a94189b646).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8d1eb8a94189b646"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L22487)
 
@@ -972,7 +1064,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3aedad845427f083).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3aedad845427f083"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13121)
 
@@ -988,7 +1082,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_565b94abe1ee9203).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_565b94abe1ee9203"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13132)
 
@@ -1004,7 +1100,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7e0bfbd2524e42bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7e0bfbd2524e42bd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L18010)
 
@@ -1020,7 +1118,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8b0fe8249d8d779f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8b0fe8249d8d779f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13143)
 
@@ -1036,7 +1136,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9352ce7355b11ec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e9352ce7355b11ec"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13154)
 
@@ -1052,7 +1154,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74a6f118eb73ad78).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_74a6f118eb73ad78"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L16687)
 
@@ -1068,7 +1172,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4c7f3dc456ca6798).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4c7f3dc456ca6798"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16693)
 
@@ -1084,7 +1190,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_43bb165b36a58555).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_43bb165b36a58555"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16699)
 
@@ -1100,7 +1208,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af974bfdf6ab58fb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_af974bfdf6ab58fb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16705)
 
@@ -1116,7 +1226,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5e80dd7424d2beb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c5e80dd7424d2beb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16711)
 
@@ -1132,7 +1244,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5f3c11f75926e3c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d5f3c11f75926e3c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective`](../../docs/core_catalog/bindings/math.lm2#L13375)
 
@@ -1148,7 +1262,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d8d19838f95bdd8a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d8d19838f95bdd8a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L13684)
 
@@ -1164,7 +1280,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c075122a5ff90537).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c075122a5ff90537"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_default_infinite`](../../docs/core_catalog/bindings/math.lm2#L13690)
 
@@ -1180,7 +1298,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a836ccf83eaf6ae7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a836ccf83eaf6ae7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_infinite`](../../docs/core_catalog/bindings/math.lm2#L13438)
 
@@ -1196,7 +1316,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23a5f3376205c037).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_23a5f3376205c037"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13335)
 
@@ -1212,7 +1334,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c939b1fffdb1da6c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c939b1fffdb1da6c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13344)
 
@@ -1228,7 +1352,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8d9a3cf530912be4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8d9a3cf530912be4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L13813)
 
@@ -1244,7 +1370,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6551063848a7864a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6551063848a7864a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13819)
 
@@ -1260,7 +1388,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_23dc688da3bf2d85).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_23dc688da3bf2d85"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13825)
 
@@ -1276,7 +1406,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2b8ae8269146b1f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f2b8ae8269146b1f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13831)
 
@@ -1292,7 +1424,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4091aee1139b1845).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4091aee1139b1845"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13837)
 
@@ -1308,7 +1442,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da1fdcdfca82ffd8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_da1fdcdfca82ffd8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13353)
 
@@ -1324,7 +1460,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_586cc202f9483802).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_586cc202f9483802"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13362)
 
@@ -1340,7 +1478,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d5907e27f721f8ca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d5907e27f721f8ca"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_aabb_frustum`](../../docs/core_catalog/bindings/math.lm2#L21986)
 
@@ -1356,7 +1496,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9b1b178308c52be).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e9b1b178308c52be"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum`](../../docs/core_catalog/bindings/math.lm2#L9142)
 
@@ -1376,7 +1518,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_70ef43710c4afb94).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_70ef43710c4afb94"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_box`](../../docs/core_catalog/bindings/math.lm2#L23089)
 
@@ -1394,7 +1538,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b5e8369de12f5563).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b5e8369de12f5563"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_center`](../../docs/core_catalog/bindings/math.lm2#L28431)
 
@@ -1414,7 +1560,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c13fd489f70fa7ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c13fd489f70fa7ef"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_corners`](../../docs/core_catalog/bindings/math.lm2#L19018)
 
@@ -1454,7 +1602,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1a883246a5ceed9e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1a883246a5ceed9e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_corners_at`](../../docs/core_catalog/bindings/math.lm2#L23075)
 
@@ -1481,7 +1631,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c5fb8b52c6b80ec4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c5fb8b52c6b80ec4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9154)
 
@@ -1501,7 +1653,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0703fb1afd4bef5d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0703fb1afd4bef5d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9166)
 
@@ -1521,7 +1675,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb19ab6edb74ad22).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cb19ab6edb74ad22"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_planes`](../../docs/core_catalog/bindings/math.lm2#L19006)
 
@@ -1555,7 +1711,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c7718980b9df1594).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c7718980b9df1594"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9178)
 
@@ -1575,7 +1733,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a3d00913285be91b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a3d00913285be91b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_frustum_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9190)
 
@@ -1595,7 +1755,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9d48281b6565743f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9d48281b6565743f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-view"></a>
 ### Camera placement and view matrix
@@ -1633,7 +1795,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_143b6e3b871d6874).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_143b6e3b871d6874"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup`](../../docs/core_catalog/bindings/math.lm2#L21238)
 
@@ -1659,7 +1823,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c24f6d3f84eb2e76).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c24f6d3f84eb2e76"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup_lh`](../../docs/core_catalog/bindings/math.lm2#L21246)
 
@@ -1685,7 +1851,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f0bfdf25e20b6b9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9f0bfdf25e20b6b9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21254)
 
@@ -1711,7 +1879,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_09a766f66a79c2e0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_09a766f66a79c2e0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21262)
 
@@ -1737,7 +1907,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1db759747636a7f8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1db759747636a7f8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup_rh`](../../docs/core_catalog/bindings/math.lm2#L21270)
 
@@ -1763,7 +1935,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ea568fd1da798fc4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ea568fd1da798fc4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21278)
 
@@ -1789,7 +1963,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9e578a5e77699de8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9e578a5e77699de8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21286)
 
@@ -1815,7 +1991,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c68e72dab62c27f5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c68e72dab62c27f5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_lh`](../../docs/core_catalog/bindings/math.lm2#L21456)
 
@@ -1844,7 +2022,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5c63caa89b960aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e5c63caa89b960aa"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21465)
 
@@ -1873,7 +2053,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_781bfdfa89f2c657).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_781bfdfa89f2c657"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21474)
 
@@ -1902,7 +2084,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_802a759ec5efc149).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_802a759ec5efc149"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_rh`](../../docs/core_catalog/bindings/math.lm2#L21483)
 
@@ -1931,7 +2115,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_837a7a3aec28d131).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_837a7a3aec28d131"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21492)
 
@@ -1960,7 +2146,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2408e30269957c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f2408e30269957c3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21501)
 
@@ -1989,7 +2177,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_653f8af12894127f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_653f8af12894127f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat`](../../docs/core_catalog/bindings/math.lm2#L21340)
 
@@ -2015,7 +2205,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_73e353c65a8ffad8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_73e353c65a8ffad8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat_lh`](../../docs/core_catalog/bindings/math.lm2#L21349)
 
@@ -2041,7 +2233,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_588a485cda61ad51).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_588a485cda61ad51"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21358)
 
@@ -2067,7 +2261,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7d121436b3fddbc2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7d121436b3fddbc2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21367)
 
@@ -2093,7 +2289,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cb4e7fa9a291053e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cb4e7fa9a291053e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat_rh`](../../docs/core_catalog/bindings/math.lm2#L21376)
 
@@ -2119,7 +2317,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18d43807e6bf64ab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_18d43807e6bf64ab"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21385)
 
@@ -2145,7 +2345,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ba07661e487cf470).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ba07661e487cf470"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21394)
 
@@ -2171,7 +2373,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b204c305db6f0a0a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b204c305db6f0a0a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look`](../../docs/core_catalog/bindings/math.lm2#L21406)
 
@@ -2187,7 +2391,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6968ac60d5b0b277).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6968ac60d5b0b277"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L21202)
 
@@ -2203,7 +2409,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_600e6c49981e119b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_600e6c49981e119b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21209)
 
@@ -2219,7 +2427,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cca73733ddac50e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cca73733ddac50e9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21216)
 
@@ -2235,7 +2445,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_367446c17ecc476b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_367446c17ecc476b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21223)
 
@@ -2251,7 +2463,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6f6bd05e51de4292).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6f6bd05e51de4292"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21230)
 
@@ -2267,7 +2481,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f78ab03131db3966).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f78ab03131db3966"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21414)
 
@@ -2283,7 +2499,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_da0f9b97139da85c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_da0f9b97139da85c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21422)
 
@@ -2299,7 +2517,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_72722057c5b7d249).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_72722057c5b7d249"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21430)
 
@@ -2315,7 +2535,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bd36f3e349ed7d1d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bd36f3e349ed7d1d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21438)
 
@@ -2331,7 +2553,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_634c47414b38d259).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_634c47414b38d259"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_lookat`](../../docs/core_catalog/bindings/math.lm2#L21299)
 
@@ -2347,7 +2571,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_44c30dcec7fa4334).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_44c30dcec7fa4334"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21307)
 
@@ -2363,7 +2589,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f49562e06c2c4fe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0f49562e06c2c4fe"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21315)
 
@@ -2379,7 +2607,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5289f6191f985b67).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5289f6191f985b67"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21323)
 
@@ -2395,7 +2625,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_db91dabb6efacddc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_db91dabb6efacddc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21331)
 
@@ -2411,7 +2643,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3dbb93641c527afc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3dbb93641c527afc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_look`](../../docs/core_catalog/bindings/math.lm2#L26818)
 
@@ -2442,7 +2676,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_07414bc65cd43974).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_07414bc65cd43974"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_look_anyup`](../../docs/core_catalog/bindings/math.lm2#L26773)
 
@@ -2486,7 +2722,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_496b58c06f33d745).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_496b58c06f33d745"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glms_look_anyup_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26781)
 
@@ -2514,7 +2752,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7f81fefb2b08de83).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7f81fefb2b08de83"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-ortho"></a>
 ### Orthographic projection
@@ -2542,7 +2782,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b39551fd5d29e222).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b39551fd5d29e222"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L20238)
 
@@ -2580,7 +2822,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dd6c4c6d3981d09f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dd6c4c6d3981d09f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20246)
 
@@ -2605,7 +2849,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a5b660e4528b0ac3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a5b660e4528b0ac3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20254)
 
@@ -2630,7 +2876,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4354c1ea6db8bec1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4354c1ea6db8bec1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L20116)
 
@@ -2655,7 +2903,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_362a3f5cf47f9eaa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_362a3f5cf47f9eaa"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20125)
 
@@ -2680,7 +2930,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7abc0eb6f8d9fb2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e7abc0eb6f8d9fb2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20134)
 
@@ -2705,7 +2957,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2289b34170d58b99).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2289b34170d58b99"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20143)
 
@@ -2730,7 +2984,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d144793966157c1f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d144793966157c1f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20152)
 
@@ -2755,7 +3011,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9de26043316ed8d1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9de26043316ed8d1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L20160)
 
@@ -2780,7 +3038,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6455a65d31d421de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6455a65d31d421de"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20169)
 
@@ -2805,7 +3065,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b91b78e35cc0f73).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0b91b78e35cc0f73"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20178)
 
@@ -2830,7 +3092,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_332e344bc3bd6db9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_332e344bc3bd6db9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20187)
 
@@ -2855,7 +3119,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8c0591b5b1a14e2b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8c0591b5b1a14e2b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20196)
 
@@ -2880,7 +3146,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c2a12d64802b6907).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c2a12d64802b6907"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20262)
 
@@ -2905,7 +3173,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6002f4ffd13a935).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d6002f4ffd13a935"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20270)
 
@@ -2930,7 +3200,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_dfea6b562c78cb49).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_dfea6b562c78cb49"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default`](../../docs/core_catalog/bindings/math.lm2#L13697)
 
@@ -2948,7 +3220,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_398c3c0a19c42acb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_398c3c0a19c42acb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13704)
 
@@ -2966,7 +3240,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e0030ee2354a3908).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e0030ee2354a3908"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13711)
 
@@ -2984,7 +3260,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6caf355f8b303a9a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6caf355f8b303a9a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13718)
 
@@ -3002,7 +3280,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bb38259a4baf81b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bb38259a4baf81b2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13725)
 
@@ -3020,7 +3300,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_18157cec2885afea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_18157cec2885afea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L13531)
 
@@ -3038,7 +3320,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fcf1c674d7643860).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fcf1c674d7643860"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13540)
 
@@ -3056,7 +3340,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee0b53723ba8be75).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ee0b53723ba8be75"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13549)
 
@@ -3074,7 +3360,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e36aa5ac0949e0f0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e36aa5ac0949e0f0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13558)
 
@@ -3092,7 +3380,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3942e680a2a82936).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3942e680a2a82936"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13567)
 
@@ -3110,7 +3400,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7865244db599d184).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7865244db599d184"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13233)
 
@@ -3128,7 +3420,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d1e64bdacfd85349).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d1e64bdacfd85349"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13245)
 
@@ -3146,7 +3440,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d20aa1234c0e7c36).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d20aa1234c0e7c36"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13257)
 
@@ -3164,7 +3460,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_63e8c639f9c78759).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_63e8c639f9c78759"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13269)
 
@@ -3182,7 +3480,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1c1d03ef3b0252b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1c1d03ef3b0252b2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho`](../../docs/core_catalog/bindings/math.lm2#L13165)
 
@@ -3198,7 +3498,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5661efce0a541f12).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5661efce0a541f12"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L20207)
 
@@ -3214,7 +3516,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99fa5debef67fb7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_99fa5debef67fb7d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20213)
 
@@ -3230,7 +3534,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_10e0b028afc7c95f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_10e0b028afc7c95f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20219)
 
@@ -3246,7 +3552,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0de83c181141776d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0de83c181141776d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L20045)
 
@@ -3262,7 +3570,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0a4031173da9ebb4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0a4031173da9ebb4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20052)
 
@@ -3278,7 +3588,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_46f7dd0b8921425b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_46f7dd0b8921425b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20059)
 
@@ -3294,7 +3606,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_76eca5cd1f2fc542).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_76eca5cd1f2fc542"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20066)
 
@@ -3310,7 +3624,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_848377dbb7783d7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_848377dbb7783d7d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20073)
 
@@ -3326,7 +3642,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5d1c41b4bc51b16).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e5d1c41b4bc51b16"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L20080)
 
@@ -3342,7 +3660,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e9895cedc6e4a39b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e9895cedc6e4a39b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L20087)
 
@@ -3358,7 +3678,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8859388d32f78d58).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8859388d32f78d58"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L20094)
 
@@ -3374,7 +3696,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d871ae2ba476223c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d871ae2ba476223c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20101)
 
@@ -3390,7 +3714,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6fb27d5fd368371a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6fb27d5fd368371a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20108)
 
@@ -3406,7 +3732,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d6effd72bdbdc149).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d6effd72bdbdc149"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L20225)
 
@@ -3422,7 +3750,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0aa1247ddbac458f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0aa1247ddbac458f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L20231)
 
@@ -3438,7 +3768,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_155349e974cc0eb6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_155349e974cc0eb6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L13654)
 
@@ -3454,7 +3786,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a0e21b9a85d921a6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a0e21b9a85d921a6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13660)
 
@@ -3470,7 +3804,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fba5ab4663cc4efb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fba5ab4663cc4efb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13666)
 
@@ -3486,7 +3822,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d031319db660fdfe).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d031319db660fdfe"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13672)
 
@@ -3502,7 +3840,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6a1a1ca4d0b3fef3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6a1a1ca4d0b3fef3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13678)
 
@@ -3518,7 +3858,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58b9c77814fbbfd9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_58b9c77814fbbfd9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L13495)
 
@@ -3534,7 +3876,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a3fc657ece46677).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5a3fc657ece46677"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13502)
 
@@ -3550,7 +3894,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ff6e62a7d268c0b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7ff6e62a7d268c0b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13509)
 
@@ -3566,7 +3912,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c45bc05c0b5f5ee8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c45bc05c0b5f5ee8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13516)
 
@@ -3582,7 +3930,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b02f84a54d9389a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0b02f84a54d9389a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13523)
 
@@ -3598,7 +3948,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c1eec311aef6ee01).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c1eec311aef6ee01"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L13176)
 
@@ -3614,7 +3966,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5cadf38f3ab236f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5cadf38f3ab236f2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L13187)
 
@@ -3630,7 +3984,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f829ca7f5194739d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f829ca7f5194739d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L13198)
 
@@ -3646,7 +4002,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4fc2c14391ee74ba).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4fc2c14391ee74ba"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L13209)
 
@@ -3662,7 +4020,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9bf4fd96372c3436).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9bf4fd96372c3436"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-decompose"></a>
 ### Parameters of an existing transform
@@ -3689,7 +4049,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0369d40ebb0d315e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0369d40ebb0d315e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12456)
 
@@ -3707,7 +4069,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_485817b3aa1cd6b7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_485817b3aa1cd6b7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12462)
 
@@ -3725,7 +4089,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_210cfbe50f1085d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_210cfbe50f1085d0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12468)
 
@@ -3743,7 +4109,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4f48a03e3a691572).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4f48a03e3a691572"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12474)
 
@@ -3761,7 +4129,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85224c115c413598).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_85224c115c413598"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L17388)
 
@@ -3779,7 +4149,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_375428a1a55411f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_375428a1a55411f3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L16967)
 
@@ -3797,7 +4169,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_fd28a26fb552c99c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_fd28a26fb552c99c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16974)
 
@@ -3815,7 +4189,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_809bb97a291834de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_809bb97a291834de"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16982)
 
@@ -3833,7 +4209,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ced23dc5159e2ec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2ced23dc5159e2ec"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16989)
 
@@ -3851,7 +4229,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_742becf391f2261a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_742becf391f2261a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16997)
 
@@ -3869,7 +4249,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5b582a6b3686268c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5b582a6b3686268c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17401)
 
@@ -3887,7 +4269,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ac9cd5869eb054e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ac9cd5869eb054e3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17414)
 
@@ -3905,7 +4289,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f44a5b57f8ee4c8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9f44a5b57f8ee4c8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L17038)
 
@@ -3923,7 +4309,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8920397baa7eca7d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8920397baa7eca7d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17045)
 
@@ -3941,7 +4329,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_76989286f05c7ca7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_76989286f05c7ca7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17053)
 
@@ -3959,7 +4349,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_922e119386ef4fad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_922e119386ef4fad"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17060)
 
@@ -3977,7 +4369,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bf8030afa76202cf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bf8030afa76202cf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17068)
 
@@ -3995,7 +4389,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5187fb000d2bb2c4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5187fb000d2bb2c4"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17427)
 
@@ -4013,7 +4409,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7ee70d3c6c1ac3e9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7ee70d3c6c1ac3e9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17440)
 
@@ -4031,7 +4429,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62951facf50a1a72).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_62951facf50a1a72"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L17116)
 
@@ -4049,7 +4449,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f59c698f52d76d37).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f59c698f52d76d37"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17125)
 
@@ -4067,7 +4469,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d74dff2aca5b2223).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d74dff2aca5b2223"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17133)
 
@@ -4085,7 +4489,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f9728b1acac1658).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8f9728b1acac1658"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17142)
 
@@ -4103,7 +4509,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b69424bfd742bcdb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b69424bfd742bcdb"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17150)
 
@@ -4121,7 +4529,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e40fa2e0a4374f6f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e40fa2e0a4374f6f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L17280)
 
@@ -4139,7 +4549,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_1b053727468b81b9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_1b053727468b81b9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17289)
 
@@ -4157,7 +4569,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a26a4420a5d79d8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5a26a4420a5d79d8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17298)
 
@@ -4175,7 +4589,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2264562e13001527).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2264562e13001527"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17307)
 
@@ -4193,7 +4609,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b79daab582a304d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0b79daab582a304d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17316)
 
@@ -4211,7 +4629,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2e6c05be71ac3a5c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2e6c05be71ac3a5c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L17197)
 
@@ -4229,7 +4649,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_01f4877c4b967757).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_01f4877c4b967757"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17206)
 
@@ -4247,7 +4669,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3ba10b23158103b9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3ba10b23158103b9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17215)
 
@@ -4265,7 +4689,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_7b964ce83fafe020).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_7b964ce83fafe020"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17224)
 
@@ -4283,7 +4709,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2bc57f4d11723206).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2bc57f4d11723206"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17233)
 
@@ -4301,7 +4729,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_073ccc7a9c527c90).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_073ccc7a9c527c90"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L16792)
 
@@ -4319,7 +4749,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5492bf7b5717afdd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5492bf7b5717afdd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16800)
 
@@ -4337,7 +4769,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2ae1dcc7e21b95ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2ae1dcc7e21b95ad"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16808)
 
@@ -4355,7 +4789,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_398ae00b3a4633a8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_398ae00b3a4633a8"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16816)
 
@@ -4373,7 +4809,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_eeabcc36ea8c5b8a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_eeabcc36ea8c5b8a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16824)
 
@@ -4391,7 +4829,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_99f1ee088b44d589).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_99f1ee088b44d589"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12480)
 
@@ -4417,7 +4857,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_8f24841ef5aaf1b9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_8f24841ef5aaf1b9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12487)
 
@@ -4443,7 +4885,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_386d98dda3b42c53).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_386d98dda3b42c53"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12494)
 
@@ -4469,7 +4913,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f2d24c4abe3000bf).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f2d24c4abe3000bf"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12501)
 
@@ -4495,7 +4941,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b6c328f50e3318fa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b6c328f50e3318fa"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12508)
 
@@ -4521,7 +4969,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74f34930d9aae3f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_74f34930d9aae3f3"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L17570)
 
@@ -4552,7 +5002,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c714d345ca6470db).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c714d345ca6470db"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17579)
 
@@ -4570,7 +5022,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c6632b28d3138d4b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c6632b28d3138d4b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17588)
 
@@ -4588,7 +5042,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_85b979a5cdb27c17).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_85b979a5cdb27c17"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17597)
 
@@ -4606,7 +5062,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c19e6f1dfbff8ca7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c19e6f1dfbff8ca7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17606)
 
@@ -4624,7 +5082,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e6c8e025850d8495).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e6c8e025850d8495"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12399)
 
@@ -4640,7 +5100,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_aa7ad9cee9b78bcc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_aa7ad9cee9b78bcc"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12404)
 
@@ -4656,7 +5118,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e5ca87aa9e75aca9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e5ca87aa9e75aca9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12409)
 
@@ -4672,7 +5136,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee80db376f5c22e6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ee80db376f5c22e6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12414)
 
@@ -4688,7 +5154,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62ddf01de14f30e5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_62ddf01de14f30e5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12419)
 
@@ -4704,7 +5172,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0f3d0dc8df28942f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0f3d0dc8df28942f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L17332)
 
@@ -4720,7 +5190,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6cb8d53e5a06e3a6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6cb8d53e5a06e3a6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L16936)
 
@@ -4736,7 +5208,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b192a63460cdabe6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b192a63460cdabe6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16942)
 
@@ -4752,7 +5226,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2b2735501018fcfd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2b2735501018fcfd"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16948)
 
@@ -4768,7 +5244,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_af08a9f8fddc6822).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_af08a9f8fddc6822"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16954)
 
@@ -4784,7 +5262,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_87f2a9faa1c3b698).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_87f2a9faa1c3b698"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16960)
 
@@ -4800,7 +5280,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_ee943502e2167a17).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_ee943502e2167a17"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17343)
 
@@ -4816,7 +5298,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58d785af761b6ee1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_58d785af761b6ee1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17354)
 
@@ -4832,7 +5316,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_58263120bfdcdeb9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_58263120bfdcdeb9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L17007)
 
@@ -4848,7 +5334,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_96f0ae5df0396c7e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_96f0ae5df0396c7e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17013)
 
@@ -4864,7 +5352,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_6417a1a299655a5d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_6417a1a299655a5d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17019)
 
@@ -4880,7 +5370,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_797536470fae2a0e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_797536470fae2a0e"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17025)
 
@@ -4896,7 +5388,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_a07f1b5bb09b2f37).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_a07f1b5bb09b2f37"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17031)
 
@@ -4912,7 +5406,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9a6caad036a6391f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9a6caad036a6391f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17365)
 
@@ -4928,7 +5424,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4d83be62c5e94f65).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4d83be62c5e94f65"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17376)
 
@@ -4944,7 +5442,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_33d8efaaba85e9a7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_33d8efaaba85e9a7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L17080)
 
@@ -4960,7 +5460,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_d3d1aa3769bb286f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_d3d1aa3769bb286f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17087)
 
@@ -4976,7 +5478,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_268cf4ae4a00572d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_268cf4ae4a00572d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17094)
 
@@ -4992,7 +5496,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e2c25b736358b783).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e2c25b736358b783"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17101)
 
@@ -5008,7 +5514,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f4ea809623282189).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f4ea809623282189"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17108)
 
@@ -5024,7 +5532,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_cba00fcb1c58fada).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_cba00fcb1c58fada"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L17244)
 
@@ -5040,7 +5550,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_06f06110195b8425).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_06f06110195b8425"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17251)
 
@@ -5056,7 +5568,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9abdb0fa3b82985a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9abdb0fa3b82985a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17258)
 
@@ -5072,7 +5586,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e8e05ab67a344204).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e8e05ab67a344204"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17265)
 
@@ -5088,7 +5604,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_28d50dabc324742c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_28d50dabc324742c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17272)
 
@@ -5104,7 +5622,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_407a303446be4c44).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_407a303446be4c44"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L17161)
 
@@ -5120,7 +5640,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_3f6597dfdec7c87b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_3f6597dfdec7c87b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17168)
 
@@ -5136,7 +5658,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_106087bb9c42b7ee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_106087bb9c42b7ee"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17175)
 
@@ -5152,7 +5676,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5421415b49d247c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5421415b49d247c5"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17182)
 
@@ -5168,7 +5694,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c9af5c2f93812d34).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c9af5c2f93812d34"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17189)
 
@@ -5184,7 +5712,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_605a0f13b7b9ee60).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_605a0f13b7b9ee60"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L16761)
 
@@ -5200,7 +5730,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_20e203d607945ee2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_20e203d607945ee2"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L16767)
 
@@ -5216,7 +5748,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_749e96f47b54a78a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_749e96f47b54a78a"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L16773)
 
@@ -5232,7 +5766,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9c41b8b0210d4db6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9c41b8b0210d4db6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L16779)
 
@@ -5248,7 +5784,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b440d91077eaee9f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b440d91077eaee9f"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L16785)
 
@@ -5264,7 +5802,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b314382b0a4938b7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b314382b0a4938b7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12424)
 
@@ -5280,7 +5820,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_13d0411901241939).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_13d0411901241939"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12429)
 
@@ -5296,7 +5838,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5c7c3e9b277062d6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5c7c3e9b277062d6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12434)
 
@@ -5312,7 +5856,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e923376086f04ea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0e923376086f04ea"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12439)
 
@@ -5328,7 +5874,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_75380f36c7e3cee9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_75380f36c7e3cee9"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12444)
 
@@ -5344,7 +5892,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a51c4eacd46db29).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5a51c4eacd46db29"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L17534)
 
@@ -5360,7 +5910,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e4cf1e9c6c56ba2d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e4cf1e9c6c56ba2d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L17541)
 
@@ -5376,7 +5928,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_df693b61582f5025).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_df693b61582f5025"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L17548)
 
@@ -5392,7 +5946,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_f05a1a27100ec86b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_f05a1a27100ec86b"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L17555)
 
@@ -5408,7 +5964,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4bf6ecc81d0e47f7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4bf6ecc81d0e47f7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L17562)
 
@@ -5424,7 +5982,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0b076ed879eb2320).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: 3D projection](https://en.wikipedia.org/wiki/3D_projection) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0b076ed879eb2320"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 <a id="family-project"></a>
 ### Coordinate conversion
@@ -5461,7 +6021,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_183565c8c63aed11).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_183565c8c63aed11"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\project_no`](../../docs/core_catalog/bindings/math.lm2#L21012)
 
@@ -5488,7 +6050,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_230a55218a272d8d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_230a55218a272d8d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\project_z`](../../docs/core_catalog/bindings/math.lm2#L20882)
 
@@ -5528,7 +6092,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7b934b3f2519d6d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e7b934b3f2519d6d"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\project_z_no`](../../docs/core_catalog/bindings/math.lm2#L20890)
 
@@ -5557,7 +6123,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_5a1cb0e02f1ff8b6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_5a1cb0e02f1ff8b6"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L20898)
 
@@ -5586,7 +6154,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_66e1f3583cc16c29).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_66e1f3583cc16c29"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\project_zo`](../../docs/core_catalog/bindings/math.lm2#L21021)
 
@@ -5613,7 +6183,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_2aab7c6d9b0e6c78).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_2aab7c6d9b0e6c78"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\unproject`](../../docs/core_catalog/bindings/math.lm2#L21030)
 
@@ -5651,7 +6223,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9f01cfecb13423a7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9f01cfecb13423a7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\unprojecti`](../../docs/core_catalog/bindings/math.lm2#L20938)
 
@@ -5691,7 +6265,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_160fee9353bf789c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_160fee9353bf789c"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L20947)
 
@@ -5731,7 +6307,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_9338f4e61c9e9b47).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_9338f4e61c9e9b47"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L20956)
 
@@ -5771,7 +6349,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_c967b46159212d03).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_c967b46159212d03"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_project`](../../docs/core_catalog/bindings/math.lm2#L20970)
 
@@ -5787,7 +6367,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_0e99ecb9f11f4c07).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_0e99ecb9f11f4c07"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_project_no`](../../docs/core_catalog/bindings/math.lm2#L20978)
 
@@ -5803,7 +6385,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_62b54576825777f7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_62b54576825777f7"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_project_z`](../../docs/core_catalog/bindings/math.lm2#L20857)
 
@@ -5819,7 +6403,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_e7a1c175459340c1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_e7a1c175459340c1"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L20863)
 
@@ -5835,7 +6421,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_4b7eb401ce302191).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_4b7eb401ce302191"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L20869)
 
@@ -5851,7 +6439,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_97bef63ec98e47b0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_97bef63ec98e47b0"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_project_zo`](../../docs/core_catalog/bindings/math.lm2#L20986)
 
@@ -5867,7 +6457,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_688c8668beb3df89).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_688c8668beb3df89"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_unproject`](../../docs/core_catalog/bindings/math.lm2#L20994)
 
@@ -5883,7 +6475,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_74480b0dd0f85e38).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_74480b0dd0f85e38"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L20913)
 
@@ -5899,7 +6493,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_bc471cf25e5e9877).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_bc471cf25e5e9877"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L20921)
 
@@ -5915,7 +6511,9 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_123af4bd2580fe54).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_123af4bd2580fe54"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 - [`math\linear\glmc_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L20929)
 
@@ -5931,6 +6529,8 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_cglm.md#method-capi_b73cd4f5f9408a63).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Linear algebra](https://en.wikipedia.org/wiki/Linear_algebra) · [Repository: cglm](https://github.com/recp/cglm)
+  <a id="reading-method-capi_b73cd4f5f9408a63"></a>
+
+  [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Linear algebra](math-linear.en.md)

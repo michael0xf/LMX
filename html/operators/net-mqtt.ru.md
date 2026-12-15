@@ -56,7 +56,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_020adaadf5d8cbec).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2117 (coremqtt: MQTTPropAdd_SessionExpiry)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2117) · [Адаптер LMX: net.lm2:27838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27838)
+  <a id="reading-method-capi_020adaadf5d8cbec"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880)
 
@@ -74,7 +76,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_5d34096de6257af0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2342 (coremqtt: MQTTPropAdd_WillDelayInterval)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2342) · [Адаптер LMX: net.lm2:27869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27869)
+  <a id="reading-method-capi_5d34096de6257af0"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970)
 
@@ -104,7 +108,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_df2fdfdc9ff9f04e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:736 (coremqtt: MQTT_CheckConnectStatus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-736) · [Адаптер LMX: net.lm2:28964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28964)
+  <a id="reading-method-capi_df2fdfdc9ff9f04e"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488)
 
@@ -122,7 +128,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9c0abddd63d2f0e4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:898 (coremqtt: MQTT_Connect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-898) · [Адаптер LMX: net.lm2:27467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27467)
+  <a id="reading-method-capi_9c0abddd63d2f0e4"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156)
 
@@ -140,7 +148,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bd30f87c1b39ba8a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3209 (coremqtt: MQTT_DeserializeDisconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3209) · [Адаптер LMX: net.lm2:28144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28144)
+  <a id="reading-method-capi_bd30f87c1b39ba8a"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504)
 
@@ -158,7 +168,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8afa7f80f26697ca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1223 (coremqtt: MQTT_Disconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1223) · [Адаптер LMX: net.lm2:27493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27493)
+  <a id="reading-method-capi_8afa7f80f26697ca"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943)
 
@@ -176,7 +188,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1a5922107cc84476).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1294 (coremqtt: MQTT_ProcessLoop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1294) · [Адаптер LMX: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931)
+  <a id="reading-method-capi_1a5922107cc84476"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949)
 
@@ -194,7 +208,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0d2932f6e9ac996c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1369 (coremqtt: MQTT_ReceiveLoop)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1369) · [Адаптер LMX: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931)
+  <a id="reading-method-capi_0d2932f6e9ac996c"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919)
 
@@ -212,7 +228,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a2636d6222da806e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:932 (coremqtt: MQTT_SerializeConnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-932) · [Адаптер LMX: net.lm2:27904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27904)
+  <a id="reading-method-capi_a2636d6222da806e"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210)
 
@@ -230,7 +248,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9ee650ab19994f55).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1642 (coremqtt: MQTT_SerializeDisconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1642) · [Адаптер LMX: net.lm2:28195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28195)
+  <a id="reading-method-capi_9ee650ab19994f55"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227)
 
@@ -248,7 +268,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_538191ebd0e4a50f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2028 (coremqtt: MQTT_ValidateConnectProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2028) · [Адаптер LMX: net.lm2:28215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28215)
+  <a id="reading-method-capi_538191ebd0e4a50f"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915)
 
@@ -266,7 +288,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9c32cba12688eeba).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3167 (coremqtt: MQTT_ValidateDisconnectProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3167) · [Адаптер LMX: net.lm2:28905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28905)
+  <a id="reading-method-capi_9c32cba12688eeba"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007)
 
@@ -284,7 +308,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_de7bafee284594c3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2011 (coremqtt: MQTT_ValidateWillProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2011) · [Адаптер LMX: net.lm2:28986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28986)
+  <a id="reading-method-capi_de7bafee284594c3"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190)
 
@@ -335,7 +361,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_67837a5665a0b094).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2517 (coremqtt: updateContextWithConnectProps)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2517) · [Адаптер LMX: net.lm2:28178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28178)
+  <a id="reading-method-capi_67837a5665a0b094"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -363,7 +391,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_37af41d7ad40d16b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2641 (coremqtt: MQTTPropGet_SessionExpiry)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2641) · [Адаптер LMX: net.lm2:28510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28510)
+  <a id="reading-method-capi_37af41d7ad40d16b"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899)
 
@@ -381,7 +411,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1c723857b704eeea).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:861 (coremqtt: MQTT_GetConnectPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-861) · [Адаптер LMX: net.lm2:27885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27885)
+  <a id="reading-method-capi_1c723857b704eeea"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647)
 
@@ -411,7 +443,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1c3e6a9551739f29).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1580 (coremqtt: MQTT_GetDisconnectPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1580) · [Адаптер LMX: net.lm2:28632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28632)
+  <a id="reading-method-capi_1c3e6a9551739f29"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 ### Подготовка и сброс состояния
 
@@ -447,7 +481,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_113d7732d9142bd0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1982 (coremqtt: MQTT_InitConnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1982) · [Адаптер LMX: net.lm2:28920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28920)
+  <a id="reading-method-capi_113d7732d9142bd0"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 <a id="purpose-security"></a>
 ## Идентификация и защищённый канал
@@ -488,7 +524,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9590823e0c0b715a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2275 (coremqtt: MQTTPropAdd_AuthData)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2275) · [Адаптер LMX: net.lm2:27579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27579)
+  <a id="reading-method-capi_9590823e0c0b715a"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609)
 
@@ -506,7 +544,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d36690a449e2d66d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2251 (coremqtt: MQTTPropAdd_AuthMethod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2251) · [Адаптер LMX: net.lm2:27596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27596)
+  <a id="reading-method-capi_d36690a449e2d66d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262)
 
@@ -524,7 +564,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f5d4a3ead5ec06ac).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2892 (coremqtt: MQTTPropGet_AuthData)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2892) · [Адаптер LMX: net.lm2:28249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28249)
+  <a id="reading-method-capi_f5d4a3ead5ec06ac"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279)
 
@@ -542,7 +584,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_66dfc5b4549f9771).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2874 (coremqtt: MQTTPropGet_AuthMethod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2874) · [Адаптер LMX: net.lm2:28266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28266)
+  <a id="reading-method-capi_66dfc5b4549f9771"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 <a id="purpose-subscription"></a>
 ## Подписки
@@ -572,7 +616,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f2eeb239943134d3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2074 (coremqtt: MQTTPropAdd_SubscriptionId)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2074) · [Адаптер LMX: net.lm2:27853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27853)
+  <a id="reading-method-capi_f2eeb239943134d3"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536)
 
@@ -590,7 +636,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c647db9401085c99).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2993 (coremqtt: MQTTPropGet_SubscriptionId)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2993) · [Адаптер LMX: net.lm2:28525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28525)
+  <a id="reading-method-capi_c647db9401085c99"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807)
 
@@ -608,7 +656,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9a79bd3e8d2cd692).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1007 (coremqtt: MQTT_GetSubscribePacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1007) · [Адаптер LMX: net.lm2:28791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28791)
+  <a id="reading-method-capi_9a79bd3e8d2cd692"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827)
 
@@ -626,7 +676,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a7215df37926e9d2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1147 (coremqtt: MQTT_GetUnsubscribePacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1147) · [Адаптер LMX: net.lm2:28811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28811)
+  <a id="reading-method-capi_a7215df37926e9d2"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764)
 
@@ -644,7 +696,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_265485ba9a9cc30f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1082 (coremqtt: MQTT_SerializeSubscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1082) · [Адаптер LMX: net.lm2:28747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28747)
+  <a id="reading-method-capi_265485ba9a9cc30f"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786)
 
@@ -662,7 +716,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c4646e035c9f179a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1232 (coremqtt: MQTT_SerializeUnsubscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1232) · [Адаптер LMX: net.lm2:28768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28768)
+  <a id="reading-method-capi_c4646e035c9f179a"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540)
 
@@ -680,7 +736,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_03699fb2de384032).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:974 (coremqtt: MQTT_Subscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-974) · [Адаптер LMX: net.lm2:27526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27526)
+  <a id="reading-method-capi_03699fb2de384032"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550)
 
@@ -698,7 +756,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_24bb9501aa341744).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1169 (coremqtt: MQTT_Unsubscribe)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1169) · [Адаптер LMX: net.lm2:27526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27526)
+  <a id="reading-method-capi_24bb9501aa341744"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415)
 
@@ -716,7 +776,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b0dfb4fc79c2b83c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2477 (coremqtt: MQTT_ValidateSubscribeProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2477) · [Адаптер LMX: net.lm2:27407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27407)
+  <a id="reading-method-capi_b0dfb4fc79c2b83c"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000)
 
@@ -746,7 +808,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3e23495357a397c9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3107 (coremqtt: MQTT_ValidateUnsubscribeProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3107) · [Адаптер LMX: net.lm2:28986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28986)
+  <a id="reading-method-capi_3e23495357a397c9"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 <a id="purpose-messages"></a>
 ## Публикация и сообщения
@@ -782,7 +846,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2c930bdfdfc96837).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2320 (coremqtt: MQTTPropAdd_MessageExpiry)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2320) · [Адаптер LMX: net.lm2:27823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27823)
+  <a id="reading-method-capi_2c930bdfdfc96837"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695)
 
@@ -800,7 +866,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b7dfa846bf6e3535).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2298 (coremqtt: MQTTPropAdd_PayloadFormat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2298) · [Адаптер LMX: net.lm2:27683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27683)
+  <a id="reading-method-capi_b7dfa846bf6e3535"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660)
 
@@ -818,7 +886,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_62aad1d266c3c4bf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2387 (coremqtt: MQTTPropAdd_ResponseTopic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2387) · [Адаптер LMX: net.lm2:27647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27647)
+  <a id="reading-method-capi_62aad1d266c3c4bf"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803)
 
@@ -836,7 +906,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ad3351b550a5c591).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2364 (coremqtt: MQTTPropAdd_TopicAlias)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2364) · [Адаптер LMX: net.lm2:27792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27792)
+  <a id="reading-method-capi_ad3351b550a5c591"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788)
 
@@ -854,7 +926,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c776ab01a844035e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2184 (coremqtt: MQTTPropAdd_TopicAliasMax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2184) · [Адаптер LMX: net.lm2:27777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27777)
+  <a id="reading-method-capi_c776ab01a844035e"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346)
 
@@ -872,7 +946,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a4fb5bb74c01c85d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:100 (coremqtt: MQTT_CalculateStatePublish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-100) · [Адаптер LMX: net.lm2:27338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27338)
+  <a id="reading-method-capi_a4fb5bb74c01c85d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117)
 
@@ -890,7 +966,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_69ffa011f7f90bc5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1786 (coremqtt: MQTT_DeserializePublish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1786) · [Адаптер LMX: net.lm2:28101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28101)
+  <a id="reading-method-capi_69ffa011f7f90bc5"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387)
 
@@ -947,7 +1025,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_629031c47f1f59fa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1431 (coremqtt: MQTT_MatchTopic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1431) · [Адаптер LMX: net.lm2:27367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27367)
+  <a id="reading-method-capi_629031c47f1f59fa"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
   <a id="scenario-more_systems_mqtt_topic_filter"></a>
   **Проверить фильтры подписки MQTT**
@@ -991,7 +1071,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e77f66c41ce981fa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1053 (coremqtt: MQTT_Publish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1053) · [Адаптер LMX: net.lm2:27509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27509)
+  <a id="reading-method-capi_e77f66c41ce981fa"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932)
 
@@ -1009,7 +1091,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c7ab69fbaf6e928b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:284 (coremqtt: MQTT_PublishToResend)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-284) · [Адаптер LMX: net.lm2:27924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27924)
+  <a id="reading-method-capi_c7ab69fbaf6e928b"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707)
 
@@ -1027,7 +1111,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_6aa76bec08a441b6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1375 (coremqtt: MQTT_SerializePublish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1375) · [Адаптер LMX: net.lm2:28692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28692)
+  <a id="reading-method-capi_6aa76bec08a441b6"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687)
 
@@ -1045,7 +1131,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ea8ea10bc5c8b4b6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1480 (coremqtt: MQTT_SerializePublishHeader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1480) · [Адаптер LMX: net.lm2:28670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28670)
+  <a id="reading-method-capi_ea8ea10bc5c8b4b6"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724)
 
@@ -1063,7 +1151,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_938530d19bceb4f7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1396 (coremqtt: MQTT_SerializePublishHeaderWithoutTopic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1396) · [Адаптер LMX: net.lm2:28712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28712)
+  <a id="reading-method-capi_938530d19bceb4f7"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871)
 
@@ -1081,7 +1171,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bcd4ef9be2a65be0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1964 (coremqtt: MQTT_UpdateDuplicatePublishFlag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1964) · [Адаптер LMX: net.lm2:28863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28863)
+  <a id="reading-method-capi_bcd4ef9be2a65be0"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025)
 
@@ -1099,7 +1191,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1e182755fee5f5cd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:122 (coremqtt: MQTT_UpdateStatePublish)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-122) · [Адаптер LMX: net.lm2:28011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28011)
+  <a id="reading-method-capi_1e182755fee5f5cd"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993)
 
@@ -1129,7 +1223,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d0381a9f9e922e05).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3095 (coremqtt: MQTT_ValidatePublishAckProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3095) · [Адаптер LMX: net.lm2:28986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28986)
+  <a id="reading-method-capi_d0381a9f9e922e05"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742)
 
@@ -1147,7 +1243,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b41a2e035354b90f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3079 (coremqtt: MQTT_ValidatePublishParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3079) · [Адаптер LMX: net.lm2:28729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28729)
+  <a id="reading-method-capi_b41a2e035354b90f"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900)
 
@@ -1165,7 +1263,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3be22df7f6a27719).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3036 (coremqtt: MQTT_ValidatePublishProperties)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3036) · [Адаптер LMX: net.lm2:28890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28890)
+  <a id="reading-method-capi_3be22df7f6a27719"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -1193,7 +1293,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_6c4768da95a75b52).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2925 (coremqtt: MQTTPropGet_MessageExpiryInterval)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2925) · [Адаптер LMX: net.lm2:28495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28495)
+  <a id="reading-method-capi_6c4768da95a75b52"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567)
 
@@ -1211,7 +1313,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8b36683648f32e7d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2909 (coremqtt: MQTTPropGet_PayloadFormatIndicator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2909) · [Адаптер LMX: net.lm2:28556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28556)
+  <a id="reading-method-capi_8b36683648f32e7d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381)
 
@@ -1229,7 +1333,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_718501402e74148a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2958 (coremqtt: MQTTPropGet_ResponseTopic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2958) · [Адаптер LMX: net.lm2:28368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28368)
+  <a id="reading-method-capi_718501402e74148a"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475)
 
@@ -1247,7 +1353,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_51b14ea12f0a4d41).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2941 (coremqtt: MQTTPropGet_TopicAlias)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2941) · [Адаптер LMX: net.lm2:28464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28464)
+  <a id="reading-method-capi_51b14ea12f0a4d41"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460)
 
@@ -1265,7 +1373,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_50ab2678c1a342fa).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2739 (coremqtt: MQTTPropGet_TopicAliasMax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2739) · [Адаптер LMX: net.lm2:28449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28449)
+  <a id="reading-method-capi_50ab2678c1a342fa"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665)
 
@@ -1295,7 +1405,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_61316868c9086e7e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1300 (coremqtt: MQTT_GetPublishPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1300) · [Адаптер LMX: net.lm2:28652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28652)
+  <a id="reading-method-capi_61316868c9086e7e"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 <a id="purpose-configuration"></a>
 ## Свойства, callback и диагностика
@@ -1332,7 +1444,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2a3ca48202837f0b).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2434 (coremqtt: MQTTPropAdd_ContentType)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2434) · [Адаптер LMX: net.lm2:27613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27613)
+  <a id="reading-method-capi_2a3ca48202837f0b"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678)
 
@@ -1350,7 +1464,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_d743d891e5e74115).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2410 (coremqtt: MQTTPropAdd_CorrelationData)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2410) · [Адаптер LMX: net.lm2:27665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27665)
+  <a id="reading-method-capi_d743d891e5e74115"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819)
 
@@ -1380,7 +1496,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_8ff26d4df14604b6).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2162 (coremqtt: MQTTPropAdd_MaxPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2162) · [Адаптер LMX: net.lm2:27808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27808)
+  <a id="reading-method-capi_8ff26d4df14604b6"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643)
 
@@ -1398,7 +1516,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a6358408d2ebaee5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2458 (coremqtt: MQTTPropAdd_ReasonString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2458) · [Адаптер LMX: net.lm2:27630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27630)
+  <a id="reading-method-capi_a6358408d2ebaee5"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773)
 
@@ -1416,7 +1536,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_2f2fc5cf39ceddfb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2140 (coremqtt: MQTTPropAdd_ReceiveMax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2140) · [Адаптер LMX: net.lm2:27761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27761)
+  <a id="reading-method-capi_2f2fc5cf39ceddfb"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710)
 
@@ -1434,7 +1556,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b537bf9daa59358a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2228 (coremqtt: MQTTPropAdd_RequestProbInfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2228) · [Адаптер LMX: net.lm2:27699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27699)
+  <a id="reading-method-capi_b537bf9daa59358a"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725)
 
@@ -1452,7 +1576,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0e6d8357c5b44597).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2206 (coremqtt: MQTTPropAdd_RequestRespInfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2206) · [Адаптер LMX: net.lm2:27714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27714)
+  <a id="reading-method-capi_0e6d8357c5b44597"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741)
 
@@ -1470,7 +1596,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_30ec8b5e42c644d0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2096 (coremqtt: MQTTPropAdd_UserProp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2096) · [Адаптер LMX: net.lm2:27730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27730)
+  <a id="reading-method-capi_30ec8b5e42c644d0"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333)
 
@@ -1488,7 +1616,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7c8d14d19559ee84).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:162 (coremqtt: MQTT_CalculateStateAck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-162) · [Адаптер LMX: net.lm2:27323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27323)
+  <a id="reading-method-capi_7c8d14d19559ee84"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139)
 
@@ -1506,7 +1636,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9364256606c4f124).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1838 (coremqtt: MQTT_DeserializeAck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1838) · [Адаптер LMX: net.lm2:28122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28122)
+  <a id="reading-method-capi_9364256606c4f124"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063)
 
@@ -1524,7 +1656,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c2e44f110d6ae810).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1858 (coremqtt: MQTT_DeserializeConnAck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1858) · [Адаптер LMX: net.lm2:28049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28049)
+  <a id="reading-method-capi_c2e44f110d6ae810"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937)
 
@@ -1542,7 +1676,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_a331a14a130a92ab).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1095 (coremqtt: MQTT_Ping)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1095) · [Адаптер LMX: net.lm2:28931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28931)
+  <a id="reading-method-capi_a331a14a130a92ab"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402)
 
@@ -1560,7 +1696,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_c7d4d4533a225913).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1949 (coremqtt: MQTT_ProcessIncomingPacketTypeAndLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1949) · [Адаптер LMX: net.lm2:27392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27392)
+  <a id="reading-method-capi_c7d4d4533a225913"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947)
 
@@ -1578,7 +1716,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_33f9218425ddcd0c).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:212 (coremqtt: MQTT_PubrelToResend)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-212) · [Адаптер LMX: net.lm2:27937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27937)
+  <a id="reading-method-capi_33f9218425ddcd0c"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972)
 
@@ -1596,7 +1736,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e79566c946346920).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:143 (coremqtt: MQTT_RemoveStateRecord)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-143) · [Адаптер LMX: net.lm2:27964](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27964)
+  <a id="reading-method-capi_e79566c946346920"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006)
 
@@ -1614,7 +1756,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_25cd881128422a01).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:81 (coremqtt: MQTT_ReserveState)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-81) · [Адаптер LMX: net.lm2:27996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27996)
+  <a id="reading-method-capi_25cd881128422a01"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044)
 
@@ -1632,7 +1776,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_444d9d9c84ecc699).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1535 (coremqtt: MQTT_SerializeAck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1535) · [Адаптер LMX: net.lm2:28030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28030)
+  <a id="reading-method-capi_444d9d9c84ecc699"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885)
 
@@ -1650,7 +1796,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_27b90dde8054491a).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1665 (coremqtt: MQTT_SerializeMQTTVec)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1665) · [Адаптер LMX: net.lm2:28876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28876)
+  <a id="reading-method-capi_27b90dde8054491a"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981)
 
@@ -1668,7 +1816,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0689370d10704bef).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1715 (coremqtt: MQTT_SerializePingreq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1715) · [Адаптер LMX: net.lm2:28975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28975)
+  <a id="reading-method-capi_0689370d10704bef"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244)
 
@@ -1747,7 +1897,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4d65f54fae9159ac).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2611 (coremqtt: MQTT_SkipNextProperty)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2611) · [Адаптер LMX: net.lm2:28232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28232)
+  <a id="reading-method-capi_4d65f54fae9159ac"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
@@ -1765,7 +1917,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_bda955c889a987e4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:301 (coremqtt: MQTT_State_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-301) · [Адаптер LMX: net.lm2:27301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27301)
+  <a id="reading-method-capi_bda955c889a987e4"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318)
 
@@ -1783,7 +1937,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_e18f22aa6bc5b44f).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1634 (coremqtt: MQTT_Status_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1634) · [Адаптер LMX: net.lm2:27312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27312)
+  <a id="reading-method-capi_e18f22aa6bc5b44f"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991)
 
@@ -1801,7 +1957,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_636a1cb2ae4111e0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_state.h:187 (coremqtt: MQTT_UpdateStateAck)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_state.h&lang=ru#line-187) · [Адаптер LMX: net.lm2:27977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27977)
+  <a id="reading-method-capi_636a1cb2ae4111e0"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 ### Чтение состояния и параметров
 
@@ -1832,7 +1990,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4df13b8cc858d3dd).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2722 (coremqtt: MQTTPropGet_AssignedClientId)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2722) · [Адаптер LMX: net.lm2:28283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28283)
+  <a id="reading-method-capi_4df13b8cc858d3dd"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313)
 
@@ -1850,7 +2010,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_1bce9e276fbf2c61).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3015 (coremqtt: MQTTPropGet_ContentType)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3015) · [Адаптер LMX: net.lm2:28300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28300)
+  <a id="reading-method-capi_1bce9e276fbf2c61"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330)
 
@@ -1868,7 +2030,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_994fcabe5bca3fc0).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2976 (coremqtt: MQTTPropGet_CorrelationData)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2976) · [Адаптер LMX: net.lm2:28317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28317)
+  <a id="reading-method-capi_994fcabe5bca3fc0"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491)
 
@@ -1886,7 +2050,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_313dd111494ea9cf).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2705 (coremqtt: MQTTPropGet_MaxPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2705) · [Адаптер LMX: net.lm2:28480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28480)
+  <a id="reading-method-capi_313dd111494ea9cf"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552)
 
@@ -1904,7 +2070,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_afeb82016f0cac8d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2673 (coremqtt: MQTTPropGet_MaxQos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2673) · [Адаптер LMX: net.lm2:28541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28541)
+  <a id="reading-method-capi_afeb82016f0cac8d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347)
 
@@ -1922,7 +2090,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_af2ceab6c9c14cd1).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2756 (coremqtt: MQTTPropGet_ReasonString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2756) · [Адаптер LMX: net.lm2:28334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28334)
+  <a id="reading-method-capi_af2ceab6c9c14cd1"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430)
 
@@ -1940,7 +2110,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_ceb36551d122890d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2657 (coremqtt: MQTTPropGet_ReceiveMax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2657) · [Адаптер LMX: net.lm2:28419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28419)
+  <a id="reading-method-capi_ceb36551d122890d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364)
 
@@ -1958,7 +2130,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7085adc8c382cab7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2838 (coremqtt: MQTTPropGet_ResponseInfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2838) · [Адаптер LMX: net.lm2:28351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28351)
+  <a id="reading-method-capi_7085adc8c382cab7"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582)
 
@@ -1976,7 +2150,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_4df11d3c4cb3970e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2689 (coremqtt: MQTTPropGet_RetainAvailable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2689) · [Адаптер LMX: net.lm2:28571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28571)
+  <a id="reading-method-capi_4df11d3c4cb3970e"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445)
 
@@ -1994,7 +2170,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_de796e6810948947).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2821 (coremqtt: MQTTPropGet_ServerKeepAlive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2821) · [Адаптер LMX: net.lm2:28434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28434)
+  <a id="reading-method-capi_de796e6810948947"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398)
 
@@ -2012,7 +2190,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_fa824fe3a138a975).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2856 (coremqtt: MQTTPropGet_ServerRef)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2856) · [Адаптер LMX: net.lm2:28385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28385)
+  <a id="reading-method-capi_fa824fe3a138a975"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597)
 
@@ -2030,7 +2210,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_223da0a4e30d4087).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2805 (coremqtt: MQTTPropGet_SharedSubAvailable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2805) · [Адаптер LMX: net.lm2:28586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28586)
+  <a id="reading-method-capi_223da0a4e30d4087"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612)
 
@@ -2048,7 +2230,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_aa57318c129bd9f3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2789 (coremqtt: MQTTPropGet_SubsIdAvailable)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2789) · [Адаптер LMX: net.lm2:28601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28601)
+  <a id="reading-method-capi_aa57318c129bd9f3"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414)
 
@@ -2066,7 +2250,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_49382cee898c331d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2625 (coremqtt: MQTTPropGet_UserProp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2625) · [Адаптер LMX: net.lm2:28403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28403)
+  <a id="reading-method-capi_49382cee898c331d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627)
 
@@ -2084,7 +2270,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7bce458e30f97dc3).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2773 (coremqtt: MQTTPropGet_WildcardId)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2773) · [Адаптер LMX: net.lm2:28616](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28616)
+  <a id="reading-method-capi_7bce458e30f97dc3"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858)
 
@@ -2102,7 +2290,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9a52b004f97be573).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:3148 (coremqtt: MQTT_GetAckPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-3148) · [Адаптер LMX: net.lm2:28847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28847)
+  <a id="reading-method-capi_9a52b004f97be573"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842)
 
@@ -2120,7 +2310,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_268ae07e5f160dd7).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1651 (coremqtt: MQTT_GetBytesInMQTTVec)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1651) · [Адаптер LMX: net.lm2:28832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28832)
+  <a id="reading-method-capi_268ae07e5f160dd7"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362)
 
@@ -2138,7 +2330,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_507192d317d912c5).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1925 (coremqtt: MQTT_GetIncomingPacketTypeAndLength)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1925) · [Адаптер LMX: net.lm2:27351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27351)
+  <a id="reading-method-capi_507192d317d912c5"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173)
 
@@ -2168,7 +2362,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_b1fbea9814f0582d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:2541 (coremqtt: MQTT_GetNextPropertyType)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-2541) · [Адаптер LMX: net.lm2:28161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28161)
+  <a id="reading-method-capi_b1fbea9814f0582d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959)
 
@@ -2186,7 +2382,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_587391547ed397fb).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1380 (coremqtt: MQTT_GetPacketId)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1380) · [Адаптер LMX: net.lm2:28953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28953)
+  <a id="reading-method-capi_587391547ed397fb"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031)
 
@@ -2227,7 +2425,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_7f8485c0a53372a9).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1691 (coremqtt: MQTT_GetPacketTypeString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1691) · [Адаптер LMX: net.lm2:29023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29023)
+  <a id="reading-method-capi_7f8485c0a53372a9"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018)
 
@@ -2257,7 +2457,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f145150c079a04d4).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1673 (coremqtt: MQTT_GetPingreqPacketSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1673) · [Адаптер LMX: net.lm2:29012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29012)
+  <a id="reading-method-capi_f145150c079a04d4"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080)
 
@@ -2275,7 +2477,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_3871823bbc064420).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1545 (coremqtt: MQTT_GetSubAckStatusCodes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1545) · [Адаптер LMX: net.lm2:28068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28068)
+  <a id="reading-method-capi_3871823bbc064420"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096)
 
@@ -2293,7 +2497,9 @@ MQTT передаёт сообщения через broker по именован
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_f53d371c4c9ebf5d).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1621 (coremqtt: MQTT_GetUnsubAckStatusCodes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1621) · [Адаптер LMX: net.lm2:28084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28084)
+  <a id="reading-method-capi_f53d371c4c9ebf5d"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 <a id="example-capi_587391547ed397fb"></a>
 #### Пример на LMX · `MQTT_GetPacketId`
@@ -2355,7 +2561,9 @@ PacketNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_496dc9102fa575a2).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt_serializer.h:1997 (coremqtt: MQTTPropertyBuilder_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt_serializer.h&lang=ru#line-1997) · [Адаптер LMX: net.lm2:27746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27746)
+  <a id="reading-method-capi_496dc9102fa575a2"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574)
 
@@ -2373,7 +2581,9 @@ PacketNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_9490d2c3e51fdb36).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:533 (coremqtt: MQTT_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-533) · [Адаптер LMX: net.lm2:27555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27555)
+  <a id="reading-method-capi_9490d2c3e51fdb36"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434)
 
@@ -2391,7 +2601,9 @@ PacketNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_415dc71e34f909ca).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:719 (coremqtt: MQTT_InitRetransmits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-719) · [Адаптер LMX: net.lm2:27420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27420)
+  <a id="reading-method-capi_415dc71e34f909ca"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 - [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462)
 
@@ -2409,7 +2621,9 @@ PacketNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_0121c0739081b371).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:620 (coremqtt: MQTT_InitStatefulQoS)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-620) · [Адаптер LMX: net.lm2:27439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27439)
+  <a id="reading-method-capi_0121c0739081b371"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 ### Настройки и обработчики
 
@@ -2445,6 +2659,8 @@ PacketNumber:
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_coremqtt.ru.md#method-capi_199a2d89cd1ea87e).
 
-  **По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: MQTT](https://ru.wikipedia.org/wiki/MQTT) · [Исходник C: core_mqtt.h:1077 (coremqtt: MQTT_CancelCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Finclude%2Fcore_mqtt.h&lang=ru#line-1077) · [Адаптер LMX: net.lm2:27952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27952)
+  <a id="reading-method-capi_199a2d89cd1ea87e"></a>
+
+  [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

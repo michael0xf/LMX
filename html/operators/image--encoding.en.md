@@ -57,7 +57,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_1f31a2390d092af0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_1f31a2390d092af0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66852)
 
@@ -75,7 +77,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a11af4e57cb8981c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_a11af4e57cb8981c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPConfigInit`](../../docs/core_catalog/bindings/image.lm2#L68103)
 
@@ -93,7 +97,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_bcedf8aa6239e448).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_bcedf8aa6239e448"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPConfigInitInternal`](../../docs/core_catalog/bindings/image.lm2#L66966)
 
@@ -120,7 +126,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_6ff3241037a0669c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_6ff3241037a0669c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPConfigLosslessPreset`](../../docs/core_catalog/bindings/image.lm2#L66982)
 
@@ -138,7 +146,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_282e1e9e6eda26bd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_282e1e9e6eda26bd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPConfigPreset`](../../docs/core_catalog/bindings/image.lm2#L66949)
 
@@ -156,7 +166,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3645636bbc685ea3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_3645636bbc685ea3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPMemoryWriterInit`](../../docs/core_catalog/bindings/image.lm2#L68232)
 
@@ -182,7 +194,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d1f8d903f7ae051a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_d1f8d903f7ae051a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureAlloc`](../../docs/core_catalog/bindings/image.lm2#L68265)
 
@@ -210,7 +224,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c6293a0054d472f3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_c6293a0054d472f3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureCopy`](../../docs/core_catalog/bindings/image.lm2#L67856)
 
@@ -228,7 +244,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b0af5fbd0891501e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_b0af5fbd0891501e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureCrop`](../../docs/core_catalog/bindings/image.lm2#L67346)
 
@@ -254,7 +272,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_554798a652cb77cd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_554798a652cb77cd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureImportBGR`](../../docs/core_catalog/bindings/image.lm2#L67228)
 
@@ -279,7 +299,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_9b6600820a66fa70).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_9b6600820a66fa70"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureImportBGRA`](../../docs/core_catalog/bindings/image.lm2#L67241)
 
@@ -295,7 +317,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3fabaaadcf2b9009).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_3fabaaadcf2b9009"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureImportBGRX`](../../docs/core_catalog/bindings/image.lm2#L67254)
 
@@ -311,7 +335,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0b4ffb27024b6476).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_0b4ffb27024b6476"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureImportRGB`](../../docs/core_catalog/bindings/image.lm2#L67269)
 
@@ -329,7 +355,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_ef4ae24ae06a305d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_ef4ae24ae06a305d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureImportRGBA`](../../docs/core_catalog/bindings/image.lm2#L67283)
 
@@ -347,7 +375,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_46fff7a4c70ddf21).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_46fff7a4c70ddf21"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureImportRGBX`](../../docs/core_catalog/bindings/image.lm2#L67298)
 
@@ -365,7 +395,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a920d631d26adc6b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_a920d631d26adc6b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureInit`](../../docs/core_catalog/bindings/image.lm2#L68255)
 
@@ -383,7 +415,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_363ed8a9161e8e96).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_363ed8a9161e8e96"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67311)
 
@@ -401,7 +435,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e5338d740ac471af).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_e5338d740ac471af"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureRescale`](../../docs/core_catalog/bindings/image.lm2#L67327)
 
@@ -419,7 +455,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_26c23d0e50a69b94).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_26c23d0e50a69b94"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureView`](../../docs/core_catalog/bindings/image.lm2#L67841)
 
@@ -448,7 +486,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_21241bef99fb79c2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_21241bef99fb79c2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPValidateConfig`](../../docs/core_catalog/bindings/image.lm2#L68341)
 
@@ -481,7 +521,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c415a924a107d3a6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_c415a924a107d3a6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_compress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69555)
 
@@ -497,7 +539,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_58558a2265a70e46).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:375 (lodepng: lodepng_compress_settings_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-375) · [LMX adapter: image.lm2:69551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69551)
+  <a id="reading-method-capi_58558a2265a70e46"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_decompress_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69573)
 
@@ -513,7 +557,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_a68ef3d835bd314a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:342 (lodepng: lodepng_decompress_settings_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-342) · [LMX adapter: image.lm2:69569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69569)
+  <a id="reading-method-capi_a68ef3d835bd314a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encoder_settings_init`](../../docs/core_catalog/bindings/image.lm2#L69582)
 
@@ -529,7 +575,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_088c0b6c09bb3563).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:943 (lodepng: lodepng_encoder_settings_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-943) · [LMX adapter: image.lm2:69578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69578)
+  <a id="reading-method-capi_088c0b6c09bb3563"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-encoding-frames"></a>
 ### Encoding frame sequences
@@ -575,7 +623,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8ac153563341d092).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_8ac153563341d092"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderAssemble`](../../docs/core_catalog/bindings/image.lm2#L66909)
 
@@ -595,7 +645,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_331ec3ec049d6de6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_331ec3ec049d6de6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderDelete`](../../docs/core_catalog/bindings/image.lm2#L68049)
 
@@ -613,7 +665,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_77e7f4934113d429).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_77e7f4934113d429"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L66870)
 
@@ -635,7 +689,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_dc7c09c5d15e6571).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_dc7c09c5d15e6571"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67441)
 
@@ -657,7 +713,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_47df5d34aefabc8f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_47df5d34aefabc8f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderGetError`](../../docs/core_catalog/bindings/image.lm2#L68040)
 
@@ -690,7 +748,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_32e7b163ed690ccb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_32e7b163ed690ccb"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderNew`](../../docs/core_catalog/bindings/image.lm2#L66787)
 
@@ -711,7 +771,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_eddeea7843a4610a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_eddeea7843a4610a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderNewInternal`](../../docs/core_catalog/bindings/image.lm2#L66804)
 
@@ -729,7 +791,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d730e3cbc79234f2).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_d730e3cbc79234f2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPAnimEncoderSetChunk`](../../docs/core_catalog/bindings/image.lm2#L66892)
 
@@ -771,7 +835,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_19887ada13b0669f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_19887ada13b0669f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-encoding-memory"></a>
 ### Encoding to memory
@@ -823,7 +889,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3a66edfca53c289c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_3a66edfca53c289c"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeBGR`](../../docs/core_catalog/bindings/image.lm2#L66257)
 
@@ -839,7 +907,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_11353bcd24426031).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_11353bcd24426031"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeBGRA`](../../docs/core_catalog/bindings/image.lm2#L66274)
 
@@ -855,7 +925,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_21425cae84b9447b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_21425cae84b9447b"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeLosslessBGR`](../../docs/core_catalog/bindings/image.lm2#L66326)
 
@@ -871,7 +943,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_a034e6bffe8912dd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_a034e6bffe8912dd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeLosslessBGRA`](../../docs/core_catalog/bindings/image.lm2#L66341)
 
@@ -887,7 +961,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_e5a390aaaab8bf80).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_e5a390aaaab8bf80"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeLosslessRGB`](../../docs/core_catalog/bindings/image.lm2#L66359)
 
@@ -905,7 +981,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_8f3f71e28ae90bc4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_8f3f71e28ae90bc4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeLosslessRGBA`](../../docs/core_catalog/bindings/image.lm2#L66374)
 
@@ -921,7 +999,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_9c0f880d78e94f4e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_9c0f880d78e94f4e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
   <a id="scenario-more_systems_webp_lossless"></a>
   **Preserve RGBA losslessly in WebP**
@@ -983,7 +1063,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_4e3a9aecffd47348).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_4e3a9aecffd47348"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPEncodeRGBA`](../../docs/core_catalog/bindings/image.lm2#L66310)
 
@@ -999,7 +1081,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_7a9b281277c1c9f6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_7a9b281277c1c9f6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPGetEncoderVersion`](../../docs/core_catalog/bindings/image.lm2#L67967)
 
@@ -1030,7 +1114,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_c90284965b3412c7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_c90284965b3412c7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encode`](../../docs/core_catalog/bindings/image.lm2#L69288)
 
@@ -1068,7 +1154,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_ed4873d25120d1e5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:1015 (lodepng: lodepng_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1015) · [LMX adapter: image.lm2:69273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69273)
+  <a id="reading-method-capi_ed4873d25120d1e5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encode24`](../../docs/core_catalog/bindings/image.lm2#L69233)
 
@@ -1086,7 +1174,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_0c064af48e4e2820).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:217 (lodepng: lodepng_encode24)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-217) · [LMX adapter: image.lm2:69220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69220)
+  <a id="reading-method-capi_0c064af48e4e2820"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encode24_file`](../../docs/core_catalog/bindings/image.lm2#L68877)
 
@@ -1112,7 +1202,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_408cd4b16bc67690).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:244 (lodepng: lodepng_encode24_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-244) · [LMX adapter: image.lm2:68866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68866)
+  <a id="reading-method-capi_408cd4b16bc67690"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encode32`](../../docs/core_catalog/bindings/image.lm2#L69243)
 
@@ -1150,7 +1242,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_15df76dd4fba9072).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:213 (lodepng: lodepng_encode32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-213) · [LMX adapter: image.lm2:69220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69220)
+  <a id="reading-method-capi_15df76dd4fba9072"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
   <a id="scenario-png-rgba-roundtrip"></a>
   **Preserve color and transparency in PNG**
@@ -1237,7 +1331,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_83cc33ae18519da7).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:237 (lodepng: lodepng_encode32_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-237) · [LMX adapter: image.lm2:68866](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68866)
+  <a id="reading-method-capi_83cc33ae18519da7"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encode_file`](../../docs/core_catalog/bindings/image.lm2#L68907)
 
@@ -1265,7 +1361,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_da57b44af1e26f1d).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:229 (lodepng: lodepng_encode_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-229) · [LMX adapter: image.lm2:68891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68891)
+  <a id="reading-method-capi_da57b44af1e26f1d"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_encode_memory`](../../docs/core_catalog/bindings/image.lm2#L69268)
 
@@ -1294,7 +1392,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_91bd9cc5e98c4bfb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:208 (lodepng: lodepng_encode_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-208) · [LMX adapter: image.lm2:69248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69248)
+  <a id="reading-method-capi_91bd9cc5e98c4bfb"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
   <a id="scenario-png-gray-to-rgba"></a>
   **Decode a grayscale PNG as RGBA**
@@ -1366,7 +1466,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_1deed667362136f4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:1148 (lodepng: lodepng_zlib_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1148) · [LMX adapter: image.lm2:69156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69156)
+  <a id="reading-method-capi_1deed667362136f4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_zlib_decompress`](../../docs/core_catalog/bindings/image.lm2#L69215)
 
@@ -1384,7 +1486,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_f23d619238289cc6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:1135 (lodepng: lodepng_zlib_decompress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1135) · [LMX adapter: image.lm2:69187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69187)
+  <a id="reading-method-capi_f23d619238289cc6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\qoi_encode`](../../docs/core_catalog/bindings/image.lm2#L70639)
 
@@ -1413,7 +1517,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_de18374fa8b80584).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [C source: qoi.h:278 (qoi: qoi_encode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-278) · [LMX adapter: image.lm2:70629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70629)
+  <a id="reading-method-capi_de18374fa8b80584"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
   <a id="scenario-more_systems_qoi_pixels"></a>
   **Preserve transparent pixels in QOI**
@@ -1464,7 +1570,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_e8f0e78507f64cd6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: spng.h:482 (libspng: spng_encode_chunks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-482) · [LMX adapter: image.lm2:65383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-65383)
+  <a id="reading-method-capi_e8f0e78507f64cd6"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\spng_encode_image`](../../docs/core_catalog/bindings/image.lm2#L64762)
 
@@ -1502,7 +1610,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_07743c075eb49b7e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: spng.h:477 (libspng: spng_encode_image)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-477) · [LMX adapter: image.lm2:64749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64749)
+  <a id="reading-method-capi_07743c075eb49b7e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\spng_encode_row`](../../docs/core_catalog/bindings/image.lm2#L64730)
 
@@ -1518,7 +1628,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_05ef9982c7700f1a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: spng.h:481 (libspng: spng_encode_row)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-481) · [LMX adapter: image.lm2:64721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64721)
+  <a id="reading-method-capi_05ef9982c7700f1a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\spng_encode_scanline`](../../docs/core_catalog/bindings/image.lm2#L64744)
 
@@ -1536,7 +1648,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_libspng.md#method-capi_200cb244074c7024).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: spng.h:480 (libspng: spng_encode_scanline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.h&lang=en#line-480) · [LMX adapter: image.lm2:64734](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-64734)
+  <a id="reading-method-capi_200cb244074c7024"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stb_compress_bc4_block`](../../docs/core_catalog/bindings/image.lm2#L75941)
 
@@ -1552,7 +1666,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_53676c15ead4d085).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_53676c15ead4d085"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stb_compress_bc5_block`](../../docs/core_catalog/bindings/image.lm2#L75953)
 
@@ -1568,7 +1684,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_8e54211c2571b933).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_8e54211c2571b933"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`image\stb_compress_dxt_block`](../../docs/core_catalog/bindings/image.lm2#L75969)
 
@@ -1584,7 +1702,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a195492b4a42878c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_a195492b4a42878c"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 <a id="family-encoding-output"></a>
 ### Writing files and streams
@@ -1658,7 +1778,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f79eab64b1311f46).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SaveBMP](https://wiki.libsdl.org/SDL3/SDL_SaveBMP) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_f79eab64b1311f46"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\SaveBMP_IO`](../../docs/core_catalog/bindings/image.lm2#L72514)
 
@@ -1698,7 +1820,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7afedbc6933c8b51).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SaveBMP_IO](https://wiki.libsdl.org/SDL3/SDL_SaveBMP_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_7afedbc6933c8b51"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\SavePNG`](../../docs/core_catalog/bindings/image.lm2#L72308)
 
@@ -1732,7 +1856,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a6b72834e54a8247).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SavePNG](https://wiki.libsdl.org/SDL3/SDL_SavePNG) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_a6b72834e54a8247"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\SavePNG_IO`](../../docs/core_catalog/bindings/image.lm2#L72523)
 
@@ -1766,7 +1892,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e4fbf337035cd760).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_SavePNG_IO](https://wiki.libsdl.org/SDL3/SDL_SavePNG_IO) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_e4fbf337035cd760"></a>
+
+  [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
 - [`image\WriteSurfacePixel`](../../docs/core_catalog/bindings/image.lm2#L72376)
 
@@ -1803,7 +1931,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_42b1c98d7e3dedd5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteSurfacePixel](https://wiki.libsdl.org/SDL3/SDL_WriteSurfacePixel) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_42b1c98d7e3dedd5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WriteSurfacePixelFloat`](../../docs/core_catalog/bindings/image.lm2#L72396)
 
@@ -1837,7 +1967,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_81995cd50ea221f0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Simple DirectMedia Layer](https://en.wikipedia.org/wiki/Simple_DirectMedia_Layer) · [Documentation: SDL_WriteSurfacePixelFloat](https://wiki.libsdl.org/SDL3/SDL_WriteSurfacePixelFloat) · [Repository: sdl3](https://github.com/libsdl-org/SDL)
+  <a id="reading-method-capi_81995cd50ea221f0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPMemoryWrite`](../../docs/core_catalog/bindings/image.lm2#L66491)
 
@@ -1855,7 +1987,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_338aa5b20e2e9a84).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_338aa5b20e2e9a84"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPMemoryWriterClear`](../../docs/core_catalog/bindings/image.lm2#L68225)
 
@@ -1873,7 +2007,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_112432d11545be18).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_112432d11545be18"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\cp_default_save_atlas`](../../docs/core_catalog/bindings/image.lm2#L2291)
 
@@ -1891,7 +2027,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_9686327f68b1fc15).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_9686327f68b1fc15"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\cp_save_png`](../../docs/core_catalog/bindings/image.lm2#L2303)
 
@@ -1907,7 +2045,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_37079dffbc2f0d45).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_37079dffbc2f0d45"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\cp_save_png_to_memory`](../../docs/core_catalog/bindings/image.lm2#L2391)
 
@@ -1925,7 +2065,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_png.md#method-capi_6e4e61fa1afc35de).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [Repository: cute_png](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_6e4e61fa1afc35de"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_save_file`](../../docs/core_catalog/bindings/image.lm2#L68963)
 
@@ -1968,7 +2110,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_cb9fea4228524dbd).
 
-  **Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:1192 (lodepng: lodepng_save_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1192) · [LMX adapter: image.lm2:68951](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-68951)
+  <a id="reading-method-capi_cb9fea4228524dbd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\qoi_write`](../../docs/core_catalog/bindings/image.lm2#L70591)
 
@@ -2014,7 +2158,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_qoi.md#method-capi_fcd773a6b86139d2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QOI (image format)](https://en.wikipedia.org/wiki/QOI_%28image_format%29) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [C source: qoi.h:252 (qoi: qoi_write)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqoi%2Fqoi.h&lang=en#line-252) · [LMX adapter: image.lm2:70580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-70580)
+  <a id="reading-method-capi_fcd773a6b86139d2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_flip_vertically_on_write`](../../docs/core_catalog/bindings/image.lm2#L73970)
 
@@ -2030,7 +2176,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_07b5de06ebbabf2a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image file format](https://en.wikipedia.org/wiki/Image_file_format) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Raster graphics](https://en.wikipedia.org/wiki/Raster_graphics) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_07b5de06ebbabf2a"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_bmp`](../../docs/core_catalog/bindings/image.lm2#L74141)
 
@@ -2046,7 +2194,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_e7dac00cd0de75cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_e7dac00cd0de75cd"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_bmp_strided`](../../docs/core_catalog/bindings/image.lm2#L74186)
 
@@ -2062,7 +2212,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_fe87935f800455ea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_fe87935f800455ea"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_bmp_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L75411)
 
@@ -2078,7 +2230,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_196ddfa85b99d7ce).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_196ddfa85b99d7ce"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_bmp_to_func`](../../docs/core_catalog/bindings/image.lm2#L75361)
 
@@ -2094,7 +2248,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_135b6d9467943518).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_135b6d9467943518"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_hdr`](../../docs/core_catalog/bindings/image.lm2#L74107)
 
@@ -2110,7 +2266,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_3abea94ea4efe8b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_3abea94ea4efe8b4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_hdr_strided`](../../docs/core_catalog/bindings/image.lm2#L74125)
 
@@ -2126,7 +2284,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2150fc436d2c35e5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_2150fc436d2c35e5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_hdr_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L75343)
 
@@ -2142,7 +2302,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_168e7d846adbfff3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_168e7d846adbfff3"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_hdr_to_func`](../../docs/core_catalog/bindings/image.lm2#L75323)
 
@@ -2158,7 +2320,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_10df3bd1855df4b9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_10df3bd1855df4b9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_jpg`](../../docs/core_catalog/bindings/image.lm2#L74168)
 
@@ -2174,7 +2338,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4ce20466e35d80b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4ce20466e35d80b5"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_jpg_strided`](../../docs/core_catalog/bindings/image.lm2#L74226)
 
@@ -2190,7 +2356,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_51941b5f51f8bb98).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_51941b5f51f8bb98"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_jpg_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L75455)
 
@@ -2206,7 +2374,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_a74df54f1ea5e88f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_a74df54f1ea5e88f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_jpg_to_func`](../../docs/core_catalog/bindings/image.lm2#L75391)
 
@@ -2222,7 +2392,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0882fbcc24af6f94).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_0882fbcc24af6f94"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_png`](../../docs/core_catalog/bindings/image.lm2#L74196)
 
@@ -2238,7 +2410,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_76cc157f49b4c6ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_76cc157f49b4c6ed"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_png_to_func`](../../docs/core_catalog/bindings/image.lm2#L75422)
 
@@ -2254,7 +2428,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_cd058da881dd03c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_cd058da881dd03c8"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_tga`](../../docs/core_catalog/bindings/image.lm2#L74150)
 
@@ -2270,7 +2446,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_0148f501eb511ee9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_0148f501eb511ee9"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_tga_strided`](../../docs/core_catalog/bindings/image.lm2#L74206)
 
@@ -2286,7 +2464,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_2f0fb5a827958057).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_2f0fb5a827958057"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_tga_strided_to_func`](../../docs/core_catalog/bindings/image.lm2#L75433)
 
@@ -2302,7 +2482,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_4ab832acd61d92df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_4ab832acd61d92df"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\stbi_write_tga_to_func`](../../docs/core_catalog/bindings/image.lm2#L75371)
 
@@ -2318,7 +2500,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_d19eab730276fe09).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_d19eab730276fe09"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-encoding-picture"></a>
 ### Pixel preparation and distortion measurement
@@ -2362,7 +2546,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_9f8553d3d6c17151).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_9f8553d3d6c17151"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPCleanupTransparentArea`](../../docs/core_catalog/bindings/image.lm2#L68298)
 
@@ -2380,7 +2566,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_0660ce97ef65a01f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_0660ce97ef65a01f"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L67197)
 
@@ -2398,7 +2586,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_3855bbfb12460cb1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_3855bbfb12460cb1"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureARGBToYUVADithered`](../../docs/core_catalog/bindings/image.lm2#L67213)
 
@@ -2416,7 +2606,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_efc7ce8b34c5de44).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_efc7ce8b34c5de44"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureDistortion`](../../docs/core_catalog/bindings/image.lm2#L67875)
 
@@ -2443,7 +2635,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_2e616f07a958eee0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_2e616f07a958eee0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureFree`](../../docs/core_catalog/bindings/image.lm2#L68306)
 
@@ -2461,7 +2655,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d68dbbff80857238).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_d68dbbff80857238"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureHasTransparency`](../../docs/core_catalog/bindings/image.lm2#L68376)
 
@@ -2486,7 +2682,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_82525eb4e2140649).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_82525eb4e2140649"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureIsView`](../../docs/core_catalog/bindings/image.lm2#L68382)
 
@@ -2504,7 +2702,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_b0d4e07f72c1625e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_b0d4e07f72c1625e"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureSharpARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L68273)
 
@@ -2522,7 +2722,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_fadabf15267dc761).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_fadabf15267dc761"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureSmartARGBToYUVA`](../../docs/core_catalog/bindings/image.lm2#L68279)
 
@@ -2547,7 +2749,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_6dde8040c7426fc4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_6dde8040c7426fc4"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPictureYUVAToARGB`](../../docs/core_catalog/bindings/image.lm2#L68288)
 
@@ -2573,7 +2777,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_d49fe368a3e3a503).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_d49fe368a3e3a503"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\WebPPlaneDistortion`](../../docs/core_catalog/bindings/image.lm2#L66404)
 
@@ -2591,7 +2797,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/media_libwebp.md#method-capi_efc409fc96fe2be2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: WebP](https://en.wikipedia.org/wiki/WebP) · [Repository: libwebp](https://github.com/webmproject/libwebp)
+  <a id="reading-method-capi_efc409fc96fe2be2"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-encoding-deflate"></a>
 ### Compression and Huffman codes
@@ -2620,7 +2828,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_b7e11434f67873aa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:1160 (lodepng: lodepng_deflate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1160) · [LMX adapter: image.lm2:69156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69156)
+  <a id="reading-method-capi_b7e11434f67873aa"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 - [`image\lodepng_huffman_code_lengths`](../../docs/core_catalog/bindings/image.lm2#L69484)
 
@@ -2653,7 +2863,9 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_lodepng.md#method-capi_2b3eeeea8f4cc6d0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: PNG](https://en.wikipedia.org/wiki/PNG) · [C source: lodepng.h:1156 (lodepng: lodepng_huffman_code_lengths)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.h&lang=en#line-1156) · [LMX adapter: image.lm2:69471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69471)
+  <a id="reading-method-capi_2b3eeeea8f4cc6d0"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 <a id="family-encoding-paths"></a>
 ### Filename preparation
@@ -2692,6 +2904,8 @@ For example, a row of two RGBA8 pixels contains eight input bytes. Supply width 
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_stb.md#method-capi_75c40c0af4d9dd45).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Image compression](https://en.wikipedia.org/wiki/Image_compression) · [Wikipedia: Header-only](https://en.wikipedia.org/wiki/Header-only) · [Wikipedia: Library (computing)](https://en.wikipedia.org/wiki/Library_%28computing%29) · [Repository: stb](https://github.com/nothings/stb)
+  <a id="reading-method-capi_75c40c0af4d9dd45"></a>
+
+  [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Images](image.en.md)

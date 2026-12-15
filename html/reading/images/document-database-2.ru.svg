@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Общие данные можно хранить отдельно</title>
+<desc id="description">Ссылки уменьшают повторение общих сведений, добавляя обращения и правила согласованного обновления.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Общие данные можно хранить отдельно</tspan>
+</text>
+<line x1="286" y1="150" x2="610.22" y2="150" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="285.111" y1="193" x2="611.224" y2="326.41" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="285.111" y1="332" x2="611.224" y2="198.59" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="286" y1="375" x2="610.22" y2="375" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="78" y="108" width="204" height="84" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="180" y="157.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="180" dy="0">Книга A</tspan>
+</text>
+<rect x="78" y="333" width="204" height="84" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="180" y="382.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="180" dy="0">Книга B</tspan>
+</text>
+<rect x="628" y="108" width="204" height="84" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="730" y="157.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="730" dy="0">Автор</tspan>
+</text>
+<rect x="628" y="333" width="204" height="84" rx="15" fill="#ad94ef" stroke="#24324a" stroke-width="5"/>
+<text x="730" y="382.92" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="730" dy="0">Издательство</tspan>
+</text>
+</g>
+</svg>

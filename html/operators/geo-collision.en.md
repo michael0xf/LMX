@@ -65,7 +65,9 @@ Supporting operations convert points and directions between object-local coordin
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_eadfeede3e68a243).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_eadfeede3e68a243"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L740)
 
@@ -97,7 +99,9 @@ Supporting operations convert points and directions between object-local coordin
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_6ae29fa33ad71b6d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_6ae29fa33ad71b6d"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L857)
 
@@ -113,7 +117,9 @@ Supporting operations convert points and directions between object-local coordin
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a57e3a1f847aca53).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a57e3a1f847aca53"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 <a id="purpose-intersection"></a>
 ## Intersections and collisions
@@ -141,7 +147,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_055bc5d59d206cf4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_055bc5d59d206cf4"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L987)
 
@@ -157,7 +165,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4d9fc477aaf8834d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4d9fc477aaf8834d"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L1014)
 
@@ -175,7 +185,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2a2e753ef9aa55f9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_2a2e753ef9aa55f9"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L963)
 
@@ -213,7 +225,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7ceb1872dc84d7b0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_7ceb1872dc84d7b0"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L828)
 
@@ -229,7 +243,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b021649bf645ab0c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b021649bf645ab0c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1351)
 
@@ -247,7 +263,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_6bc0a889cada71cd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: ccd.h:96 (libccd: ccdGJKIntersect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-96) · [LMX adapter: geo.lm2:1341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1341)
+  <a id="reading-method-capi_6bc0a889cada71cd"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1382)
 
@@ -277,7 +295,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_644b2984617de276).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: ccd.h:124 (libccd: ccdGJKPenetration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-124) · [LMX adapter: geo.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1365)
+  <a id="reading-method-capi_644b2984617de276"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1415)
 
@@ -308,7 +328,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_0eed090aaae55860).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: ccd.h:107 (libccd: ccdGJKSeparate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-107) · [LMX adapter: geo.lm2:1401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1401)
+  <a id="reading-method-capi_0eed090aaae55860"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1360)
 
@@ -326,7 +348,9 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ebb31df8d0febb52).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: ccd.h:131 (libccd: ccdMPRIntersect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-131) · [LMX adapter: geo.lm2:1341](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1341)
+  <a id="reading-method-capi_ebb31df8d0febb52"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 <a id="example-capi_6bc0a889cada71cd"></a>
 ### LMX example · `ccdGJKIntersect`
@@ -375,7 +399,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1f7619bffab42ace).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1f7619bffab42ace"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L430)
 
@@ -391,7 +417,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f7c8f917aa244f58).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_f7c8f917aa244f58"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L443)
 
@@ -407,7 +435,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_caac0f126563c0df).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_caac0f126563c0df"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L457)
 
@@ -423,7 +453,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2164ef3867deaa90).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_2164ef3867deaa90"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L474)
 
@@ -439,7 +471,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_e19f2804269d45a0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_e19f2804269d45a0"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L493)
 
@@ -457,7 +491,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_05fcbf54452de098).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_05fcbf54452de098"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L185)
 
@@ -473,7 +509,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_52b77997513b0e97).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_52b77997513b0e97"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L506)
 
@@ -489,7 +527,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_576e713c2fcbef54).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_576e713c2fcbef54"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L523)
 
@@ -505,7 +545,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1b96a912e50f5a2c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1b96a912e50f5a2c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L541)
 
@@ -521,7 +563,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_e243a2dbb850e17d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_e243a2dbb850e17d"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L554)
 
@@ -537,7 +581,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1894ad112fcaaf21).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1894ad112fcaaf21"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L568)
 
@@ -553,7 +599,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be428887cfa981cd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_be428887cfa981cd"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L582)
 
@@ -584,7 +632,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c819d89ca70b8a41).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_c819d89ca70b8a41"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L596)
 
@@ -600,7 +650,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_9906dc148100cb9c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_9906dc148100cb9c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L198)
 
@@ -618,7 +670,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c7c06695b6a0cf60).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_c7c06695b6a0cf60"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
   <a id="scenario-more_systems_circle_contact"></a>
   **Find the penetration depth of two circles**
@@ -670,7 +724,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_61ba49f01970b4b9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_61ba49f01970b4b9"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L629)
 
@@ -686,7 +742,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7919335e68a0564b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_7919335e68a0564b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L647)
 
@@ -702,7 +760,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4448a7849196aca6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4448a7849196aca6"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1054)
 
@@ -720,7 +780,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3e522ed6e3d77237).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_3e522ed6e3d77237"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1150)
 
@@ -738,7 +800,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_0905d734027bce8c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_0905d734027bce8c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1097)
 
@@ -754,7 +818,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a3a0c33938ca43e7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a3a0c33938ca43e7"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1122)
 
@@ -772,7 +838,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a31968e15b3df06d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a31968e15b3df06d"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L661)
 
@@ -788,7 +856,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_47d8caef8e09a0e3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_47d8caef8e09a0e3"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L675)
 
@@ -804,7 +874,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_22e87aaee1258a76).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_22e87aaee1258a76"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L691)
 
@@ -822,7 +894,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_6e06e5206151a291).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_6e06e5206151a291"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L728)
 
@@ -838,7 +912,9 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_734348796b887bfd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_734348796b887bfd"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 <a id="example-capi_c7c06695b6a0cf60"></a>
 ### LMX example · `c2CircletoCircle`
@@ -898,7 +974,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_88ea02d6ebf2df28).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_88ea02d6ebf2df28"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1459)
 
@@ -914,7 +992,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_93240ac296a61c3b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:44 (libccd: ccdQuatSetAngleAxis)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-44) · [LMX adapter: geo.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1449)
+  <a id="reading-method-capi_93240ac296a61c3b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1593)
 
@@ -932,7 +1012,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c4ca968e6236c1df).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:180 (libccd: ccdVec3Cross)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-180) · [LMX adapter: geo.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1582)
+  <a id="reading-method-capi_c4ca968e6236c1df"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1707)
 
@@ -950,7 +1032,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_9ba547e077fffd17).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:175 (libccd: ccdVec3Dot)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-175) · [LMX adapter: geo.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
+  <a id="reading-method-capi_9ba547e077fffd17"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1639)
 
@@ -968,7 +1052,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_3a8687f038a297c4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:188 (libccd: ccdVec3PointSegmentDist2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-188) · [LMX adapter: geo.lm2:1628](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1628)
+  <a id="reading-method-capi_3a8687f038a297c4"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
   <a id="scenario-more_science_point_segment_clearance"></a>
   **Clearance from a point to a segment**
@@ -1015,7 +1101,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ebb5b32ca7e38679).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:198 (libccd: ccdVec3PointTriDist2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-198) · [LMX adapter: geo.lm2:1611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1611)
+  <a id="reading-method-capi_ebb5b32ca7e38679"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 <a id="purpose-support"></a>
 ## Contexts and calculation options
@@ -1041,7 +1129,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b9a7de0b6dac141a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b9a7de0b6dac141a"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L334)
 
@@ -1057,7 +1147,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ca799efe0a30c69f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_ca799efe0a30c69f"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1065)
 
@@ -1073,7 +1165,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1b7869f7eba89ded).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1b7869f7eba89ded"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L274)
 
@@ -1089,7 +1183,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be2125befcecddff).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_be2125befcecddff"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L305)
 
@@ -1105,7 +1201,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_bbeb0aef16e7b22b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_bbeb0aef16e7b22b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L368)
 
@@ -1121,7 +1219,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_7ac7997858a16472).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_7ac7997858a16472"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L751)
 
@@ -1137,7 +1237,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_12ddcb4e56d43fc9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_12ddcb4e56d43fc9"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L840)
 
@@ -1153,7 +1255,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c81faf46273d02a5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_c81faf46273d02a5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L314)
 
@@ -1169,7 +1273,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b2f7e81014b74b83).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b2f7e81014b74b83"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L319)
 
@@ -1185,7 +1291,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c6cde31c783ab631).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_c6cde31c783ab631"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L324)
 
@@ -1201,7 +1309,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_5ba1c9535dcd7c18).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5ba1c9535dcd7c18"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L814)
 
@@ -1217,7 +1327,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_49359d19b3e9c8d1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_49359d19b3e9c8d1"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L340)
 
@@ -1233,7 +1345,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_870fb96f32e3cd08).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_870fb96f32e3cd08"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L346)
 
@@ -1249,7 +1363,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cdc81af6b117d57a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_cdc81af6b117d57a"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L220)
 
@@ -1265,7 +1381,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_b0e6e39224bd9ad0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b0e6e39224bd9ad0"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L226)
 
@@ -1281,7 +1399,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_17a42b77ed2e75aa).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_17a42b77ed2e75aa"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L763)
 
@@ -1297,7 +1417,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_306c0ae98c8c896a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_306c0ae98c8c896a"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L769)
 
@@ -1313,7 +1435,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cc3917f65799ab84).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_cc3917f65799ab84"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L238)
 
@@ -1329,7 +1453,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3bea752901c588eb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_3bea752901c588eb"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L245)
 
@@ -1345,7 +1471,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_641d7d6099c28a85).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_641d7d6099c28a85"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L782)
 
@@ -1361,7 +1489,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_316a29dcf84e3ee7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_316a29dcf84e3ee7"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L789)
 
@@ -1377,7 +1507,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3eaeb4232e4f10c3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_3eaeb4232e4f10c3"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L846)
 
@@ -1393,7 +1525,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_131a5aea0bf81ac8).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_131a5aea0bf81ac8"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L352)
 
@@ -1409,7 +1543,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_0ea98f9859ae4f14).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_0ea98f9859ae4f14"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L870)
 
@@ -1425,7 +1561,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f865084132de49d5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_f865084132de49d5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L877)
 
@@ -1441,7 +1579,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_26270bc9116224df).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_26270bc9116224df"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L890)
 
@@ -1457,7 +1597,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_be6ea5534d175035).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_be6ea5534d175035"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L897)
 
@@ -1473,7 +1615,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_cd7217af35070468).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_cd7217af35070468"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L386)
 
@@ -1489,7 +1633,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_f3fdfcd919f841f5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_f3fdfcd919f841f5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L393)
 
@@ -1505,7 +1651,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_5b04858576c94dd6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5b04858576c94dd6"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L279)
 
@@ -1521,7 +1669,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_d3e4b43f5bf1ba24).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_d3e4b43f5bf1ba24"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L284)
 
@@ -1537,7 +1687,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1179e64d6de84967).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1179e64d6de84967"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1077)
 
@@ -1553,7 +1705,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_3cca7066ae2f56b0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_3cca7066ae2f56b0"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L209)
 
@@ -1571,7 +1725,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_1d00b18f9f17d0a9).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1d00b18f9f17d0a9"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L802)
 
@@ -1587,7 +1743,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_a050842712e1f701).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a050842712e1f701"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L404)
 
@@ -1605,7 +1763,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c8d948d0d4b2b826).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_c8d948d0d4b2b826"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1131)
 
@@ -1621,7 +1781,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_63e02f002374c80d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_63e02f002374c80d"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L254)
 
@@ -1637,7 +1799,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_d7e47d1318d6199b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_d7e47d1318d6199b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L259)
 
@@ -1653,7 +1817,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ffd0c710f631085c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_ffd0c710f631085c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L289)
 
@@ -1669,7 +1835,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_521b2a5c55901219).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_521b2a5c55901219"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1026)
 
@@ -1685,7 +1853,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_208a01a5937e2dae).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_208a01a5937e2dae"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L294)
 
@@ -1701,7 +1871,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_ca6aa26a754ed7ef).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_ca6aa26a754ed7ef"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L358)
 
@@ -1717,7 +1889,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_2b4562bc06015fea).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_2b4562bc06015fea"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L928)
 
@@ -1772,7 +1946,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_4702357cd5335eb2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4702357cd5335eb2"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L417)
 
@@ -1802,7 +1978,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_c53f564f8928f7a7).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_c53f564f8928f7a7"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1140)
 
@@ -1820,7 +1998,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_c2.md#method-capi_114e3c20083ecd0c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [Repository: cute_c2](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_114e3c20083ecd0c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1305)
 
@@ -1838,7 +2018,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_18caf5ebfbf9e9b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:110 (libccd: ccdEq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-110) · [LMX adapter: geo.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1298)
+  <a id="reading-method-capi_18caf5ebfbf9e9b5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1336)
 
@@ -1856,7 +2038,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_918d28002d0c9ea3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: ccd.h:75 (libccd: ccdFirstDirDefault)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-75) · [LMX adapter: geo.lm2:1326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1326)
+  <a id="reading-method-capi_918d28002d0c9ea3"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1315)
 
@@ -1874,7 +2058,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ffea12cdf4f1104c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:108 (libccd: ccdIsZero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-108) · [LMX adapter: geo.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
+  <a id="reading-method-capi_ffea12cdf4f1104c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1396)
 
@@ -1902,7 +2088,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_4c3090e68d08eb34).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: ccd.h:146 (libccd: ccdMPRPenetration)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fccd.h&lang=en#line-146) · [LMX adapter: geo.lm2:1365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1365)
+  <a id="reading-method-capi_4c3090e68d08eb34"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1482)
 
@@ -1918,7 +2106,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_2c9f763769c345de).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:40 (libccd: ccdQuatCopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-40) · [LMX adapter: geo.lm2:1475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1475)
+  <a id="reading-method-capi_2c9f763769c345de"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1651)
 
@@ -1936,7 +2126,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_7b9683dbd9ca0f47).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:64 (libccd: ccdQuatInvert)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-64) · [LMX adapter: geo.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
+  <a id="reading-method-capi_7b9683dbd9ca0f47"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1471)
 
@@ -1952,7 +2144,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_054c48d1ee8a64c6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:65 (libccd: ccdQuatInvert2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-65) · [LMX adapter: geo.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1464)
+  <a id="reading-method-capi_054c48d1ee8a64c6"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1678)
 
@@ -1968,7 +2162,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c79d0e55fd6915da).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:37 (libccd: ccdQuatLen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-37) · [LMX adapter: geo.lm2:1673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1673)
+  <a id="reading-method-capi_c79d0e55fd6915da"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1684)
 
@@ -2001,7 +2197,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_e203008ee5d99d0c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:36 (libccd: ccdQuatLen2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-36) · [LMX adapter: geo.lm2:1673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1673)
+  <a id="reading-method-capi_e203008ee5d99d0c"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1495)
 
@@ -2019,7 +2217,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_f253d37051c5c50e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:52 (libccd: ccdQuatMul)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-52) · [LMX adapter: geo.lm2:1486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1486)
+  <a id="reading-method-capi_f253d37051c5c50e"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1510)
 
@@ -2037,7 +2237,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_42616380d128f77b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:57 (libccd: ccdQuatMul2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-57) · [LMX adapter: geo.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1500)
+  <a id="reading-method-capi_42616380d128f77b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1657)
 
@@ -2053,7 +2255,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_042eaebb961b52b5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:42 (libccd: ccdQuatNormalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-42) · [LMX adapter: geo.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
+  <a id="reading-method-capi_042eaebb961b52b5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1550)
 
@@ -2071,7 +2275,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_8bc38776e0e76ce2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:71 (libccd: ccdQuatRotVec)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-71) · [LMX adapter: geo.lm2:1542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1542)
+  <a id="reading-method-capi_8bc38776e0e76ce2"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1428)
 
@@ -2087,7 +2293,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_ff68009124284565).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:47 (libccd: ccdQuatScale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-47) · [LMX adapter: geo.lm2:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1420)
+  <a id="reading-method-capi_ff68009124284565"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1444)
 
@@ -2103,7 +2311,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_41007660bc3a0e29).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: quat.h:39 (libccd: ccdQuatSet)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-39) · [LMX adapter: geo.lm2:1433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1433)
+  <a id="reading-method-capi_41007660bc3a0e29"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1321)
 
@@ -2121,7 +2331,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_2c82d3cdedfa1202).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:106 (libccd: ccdSign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-106) · [LMX adapter: geo.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
+  <a id="reading-method-capi_2c82d3cdedfa1202"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1563)
 
@@ -2139,7 +2351,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_65a3968744a01d79).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:154 (libccd: ccdVec3Add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-154) · [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
+  <a id="reading-method-capi_65a3968744a01d79"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1570)
 
@@ -2157,7 +2371,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_61e04c44a0b49cee).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:144 (libccd: ccdVec3Copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-144) · [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
+  <a id="reading-method-capi_61e04c44a0b49cee"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1698)
 
@@ -2175,7 +2391,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_327f50326bad13d0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:136 (libccd: ccdVec3Dist2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-136) · [LMX adapter: geo.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
+  <a id="reading-method-capi_327f50326bad13d0"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1720)
 
@@ -2193,7 +2411,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_9fc95c637d97b8f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:126 (libccd: ccdVec3Eq)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-126) · [LMX adapter: geo.lm2:1711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1711)
+  <a id="reading-method-capi_9fc95c637d97b8f2"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1730)
 
@@ -2211,7 +2431,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_5109b193bd6148bd).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:131 (libccd: ccdVec3Len2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-131) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
+  <a id="reading-method-capi_5109b193bd6148bd"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1668)
 
@@ -2229,7 +2451,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_37658ec0b8f4e19a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:169 (libccd: ccdVec3Normalize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-169) · [LMX adapter: geo.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1662)
+  <a id="reading-method-capi_37658ec0b8f4e19a"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1523)
 
@@ -2247,7 +2471,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_01c6a315019a2b31).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:164 (libccd: ccdVec3Scale)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-164) · [LMX adapter: geo.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1515)
+  <a id="reading-method-capi_01c6a315019a2b31"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1537)
 
@@ -2263,7 +2489,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_114136701cd97310).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:139 (libccd: ccdVec3Set)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-139) · [LMX adapter: geo.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1528)
+  <a id="reading-method-capi_114136701cd97310"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1577)
 
@@ -2281,7 +2509,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_4bbf79f8cdcee0c5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:149 (libccd: ccdVec3Sub)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-149) · [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
+  <a id="reading-method-capi_4bbf79f8cdcee0c5"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1606)
 
@@ -2299,7 +2529,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_f885b45c72994398).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:159 (libccd: ccdVec3Sub2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-159) · [LMX adapter: geo.lm2:1597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1597)
+  <a id="reading-method-capi_f885b45c72994398"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1735)
 
@@ -2315,7 +2547,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_d58b5c578838b73b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:119 (libccd: ccdVec3X)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-119) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
+  <a id="reading-method-capi_d58b5c578838b73b"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1740)
 
@@ -2331,7 +2565,9 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_a95d6466c4e2de16).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:120 (libccd: ccdVec3Y)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-120) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
+  <a id="reading-method-capi_a95d6466c4e2de16"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 - [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1745)
 
@@ -2347,6 +2583,8 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_libccd.md#method-capi_c6ff774bbae17ca2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Collision detection](https://en.wikipedia.org/wiki/Collision_detection) · [C source: vec3.h:121 (libccd: ccdVec3Z)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-121) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
+  <a id="reading-method-capi_c6ff774bbae17ca2"></a>
+
+  [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

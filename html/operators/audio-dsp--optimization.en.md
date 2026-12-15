@@ -57,7 +57,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5e98ba5f6e6ed4a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10115 (liquid_dsp: optim_threshold_switch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10115) · [LMX adapter: audio.lm2:14058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14058)
+  <a id="reading-method-capi_f5e98ba5f6e6ed4a"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272)
 
@@ -82,7 +84,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ef1decf81b95cb33).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10124 (liquid_dsp: optim_sort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10124) · [LMX adapter: audio.lm2:19261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-19261)
+  <a id="reading-method-capi_ef1decf81b95cb33"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351)
 
@@ -98,7 +102,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_c249b688db89f04c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10223 (liquid_dsp: qs1dsearch_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10223) · [LMX adapter: audio.lm2:28346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28346)
+  <a id="reading-method-capi_c249b688db89f04c"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658)
 
@@ -116,7 +122,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4fe267c3f3eb04ec).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10218 (liquid_dsp: qs1dsearch_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10218) · [LMX adapter: audio.lm2:16647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16647)
+  <a id="reading-method-capi_4fe267c3f3eb04ec"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374)
 
@@ -132,7 +140,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b75fc930a7858480).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10222 (liquid_dsp: qs1dsearch_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10222) · [LMX adapter: audio.lm2:28369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28369)
+  <a id="reading-method-capi_b75fc930a7858480"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379)
 
@@ -148,7 +158,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_36d8471482c332e2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10230 (liquid_dsp: qs1dsearch_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10230) · [LMX adapter: audio.lm2:28369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28369)
+  <a id="reading-method-capi_36d8471482c332e2"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403)
 
@@ -176,7 +188,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_ce2b1f1072463abb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10231 (liquid_dsp: qs1dsearch_get_num_steps)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10231) · [LMX adapter: audio.lm2:28398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28398)
+  <a id="reading-method-capi_ce2b1f1072463abb"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360)
 
@@ -192,7 +206,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e6ea4fdc0dfed443).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10233 (liquid_dsp: qs1dsearch_get_opt_u)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10233) · [LMX adapter: audio.lm2:28355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28355)
+  <a id="reading-method-capi_e6ea4fdc0dfed443"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365)
 
@@ -208,7 +224,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5bea141e2ee8acb4).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10232 (liquid_dsp: qs1dsearch_get_opt_v)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10232) · [LMX adapter: audio.lm2:28355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28355)
+  <a id="reading-method-capi_5bea141e2ee8acb4"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207)
 
@@ -226,7 +244,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7a61d5e36111e1d2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10226 (liquid_dsp: qs1dsearch_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10226) · [LMX adapter: audio.lm2:18199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18199)
+  <a id="reading-method-capi_7a61d5e36111e1d2"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233)
 
@@ -242,7 +262,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_094aa5efabebdfbc).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10228 (liquid_dsp: qs1dsearch_init_bounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10228) · [LMX adapter: audio.lm2:18225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18225)
+  <a id="reading-method-capi_094aa5efabebdfbc"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221)
 
@@ -260,7 +282,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_25b1e0b8637cb419).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10227 (liquid_dsp: qs1dsearch_init_direction)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10227) · [LMX adapter: audio.lm2:18212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18212)
+  <a id="reading-method-capi_25b1e0b8637cb419"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384)
 
@@ -276,7 +300,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e65dc547f272989b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10224 (liquid_dsp: qs1dsearch_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10224) · [LMX adapter: audio.lm2:28369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28369)
+  <a id="reading-method-capi_e65dc547f272989b"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389)
 
@@ -292,7 +318,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d82b41198ef98a33).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10225 (liquid_dsp: qs1dsearch_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10225) · [LMX adapter: audio.lm2:28369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28369)
+  <a id="reading-method-capi_d82b41198ef98a33"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394)
 
@@ -308,7 +336,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4d87f2665c3ca8da).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10229 (liquid_dsp: qs1dsearch_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10229) · [LMX adapter: audio.lm2:28369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28369)
+  <a id="reading-method-capi_4d87f2665c3ca8da"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 <a id="family-dsp-genetic"></a>
 ### Genetic search
@@ -345,7 +375,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d18214b273954ff5).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10289 (liquid_dsp: chromosome_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10289) · [LMX adapter: audio.lm2:5818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5818)
+  <a id="reading-method-capi_d18214b273954ff5"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111)
 
@@ -370,7 +402,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0115a0f832a3024b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10277 (liquid_dsp: chromosome_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10277) · [LMX adapter: audio.lm2:22103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22103)
+  <a id="reading-method-capi_0115a0f832a3024b"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153)
 
@@ -395,7 +429,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_98d48f5d0a736501).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10281 (liquid_dsp: chromosome_create_basic)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10281) · [LMX adapter: audio.lm2:31146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31146)
+  <a id="reading-method-capi_98d48f5d0a736501"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814)
 
@@ -420,7 +456,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5a3d0ddd27d1e63d).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10285 (liquid_dsp: chromosome_create_clone)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10285) · [LMX adapter: audio.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5808)
+  <a id="reading-method-capi_5a3d0ddd27d1e63d"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728)
 
@@ -446,7 +484,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fe6de6a38f0e5944).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10317 (liquid_dsp: chromosome_crossover)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10317) · [LMX adapter: audio.lm2:10718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10718)
+  <a id="reading-method-capi_fe6de6a38f0e5944"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770)
 
@@ -464,7 +504,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5414c3cf3088d77).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10292 (liquid_dsp: chromosome_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10292) · [LMX adapter: audio.lm2:5764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5764)
+  <a id="reading-method-capi_f5414c3cf3088d77"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804)
 
@@ -494,7 +536,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_35cf56ece392f5a1).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10295 (liquid_dsp: chromosome_get_num_traits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10295) · [LMX adapter: audio.lm2:5798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5798)
+  <a id="reading-method-capi_35cf56ece392f5a1"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754)
 
@@ -512,7 +556,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cfbc6a9a220c8a4c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10307 (liquid_dsp: chromosome_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10307) · [LMX adapter: audio.lm2:10746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10746)
+  <a id="reading-method-capi_cfbc6a9a220c8a4c"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776)
 
@@ -530,7 +576,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_76b6164353499601).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10323 (liquid_dsp: chromosome_init_random)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10323) · [LMX adapter: audio.lm2:5764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5764)
+  <a id="reading-method-capi_76b6164353499601"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741)
 
@@ -548,7 +596,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_5d326d6322b3a846).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10311 (liquid_dsp: chromosome_initf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10311) · [LMX adapter: audio.lm2:10733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10733)
+  <a id="reading-method-capi_5d326d6322b3a846"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780)
 
@@ -573,7 +623,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a5f3b1f272915e83).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10314 (liquid_dsp: chromosome_mutate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10314) · [LMX adapter: audio.lm2:10771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10771)
+  <a id="reading-method-capi_a5f3b1f272915e83"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782)
 
@@ -591,7 +643,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e7941fccf7b6cd9e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10298 (liquid_dsp: chromosome_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10298) · [LMX adapter: audio.lm2:5764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5764)
+  <a id="reading-method-capi_e7941fccf7b6cd9e"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788)
 
@@ -609,7 +663,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_308f5d3e6855fa8a).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10301 (liquid_dsp: chromosome_printf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10301) · [LMX adapter: audio.lm2:5764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5764)
+  <a id="reading-method-capi_308f5d3e6855fa8a"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794)
 
@@ -627,7 +683,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6b834b56fad854e0).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10304 (liquid_dsp: chromosome_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10304) · [LMX adapter: audio.lm2:5764](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5764)
+  <a id="reading-method-capi_6b834b56fad854e0"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792)
 
@@ -645,7 +703,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_01c1c0dfb9fba0ad).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10326 (liquid_dsp: chromosome_value)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10326) · [LMX adapter: audio.lm2:10784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10784)
+  <a id="reading-method-capi_01c1c0dfb9fba0ad"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767)
 
@@ -663,7 +723,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fa01661c00d7d056).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10330 (liquid_dsp: chromosome_valuef)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10330) · [LMX adapter: audio.lm2:10759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10759)
+  <a id="reading-method-capi_fa01661c00d7d056"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622)
 
@@ -689,7 +751,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_29352d152dae95f3).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10344 (liquid_dsp: gasearch_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10344) · [LMX adapter: audio.lm2:14609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14609)
+  <a id="reading-method-capi_29352d152dae95f3"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643)
 
@@ -714,7 +778,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_e35bd3226ebf1881).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10356 (liquid_dsp: gasearch_create_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10356) · [LMX adapter: audio.lm2:14627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14627)
+  <a id="reading-method-capi_e35bd3226ebf1881"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788)
 
@@ -739,7 +805,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_765cb2bf46b05db5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10365 (liquid_dsp: gasearch_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10365) · [LMX adapter: audio.lm2:8782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8782)
+  <a id="reading-method-capi_765cb2bf46b05db5"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794)
 
@@ -764,7 +832,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9ef1287f6804543f).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10391 (liquid_dsp: gasearch_evolve)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10391) · [LMX adapter: audio.lm2:8782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8782)
+  <a id="reading-method-capi_9ef1287f6804543f"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562)
 
@@ -790,7 +860,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d06a34aa2f482fe2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10397 (liquid_dsp: gasearch_getopt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10397) · [LMX adapter: audio.lm2:14552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14552)
+  <a id="reading-method-capi_d06a34aa2f482fe2"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800)
 
@@ -815,7 +887,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9bf159d9bad7157e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10368 (liquid_dsp: gasearch_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10368) · [LMX adapter: audio.lm2:8782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8782)
+  <a id="reading-method-capi_9bf159d9bad7157e"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590)
 
@@ -842,7 +916,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ebd265335e861eb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10386 (liquid_dsp: gasearch_run)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10386) · [LMX adapter: audio.lm2:14580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14580)
+  <a id="reading-method-capi_2ebd265335e861eb"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575)
 
@@ -867,7 +943,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_13e6698285f35f65).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10371 (liquid_dsp: gasearch_set_mutation_rate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10371) · [LMX adapter: audio.lm2:14567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14567)
+  <a id="reading-method-capi_13e6698285f35f65"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604)
 
@@ -892,7 +970,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_027dacff78d49925).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10378 (liquid_dsp: gasearch_set_population_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10378) · [LMX adapter: audio.lm2:14595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14595)
+  <a id="reading-method-capi_027dacff78d49925"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 <a id="family-dsp-gradient"></a>
 ### Gradient-based search
@@ -929,7 +1009,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_718f0315d49916a6).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10183 (liquid_dsp: gradsearch_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10183) · [LMX adapter: audio.lm2:18358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18358)
+  <a id="reading-method-capi_718f0315d49916a6"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981)
 
@@ -947,7 +1029,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_d48ab9b984391b79).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10190 (liquid_dsp: gradsearch_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10190) · [LMX adapter: audio.lm2:8976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8976)
+  <a id="reading-method-capi_d48ab9b984391b79"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813)
 
@@ -973,7 +1057,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0353b1db4778515c).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10202 (liquid_dsp: gradsearch_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10202) · [LMX adapter: audio.lm2:14803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-14803)
+  <a id="reading-method-capi_0353b1db4778515c"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987)
 
@@ -998,7 +1084,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f653b3474fc45b69).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10193 (liquid_dsp: gradsearch_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10193) · [LMX adapter: audio.lm2:8976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8976)
+  <a id="reading-method-capi_f653b3474fc45b69"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972)
 
@@ -1016,7 +1104,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0ea29c50e10756b2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10196 (liquid_dsp: gradsearch_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10196) · [LMX adapter: audio.lm2:8966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-8966)
+  <a id="reading-method-capi_0ea29c50e10756b2"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354)
 
@@ -1041,7 +1131,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_3f932a6d86775346).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10245 (liquid_dsp: qnsearch_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10245) · [LMX adapter: audio.lm2:18339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18339)
+  <a id="reading-method-capi_3f932a6d86775346"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120)
 
@@ -1059,7 +1151,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ffb76280af57f9e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10252 (liquid_dsp: qnsearch_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10252) · [LMX adapter: audio.lm2:28114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28114)
+  <a id="reading-method-capi_7ffb76280af57f9e"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005)
 
@@ -1077,7 +1171,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_63282b56b529181b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10267 (liquid_dsp: qnsearch_execute)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10267) · [LMX adapter: audio.lm2:17995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17995)
+  <a id="reading-method-capi_63282b56b529181b"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126)
 
@@ -1095,7 +1191,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_6f2d1c7838ff5316).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10255 (liquid_dsp: qnsearch_print)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10255) · [LMX adapter: audio.lm2:28114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28114)
+  <a id="reading-method-capi_6f2d1c7838ff5316"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132)
 
@@ -1113,7 +1211,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2ff1c8464dbe6e8b).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10258 (liquid_dsp: qnsearch_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10258) · [LMX adapter: audio.lm2:28114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28114)
+  <a id="reading-method-capi_2ff1c8464dbe6e8b"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138)
 
@@ -1142,7 +1242,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1ebf5d099a40c097).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10261 (liquid_dsp: qnsearch_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10261) · [LMX adapter: audio.lm2:28114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-28114)
+  <a id="reading-method-capi_1ebf5d099a40c097"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 <a id="family-dsp-test-objectives"></a>
 ### Search benchmark functions
@@ -1175,7 +1277,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a256ca722ef5a9f2).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10158 (liquid_dsp: liquid_multimodal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10158) · [LMX adapter: audio.lm2:18300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18300)
+  <a id="reading-method-capi_a256ca722ef5a9f2"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326)
 
@@ -1200,7 +1304,9 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_cf40c698549ba71e).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10142 (liquid_dsp: liquid_rosenbrock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10142) · [LMX adapter: audio.lm2:18300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18300)
+  <a id="reading-method-capi_cf40c698549ba71e"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 - [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334)
 
@@ -1238,6 +1344,8 @@ An optimizer stores a current candidate and search settings. Provide an objectiv
 
   [Full method reference](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f3eeffc2015a3c50).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Digital signal processing](https://en.wikipedia.org/wiki/Digital_signal_processing) · [C source: liquid.h:10166 (liquid_dsp: liquid_spiral)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10166) · [LMX adapter: audio.lm2:18300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18300)
+  <a id="reading-method-capi_f3eeffc2015a3c50"></a>
+
+  [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Signal processing](audio-dsp.en.md)

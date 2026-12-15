@@ -47,7 +47,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_f7a5b65cecd0b080).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb_ini.h:245 (gb: gb_ini_error_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-245) · [LMX adapter: document.lm2:22706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22706)
+  <a id="reading-method-capi_f7a5b65cecd0b080"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`document\config\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22725)
 
@@ -63,7 +65,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_1c8fd6913e4e8f25).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb_ini.h:242 (gb: gb_ini_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-242) · [LMX adapter: document.lm2:22716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22716)
+  <a id="reading-method-capi_1c8fd6913e4e8f25"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`document\config\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22739)
 
@@ -79,7 +83,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_475832fbac434872).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Computer file](https://en.wikipedia.org/wiki/Computer_file) · [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library) · [C source: gb_ini.h:243 (gb: gb_ini_parse_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=en#line-243) · [LMX adapter: document.lm2:22730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22730)
+  <a id="reading-method-capi_475832fbac434872"></a>
+
+  [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
 - [`document\config\inih\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22785)
 
@@ -112,7 +118,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_a7d97347b980a1f3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:82 (inih: ini_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-82) · [LMX adapter: document.lm2:22772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22772)
+  <a id="reading-method-capi_a7d97347b980a1f3"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\inih\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22856)
 
@@ -137,7 +145,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_9a260b6f922c351c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:86 (inih: ini_parse_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-86) · [LMX adapter: document.lm2:22844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22844)
+  <a id="reading-method-capi_9a260b6f922c351c"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L22839)
 
@@ -162,7 +172,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_40fc52218d9c1768).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:91 (inih: ini_parse_stream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-91) · [LMX adapter: document.lm2:22825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22825)
+  <a id="reading-method-capi_40fc52218d9c1768"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L22801)
 
@@ -187,7 +199,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_1117ef09b39579e4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:97 (inih: ini_parse_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-97) · [LMX adapter: document.lm2:22789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22789)
+  <a id="reading-method-capi_1117ef09b39579e4"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
   <a id="scenario-more_data_ini_settings"></a>
   **Read INI settings and locate an invalid line**
@@ -253,7 +267,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/text_hash_extra_inih.md#method-capi_9e33c6ee265ffd85).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: INI file](https://en.wikipedia.org/wiki/INI_file) · [C source: ini.h:102 (inih: ini_parse_string_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=en#line-102) · [LMX adapter: document.lm2:22806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22806)
+  <a id="reading-method-capi_9e33c6ee265ffd85"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_parse`](../../docs/core_catalog/bindings/document.lm2#L23777)
 
@@ -271,7 +287,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_e9da4580c34079bf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:55 (tomlc99: toml_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-55) · [LMX adapter: document.lm2:23767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23767)
+  <a id="reading-method-capi_e9da4580c34079bf"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23762)
 
@@ -309,7 +327,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_a7e2c8a4373ace87).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:49 (tomlc99: toml_parse_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-49) · [LMX adapter: document.lm2:23752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23752)
+  <a id="reading-method-capi_a7e2c8a4373ace87"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23441)
 
@@ -345,7 +365,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_ff77ab45a161a1e3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1332 (libyaml: yaml_parser_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1332) · [LMX adapter: document.lm2:23437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23437)
+  <a id="reading-method-capi_ff77ab45a161a1e3"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23433)
 
@@ -381,7 +403,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_0b9aafe4da5a38ce).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1323 (libyaml: yaml_parser_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1323) · [LMX adapter: document.lm2:23428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23428)
+  <a id="reading-method-capi_0b9aafe4da5a38ce"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L23268)
 
@@ -397,7 +421,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_123d0afba056685c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1457 (libyaml: yaml_parser_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1457) · [LMX adapter: document.lm2:23261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23261)
+  <a id="reading-method-capi_123d0afba056685c"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
   <a id="scenario-more_data_yaml_sequence"></a>
   **Read a YAML sequence**
@@ -471,7 +497,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_3c71e56ca4bb5cc4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1432 (libyaml: yaml_parser_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1432) · [LMX adapter: document.lm2:23273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23273)
+  <a id="reading-method-capi_3c71e56ca4bb5cc4"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L23305)
 
@@ -487,7 +515,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1d61867547553cc2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1408 (libyaml: yaml_parser_scan)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1408) · [LMX adapter: document.lm2:23298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23298)
+  <a id="reading-method-capi_1d61867547553cc2"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23316)
 
@@ -503,7 +533,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_4fd6a018efd7f0d5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1384 (libyaml: yaml_parser_set_encoding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1384) · [LMX adapter: document.lm2:23310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23310)
+  <a id="reading-method-capi_4fd6a018efd7f0d5"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L23293)
 
@@ -519,7 +551,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1c3463a2b87c72db).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1373 (libyaml: yaml_parser_set_input)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1373) · [LMX adapter: document.lm2:23285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23285)
+  <a id="reading-method-capi_1c3463a2b87c72db"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23256)
 
@@ -555,7 +589,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_4cb66fe9f4078aed).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1361 (libyaml: yaml_parser_set_input_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1361) · [LMX adapter: document.lm2:23250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23250)
+  <a id="reading-method-capi_4cb66fe9f4078aed"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L23245)
 
@@ -571,7 +607,9 @@ INI delivers key–value pairs to a handler. TOML returns a table tree, while YA
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_a8565292d2ff7967).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1347 (libyaml: yaml_parser_set_input_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1347) · [LMX adapter: document.lm2:23237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23237)
+  <a id="reading-method-capi_a8565292d2ff7967"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 <a id="example-capi_1117ef09b39579e4"></a>
 ### LMX example · `ini_parse_string`
@@ -642,7 +680,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_9210f89c0c483df3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:103 (tomlc99: toml_array_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-103) · [LMX adapter: document.lm2:23782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23782)
+  <a id="reading-method-capi_9210f89c0c483df3"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L24040)
 
@@ -660,7 +700,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_637e536d5d965baf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:136 (tomlc99: toml_array_type)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-136) · [LMX adapter: document.lm2:24027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24027)
+  <a id="reading-method-capi_637e536d5d965baf"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23812)
 
@@ -696,7 +738,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_b4e770b49faa2f07).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:98 (tomlc99: toml_bool_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-98) · [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23805)
+  <a id="reading-method-capi_b4e770b49faa2f07"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23818)
 
@@ -732,7 +776,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_f21c5d51df147b8d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:100 (tomlc99: toml_double_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-100) · [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23805)
+  <a id="reading-method-capi_f21c5d51df147b8d"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23824)
 
@@ -768,7 +814,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_4374b2a1f03ccada).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:99 (tomlc99: toml_int_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-99) · [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23805)
+  <a id="reading-method-capi_4374b2a1f03ccada"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L23897)
 
@@ -786,7 +834,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_59e49fa8ca06d773).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:110 (tomlc99: toml_key_exists)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-110) · [LMX adapter: document.lm2:23889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23889)
+  <a id="reading-method-capi_59e49fa8ca06d773"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23848)
 
@@ -822,7 +872,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_ac66702396f1ee0a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:167 (tomlc99: toml_raw_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-167) · [LMX adapter: document.lm2:23841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23841)
+  <a id="reading-method-capi_ac66702396f1ee0a"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
   <a id="scenario-data_toml_array"></a>
   **Sum an array from TOML**
@@ -907,7 +959,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_01b0211771c2d7b3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:97 (tomlc99: toml_string_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-97) · [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23805)
+  <a id="reading-method-capi_01b0211771c2d7b3"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23801)
 
@@ -943,7 +997,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_84c3a3ce64cc9632).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:104 (tomlc99: toml_table_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-104) · [LMX adapter: document.lm2:23794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23794)
+  <a id="reading-method-capi_84c3a3ce64cc9632"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23837)
 
@@ -979,7 +1035,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_c38484a05faf165c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:101 (tomlc99: toml_timestamp_at)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-101) · [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23805)
+  <a id="reading-method-capi_c38484a05faf165c"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23149)
 
@@ -995,7 +1053,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_aa8772a89603b566).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:555 (libyaml: yaml_alias_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-555) · [LMX adapter: document.lm2:23142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23142)
+  <a id="reading-method-capi_aa8772a89603b566"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L22909)
 
@@ -1011,7 +1071,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_374859ede9aab319).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:862 (libyaml: yaml_document_get_node)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-862) · [LMX adapter: document.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22902)
+  <a id="reading-method-capi_374859ede9aab319"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L23354)
 
@@ -1027,7 +1089,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_407a4af8de805eae).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:881 (libyaml: yaml_document_get_root_node)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-881) · [LMX adapter: document.lm2:23349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23349)
+  <a id="reading-method-capi_407a4af8de805eae"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L23333)
 
@@ -1043,7 +1107,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1a91736824a0826b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1477 (libyaml: yaml_get_max_nest_level)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1477) · [LMX adapter: document.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23328)
+  <a id="reading-method-capi_1a91736824a0826b"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L23344)
 
@@ -1059,7 +1125,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_c51473f694120975).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:70 (libyaml: yaml_get_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-70) · [LMX adapter: document.lm2:23338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23338)
+  <a id="reading-method-capi_c51473f694120975"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L23325)
 
@@ -1087,7 +1155,9 @@ TOML distinguishes table-key lookup from array-index access. Typed queries check
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_fe32af449fdb6bfb).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:59 (libyaml: yaml_get_version_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-59) · [LMX adapter: document.lm2:23320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23320)
+  <a id="reading-method-capi_fe32af449fdb6bfb"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 <a id="example-capi_1a91736824a0826b"></a>
 ### LMX example · `yaml_get_max_nest_level`
@@ -1135,7 +1205,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_6addb3a4df304d5a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:158 (tomlc99: toml_set_memutil)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-158) · [LMX adapter: document.lm2:23712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23712)
+  <a id="reading-method-capi_6addb3a4df304d5a"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L22967)
 
@@ -1151,7 +1223,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_d208e0a9f6c2cf40).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:931 (libyaml: yaml_document_add_mapping)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-931) · [LMX adapter: document.lm2:22958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22958)
+  <a id="reading-method-capi_d208e0a9f6c2cf40"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L22953)
 
@@ -1167,7 +1241,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_75203c21606f8642).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:898 (libyaml: yaml_document_add_scalar)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-898) · [LMX adapter: document.lm2:22941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22941)
+  <a id="reading-method-capi_75203c21606f8642"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L22981)
 
@@ -1183,7 +1259,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_616ae835c8c7f099).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:915 (libyaml: yaml_document_add_sequence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-915) · [LMX adapter: document.lm2:22972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22972)
+  <a id="reading-method-capi_616ae835c8c7f099"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L23362)
 
@@ -1199,7 +1277,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_2d3a77310999549b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:847 (libyaml: yaml_document_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-847) · [LMX adapter: document.lm2:23358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23358)
+  <a id="reading-method-capi_2d3a77310999549b"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23395)
 
@@ -1235,7 +1315,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_026502298859ccb8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1833 (libyaml: yaml_emitter_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1833) · [LMX adapter: document.lm2:23391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23391)
+  <a id="reading-method-capi_026502298859ccb8"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L23078)
 
@@ -1251,7 +1333,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_519ad1ebd882cc1f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1999 (libyaml: yaml_emitter_dump)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1999) · [LMX adapter: document.lm2:23071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23071)
+  <a id="reading-method-capi_519ad1ebd882cc1f"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L23114)
 
@@ -1267,7 +1351,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_47cd6092b191ed54).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1939 (libyaml: yaml_emitter_set_break)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1939) · [LMX adapter: document.lm2:23108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23108)
+  <a id="reading-method-capi_47cd6092b191ed54"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L23010)
 
@@ -1303,7 +1389,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_0daf0d54090aca0e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1899 (libyaml: yaml_emitter_set_canonical)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1899) · [LMX adapter: document.lm2:23004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23004)
+  <a id="reading-method-capi_0daf0d54090aca0e"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23125)
 
@@ -1319,7 +1407,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_2f7502fa4e4616bc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1888 (libyaml: yaml_emitter_set_encoding)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1888) · [LMX adapter: document.lm2:23119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23119)
+  <a id="reading-method-capi_2f7502fa4e4616bc"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L23020)
 
@@ -1335,7 +1425,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_3ef51ff19062bd6d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1909 (libyaml: yaml_emitter_set_indent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1909) · [LMX adapter: document.lm2:23014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23014)
+  <a id="reading-method-capi_3ef51ff19062bd6d"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L23103)
 
@@ -1351,7 +1443,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_a3553ff50ea31b1a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1877 (libyaml: yaml_emitter_set_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1877) · [LMX adapter: document.lm2:23095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23095)
+  <a id="reading-method-capi_a3553ff50ea31b1a"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L23051)
 
@@ -1387,7 +1481,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_298c088b0780f441).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1865 (libyaml: yaml_emitter_set_output_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1865) · [LMX adapter: document.lm2:23045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23045)
+  <a id="reading-method-capi_298c088b0780f441"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L23066)
 
@@ -1403,7 +1499,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_b87d3db75bc675f6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1851 (libyaml: yaml_emitter_set_output_string)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1851) · [LMX adapter: document.lm2:23056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23056)
+  <a id="reading-method-capi_b87d3db75bc675f6"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L23030)
 
@@ -1439,7 +1537,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_d7e71f1a79311bca).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1929 (libyaml: yaml_emitter_set_unicode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1929) · [LMX adapter: document.lm2:23024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23024)
+  <a id="reading-method-capi_d7e71f1a79311bca"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L23040)
 
@@ -1468,7 +1568,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_f3e7d40768469049).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1919 (libyaml: yaml_emitter_set_width)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1919) · [LMX adapter: document.lm2:23034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23034)
+  <a id="reading-method-capi_f3e7d40768469049"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L23423)
 
@@ -1484,7 +1586,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_5adb1a7fb7cbbba3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:657 (libyaml: yaml_event_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-657) · [LMX adapter: document.lm2:23419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23419)
+  <a id="reading-method-capi_5adb1a7fb7cbbba3"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L22897)
 
@@ -1500,7 +1604,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_b61e8c0853d4a3dc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1491 (libyaml: yaml_set_max_nest_level)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1491) · [LMX adapter: document.lm2:22893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22893)
+  <a id="reading-method-capi_b61e8c0853d4a3dc"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L23450)
 
@@ -1516,7 +1622,9 @@ Build a YAML document from scalars, sequences and mappings, then pass it to the 
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_41d5ade9f8a89567).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:345 (libyaml: yaml_token_delete)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-345) · [LMX adapter: document.lm2:23446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23446)
+  <a id="reading-method-capi_41d5ade9f8a89567"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 <a id="purpose-structure"></a>
 ## Objects, arrays and resources
@@ -1566,7 +1674,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_77e21fd890345d6b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:121 (tomlc99: toml_array_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-121) · [LMX adapter: document.lm2:23901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23901)
+  <a id="reading-method-capi_77e21fd890345d6b"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L24050)
 
@@ -1596,7 +1706,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_9f74ed88731bde31).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:139 (tomlc99: toml_array_key)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-139) · [LMX adapter: document.lm2:24044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24044)
+  <a id="reading-method-capi_9f74ed88731bde31"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L24033)
 
@@ -1634,7 +1746,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_6bac848a8e56de2f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:130 (tomlc99: toml_array_kind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-130) · [LMX adapter: document.lm2:24027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24027)
+  <a id="reading-method-capi_6bac848a8e56de2f"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24060)
 
@@ -1672,7 +1786,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_f17a05b71ce615c8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:95 (tomlc99: toml_array_nelem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-95) · [LMX adapter: document.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24054)
+  <a id="reading-method-capi_f17a05b71ce615c8"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23860)
 
@@ -1708,7 +1824,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_ea0cd8ac819a0185).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:114 (tomlc99: toml_bool_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-114) · [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853)
+  <a id="reading-method-capi_ea0cd8ac819a0185"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23866)
 
@@ -1744,7 +1862,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_730875c89f027077).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:116 (tomlc99: toml_double_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-116) · [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853)
+  <a id="reading-method-capi_730875c89f027077"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_free`](../../docs/core_catalog/bindings/document.lm2#L24104)
 
@@ -1782,7 +1902,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_7a6fd6cc0cb8d1f7).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:62 (tomlc99: toml_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-62) · [LMX adapter: document.lm2:24098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24098)
+  <a id="reading-method-capi_7a6fd6cc0cb8d1f7"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23872)
 
@@ -1818,7 +1940,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_bb64740d2b42fc09).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:115 (tomlc99: toml_int_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-115) · [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853)
+  <a id="reading-method-capi_bb64740d2b42fc09"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23944)
 
@@ -1856,7 +1980,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_013ef6d12a9986db).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:108 (tomlc99: toml_key_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-108) · [LMX adapter: document.lm2:23936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23936)
+  <a id="reading-method-capi_013ef6d12a9986db"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23931)
 
@@ -1892,7 +2018,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_84c69666f59c6af0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:166 (tomlc99: toml_raw_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-166) · [LMX adapter: document.lm2:23924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23924)
+  <a id="reading-method-capi_84c69666f59c6af0"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23985)
 
@@ -1930,7 +2058,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_e50847cc2583c521).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:169 (tomlc99: toml_rtob)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-169) · [LMX adapter: document.lm2:23977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23977)
+  <a id="reading-method-capi_e50847cc2583c521"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L23956)
 
@@ -1946,7 +2076,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_3b2dc3718998dc4e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:171 (tomlc99: toml_rtod)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-171) · [LMX adapter: document.lm2:23949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23949)
+  <a id="reading-method-capi_3b2dc3718998dc4e"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23972)
 
@@ -1982,7 +2114,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_8568099e3eb2b62c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:172 (tomlc99: toml_rtod_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-172) · [LMX adapter: document.lm2:23961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23961)
+  <a id="reading-method-capi_8568099e3eb2b62c"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23998)
 
@@ -2020,7 +2154,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_aa4ef7b1d4a1edb2).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:170 (tomlc99: toml_rtoi)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-170) · [LMX adapter: document.lm2:23990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23990)
+  <a id="reading-method-capi_aa4ef7b1d4a1edb2"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L24010)
 
@@ -2056,7 +2192,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_67f34b1f9c2c77e8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:168 (tomlc99: toml_rtos)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-168) · [LMX adapter: document.lm2:24003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24003)
+  <a id="reading-method-capi_67f34b1f9c2c77e8"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
   <a id="scenario-data_toml_owned_string"></a>
   **Extract an owned string from TOML**
@@ -2132,7 +2270,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_27222b4a885694a1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:173 (tomlc99: toml_rtots)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-173) · [LMX adapter: document.lm2:24015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24015)
+  <a id="reading-method-capi_27222b4a885694a1"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23879)
 
@@ -2170,7 +2310,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_0094f31730766ec6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:112 (tomlc99: toml_string_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-112) · [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853)
+  <a id="reading-method-capi_0094f31730766ec6"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23920)
 
@@ -2206,7 +2348,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_75f98c4e30a945af).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:123 (tomlc99: toml_table_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-123) · [LMX adapter: document.lm2:23913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23913)
+  <a id="reading-method-capi_75f98c4e30a945af"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
   <a id="scenario-data_toml_server"></a>
   **Read a nested TOML configuration table**
@@ -2268,7 +2412,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_1161bfb9f7724054).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:151 (tomlc99: toml_table_key)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-151) · [LMX adapter: document.lm2:24065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24065)
+  <a id="reading-method-capi_1161bfb9f7724054"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L24081)
 
@@ -2286,7 +2432,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_68b9cbed05e47c9a).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:145 (tomlc99: toml_table_narr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-145) · [LMX adapter: document.lm2:24075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24075)
+  <a id="reading-method-capi_68b9cbed05e47c9a"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L24087)
 
@@ -2304,7 +2452,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_378a55c6d3ed52a8).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:142 (tomlc99: toml_table_nkval)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-142) · [LMX adapter: document.lm2:24075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24075)
+  <a id="reading-method-capi_378a55c6d3ed52a8"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L24093)
 
@@ -2322,7 +2472,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_0eade40fe32480b6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:148 (tomlc99: toml_table_ntab)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-148) · [LMX adapter: document.lm2:24075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-24075)
+  <a id="reading-method-capi_0eade40fe32480b6"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23885)
 
@@ -2358,7 +2510,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_17a10be1d9259004).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:118 (tomlc99: toml_timestamp_in)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-118) · [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23853)
+  <a id="reading-method-capi_17a10be1d9259004"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L23747)
 
@@ -2376,7 +2530,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_47901208b90c119c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:157 (tomlc99: toml_ucs_to_utf8)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-157) · [LMX adapter: document.lm2:23738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23738)
+  <a id="reading-method-capi_47901208b90c119c"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L23733)
 
@@ -2394,7 +2550,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_tomlc99.md#method-capi_d2ce916e8e035c7e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: TOML](https://en.wikipedia.org/wiki/TOML) · [C source: toml.h:156 (tomlc99: toml_utf8_to_ucs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.h&lang=en#line-156) · [LMX adapter: document.lm2:23723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23723)
+  <a id="reading-method-capi_d2ce916e8e035c7e"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L22936)
 
@@ -2410,7 +2568,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_e8549628be11afe1).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:960 (libyaml: yaml_document_append_mapping_pair)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-960) · [LMX adapter: document.lm2:22927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22927)
+  <a id="reading-method-capi_e8549628be11afe1"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L22922)
 
@@ -2426,7 +2586,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_f828f9735d289732).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:945 (libyaml: yaml_document_append_sequence_item)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-945) · [LMX adapter: document.lm2:22914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22914)
+  <a id="reading-method-capi_f828f9735d289732"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23137)
 
@@ -2442,7 +2604,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_e4b0bb01db806874).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:543 (libyaml: yaml_document_end_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-543) · [LMX adapter: document.lm2:23130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23130)
+  <a id="reading-method-capi_e4b0bb01db806874"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L22999)
 
@@ -2458,7 +2622,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_2bdee284069d4a92).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:834 (libyaml: yaml_document_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-834) · [LMX adapter: document.lm2:22986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22986)
+  <a id="reading-method-capi_2bdee284069d4a92"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23220)
 
@@ -2474,7 +2640,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_34a292517f1964a0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:524 (libyaml: yaml_document_start_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-524) · [LMX adapter: document.lm2:23208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23208)
+  <a id="reading-method-capi_34a292517f1964a0"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L23372)
 
@@ -2490,7 +2658,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_1470938906b3d461).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1982 (libyaml: yaml_emitter_close)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1982) · [LMX adapter: document.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23367)
+  <a id="reading-method-capi_1470938906b3d461"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23090)
 
@@ -2526,7 +2696,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_db07db0376b5f832).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1956 (libyaml: yaml_emitter_emit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1956) · [LMX adapter: document.lm2:23083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23083)
+  <a id="reading-method-capi_db07db0376b5f832"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L23377)
 
@@ -2542,7 +2714,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_b31cc29627ac10a0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:2010 (libyaml: yaml_emitter_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-2010) · [LMX adapter: document.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23367)
+  <a id="reading-method-capi_b31cc29627ac10a0"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23382)
 
@@ -2578,7 +2752,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_146a6e56f19d81ea).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1824 (libyaml: yaml_emitter_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1824) · [LMX adapter: document.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23367)
+  <a id="reading-method-capi_146a6e56f19d81ea"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L23387)
 
@@ -2594,7 +2770,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_dfee24bf8ae67038).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:1969 (libyaml: yaml_emitter_open)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-1969) · [LMX adapter: document.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23367)
+  <a id="reading-method-capi_dfee24bf8ae67038"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23405)
 
@@ -2610,7 +2788,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_bafafde262dd29cf).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:648 (libyaml: yaml_mapping_end_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-648) · [LMX adapter: document.lm2:23400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23400)
+  <a id="reading-method-capi_bafafde262dd29cf"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23183)
 
@@ -2626,7 +2806,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_eab280842ec8bc29).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:635 (libyaml: yaml_mapping_start_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-635) · [LMX adapter: document.lm2:23171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23171)
+  <a id="reading-method-capi_eab280842ec8bc29"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23203)
 
@@ -2642,7 +2824,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_9349c36760223bc5).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:580 (libyaml: yaml_scalar_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-580) · [LMX adapter: document.lm2:23188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23188)
+  <a id="reading-method-capi_9349c36760223bc5"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23410)
 
@@ -2658,7 +2842,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_88cb000880398ea7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:616 (libyaml: yaml_sequence_end_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-616) · [LMX adapter: document.lm2:23400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23400)
+  <a id="reading-method-capi_88cb000880398ea7"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23166)
 
@@ -2674,7 +2860,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_d7175f78dfe9b20f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:603 (libyaml: yaml_sequence_start_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-603) · [LMX adapter: document.lm2:23154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23154)
+  <a id="reading-method-capi_d7175f78dfe9b20f"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23415)
 
@@ -2690,7 +2878,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_f94ec5d9acb59493).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:502 (libyaml: yaml_stream_end_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-502) · [LMX adapter: document.lm2:23400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23400)
+  <a id="reading-method-capi_f94ec5d9acb59493"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 - [`document\config\yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23232)
 
@@ -2706,7 +2896,9 @@ Traverse TOML tables and arrays within their parsed document. YAML sequence item
 
   [Full method reference](../../docs/core_catalog/bindings/help/documents_libyaml.md#method-capi_388ac85491bb65b4).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: YAML](https://en.wikipedia.org/wiki/YAML) · [C source: yaml.h:490 (libyaml: yaml_stream_start_event_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Finclude%2Fyaml.h&lang=en#line-490) · [LMX adapter: document.lm2:23225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-23225)
+  <a id="reading-method-capi_388ac85491bb65b4"></a>
+
+  [Explore: How configuration files stay readable to people and programs](../read.html?doc=html/reading/configuration.en.md&lang=en)
 
 <a id="example-capi_f17a05b71ce615c8"></a>
 ### LMX example · `toml_array_nelem`

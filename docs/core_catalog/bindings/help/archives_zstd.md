@@ -64,7 +64,7 @@ ZDICT_DEPRECATED ( "use ZDICT_finalizeDictionary() instead" ) ZDICTLIB_STATIC_AP
 
 Source: [zdict.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474) · [LMX description: archives_zstd.lmx:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-57)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:474 (zstd: ZDICT_addEntropyTablesFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474) · [LMX description: archives_zstd.lmx:57](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-57)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b18c051e098d0327"></a>
@@ -129,7 +129,7 @@ since that is the cheapest to reference.
 
 Source: [zdict.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-227) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499) · [zdict.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:262 (zstd: ZDICT_finalizeDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6db03808d7ca41c3"></a>
@@ -176,7 +176,7 @@ Subtract the header length only after checking the result. For example, a 4,096-
 
 Source: [zdict.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:13984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13984)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:270 (zstd: ZDICT_getDictHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:13984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13984)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_04d3c199196dab74"></a>
@@ -209,7 +209,7 @@ archive\zstd\ZDICT_getDictID(input_dictBuffer input_dictSize)
 
 Source: [zdict.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:13996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13996)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:269 (zstd: ZDICT_getDictID)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:13996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13996)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9a6a17c6da99e008"></a>
@@ -239,7 +239,7 @@ archive\zstd\ZDICT_getErrorName(input_errorCode)
 
 Source: [zdict.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16046)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:272 (zstd: ZDICT_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16046)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b3a9cb40516483b6"></a>
@@ -269,7 +269,7 @@ archive\zstd\ZDICT_isError(input_errorCode)
 
 Source: [zdict.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16055)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:271 (zstd: ZDICT_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16055)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_94bd8f06bee54e81"></a>
@@ -316,7 +316,7 @@ If k is non-zero then we don't check multiple values of k, otherwise we check st
 
 Source: [zdict.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-357) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378) · [zdict.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:374 (zstd: ZDICT_optimizeTrainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a95b7bf003875787"></a>
@@ -364,7 +364,7 @@ If accel is zero, default value of 1 is used.
 
 Source: [zdict.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-400) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403) · [zdict.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:418 (zstd: ZDICT_optimizeTrainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15403](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6b3f975322b406cf"></a>
@@ -400,7 +400,7 @@ archive\zstd\ZDICT_trainFromBuffer(input_dictBuffer input_dictBufferCapacity inp
 
 Source: [zdict.h:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-190) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279) · [zdict.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:210 (zstd: ZDICT_trainFromBuffer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ea0c70926df0a9f3"></a>
@@ -437,7 +437,7 @@ archive\zstd\ZDICT_trainFromBuffer_cover(input_dictBuffer input_dictBufferCapaci
 
 Source: [zdict.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-338) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302) · [zdict.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:352 (zstd: ZDICT_trainFromBuffer_cover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_adcd988bc86cb263"></a>
@@ -474,7 +474,7 @@ archive\zstd\ZDICT_trainFromBuffer_fastCover(input_dictBuffer input_dictBufferCa
 
 Source: [zdict.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-379) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327) · [zdict.h:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:395 (zstd: ZDICT_trainFromBuffer_fastCover)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6252951d0241d27c"></a>
@@ -511,7 +511,7 @@ archive\zstd\ZDICT_trainFromBuffer_legacy(input_dictBuffer input_dictBufferCapac
 
 Source: [zdict.h:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-428) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352) · [zdict.h:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:443 (zstd: ZDICT_trainFromBuffer_legacy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15352](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ded0f917ca2b318a"></a>
@@ -545,7 +545,7 @@ archive\zstd\CCtxParams_getParameter(input_params input_param input_value)
 
 Source: [zstd.h:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2484) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609) · [zstd.h:2489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2489 (zstd: ZSTD_CCtxParams_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:15609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_801eefdd93e7c15b"></a>
@@ -578,7 +578,7 @@ archive\zstd\CCtxParams_init(input_cctxParams input_compressionLevel)
 
 Source: [zstd.h:2462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2462) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473) · [zstd.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2466 (zstd: ZSTD_CCtxParams_init)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_69505a85fb6391d9"></a>
@@ -635,7 +635,7 @@ This declaration belongs to the advanced API selected by ZSTD_STATIC_LINKING_ONL
 
 Source: [zstd.c:23978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-23978) · [zstd.h:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2468) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454) · [zstd.h:2438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2438) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454) · [zstd.h:2472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2472 (zstd: ZSTD_CCtxParams_init_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ec358fa1f7ee7801"></a>
@@ -677,7 +677,7 @@ See tests/zstreamtest.c for example usage.
 
 Source: [zstd.h:3038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3038) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487) · [zstd.h:3048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3048 (zstd: ZSTD_CCtxParams_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3048) · [LMX adapter: archive.lm2:14487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14487)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_f8f424ebeb24753e"></a>
@@ -709,7 +709,7 @@ archive\zstd\CCtxParams_reset(input_params)
 
 Source: [zstd.h:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2457) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821) · [zstd.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2460 (zstd: ZSTD_CCtxParams_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2970801b0014132e"></a>
@@ -744,7 +744,7 @@ archive\zstd\CCtxParams_setParameter(input_params input_param input_value)
 
 Source: [zstd.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2474) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437) · [zstd.h:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2482 (zstd: ZSTD_CCtxParams_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a84059c77d420e5f"></a>
@@ -778,7 +778,7 @@ archive\zstd\CCtx_getParameter(input_cctx input_param input_value)
 
 Source: [zstd.h:2429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2429) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593) · [zstd.h:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2434 (zstd: ZSTD_CCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:15593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3f17413822328e60"></a>
@@ -824,7 +824,7 @@ archive\zstd\CCtx_loadDictionary(input_cctx input_dict input_dictSize)
 
 Source: [zstd.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1131) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336) · [zstd.h:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1153 (zstd: ZSTD_CCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_607374ecf6587de3"></a>
@@ -860,7 +860,7 @@ archive\zstd\CCtx_loadDictionary_advanced(input_cctx input_dict input_dictSize i
 
 Source: [zstd.h:1166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1166) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415) · [zstd.h:1170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1170 (zstd: ZSTD_CCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a586a20ce5d40c8b"></a>
@@ -894,7 +894,7 @@ archive\zstd\CCtx_loadDictionary_byReference(input_cctx input_dict input_dictSiz
 
 Source: [zstd.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2086) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336) · [zstd.h:2089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2089 (zstd: ZSTD_CCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_62bb525677bb6a1d"></a>
@@ -931,7 +931,7 @@ archive\zstd\CCtx_refCDict(input_cctx input_cdict)
 
 Source: [zstd.h:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1172) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747) · [zstd.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1184 (zstd: ZSTD_CCtx_refCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:14747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_f2b4d49ad6f0de55"></a>
@@ -973,7 +973,7 @@ archive\zstd\CCtx_refPrefix(input_cctx input_prefix input_prefixSize)
 
 Source: [zstd.h:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1186) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370) · [zstd.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1205 (zstd: ZSTD_CCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_db33a091ad0af70f"></a>
@@ -1008,7 +1008,7 @@ archive\zstd\CCtx_refPrefix_advanced(input_cctx input_prefix input_prefixSize in
 
 Source: [zstd.h:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2091) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396) · [zstd.h:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2094 (zstd: ZSTD_CCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_7e3f469b101f525b"></a>
@@ -1039,7 +1039,7 @@ archive\zstd\CCtx_refThreadPool(input_cctx input_pool)
 
 Source: [zstd.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:14524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14524)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1985 (zstd: ZSTD_CCtx_refThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:14524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14524)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d7bc88eb5f8d7f87"></a>
@@ -1083,7 +1083,7 @@ Resetting session never fails. - The parameters : changes all parameters back to
 
 Source: [zstd.h:620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-620) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257) · [zstd.h:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:635 (zstd: ZSTD_CCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_743e7d1d99721176"></a>
@@ -1117,7 +1117,7 @@ archive\zstd\CCtx_setCParams(input_cctx input_cparams)
 
 Source: [zstd.h:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2040) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291) · [zstd.h:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2047 (zstd: ZSTD_CCtx_setCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8e4e9c64711e31fd"></a>
@@ -1150,7 +1150,7 @@ archive\zstd\CCtx_setFParams(input_cctx input_fparams)
 
 Source: [zstd.h:2049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2049) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307) · [zstd.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2053 (zstd: ZSTD_CCtx_setFParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_93c9693e62b6a194"></a>
@@ -1211,7 +1211,7 @@ Set one compression parameter, selected by enum ZSTD_cParameter. All parameters 
 
 Source: [zstd.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-584) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273) · [zstd.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273) · [streaming_compression.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-43)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:595 (zstd: ZSTD_CCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6d0a56829cd2948f"></a>
@@ -1244,7 +1244,7 @@ archive\zstd\CCtx_setParametersUsingCCtxParams(input_cctx input_params)
 
 Source: [zstd.h:2491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2491) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732) · [zstd.h:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2498 (zstd: ZSTD_CCtx_setParametersUsingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:14732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_de4aab0228e56298"></a>
@@ -1277,7 +1277,7 @@ archive\zstd\CCtx_setParams(input_cctx input_params)
 
 Source: [zstd.h:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2055) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322) · [zstd.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2059 (zstd: ZSTD_CCtx_setParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e32c63bc2283ddaf"></a>
@@ -1319,7 +1319,7 @@ archive\zstd\CCtx_setPledgedSrcSize(input_cctx input_pledgedSrcSize)
 
 Source: [zstd.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-597) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767) · [zstd.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:612 (zstd: ZSTD_CCtx_setPledgedSrcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:14767](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4ae0e367a636eb2e"></a>
@@ -1382,7 +1382,7 @@ for both input and output, to reduce the nb of roundtrips.
 
 Source: [zstd.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-859) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [zstd.h:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_compression.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-31)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:872 (zstd: ZSTD_CStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1ba8316f8ac7e521"></a>
@@ -1432,7 +1432,7 @@ archive\zstd\CStreamOutSize()
 
 Source: [zstd.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-33)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:873 (zstd: ZSTD_CStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_61a80d3a9f791f59"></a>
@@ -1466,7 +1466,7 @@ archive\zstd\DCtx_getParameter(input_dctx input_param input_value)
 
 Source: [zstd.h:2548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2548) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874) · [zstd.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2553 (zstd: ZSTD_DCtx_getParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:14874](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_cc837f674d445e3a"></a>
@@ -1509,7 +1509,7 @@ archive\zstd\DCtx_loadDictionary(input_dctx input_dict input_dictSize)
 
 Source: [zstd.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1208) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890) · [zstd.h:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1225 (zstd: ZSTD_DCtx_loadDictionary)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_7ce5520a8506281b"></a>
@@ -1545,7 +1545,7 @@ archive\zstd\DCtx_loadDictionary_advanced(input_dctx input_dict input_dictSize i
 
 Source: [zstd.h:1227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1227) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976) · [zstd.h:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1232 (zstd: ZSTD_DCtx_loadDictionary_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:14976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c96cee22f3ba266f"></a>
@@ -1579,7 +1579,7 @@ archive\zstd\DCtx_loadDictionary_byReference(input_dctx input_dict input_dictSiz
 
 Source: [zstd.h:2525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2525) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890) · [zstd.h:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2530 (zstd: ZSTD_DCtx_loadDictionary_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_32a0586a4f99cba0"></a>
@@ -1632,7 +1632,7 @@ will be managed, and referencing a dictionary effectively "discards" any previou
 
 Source: [zstd.h:1234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1234) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103) · [zstd.h:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1258 (zstd: ZSTD_DCtx_refDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5756e43130beb926"></a>
@@ -1694,7 +1694,7 @@ with ZSTD_error_stage_wrong during decompression.
 
 Source: [zstd.h:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1260) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930) · [zstd.h:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1298 (zstd: ZSTD_DCtx_refPrefix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:14930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2d37a56a395a1ca0"></a>
@@ -1729,7 +1729,7 @@ archive\zstd\DCtx_refPrefix_advanced(input_dctx input_prefix input_prefixSize in
 
 Source: [zstd.h:2532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2532) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956) · [zstd.h:2537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2537 (zstd: ZSTD_DCtx_refPrefix_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:14956](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_49eb19328ba53014"></a>
@@ -1762,7 +1762,7 @@ archive\zstd\DCtx_reset(input_dctx input_reset)
 
 Source: [zstd.h:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-714) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839) · [zstd.h:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:724 (zstd: ZSTD_DCtx_reset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:14839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d3c29a0d00eaf687"></a>
@@ -1787,7 +1787,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_setParameter() instead" ) ZSTDLIB_STATIC_API si
 
 Source: [zstd.h:2677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677) · [LMX description: archives_zstd.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-101)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2677 (zstd: ZSTD_DCtx_setFormat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677) · [LMX description: archives_zstd.lmx:101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-101)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_80731b804c70b4db"></a>
@@ -1820,7 +1820,7 @@ archive\zstd\DCtx_setMaxWindowSize(input_dctx input_maxWindowSize)
 
 Source: [zstd.h:2539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2539) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126) · [zstd.h:2546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2546 (zstd: ZSTD_DCtx_setMaxWindowSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a93ca57ef335f1e9"></a>
@@ -1854,7 +1854,7 @@ archive\zstd\DCtx_setParameter(input_dctx input_param input_value)
 
 Source: [zstd.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-705) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856) · [zstd.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:712 (zstd: ZSTD_DCtx_setParameter)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:14856](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4d8d9157edf28331"></a>
@@ -1916,7 +1916,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [zstd.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_decompression.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-20)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:983 (zstd: ZSTD_DStreamInSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c144a9956e42118b"></a>
@@ -1966,7 +1966,7 @@ archive\zstd\DStreamOutSize()
 
 Source: [zstd.h:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752) · [streaming_decompression.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-23)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:984 (zstd: ZSTD_DStreamOutSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_af69013399075e52"></a>
@@ -2000,7 +2000,7 @@ archive\zstd\adjustCParams(input_cPar input_srcSize input_dictSize)
 
 Source: [zstd.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2032) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923) · [zstd.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2038 (zstd: ZSTD_adjustCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:13923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0638446e33efbb21"></a>
@@ -2034,7 +2034,7 @@ archive\zstd\cParam_getBounds(input_cParam)
 
 Source: [zstd.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-575) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810) · [zstd.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:582 (zstd: ZSTD_cParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:13810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b869fe1f5d9a625d"></a>
@@ -2066,7 +2066,7 @@ archive\zstd\checkCParams(input_params)
 
 Source: [zstd.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2027) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838) · [zstd.h:2030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2030 (zstd: ZSTD_checkCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:13838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_401975d9a2ff1e21"></a>
@@ -2123,7 +2123,7 @@ archive\zstd\compress(input_dst input_dstCapacity input_src input_srcSize input_
 
 Source: [zstd.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-154) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528) · [zstd.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528) · [simple_compression.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-28)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:160 (zstd: ZSTD_compress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-160) · [LMX adapter: archive.lm2:15528](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15528)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3168cdfe9fad46f0"></a>
@@ -2167,7 +2167,7 @@ Behave the same as ZSTD_compressCCtx(), but compression parameters are set using
 
 Source: [zstd.h:637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-637) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551) · [zstd.h:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:649 (zstd: ZSTD_compress2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-649) · [LMX adapter: archive.lm2:14551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14551)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e7c80db3af5ed6a9"></a>
@@ -2192,7 +2192,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 Source: [zstd.h:3100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100) · [LMX description: archives_zstd.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-118)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3100 (zstd: ZSTD_compressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3100) · [LMX description: archives_zstd.lmx:118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-118)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ed54e9830079d9da"></a>
@@ -2222,7 +2222,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 Source: [zstd.h:3114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114) · [LMX description: archives_zstd.lmx:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-119)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3114 (zstd: ZSTD_compressBegin_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3114) · [LMX description: archives_zstd.lmx:119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-119)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_bbbbd21d58448763"></a>
@@ -2249,7 +2249,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 Source: [zstd.h:3104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104) · [LMX description: archives_zstd.lmx:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-120)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3104 (zstd: ZSTD_compressBegin_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3104) · [LMX description: archives_zstd.lmx:120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-120)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c233b9717fb39d2c"></a>
@@ -2278,7 +2278,7 @@ ZSTD_DEPRECATED ( "use advanced API to access custom parameters" ) ZSTDLIB_STATI
 
 Source: [zstd.h:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117) · [LMX description: archives_zstd.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-121)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3117 (zstd: ZSTD_compressBegin_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3117) · [LMX description: archives_zstd.lmx:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-121)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0186d65c5b0142f6"></a>
@@ -2305,7 +2305,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 Source: [zstd.h:3102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102) · [LMX description: archives_zstd.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-122)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3102 (zstd: ZSTD_compressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3102) · [LMX description: archives_zstd.lmx:122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-122)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_fa9b04f6f2324929"></a>
@@ -2333,7 +2333,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 Source: [zstd.h:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285) · [LMX description: archives_zstd.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-123)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3285 (zstd: ZSTD_compressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3285) · [LMX description: archives_zstd.lmx:123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-123)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c8501e55fe98b393"></a>
@@ -2385,7 +2385,7 @@ archive\zstd\compressBound(input_srcSize)
 
 Source: [zstd.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113) · [simple_compression.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_compression.c&lang=en#line-21)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:272 (zstd: ZSTD_compressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-272) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4d2b4f8b1c29abc9"></a>
@@ -2422,7 +2422,7 @@ archive\zstd\compressCCtx(input_cctx input_dst input_dstCapacity input_src input
 
 Source: [zstd.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-306) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602) · [zstd.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:314 (zstd: ZSTD_compressCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-314) · [LMX adapter: archive.lm2:14602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14602)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 <a id="scenario-zstd-reuse-context"></a>
 **Reuse one context for different messages**
@@ -2501,7 +2501,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 Source: [zstd.h:3107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107) · [LMX description: archives_zstd.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-126)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3107 (zstd: ZSTD_compressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3107) · [LMX description: archives_zstd.lmx:126](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-126)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_f1da51615ff14a8d"></a>
@@ -2529,7 +2529,7 @@ ZSTD_DEPRECATED ( "The buffer-less API is deprecated in favor of the normal stre
 
 Source: [zstd.h:3109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109) · [LMX description: archives_zstd.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-127)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3109 (zstd: ZSTD_compressEnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3109) · [LMX description: archives_zstd.lmx:127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-127)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6f432648a70fbf44"></a>
@@ -2602,7 +2602,7 @@ and cannot emit an RLE block that disagrees with the repcode history.
 
 Source: [zstd.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1712) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678) · [zstd.h:1749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1749 (zstd: ZSTD_compressSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1749) · [LMX adapter: archive.lm2:14678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14678)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_35a5ef2b5d261329"></a>
@@ -2653,7 +2653,7 @@ Any discrepancy will generate an error. - @litBufCapacity is the size of the und
 
 Source: [zstd.h:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1755) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648) · [zstd.h:1776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1776 (zstd: ZSTD_compressSequencesAndLiterals)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1776) · [LMX adapter: archive.lm2:14648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14648)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3f70e5f5fba5fa85"></a>
@@ -2687,7 +2687,7 @@ archive\zstd\compressStream(input_zcs input_output input_input)
 
 Source: [zstd.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-893) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822) · [zstd.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:899 (zstd: ZSTD_compressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-899) · [LMX adapter: archive.lm2:14822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14822)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9f378ce5eb81d8eb"></a>
@@ -2757,7 +2757,7 @@ Therefore, it's UB to invoke ZSTD_compressStream2() of ZSTD_compressStream() on 
 
 Source: [zstd.h:826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-826) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504) · [zstd.h:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504) · [streaming_compression.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-78)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:853 (zstd: ZSTD_compressStream2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-853) · [LMX adapter: archive.lm2:14504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14504)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1324394bcea9a01a"></a>
@@ -2796,7 +2796,7 @@ archive\zstd\compressStream2_simpleArgs(input_cctx input_dst input_dstCapacity i
 
 Source: [zstd.h:2501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2501) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706) · [zstd.h:2507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2507 (zstd: ZSTD_compressStream2_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2507) · [LMX adapter: archive.lm2:14706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14706)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c95e85baefd4e85b"></a>
@@ -2827,7 +2827,7 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2" ) ZSTDLIB_STATIC_API size_t ZSTD_compress
 
 Source: [zstd.h:2067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067) · [LMX description: archives_zstd.lmx:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-133)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2067 (zstd: ZSTD_compress_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2067) · [LMX description: archives_zstd.lmx:133](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-133)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6769cf30a5489526"></a>
@@ -2884,7 +2884,7 @@ archive\zstd\compress_usingCDict(input_cctx input_dst input_dstCapacity input_sr
 
 Source: [zstd.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1042) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625) · [zstd.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625) · [dictionary_compression.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1047 (zstd: ZSTD_compress_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1047) · [LMX adapter: archive.lm2:14625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14625)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_21ea11cd55880e80"></a>
@@ -2914,7 +2914,7 @@ ZSTD_DEPRECATED ( "use ZSTD_compress2 with ZSTD_CCtx_loadDictionary" ) ZSTDLIB_S
 
 Source: [zstd.h:2079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079) · [LMX description: archives_zstd.lmx:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-135)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2079 (zstd: ZSTD_compress_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2079) · [LMX description: archives_zstd.lmx:135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-135)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_7a8d2bfc173590cd"></a>
@@ -2953,7 +2953,7 @@ archive\zstd\compress_usingDict(input_ctx input_dst input_dstCapacity input_src 
 
 Source: [zstd.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-990) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574) · [zstd.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:997 (zstd: ZSTD_compress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-997) · [LMX adapter: archive.lm2:14574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14574)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_48a996bd5f8619db"></a>
@@ -3001,7 +3001,7 @@ archive\zstd\createCCtx()
 
 Source: [zstd.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:15708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15708) · [dictionary_compression.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-53)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:303 (zstd: ZSTD_createCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:15708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15708)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3dc4ec7ad278a871"></a>
@@ -3039,7 +3039,7 @@ for static allocation of CCtx for single-threaded compression.
 
 Source: [zstd.h:2437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2437) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716) · [zstd.h:2454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2454 (zstd: ZSTD_createCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:15716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2ef482ee099ffa8e"></a>
@@ -3069,7 +3069,7 @@ archive\zstd\createCCtx_advanced(input_customMem)
 
 Source: [zstd.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13850)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1960 (zstd: ZSTD_createCCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:13850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13850)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_06471215fc1afac5"></a>
@@ -3134,7 +3134,7 @@ This can be useful in a pipeline featuring ZSTD_compress_usingCDict() exclusivel
 
 Source: [zstd.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1022) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195) · [zstd.h:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195) · [dictionary_compression.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-33)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1034 (zstd: ZSTD_createCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b6bcc1abbb1b473e"></a>
@@ -3169,7 +3169,7 @@ archive\zstd\createCDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 Source: [zstd.h:1965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14153)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1965 (zstd: ZSTD_createCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14153)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5af12ec3d6fa4b3b"></a>
@@ -3206,7 +3206,7 @@ archive\zstd\createCDict_advanced2(input_dict input_dictSize input_dictLoadMetho
 
 Source: [zstd.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1988) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130) · [zstd.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1991 (zstd: ZSTD_createCDict_advanced2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_64643ee7b93df014"></a>
@@ -3240,7 +3240,7 @@ archive\zstd\createCDict_byReference(input_dictBuffer input_dictSize input_compr
 
 Source: [zstd.h:2009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2009) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195) · [zstd.h:2015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2015 (zstd: ZSTD_createCDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_de49286640ae8dd7"></a>
@@ -3268,7 +3268,7 @@ archive\zstd\createCStream()
 
 Source: [zstd.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:15728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15728)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:809 (zstd: ZSTD_createCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:15728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15728)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0c816f0d0bef0ce0"></a>
@@ -3298,7 +3298,7 @@ archive\zstd\createCStream_advanced(input_customMem)
 
 Source: [zstd.h:1961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13859)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1961 (zstd: ZSTD_createCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:13859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13859)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9717a8c1ea09e8b2"></a>
@@ -3346,7 +3346,7 @@ archive\zstd\createDCtx()
 
 Source: [zstd.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:15736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15736) · [dictionary_decompression.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-62)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:326 (zstd: ZSTD_createDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:15736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15736)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b0b8b0ddbe49a107"></a>
@@ -3376,7 +3376,7 @@ archive\zstd\createDCtx_advanced(input_customMem)
 
 Source: [zstd.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:13868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13868)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1962 (zstd: ZSTD_createDCtx_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:13868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13868)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6a8ab66afd95b092"></a>
@@ -3429,7 +3429,7 @@ archive\zstd\createDDict(input_dictBuffer input_dictSize)
 
 Source: [zstd.h:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1055) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962) · [zstd.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962) · [dictionary_decompression.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-24)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1058 (zstd: ZSTD_createDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d7e3c880dff31b96"></a>
@@ -3463,7 +3463,7 @@ archive\zstd\createDDict_advanced(input_dict input_dictSize input_dictLoadMethod
 
 Source: [zstd.h:1998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14175)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1998 (zstd: ZSTD_createDDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14175)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5b939b11f335548d"></a>
@@ -3496,7 +3496,7 @@ archive\zstd\createDDict_byReference(input_dictBuffer input_dictSize)
 
 Source: [zstd.h:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1060) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962) · [zstd.h:1065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1065 (zstd: ZSTD_createDDict_byReference)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:13962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_27799ab343d77f2b"></a>
@@ -3524,7 +3524,7 @@ archive\zstd\createDStream()
 
 Source: [zstd.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:15744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15744)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:941 (zstd: ZSTD_createDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:15744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15744)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_23d5343fcde9726c"></a>
@@ -3554,7 +3554,7 @@ archive\zstd\createDStream_advanced(input_customMem)
 
 Source: [zstd.h:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:13877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13877)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1963 (zstd: ZSTD_createDStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:13877](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13877)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_90a57ad6d60eae0c"></a>
@@ -3584,7 +3584,7 @@ archive\zstd\createThreadPool(input_numThreads)
 
 Source: [zstd.h:1983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16083)
 
-**Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1983 (zstd: ZSTD_createThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16083)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_566072334303ae06"></a>
@@ -3618,7 +3618,7 @@ archive\zstd\dParam_getBounds(input_dParam)
 
 Source: [zstd.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-696) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887) · [zstd.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:703 (zstd: ZSTD_dParam_getBounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:13887](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2cf106090bb714d1"></a>
@@ -3651,7 +3651,7 @@ archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
 
 Source: [zstd.h:3197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3197 (zstd: ZSTD_decodingBufferSize_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3197) · [LMX adapter: archive.lm2:16132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16132)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ad16ae631e328c4a"></a>
@@ -3707,7 +3707,7 @@ archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSi
 
 Source: [zstd.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-164) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429) · [zstd.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429) · [simple_decompression.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=en#line-37)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:173 (zstd: ZSTD_decompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-173) · [LMX adapter: archive.lm2:15429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15429)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5274d213365784b7"></a>
@@ -3739,7 +3739,7 @@ archive\zstd\decompressBegin(input_dctx)
 
 Source: [zstd.h:3199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3199) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869) · [zstd.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3206 (zstd: ZSTD_decompressBegin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3206) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_3820e06f91e5ef2a"></a>
@@ -3770,7 +3770,7 @@ archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
 
 Source: [zstd.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3208 (zstd: ZSTD_decompressBegin_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3208) · [LMX adapter: archive.lm2:15103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a3ef8128b5314c9a"></a>
@@ -3802,7 +3802,7 @@ archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
 
 Source: [zstd.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3207 (zstd: ZSTD_decompressBegin_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3207) · [LMX adapter: archive.lm2:14890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_bf8b1a4f34d984b4"></a>
@@ -3830,7 +3830,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 Source: [zstd.h:3287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3287) · [LMX description: archives_zstd.lmx:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-160)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3287 (zstd: ZSTD_decompressBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3287) · [LMX description: archives_zstd.lmx:160](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-160)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1f25ccb11bc703ff"></a>
@@ -3871,7 +3871,7 @@ archive\zstd\decompressBound(input_src input_srcSize)
 
 Source: [zstd.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1578) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1592 (zstd: ZSTD_decompressBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1592) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9c211fad7df28e49"></a>
@@ -3907,7 +3907,7 @@ archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src
 
 Source: [zstd.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3212) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.h:3218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.c:44444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-44444)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3218 (zstd: ZSTD_decompressContinue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3218) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_bfaccc708e5dbecf"></a>
@@ -3943,7 +3943,7 @@ archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src inp
 
 Source: [zstd.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-329) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998) · [zstd.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:337 (zstd: ZSTD_decompressDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-337) · [LMX adapter: archive.lm2:14998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14998)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_679d14c1ce5224b2"></a>
@@ -4015,7 +4015,7 @@ Streaming decompression function. Call repetitively to consume full input updati
 
 Source: [zstd.h:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-956) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142) · [zstd.h:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142) · [streaming_decompression.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_decompression.c&lang=en#line-56)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:981 (zstd: ZSTD_decompressStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-981) · [LMX adapter: archive.lm2:15142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15142)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_de82321fd284fd28"></a>
@@ -4053,7 +4053,7 @@ archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity 
 
 Source: [zstd.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2679) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079) · [zstd.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2685 (zstd: ZSTD_decompressStream_simpleArgs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2685) · [LMX adapter: archive.lm2:15079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15079)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9300c14320bcd1df"></a>
@@ -4110,7 +4110,7 @@ archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_
 
 Source: [zstd.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1072) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056) · [zstd.h:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056) · [dictionary_decompression.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-64)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1078 (zstd: ZSTD_decompress_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1078) · [LMX adapter: archive.lm2:15056](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15056)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b3552a02896e9e53"></a>
@@ -4148,7 +4148,7 @@ archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_s
 
 Source: [zstd.h:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1003) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031) · [zstd.h:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1011 (zstd: ZSTD_decompress_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1011) · [LMX adapter: archive.lm2:15031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15031)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e6c5d428dab7e149"></a>
@@ -4198,7 +4198,7 @@ NOTE: This function supports multi-frame input.
 
 Source: [zstd.h:1605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1605) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1628 (zstd: ZSTD_decompressionMargin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1628) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_dfaf2482220625de"></a>
@@ -4228,7 +4228,7 @@ archive\zstd\defaultCLevel()
 
 Source: [zstd.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:286 (zstd: ZSTD_defaultCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_fe1d50c3f54854fe"></a>
@@ -4261,7 +4261,7 @@ archive\zstd\endStream(input_zcs input_output)
 
 Source: [zstd.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-902) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802) · [zstd.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:903 (zstd: ZSTD_endStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_71d2b336e05d254d"></a>
@@ -4319,7 +4319,7 @@ ZSTD_estimateCCtxSize_usingCCtxParams() will return an error code if ZSTD_c_nbWo
 
 Source: [zstd.h:1826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1826) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901) · [zstd.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1853 (zstd: ZSTD_estimateCCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_63daf399bfb00f0a"></a>
@@ -4349,7 +4349,7 @@ archive\zstd\estimateCCtxSize_usingCCtxParams(input_params)
 
 Source: [zstd.h:1855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1855 (zstd: ZSTD_estimateCCtxSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d7d6a878e04b7eca"></a>
@@ -4379,7 +4379,7 @@ archive\zstd\estimateCCtxSize_usingCParams(input_cParams)
 
 Source: [zstd.h:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1854 (zstd: ZSTD_estimateCCtxSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_7b98909dc81e2d4a"></a>
@@ -4412,7 +4412,7 @@ archive\zstd\estimateCDictSize(input_dictSize input_compressionLevel)
 
 Source: [zstd.h:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1884) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654) · [zstd.h:1891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1891 (zstd: ZSTD_estimateCDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:15654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_5af7d6123f171e3b"></a>
@@ -4444,7 +4444,7 @@ archive\zstd\estimateCDictSize_advanced(input_dictSize input_cParams input_dictL
 
 Source: [zstd.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15626)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1892 (zstd: ZSTD_estimateCDictSize_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:15626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15626)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_54b1dee9d87ca3d2"></a>
@@ -4497,7 +4497,7 @@ In this case, get total size by adding ZSTD_estimate?DictSize
 
 Source: [zstd.h:1858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1858) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901) · [zstd.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1878 (zstd: ZSTD_estimateCStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:13901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e17b59ec85ca081b"></a>
@@ -4527,7 +4527,7 @@ archive\zstd\estimateCStreamSize_usingCCtxParams(input_params)
 
 Source: [zstd.h:1880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1880 (zstd: ZSTD_estimateCStreamSize_usingCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:15957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_af004c4456b31fea"></a>
@@ -4557,7 +4557,7 @@ archive\zstd\estimateCStreamSize_usingCParams(input_cParams)
 
 Source: [zstd.h:1879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1879 (zstd: ZSTD_estimateCStreamSize_usingCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:13824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4593046add561c9c"></a>
@@ -4585,7 +4585,7 @@ archive\zstd\estimateDCtxSize()
 
 Source: [zstd.h:1856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1856 (zstd: ZSTD_estimateDCtxSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:15752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e774c65661fac9f3"></a>
@@ -4616,7 +4616,7 @@ archive\zstd\estimateDDictSize(input_dictSize input_dictLoadMethod)
 
 Source: [zstd.h:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:15641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15641)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1893 (zstd: ZSTD_estimateDDictSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:15641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15641)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b12d9dc9727f1800"></a>
@@ -4646,7 +4646,7 @@ archive\zstd\estimateDStreamSize(input_maxWindowSize)
 
 Source: [zstd.h:1881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16074)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1881 (zstd: ZSTD_estimateDStreamSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16074](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16074)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a522d9c627454efb"></a>
@@ -4677,7 +4677,7 @@ archive\zstd\estimateDStreamSize_fromFrame(input_src input_srcSize)
 
 Source: [zstd.h:1882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1882 (zstd: ZSTD_estimateDStreamSize_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b20cfa599edf96bd"></a>
@@ -4725,7 +4725,7 @@ archive\zstd\findDecompressedSize(input_src input_srcSize)
 
 Source: [zstd.h:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1555) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:1576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1576 (zstd: ZSTD_findDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1576) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_aa79a7c76921c349"></a>
@@ -4777,7 +4777,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [zstd.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-216) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:227 (zstd: ZSTD_findFrameCompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-227) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0edae9e26573f9c2"></a>
@@ -4810,7 +4810,7 @@ archive\zstd\flushStream(input_zcs input_output)
 
 Source: [zstd.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-900) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802) · [zstd.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:901 (zstd: ZSTD_flushStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:14802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d0600b77263e088d"></a>
@@ -4858,7 +4858,7 @@ The offset is relative to the frame start. Too few input bytes yield an error co
 
 Source: [zstd.h:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1594) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021) · [zstd.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1598 (zstd: ZSTD_frameHeaderSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e3f5c3c6e141fcc6"></a>
@@ -4910,7 +4910,7 @@ archive\zstd\freeCCtx(input_cctx)
 
 Source: [zstd.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799) · [dictionary_compression.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-63)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:304 (zstd: ZSTD_freeCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a988b594bb4a21c9"></a>
@@ -4942,7 +4942,7 @@ archive\zstd\freeCCtxParams(input_params)
 
 Source: [zstd.h:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2455 (zstd: ZSTD_freeCCtxParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:15821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b8f26b19fb621e5a"></a>
@@ -4990,7 +4990,7 @@ archive\zstd\freeCDict(input_CDict)
 
 Source: [zstd.h:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1037) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838) · [zstd.h:1040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838) · [dictionary_compression.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_compression.c&lang=en#line-104)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1040 (zstd: ZSTD_freeCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:15838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e48f3c63ea7fe5c7"></a>
@@ -5022,7 +5022,7 @@ archive\zstd\freeCStream(input_zcs)
 
 Source: [zstd.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:15849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15849)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:810 (zstd: ZSTD_freeCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:15849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15849)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9519bc16376e96aa"></a>
@@ -5074,7 +5074,7 @@ archive\zstd\freeDCtx(input_dctx)
 
 Source: [zstd.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869) · [dictionary_decompression.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-72)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:327 (zstd: ZSTD_freeDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8194a25f0ec8d847"></a>
@@ -5122,7 +5122,7 @@ archive\zstd\freeDDict(input_ddict)
 
 Source: [zstd.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1067) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894) · [zstd.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894) · [dictionary_decompression.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-96)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1070 (zstd: ZSTD_freeDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:15894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_529d7b119ee8f933"></a>
@@ -5154,7 +5154,7 @@ archive\zstd\freeDStream(input_zds)
 
 Source: [zstd.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:942 (zstd: ZSTD_freeDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b625862812a3c2ab"></a>
@@ -5184,7 +5184,7 @@ archive\zstd\freeThreadPool(input_pool)
 
 Source: [zstd.h:1984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:15923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15923)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1984 (zstd: ZSTD_freeThreadPool)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:15923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15923)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_90803b6c8419d2ee"></a>
@@ -5212,7 +5212,7 @@ ZSTD_DEPRECATED ( "For debugging only, will be replaced by ZSTD_extractSequences
 
 Source: [zstd.h:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [LMX description: archives_zstd.lmx:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-196) · [zstd.c:6089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6089) · [zstd.c:6090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6090) · [zstd.c:6093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6093) · [zstd.c:6094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6094) · [zstd.c:6087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-6087)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1695 (zstd: ZSTD_generateSequences)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1695) · [LMX description: archives_zstd.lmx:196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-196)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6d220f0cceac8118"></a>
@@ -5236,7 +5236,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 Source: [zstd.h:3283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283) · [LMX description: archives_zstd.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-197)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3283 (zstd: ZSTD_getBlockSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283) · [LMX description: archives_zstd.lmx:197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-197)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a3addaaba370fde2"></a>
@@ -5269,7 +5269,7 @@ archive\zstd\getCParams(input_compressionLevel input_estimatedSrcSize input_dict
 
 Source: [zstd.h:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2017) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223) · [zstd.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2020 (zstd: ZSTD_getCParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a30eb585b0e111be"></a>
@@ -5294,7 +5294,7 @@ ZSTD_DEPRECATED ( "Replaced by ZSTD_getFrameContentSize" ) ZSTDLIB_API unsigned 
 
 Source: [zstd.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-214) · [LMX description: archives_zstd.lmx:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-199)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:214 (zstd: ZSTD_getDecompressedSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-214) · [LMX description: archives_zstd.lmx:199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-199)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_1a6f075cf11d4ffb"></a>
@@ -5326,7 +5326,7 @@ archive\zstd\getDictID_fromCDict(input_cdict)
 
 Source: [zstd.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1094) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981) · [zstd.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1098 (zstd: ZSTD_getDictID_fromCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:15981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_6ae584679becb71d"></a>
@@ -5378,7 +5378,7 @@ archive\zstd\getDictID_fromDDict(input_ddict)
 
 Source: [zstd.h:1100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1100) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023) · [zstd.h:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023) · [dictionary_decompression.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-50)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1104 (zstd: ZSTD_getDictID_fromDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16023](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_041813f41e26ad9d"></a>
@@ -5411,7 +5411,7 @@ archive\zstd\getDictID_fromDict(input_dict input_dictSize)
 
 Source: [zstd.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1088) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008) · [zstd.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1092 (zstd: ZSTD_getDictID_fromDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c5e192fbf915632c"></a>
@@ -5473,7 +5473,7 @@ Whatever dictionary is necessary is a hidden piece of information. Note : this u
 
 Source: [zstd.h:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1106) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063) · [zstd.h:1116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063) · [dictionary_decompression.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fdictionary_decompression.c&lang=en#line-51)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1116 (zstd: ZSTD_getDictID_fromFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_76814638b8f45501"></a>
@@ -5505,7 +5505,7 @@ archive\zstd\getErrorCode(input_functionResult)
 
 Source: [zstd.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16064)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:282 (zstd: ZSTD_getErrorCode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16064)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_44bbfeb8d8ce01cb"></a>
@@ -5537,7 +5537,7 @@ archive\zstd\getErrorName(input_result)
 
 Source: [zstd.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16092)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:283 (zstd: ZSTD_getErrorName)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16092](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16092)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_58f634ae736cf2c3"></a>
@@ -5569,7 +5569,7 @@ archive\zstd\getErrorString(input_code)
 
 Source: [zstd_errors.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:13799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13799)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd_errors.h:100 (zstd: ZSTD_getErrorString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:13799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13799)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_13af5c9a3b508a69"></a>
@@ -5648,7 +5648,7 @@ note: This function replaces `ZSTD_getDecompressedSize()`.
 
 Source: [zstd.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-179) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [zstd.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078) · [simple_decompression.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fsimple_decompression.c&lang=en#line-26)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:205 (zstd: ZSTD_getFrameContentSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 <a id="scenario-zstd-frame-size"></a>
 **Read the decoded size from a Zstandard frame**
@@ -5724,7 +5724,7 @@ archive\zstd\getFrameHeader(input_zfhPtr input_src input_srcSize)
 
 Source: [zstd.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-244) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168) · [zstd.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:249 (zstd: ZSTD_getFrameHeader)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_2346f1c391c9ea22"></a>
@@ -5759,7 +5759,7 @@ archive\zstd\getFrameHeader_advanced(input_zfhPtr input_src input_srcSize input_
 
 Source: [zstd.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1600) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186) · [zstd.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1603 (zstd: ZSTD_getFrameHeader_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_87f801e8240409ad"></a>
@@ -5791,7 +5791,7 @@ archive\zstd\getFrameProgression(input_cctx)
 
 Source: [zstd.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2818) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933) · [zstd.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2824 (zstd: ZSTD_getFrameProgression)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:15933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_622bc55c200ead3e"></a>
@@ -5825,7 +5825,7 @@ archive\zstd\getParams(input_compressionLevel input_estimatedSrcSize input_dictS
 
 Source: [zstd.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2022) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239) · [zstd.h:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2025 (zstd: ZSTD_getParams)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_fe3cad5a76fe302e"></a>
@@ -5870,7 +5870,7 @@ to compress with a dictionary.
 
 Source: [zstd.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-882) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789) · [zstd.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:892 (zstd: ZSTD_initCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:14789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_36ff9e540b219002"></a>
@@ -5898,7 +5898,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 Source: [zstd.h:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750) · [LMX description: archives_zstd.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-213)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2750 (zstd: ZSTD_initCStream_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750) · [LMX description: archives_zstd.lmx:213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-213)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e78c155bac5860e5"></a>
@@ -5924,7 +5924,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 Source: [zstd.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714) · [LMX description: archives_zstd.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-214)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2714 (zstd: ZSTD_initCStream_srcSize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714) · [LMX description: archives_zstd.lmx:214](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-214)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_d73c0b39a455dd4a"></a>
@@ -5949,7 +5949,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 Source: [zstd.h:2765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765) · [LMX description: archives_zstd.lmx:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-215)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2765 (zstd: ZSTD_initCStream_usingCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765) · [LMX description: archives_zstd.lmx:215](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-215)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_a2f606ed3fcaf549"></a>
@@ -5976,7 +5976,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset and ZSTD_CCtx_refCDict, see zstd.h for de
 
 Source: [zstd.h:2781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781) · [LMX description: archives_zstd.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-216)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2781 (zstd: ZSTD_initCStream_usingCDict_advanced)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781) · [LMX description: archives_zstd.lmx:216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-216)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_cc19338a9fd0065e"></a>
@@ -6003,7 +6003,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 Source: [zstd.h:2732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732) · [LMX description: archives_zstd.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-217)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2732 (zstd: ZSTD_initCStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732) · [LMX description: archives_zstd.lmx:217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-217)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4b578587d85d89db"></a>
@@ -6044,7 +6044,7 @@ ZSTD_DCtx_refDDict(zds, NULL);
 
 Source: [zstd.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-946) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905) · [zstd.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:954 (zstd: ZSTD_initDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:15905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_db92c717ae962271"></a>
@@ -6069,7 +6069,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_refDDict, see zstd.h for deta
 
 Source: [zstd.h:2864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864) · [LMX description: archives_zstd.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-219)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2864 (zstd: ZSTD_initDStream_usingDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864) · [LMX description: archives_zstd.lmx:219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-219)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_bf58228fbdd4a13d"></a>
@@ -6095,7 +6095,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset + ZSTD_DCtx_loadDictionary, see zstd.h fo
 
 Source: [zstd.h:2853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853) · [LMX description: archives_zstd.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-220)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2853 (zstd: ZSTD_initDStream_usingDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853) · [LMX description: archives_zstd.lmx:220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-220)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b674299c1eca324c"></a>
@@ -6140,7 +6140,7 @@ archive\zstd\initStaticCCtx(input_workspace input_workspaceSize)
 
 Source: [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1895) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220) · [zstd.h:1919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1919 (zstd: ZSTD_initStaticCCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_fa5375ef900d0d39"></a>
@@ -6176,7 +6176,7 @@ archive\zstd\initStaticCDict(input_workspace input_workspaceSize input_dict inpu
 
 Source: [zstd.h:1925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15451) · [zstd.c:29349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29349) · [zstd.c:29344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29344) · [zstd.c:29347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29347)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1925 (zstd: ZSTD_initStaticCDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15451)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_bcd3b262c5c0ff73"></a>
@@ -6209,7 +6209,7 @@ archive\zstd\initStaticCStream(input_workspace input_workspaceSize)
 
 Source: [zstd.h:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243) · [zstd.c:29525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-29525) · [zstd.h:1895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1895) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1920 (zstd: ZSTD_initStaticCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_eb12b2fe87c7e12e"></a>
@@ -6240,7 +6240,7 @@ archive\zstd\initStaticDCtx(input_workspace input_workspaceSize)
 
 Source: [zstd.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15255)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1922 (zstd: ZSTD_initStaticDCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15255)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c4f5334b719e9e88"></a>
@@ -6275,7 +6275,7 @@ archive\zstd\initStaticDDict(input_workspace input_workspaceSize input_dict inpu
 
 Source: [zstd.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15477)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1932 (zstd: ZSTD_initStaticDDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15477)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_956e2742c7fd5dd6"></a>
@@ -6308,7 +6308,7 @@ archive\zstd\initStaticDStream(input_workspace input_workspaceSize)
 
 Source: [zstd.h:1923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15266)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1923 (zstd: ZSTD_initStaticDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15266](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15266)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_357cc420a044f45f"></a>
@@ -6336,7 +6336,7 @@ ZSTD_DEPRECATED ( "The block API is deprecated in favor of the normal compressio
 
 Source: [zstd.h:3289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289) · [LMX description: archives_zstd.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-227)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3289 (zstd: ZSTD_insertBlock)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289) · [LMX description: archives_zstd.lmx:227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-227)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_b631dccf97cf6f6a"></a>
@@ -6366,7 +6366,7 @@ archive\zstd\isDeterministicBuild()
 
 Source: [zstd.h:3226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3226) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678) · [zstd.h:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3236 (zstd: ZSTD_isDeterministicBuild)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9dd75f33780541a0"></a>
@@ -6418,7 +6418,7 @@ archive\zstd\isError(input_result)
 
 Source: [zstd.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-276) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102) · [zstd.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102) · [streaming_compression.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fzstd%2Fexamples%2Fstreaming_compression.c&lang=en#line-47)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:281 (zstd: ZSTD_isError)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_e42cdb55c836df41"></a>
@@ -6451,7 +6451,7 @@ archive\zstd\isFrame(input_buffer input_size)
 
 Source: [zstd.h:2518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2518) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941) · [zstd.h:2523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2523 (zstd: ZSTD_isFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_9dad9af652a2116d"></a>
@@ -6484,7 +6484,7 @@ archive\zstd\isSkippableFrame(input_buffer input_size)
 
 Source: [zstd.h:1815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1815) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941) · [zstd.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1818 (zstd: ZSTD_isSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:13941](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4e215c2c331de2c6"></a>
@@ -6514,7 +6514,7 @@ archive\zstd\maxCLevel()
 
 Source: [zstd.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:285 (zstd: ZSTD_maxCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_78817dc0b704ec5a"></a>
@@ -6558,7 +6558,7 @@ setting of ZSTD_c_blockDelimiters as ZSTD_sf_noBlockDelimiters
 
 Source: [zstd.h:1699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1699) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204) · [zstd.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1710 (zstd: ZSTD_mergeBlockDelimiters)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_97ca6b7d954da259"></a>
@@ -6588,7 +6588,7 @@ archive\zstd\minCLevel()
 
 Source: [zstd.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:284 (zstd: ZSTD_minCLevel)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:15678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_43befd72b02b80f0"></a>
@@ -6618,7 +6618,7 @@ archive\zstd\nextInputType(input_dctx)
 
 Source: [zstd.h:3222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:15860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15860)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3222 (zstd: ZSTD_nextInputType)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:15860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15860)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4704d1af4174d333"></a>
@@ -6648,7 +6648,7 @@ archive\zstd\nextSrcSizeToDecompress(input_dctx)
 
 Source: [zstd.h:3210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3210 (zstd: ZSTD_nextSrcSizeToDecompress)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3210) · [LMX adapter: archive.lm2:15869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_c2bf796aa3e0957d"></a>
@@ -6695,7 +6695,7 @@ Returns an error if destination buffer is not large enough, or if the frame is n
 
 Source: [zstd.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1800) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571) · [zstd.h:1811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571) · [zstd.c:43749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=en#line-43749)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1811 (zstd: ZSTD_readSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:15571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0204a01127fc15e3"></a>
@@ -6749,7 +6749,7 @@ calling this function.
 
 Source: [zstd.h:3012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3012) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536) · [zstd.h:3032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3032 (zstd: ZSTD_registerSequenceProducer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3032) · [LMX adapter: archive.lm2:14536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14536)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_29cc3122c194a213"></a>
@@ -6774,7 +6774,7 @@ ZSTD_DEPRECATED ( "use ZSTD_CCtx_reset, see zstd.h for detailed instructions" ) 
 
 Source: [zstd.h:2806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806) · [LMX description: archives_zstd.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-239)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2806 (zstd: ZSTD_resetCStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806) · [LMX description: archives_zstd.lmx:239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-239)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8a854b1a8d75c682"></a>
@@ -6798,7 +6798,7 @@ ZSTD_DEPRECATED ( "use ZSTD_DCtx_reset, see zstd.h for detailed instructions" ) 
 
 Source: [zstd.h:2874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874) · [LMX description: archives_zstd.lmx:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-240)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2874 (zstd: ZSTD_resetDStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874) · [LMX description: archives_zstd.lmx:240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-240)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_7dbefc9b47df67de"></a>
@@ -6833,7 +6833,7 @@ archive\zstd\sequenceBound(input_srcSize)
 
 Source: [zstd.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1656) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113) · [zstd.h:1663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1663 (zstd: ZSTD_sequenceBound)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1663) · [LMX adapter: archive.lm2:16113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16113)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_94accdbfaea32920"></a>
@@ -6865,7 +6865,7 @@ archive\zstd\sizeof_CCtx(input_cctx)
 
 Source: [zstd.h:1303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1303) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945) · [zstd.h:1306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1306 (zstd: ZSTD_sizeof_CCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:15945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8fe3f13389cb8466"></a>
@@ -6907,7 +6907,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [zstd.h:1310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:15972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15972)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1310 (zstd: ZSTD_sizeof_CDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:15972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15972)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_ca2a92c5df8c382a"></a>
@@ -6937,7 +6937,7 @@ archive\zstd\sizeof_CStream(input_zcs)
 
 Source: [zstd.h:1308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:15994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15994)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1308 (zstd: ZSTD_sizeof_CStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:15994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15994)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_0831aef15fc5b10a"></a>
@@ -6967,7 +6967,7 @@ archive\zstd\sizeof_DCtx(input_dctx)
 
 Source: [zstd.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16004)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1307 (zstd: ZSTD_sizeof_DCtx)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16004](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16004)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_072bdc2ab5be510c"></a>
@@ -6997,7 +6997,7 @@ archive\zstd\sizeof_DDict(input_ddict)
 
 Source: [zstd.h:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16014)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1311 (zstd: ZSTD_sizeof_DDict)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16014)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_df7c54bc0fbf57d6"></a>
@@ -7027,7 +7027,7 @@ archive\zstd\sizeof_DStream(input_zds)
 
 Source: [zstd.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16036)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1309 (zstd: ZSTD_sizeof_DStream)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16036)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4838977939ca9de9"></a>
@@ -7065,7 +7065,7 @@ archive\zstd\toFlushNow(input_cctx)
 
 Source: [zstd.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2826) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799) · [zstd.h:2839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2839 (zstd: ZSTD_toFlushNow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:15799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_4ff949c990ba23b6"></a>
@@ -7103,7 +7103,7 @@ archive\zstd\versionNumber()
 
 Source: [zstd.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-117) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788) · [zstd.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:119 (zstd: ZSTD_versionNumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:15788](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_fb3d37ab8d5de945"></a>
@@ -7133,7 +7133,7 @@ archive\zstd\versionString()
 
 Source: [zstd.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-126) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669) · [zstd.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:128 (zstd: ZSTD_versionString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:15669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)
 
 
 <a id="method-capi_8e7ef085db6d9595"></a>
@@ -7182,4 +7182,4 @@ with a 4-byte unsigned int, or if the parameter magicVariant is greater than 15 
 
 Source: [zstd.h:1783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1783) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551) · [zstd.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551)
 
-**Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1796 (zstd: ZSTD_writeSkippableFrame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:15551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551)
+[Explore: How repetition and probability help compress data](../../../../html/read.html?doc=html/reading/compression.en.md&lang=en)

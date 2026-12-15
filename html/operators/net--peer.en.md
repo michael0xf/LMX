@@ -45,7 +45,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_a0bedad9aeabdc21).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_a0bedad9aeabdc21"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4016)
 
@@ -61,7 +63,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_87d759b3f449d254).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_87d759b3f449d254"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L4111)
 
@@ -77,7 +81,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_b56355158bb3c14e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_b56355158bb3c14e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4117)
 
@@ -93,7 +99,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_4ef42a1202e7ae3b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_4ef42a1202e7ae3b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L3682)
 
@@ -109,7 +117,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5afffcee93b17b95).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5afffcee93b17b95"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4126)
 
@@ -125,7 +135,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_8f6a5eb711991e9f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_8f6a5eb711991e9f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3970)
 
@@ -141,7 +153,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_43dae543cc2f087d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_43dae543cc2f087d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3957)
 
@@ -171,7 +185,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_8a777f03aeffb190).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_8a777f03aeffb190"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L8767)
 
@@ -191,7 +207,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_cc3996afb49ea388).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:569 (enet: enet_host_connect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-569) · [LMX adapter: net.lm2:8753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8753)
+  <a id="reading-method-capi_cc3996afb49ea388"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L9086)
 
@@ -221,7 +239,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d2bf17e64f0360d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:567 (enet: enet_host_create)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-567) · [LMX adapter: net.lm2:9069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9069)
+  <a id="reading-method-capi_d2bf17e64f0360d4"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L9189)
 
@@ -239,7 +259,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f2a35b058b676fe3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:568 (enet: enet_host_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-568) · [LMX adapter: net.lm2:9178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9178)
+  <a id="reading-method-capi_f2a35b058b676fe3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L8831)
 
@@ -257,7 +279,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_c325e5a3b04d492e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:588 (enet: enet_peer_disconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-588) · [LMX adapter: net.lm2:8823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+  <a id="reading-method-capi_c325e5a3b04d492e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L8839)
 
@@ -275,7 +299,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_1950d17151ecb8c9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:590 (enet: enet_peer_disconnect_later)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-590) · [LMX adapter: net.lm2:8823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+  <a id="reading-method-capi_1950d17151ecb8c9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L8848)
 
@@ -293,7 +319,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_6060085453caaf07).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:589 (enet: enet_peer_disconnect_now)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-589) · [LMX adapter: net.lm2:8823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+  <a id="reading-method-capi_6060085453caaf07"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9254)
 
@@ -309,7 +337,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_41efd8f67f308ac1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:601 (enet: enet_peer_on_connect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-601) · [LMX adapter: net.lm2:9249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+  <a id="reading-method-capi_41efd8f67f308ac1"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9260)
 
@@ -325,7 +355,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_59b59a7f1d84b768).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:602 (enet: enet_peer_on_disconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-602) · [LMX adapter: net.lm2:9249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+  <a id="reading-method-capi_59b59a7f1d84b768"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L9275)
 
@@ -343,7 +375,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_00573c214da3068a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:587 (enet: enet_peer_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-587) · [LMX adapter: net.lm2:9249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+  <a id="reading-method-capi_00573c214da3068a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9281)
 
@@ -359,7 +393,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_daaa0ba8bd67a553).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:593 (enet: enet_peer_reset_queues)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-593) · [LMX adapter: net.lm2:9249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+  <a id="reading-method-capi_daaa0ba8bd67a553"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Connection options
 
@@ -387,7 +423,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_74d57b9c65513642).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_74d57b9c65513642"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4084)
 
@@ -403,7 +441,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_1b1863732546e743).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_1b1863732546e743"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4090)
 
@@ -419,7 +459,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_68112a86a001af33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_68112a86a001af33"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4102)
 
@@ -435,7 +477,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_cf0e91312d94f8e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_cf0e91312d94f8e9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L4142)
 
@@ -451,7 +495,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_7198be6c17b22e60).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_7198be6c17b22e60"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L3650)
 
@@ -467,7 +513,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_e9cea56344ef5cc6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_e9cea56344ef5cc6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L4073)
 
@@ -483,7 +531,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_0550ec2dc5571007).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_0550ec2dc5571007"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3902)
 
@@ -499,7 +549,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_812d61668d1143ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_812d61668d1143ec"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3928)
 
@@ -515,7 +567,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_9b1f695c0e60fe5a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_9b1f695c0e60fe5a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3934)
 
@@ -531,7 +585,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_33c9fc421c204c25).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_33c9fc421c204c25"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3946)
 
@@ -547,7 +603,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5ff53d56cff5b272).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5ff53d56cff5b272"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3867)
 
@@ -582,7 +640,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_5f50bd2ed16fd54f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_5f50bd2ed16fd54f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3856)
 
@@ -608,7 +668,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_ea836941380d6452).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_ea836941380d6452"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4131)
 
@@ -624,7 +686,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_7a97c4baaa8f5669).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_7a97c4baaa8f5669"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L8703)
 
@@ -642,7 +706,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_66940a52dc133bf4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:577 (enet: enet_host_bandwidth_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-577) · [LMX adapter: net.lm2:8694](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8694)
+  <a id="reading-method-capi_66940a52dc133bf4"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9183)
 
@@ -658,7 +724,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_cfc8bbf50881d96e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:578 (enet: enet_host_bandwidth_throttle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-578) · [LMX adapter: net.lm2:9178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9178)
+  <a id="reading-method-capi_cfc8bbf50881d96e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L8717)
 
@@ -676,7 +744,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_4dcc7ce8c879559e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:573 (enet: enet_host_broadcast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-573) · [LMX adapter: net.lm2:8708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8708)
+  <a id="reading-method-capi_4dcc7ce8c879559e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L8792)
 
@@ -707,7 +777,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_031a97569f2c730e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:576 (enet: enet_host_channel_limit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-576) · [LMX adapter: net.lm2:8784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8784)
+  <a id="reading-method-capi_031a97569f2c730e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L8779)
 
@@ -725,7 +797,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_07cc1209f93ed7b7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:574 (enet: enet_host_compress)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-574) · [LMX adapter: net.lm2:8772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8772)
+  <a id="reading-method-capi_07cc1209f93ed7b7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L9206)
 
@@ -745,7 +819,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_9c5b94a085865ed4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:575 (enet: enet_host_compress_with_range_coder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-575) · [LMX adapter: net.lm2:9199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9199)
+  <a id="reading-method-capi_9c5b94a085865ed4"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9174)
 
@@ -761,7 +837,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f654efcba3a07e3f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:580 (enet: enet_host_random)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-580) · [LMX adapter: net.lm2:9168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9168)
+  <a id="reading-method-capi_f654efcba3a07e3f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L9117)
 
@@ -777,7 +855,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_77aa20150b1ea626).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:579 (enet: enet_host_random_seed)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-579) · [LMX adapter: net.lm2:9112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9112)
+  <a id="reading-method-capi_77aa20150b1ea626"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9245)
 
@@ -793,7 +873,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_5ae0330c30d19e1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:594 (enet: enet_peer_has_outgoing_commands)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-594) · [LMX adapter: net.lm2:9239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9239)
+  <a id="reading-method-capi_5ae0330c30d19e1f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L9268)
 
@@ -811,7 +893,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_5c9e4bc633700f75).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:584 (enet: enet_peer_ping)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-584) · [LMX adapter: net.lm2:9249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9249)
+  <a id="reading-method-capi_5c9e4bc633700f75"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L8855)
 
@@ -838,7 +922,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_3c4113e5ab3f07b0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:585 (enet: enet_peer_ping_interval)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-585) · [LMX adapter: net.lm2:8823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8823)
+  <a id="reading-method-capi_3c4113e5ab3f07b0"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8930)
 
@@ -854,7 +940,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_58e11d7479c3fa9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:595 (enet: enet_peer_setup_outgoing_command)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-595) · [LMX adapter: net.lm2:8922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8922)
+  <a id="reading-method-capi_58e11d7479c3fa9c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L8819)
 
@@ -870,7 +958,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_4843059d4dc2777a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:592 (enet: enet_peer_throttle)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-592) · [LMX adapter: net.lm2:8811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8811)
+  <a id="reading-method-capi_4843059d4dc2777a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L8870)
 
@@ -920,7 +1010,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_d8eaace214de8a19).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:591 (enet: enet_peer_throttle_configure)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-591) · [LMX adapter: net.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8860)
+  <a id="reading-method-capi_d8eaace214de8a19"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L8879)
 
@@ -952,7 +1044,9 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_dab361d10782627b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:586 (enet: enet_peer_timeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-586) · [LMX adapter: net.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8860)
+  <a id="reading-method-capi_dab361d10782627b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Sending and receiving data
 
@@ -1005,7 +1099,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_afdd0f2a9111ebd6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_afdd0f2a9111ebd6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3887)
 
@@ -1049,7 +1145,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_7ada3ae9978b32df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_7ada3ae9978b32df"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L9001)
 
@@ -1081,7 +1179,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_289a493a5e43989a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:583 (enet: enet_peer_receive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-583) · [LMX adapter: net.lm2:8992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8992)
+  <a id="reading-method-capi_289a493a5e43989a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L8895)
 
@@ -1113,7 +1213,9 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_f0b12ca441a9b669).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:582 (enet: enet_peer_send)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-582) · [LMX adapter: net.lm2:8884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8884)
+  <a id="reading-method-capi_f0b12ca441a9b669"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Queues and event servicing
 
@@ -1142,7 +1244,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_d0044db4a141c00b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_d0044db4a141c00b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L3998)
 
@@ -1174,7 +1278,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_8d16859e2d296079).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_8d16859e2d296079"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3916)
 
@@ -1190,7 +1296,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/bundles_extra_cute_net.md#method-capi_f24880ae276fdf53).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+  <a id="reading-method-capi_f24880ae276fdf53"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L8731)
 
@@ -1212,7 +1320,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_9231fb418f86124f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:570 (enet: enet_host_check_events)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-570) · [LMX adapter: net.lm2:8722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8722)
+  <a id="reading-method-capi_9231fb418f86124f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L9195)
 
@@ -1237,7 +1347,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_176ee1420728e47a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:572 (enet: enet_host_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-572) · [LMX adapter: net.lm2:9178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9178)
+  <a id="reading-method-capi_176ee1420728e47a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L8748)
 
@@ -1266,7 +1378,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_3153064a9e075cfd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:571 (enet: enet_host_service)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-571) · [LMX adapter: net.lm2:8736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8736)
+  <a id="reading-method-capi_3153064a9e075cfd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8909)
 
@@ -1282,7 +1396,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7dc1e2c6dd57cb4c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:600 (enet: enet_peer_dispatch_incoming_reliable_commands)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-600) · [LMX adapter: net.lm2:8900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8900)
+  <a id="reading-method-capi_7dc1e2c6dd57cb4c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8917)
 
@@ -1298,7 +1414,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_121daf251e11445c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:599 (enet: enet_peer_dispatch_incoming_unreliable_commands)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-599) · [LMX adapter: net.lm2:8900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8900)
+  <a id="reading-method-capi_121daf251e11445c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L8967)
 
@@ -1314,7 +1432,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_eb73d3dd42a634a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:598 (enet: enet_peer_queue_acknowledgement)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-598) · [LMX adapter: net.lm2:8956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8956)
+  <a id="reading-method-capi_eb73d3dd42a634a3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L8951)
 
@@ -1330,7 +1450,9 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_7160313a754e0c09).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:597 (enet: enet_peer_queue_incoming_command)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-597) · [LMX adapter: net.lm2:8935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8935)
+  <a id="reading-method-capi_7160313a754e0c09"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8987)
 
@@ -1346,6 +1468,8 @@ Queues retain pending work and event servicing advances communication.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_enet.md#method-capi_28692119266604f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: Reliable User Datagram Protocol](https://en.wikipedia.org/wiki/Reliable_User_Datagram_Protocol) · [C source: enet.h:596 (enet: enet_peer_queue_outgoing_command)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Finclude%2Fenet%2Fenet.h&lang=en#line-596) · [LMX adapter: net.lm2:8972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8972)
+  <a id="reading-method-capi_28692119266604f9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

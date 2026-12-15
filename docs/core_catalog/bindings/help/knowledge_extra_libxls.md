@@ -67,7 +67,7 @@ document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
 
 Source: [xlstool.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-325) · [xlstool.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-42) · [LMX adapter: document.lm2:102884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102884)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_4d6e3214891075f1"></a>
@@ -102,7 +102,7 @@ document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 
 Source: [xlstool.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-391) · [xlstool.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-45) · [LMX adapter: document.lm2:102866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102866)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_01b131cd2962fa7a"></a>
@@ -135,7 +135,7 @@ document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 
 Source: [xlstool.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-352) · [xlstool.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-44) · [LMX adapter: document.lm2:102853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102853)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_be2c6a85a71d6ef9"></a>
@@ -169,7 +169,7 @@ document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
 
 Source: [xlstool.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-360) · [xlstool.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-43) · [LMX adapter: document.lm2:102884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102884)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_7c4fafdf5f185b00"></a>
@@ -199,7 +199,7 @@ document\sheet\libxls\verbose(input_str)
 
 Source: [xlstool.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=en#line-140) · [xlstool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-40) · [LMX adapter: document.lm2:103007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103007)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_98e5bc973eafaddd"></a>
@@ -229,7 +229,7 @@ document\sheet\libxls\xls(input_debug)
 
 Source: [xls.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-69) · [LMX adapter: document.lm2:102817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102817)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_1f58092a9bb2c740"></a>
@@ -261,7 +261,7 @@ document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 
 Source: [xls.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-94) · [LMX adapter: document.lm2:102967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102967)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_d67d553341954d94"></a>
@@ -289,7 +289,7 @@ document\sheet\libxls\xls_close_WB(input_pWB)
 
 Source: [xls.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-80) · [LMX adapter: document.lm2:103094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103094)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_1821ddb66162cc4a"></a>
@@ -317,7 +317,7 @@ document\sheet\libxls\xls_close_WS(input_pWS)
 
 Source: [xls.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-87) · [LMX adapter: document.lm2:103120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103120)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_bea9aa3ea4ae67f0"></a>
@@ -345,7 +345,7 @@ document\sheet\libxls\xls_close_summaryInfo(input_pSI)
 
 Source: [xls.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-90) · [LMX adapter: document.lm2:103062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103062)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_d84bf9d1ce5965e3"></a>
@@ -375,7 +375,7 @@ document\sheet\libxls\xls_getCSS(input_pWB)
 
 Source: [xlstool.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-56) · [LMX adapter: document.lm2:103072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103072)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_ae34785fdcd44863"></a>
@@ -406,7 +406,7 @@ document\sheet\libxls\xls_getColor(input_color input_def)
 
 Source: [xlstool.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-46) · [LMX adapter: document.lm2:102827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102827)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_2cacd2a0f64e557d"></a>
@@ -436,7 +436,7 @@ document\sheet\libxls\xls_getError(input_code)
 
 Source: [xls.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-67) · [LMX adapter: document.lm2:103138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103138)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_30011475b41714eb"></a>
@@ -476,7 +476,7 @@ Zero means there is no address. For a nonzero result the library determines how 
 
 Source: [xls.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-66) · [LMX adapter: document.lm2:102979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102979)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_ebc55cf8cb3dc39b"></a>
@@ -507,7 +507,7 @@ document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 
 Source: [xls.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-86) · [LMX adapter: document.lm2:102926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102926)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_6cfd47a35de98340"></a>
@@ -539,7 +539,7 @@ document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 
 Source: [xlstool.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-55) · [LMX adapter: document.lm2:102939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102939)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_522df0bb30c79432"></a>
@@ -572,7 +572,7 @@ document\sheet\libxls\xls_open(input_file input_charset)
 
 Source: [xls.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-82) · [LMX adapter: document.lm2:102805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102805) · [xls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-83) · [LMX adapter: document.lm2:102805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102805)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_fd9de24b3fa4b246"></a>
@@ -605,7 +605,7 @@ document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset in
 
 Source: [xls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-78) · [LMX adapter: document.lm2:102910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102910)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 <a id="scenario-more_data_xls_cells"></a>
 **Read cells from a legacy XLS workbook**
@@ -673,7 +673,7 @@ document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
 
 Source: [xls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-75) · [LMX adapter: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102839) · [xls.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-77) · [LMX adapter: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102839) · [xls.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-76) · [LMX adapter: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102839)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_cb8934b986ec8584"></a>
@@ -703,7 +703,7 @@ document\sheet\libxls\xls_parseWorkBook(input_pWB)
 
 Source: [xls.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-72) · [LMX adapter: document.lm2:103109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103109)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_3dc46c6009dda7cf"></a>
@@ -733,7 +733,7 @@ document\sheet\libxls\xls_parseWorkSheet(input_pWS)
 
 Source: [xls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-73) · [LMX adapter: document.lm2:103128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103128)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_57b635c37b2d674b"></a>
@@ -766,7 +766,7 @@ document\sheet\libxls\xls_row(input_pWS input_cellRow)
 
 Source: [xls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-92) · [LMX adapter: document.lm2:102954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102954) · [xls.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-93) · [LMX adapter: document.lm2:102954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102954)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_4a03f59f5356a653"></a>
@@ -794,7 +794,7 @@ document\sheet\libxls\xls_set_formula_hander(input_handler)
 
 Source: [xls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-70) · [LMX adapter: document.lm2:103148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103148)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_8a0df3afbdacee4a"></a>
@@ -822,7 +822,7 @@ document\sheet\libxls\xls_showBOF(input_bof)
 
 Source: [xlstool.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-57) · [LMX adapter: document.lm2:102989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102989)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_b918a3a435f86934"></a>
@@ -850,7 +850,7 @@ document\sheet\libxls\xls_showBookInfo(input_pWB)
 
 Source: [xlstool.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-48) · [LMX adapter: document.lm2:103094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103094)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_c7c4829f272a522e"></a>
@@ -878,7 +878,7 @@ document\sheet\libxls\xls_showCell(input_cell)
 
 Source: [xlstool.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-51) · [LMX adapter: document.lm2:103017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103017)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_51680f100faddefa"></a>
@@ -906,7 +906,7 @@ document\sheet\libxls\xls_showColinfo(input_col)
 
 Source: [xlstool.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-50) · [LMX adapter: document.lm2:103026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103026)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_350c63804c7d8663"></a>
@@ -934,7 +934,7 @@ document\sheet\libxls\xls_showFont(input_font)
 
 Source: [xlstool.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-52) · [LMX adapter: document.lm2:103035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103035)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_61d28ee1b1af92fa"></a>
@@ -962,7 +962,7 @@ document\sheet\libxls\xls_showFormat(input_format)
 
 Source: [xlstool.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-54) · [LMX adapter: document.lm2:103044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103044)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_b1c61a26b91b3cbd"></a>
@@ -990,7 +990,7 @@ document\sheet\libxls\xls_showROW(input_row)
 
 Source: [xlstool.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-49) · [LMX adapter: document.lm2:103053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103053)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_dedeebe76c3fb80a"></a>
@@ -1018,7 +1018,7 @@ document\sheet\libxls\xls_showXF(input_xf)
 
 Source: [xlstool.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=en#line-53) · [LMX adapter: document.lm2:102998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-102998)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)
 
 
 <a id="method-capi_530214781561285b"></a>
@@ -1050,4 +1050,4 @@ document\sheet\libxls\xls_summaryInfo(input_pWB)
 
 Source: [xls.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=en#line-1757) · [xls.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=en#line-89) · [LMX adapter: document.lm2:103082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-103082)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Microsoft Excel](https://en.wikipedia.org/wiki/Microsoft_Excel) · [Repository: libxls](https://github.com/libxls/libxls)
+[Explore: How spreadsheet files store cells, sheets and their relationships](../../../../html/read.html?doc=html/reading/spreadsheets.en.md&lang=en)

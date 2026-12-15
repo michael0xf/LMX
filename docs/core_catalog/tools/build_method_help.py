@@ -23,6 +23,8 @@ import argument_help
 import external_references
 import implementation_help
 import worked_examples
+import reading_links
+import reading_routes
 
 
 REPORT = "bindings/verification/help_translations.json"
@@ -65,6 +67,8 @@ def prepared_outputs(root):
         "tools/build_adapter_drafts.py": Path(__file__).with_name("build_adapter_drafts.py").resolve(),
         "tools/argument_help.py": Path(argument_help.__file__).resolve(),
         "tools/external_references.py": Path(external_references.__file__).resolve(),
+        "tools/reading_links.py": Path(reading_links.__file__).resolve(),
+        "tools/reading_routes.py": Path(reading_routes.__file__).resolve(),
         "tools/implementation_help.py": Path(implementation_help.__file__).resolve(),
         "tools/worked_examples.py": Path(worked_examples.__file__).resolve(),
         "tools/source_implementations.py": Path(__file__).with_name("source_implementations.py"),
@@ -76,6 +80,8 @@ def prepared_outputs(root):
             paths[name] = root / name
     if (root / external_references.CONFIG_PATH).is_file():
         paths.update({name.as_posix(): root / name for name in external_references.INPUT_PATHS})
+    if (root / reading_links.TOPICS_PATH).is_file():
+        paths[reading_links.TOPICS_PATH.as_posix()] = root / reading_links.TOPICS_PATH
     supplement_name = argument_help.SUPPLEMENT.as_posix()
     if (root / argument_help.SUPPLEMENT).is_file():
         paths[supplement_name] = root / argument_help.SUPPLEMENT
@@ -91,6 +97,10 @@ def prepared_outputs(root):
     records = argument_help.enrich_argument_meanings(records, supplement)
     records = external_references.enrich_external_references(
         records, components, external_references.load_external_references(root))
+    reading_config = (reading_links.validate_reading_topics(json.loads(
+        inputs[reading_links.TOPICS_PATH.as_posix()]))
+        if reading_links.TOPICS_PATH.as_posix() in inputs else None)
+    records = reading_links.attach_reading_topics(records, reading_config)
     retained_coverage = help_index.get("coverage", {})
     implementations, source_snapshots = implementation_help.prepare_index(
         project, records, components, retained_coverage.get("source_revision", ""))

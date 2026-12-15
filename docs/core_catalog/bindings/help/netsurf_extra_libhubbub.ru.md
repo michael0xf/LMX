@@ -69,7 +69,7 @@ document\html\libhubbub\hubbub_error_to_string(input_error)
 
 Источник: [errors.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:61629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629) · [errors.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:61629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: errors.h:35 (libhubbub: hubbub_error_to_string)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:61629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 
 <a id="method-capi_4cd886a8d69706ad"></a>
@@ -101,7 +101,7 @@ document\html\libhubbub\hubbub_parser_completed(input_parser)
 
 Источник: [parser.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-273) · [parser.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713) · [parser.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:99 (libhubbub: hubbub_parser_completed)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 
 <a id="method-capi_86a323297ca71ae4"></a>
@@ -135,7 +135,7 @@ document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parse
 
 Источник: [parser.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-30) · [parser.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:61641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641) · [parser.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:61641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:67 (libhubbub: hubbub_parser_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:61641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 
 <a id="method-capi_8d1840bcbefef2a3"></a>
@@ -182,7 +182,7 @@ ReadHubbubParserDestroy:
 
 Источник: [parser.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-96) · [parser.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713) · [parser.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:70 (libhubbub: hubbub_parser_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:61713](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 
 <a id="method-capi_08a5921e4bfab31c"></a>
@@ -229,7 +229,7 @@ document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input
 
 Источник: [parser.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-206) · [parser.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658) · [parser.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:96 (libhubbub: hubbub_parser_insert_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-96) · [Адаптер LMX: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 
 <a id="method-capi_23415260c32947c8"></a>
@@ -270,7 +270,7 @@ document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_
 
 Источник: [parser.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-227) · [parser.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658) · [parser.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:79 (libhubbub: hubbub_parser_parse_chunk)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-79) · [Адаптер LMX: document.lm2:61658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 <a id="scenario-more_data_hubbub_chunks"></a>
 **Разобрать HTML-сущность на границе частей**
@@ -337,7 +337,7 @@ document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 
 Источник: [parser.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-298) · [parser.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:61699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699) · [parser.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:61699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:102 (libhubbub: hubbub_parser_read_charset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-102) · [Адаптер LMX: document.lm2:61699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
 
 <a id="method-capi_53e6c2b008cdd53d"></a>
@@ -371,4 +371,4 @@ document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_param
 
 Источник: [parser.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-118) · [parser.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:61683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683) · [parser.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:61683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683)
 
-**По теме:** [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte) · [Википедия: HTML](https://ru.wikipedia.org/wiki/HTML) · [Исходник C: parser.h:73 (libhubbub: hubbub_parser_setopt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:61683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683)
+[По теме: Как HTML, DOM и CSS создают web page](../../../../html/read.html?doc=html/reading/html-dom.ru.md&lang=ru)

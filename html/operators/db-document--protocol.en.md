@@ -53,7 +53,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9d335bcc48452874).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:146 (mongo_c_driver: mcd_rpc_header_get_message_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-146) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_9d335bcc48452874"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_get_op_code`](../../docs/core_catalog/bindings/db.lm2#L8629)
 
@@ -78,7 +80,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c28ffc060025f44).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:160 (mongo_c_driver: mcd_rpc_header_get_op_code)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-160) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_8c28ffc060025f44"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_get_request_id`](../../docs/core_catalog/bindings/db.lm2#L8635)
 
@@ -96,7 +100,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b6925fe5e7056540).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:150 (mongo_c_driver: mcd_rpc_header_get_request_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-150) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_b6925fe5e7056540"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_get_response_to`](../../docs/core_catalog/bindings/db.lm2#L8641)
 
@@ -114,7 +120,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b2dbcd58b7798553).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:154 (mongo_c_driver: mcd_rpc_header_get_response_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-154) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_b2dbcd58b7798553"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_set_message_length`](../../docs/core_catalog/bindings/db.lm2#L2559)
 
@@ -139,7 +147,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_74085047935bf3f0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:166 (mongo_c_driver: mcd_rpc_header_set_message_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-166) · [LMX adapter: db.lm2:2551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2551)
+  <a id="reading-method-capi_74085047935bf3f0"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_set_op_code`](../../docs/core_catalog/bindings/db.lm2#L2614)
 
@@ -166,7 +176,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_953e059d7c6e6d15).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:186 (mongo_c_driver: mcd_rpc_header_set_op_code)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-186) · [LMX adapter: db.lm2:2606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2606)
+  <a id="reading-method-capi_953e059d7c6e6d15"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_set_request_id`](../../docs/core_catalog/bindings/db.lm2#L2639)
 
@@ -191,7 +203,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3153448baa82d22a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:172 (mongo_c_driver: mcd_rpc_header_set_request_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-172) · [LMX adapter: db.lm2:2631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2631)
+  <a id="reading-method-capi_3153448baa82d22a"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_header_set_response_to`](../../docs/core_catalog/bindings/db.lm2#L2663)
 
@@ -216,7 +230,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c9efb365e613ea63).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:178 (mongo_c_driver: mcd_rpc_header_set_response_to)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-178) · [LMX adapter: db.lm2:2655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2655)
+  <a id="reading-method-capi_c9efb365e613ea63"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_destroy`](../../docs/core_catalog/bindings/db.lm2#L10642)
 
@@ -234,7 +250,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df1f6deaee02a757).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:133 (mongo_c_driver: mcd_rpc_message_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-133) · [LMX adapter: db.lm2:10637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10637)
+  <a id="reading-method-capi_df1f6deaee02a757"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_from_data`](../../docs/core_catalog/bindings/db.lm2#L1430)
 
@@ -264,7 +282,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8862386962221155).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:96 (mongo_c_driver: mcd_rpc_message_from_data)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-96) · [LMX adapter: db.lm2:1419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1419)
+  <a id="reading-method-capi_8862386962221155"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_from_data_in_place`](../../docs/core_catalog/bindings/db.lm2#L2513)
 
@@ -289,7 +309,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5de83f5890a6eb80).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:104 (mongo_c_driver: mcd_rpc_message_from_data_in_place)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-104) · [LMX adapter: db.lm2:2501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2501)
+  <a id="reading-method-capi_5de83f5890a6eb80"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_new`](../../docs/core_catalog/bindings/db.lm2#L8148)
 
@@ -307,7 +329,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d6524081d4ae553a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:129 (mongo_c_driver: mcd_rpc_message_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-129) · [LMX adapter: db.lm2:8141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8141)
+  <a id="reading-method-capi_d6524081d4ae553a"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_reset`](../../docs/core_catalog/bindings/db.lm2#L10648)
 
@@ -325,7 +349,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a5dc86266cdb730).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:137 (mongo_c_driver: mcd_rpc_message_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-137) · [LMX adapter: db.lm2:10637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-10637)
+  <a id="reading-method-capi_1a5dc86266cdb730"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_set_length`](../../docs/core_catalog/bindings/db.lm2#L2699)
 
@@ -343,7 +369,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_2ba7b666dc1612ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:142 (mongo_c_driver: mcd_rpc_message_set_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-142) · [LMX adapter: db.lm2:2691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2691)
+  <a id="reading-method-capi_2ba7b666dc1612ed"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_message_to_iovecs`](../../docs/core_catalog/bindings/db.lm2#L2733)
 
@@ -379,7 +407,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_1a49cfd854724cad).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:124 (mongo_c_driver: mcd_rpc_message_to_iovecs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-124) · [LMX adapter: db.lm2:2724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2724)
+  <a id="reading-method-capi_1a49cfd854724cad"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 ### Protocol-operation fields
 
@@ -412,7 +442,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8567c6972d2e0ad0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:213 (mongo_c_driver: mcd_rpc_op_compressed_get_compressed_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-213) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_8567c6972d2e0ad0"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_get_compressed_message_length`](../../docs/core_catalog/bindings/db.lm2#L8745)
 
@@ -437,7 +469,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a5025e5a724541a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:219 (mongo_c_driver: mcd_rpc_op_compressed_get_compressed_message_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-219) · [LMX adapter: db.lm2:8739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8739)
+  <a id="reading-method-capi_a5025e5a724541a5"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_get_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L8783)
 
@@ -462,7 +496,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6e2127204b6c1eb4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:207 (mongo_c_driver: mcd_rpc_op_compressed_get_compressor_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-207) · [LMX adapter: db.lm2:8777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8777)
+  <a id="reading-method-capi_6e2127204b6c1eb4"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_get_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L8647)
 
@@ -489,7 +525,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eb0c3aa4bf82b688).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:195 (mongo_c_driver: mcd_rpc_op_compressed_get_original_opcode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-195) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_eb0c3aa4bf82b688"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_get_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L8653)
 
@@ -514,7 +552,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7bc1c0f8d9d9ec77).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:201 (mongo_c_driver: mcd_rpc_op_compressed_get_uncompressed_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-201) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_7bc1c0f8d9d9ec77"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_set_compressed_message`](../../docs/core_catalog/bindings/db.lm2#L2474)
 
@@ -539,7 +579,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_6307eddbd24914f0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:243 (mongo_c_driver: mcd_rpc_op_compressed_set_compressed_message)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-243) · [LMX adapter: db.lm2:2464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2464)
+  <a id="reading-method-capi_6307eddbd24914f0"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_set_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L2860)
 
@@ -564,7 +606,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ac7c282ae40d5bc1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:237 (mongo_c_driver: mcd_rpc_op_compressed_set_compressor_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-237) · [LMX adapter: db.lm2:2852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2852)
+  <a id="reading-method-capi_ac7c282ae40d5bc1"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_set_original_opcode`](../../docs/core_catalog/bindings/db.lm2#L2627)
 
@@ -589,7 +633,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6c800eefc3d8486).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:225 (mongo_c_driver: mcd_rpc_op_compressed_set_original_opcode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-225) · [LMX adapter: db.lm2:2618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2618)
+  <a id="reading-method-capi_a6c800eefc3d8486"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_compressed_set_uncompressed_size`](../../docs/core_catalog/bindings/db.lm2#L2687)
 
@@ -614,7 +660,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8c8bc8debbf707be).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:231 (mongo_c_driver: mcd_rpc_op_compressed_set_uncompressed_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-231) · [LMX adapter: db.lm2:2679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2679)
+  <a id="reading-method-capi_8c8bc8debbf707be"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_delete_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8659)
 
@@ -639,7 +687,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fdd9c3fe25bfad07).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:689 (mongo_c_driver: mcd_rpc_op_delete_get_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-689) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_fdd9c3fe25bfad07"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_delete_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8577)
 
@@ -664,7 +714,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f5e6727df1217596).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:695 (mongo_c_driver: mcd_rpc_op_delete_get_selector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-695) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_f5e6727df1217596"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_delete_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2526)
 
@@ -689,7 +741,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_eeabcaad3fada0e8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:707 (mongo_c_driver: mcd_rpc_op_delete_set_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-707) · [LMX adapter: db.lm2:2518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2518)
+  <a id="reading-method-capi_eeabcaad3fada0e8"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_delete_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2440)
 
@@ -714,7 +768,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e8af4fafe6b3ea9d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:713 (mongo_c_driver: mcd_rpc_op_delete_set_selector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-713) · [LMX adapter: db.lm2:2432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2432)
+  <a id="reading-method-capi_e8af4fafe6b3ea9d"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_get_more_get_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L8665)
 
@@ -739,7 +795,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d0c6b98f3bd60a10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:652 (mongo_c_driver: mcd_rpc_op_get_more_get_number_to_return)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-652) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_d0c6b98f3bd60a10"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_get_more_set_number_to_return`](../../docs/core_catalog/bindings/db.lm2#L2583)
 
@@ -764,7 +822,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_193c275ade91b400).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:670 (mongo_c_driver: mcd_rpc_op_get_more_set_number_to_return)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-670) · [LMX adapter: db.lm2:2575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2575)
+  <a id="reading-method-capi_193c275ade91b400"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8583)
 
@@ -789,7 +849,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc28d2abc1e4609c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:534 (mongo_c_driver: mcd_rpc_op_insert_get_documents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-534) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_fc28d2abc1e4609c"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8751)
 
@@ -816,7 +878,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_8d6a4ef4c18438a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:542 (mongo_c_driver: mcd_rpc_op_insert_get_documents_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-542) · [LMX adapter: db.lm2:8739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8739)
+  <a id="reading-method-capi_8d6a4ef4c18438a1"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8671)
 
@@ -841,7 +905,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f02b955386543a87).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:522 (mongo_c_driver: mcd_rpc_op_insert_get_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-522) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_f02b955386543a87"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2488)
 
@@ -868,7 +934,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd90bdfdf1f4763f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:562 (mongo_c_driver: mcd_rpc_op_insert_set_documents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-562) · [LMX adapter: db.lm2:2478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2478)
+  <a id="reading-method-capi_bd90bdfdf1f4763f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_insert_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2533)
 
@@ -893,7 +961,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c69c64131b6fbd4f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:548 (mongo_c_driver: mcd_rpc_op_insert_set_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-548) · [LMX adapter: db.lm2:2518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2518)
+  <a id="reading-method-capi_c69c64131b6fbd4f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_get_checksum`](../../docs/core_catalog/bindings/db.lm2#L8561)
 
@@ -920,7 +990,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7356ce29d073f9cf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:375 (mongo_c_driver: mcd_rpc_op_msg_get_checksum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-375) · [LMX adapter: db.lm2:8555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8555)
+  <a id="reading-method-capi_7356ce29d073f9cf"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_get_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L8773)
 
@@ -945,7 +1017,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_46aafd756982ddba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:361 (mongo_c_driver: mcd_rpc_op_msg_get_flag_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-361) · [LMX adapter: db.lm2:8767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8767)
+  <a id="reading-method-capi_46aafd756982ddba"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_get_sections_count`](../../docs/core_catalog/bindings/db.lm2#L8757)
 
@@ -982,7 +1056,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45ffb66debdd6411).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:367 (mongo_c_driver: mcd_rpc_op_msg_get_sections_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-367) · [LMX adapter: db.lm2:8739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8739)
+  <a id="reading-method-capi_45ffb66debdd6411"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_get_body`](../../docs/core_catalog/bindings/db.lm2#L1591)
 
@@ -1009,7 +1085,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ab9df2accc42a0e3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:281 (mongo_c_driver: mcd_rpc_op_msg_section_get_body)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-281) · [LMX adapter: db.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1583)
+  <a id="reading-method-capi_ab9df2accc42a0e3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_get_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L1599)
 
@@ -1036,7 +1114,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0c245fe2bbc40d05).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:290 (mongo_c_driver: mcd_rpc_op_msg_section_get_document_sequence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-290) · [LMX adapter: db.lm2:1583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1583)
+  <a id="reading-method-capi_0c245fe2bbc40d05"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_get_document_sequence_length`](../../docs/core_catalog/bindings/db.lm2#L1623)
 
@@ -1065,7 +1145,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6ad89c881658dad).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:301 (mongo_c_driver: mcd_rpc_op_msg_section_get_document_sequence_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-301) · [LMX adapter: db.lm2:1615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1615)
+  <a id="reading-method-capi_f6ad89c881658dad"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_get_identifier`](../../docs/core_catalog/bindings/db.lm2#L1579)
 
@@ -1092,7 +1174,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9e7025ec7e151e73).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:272 (mongo_c_driver: mcd_rpc_op_msg_section_get_identifier)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-272) · [LMX adapter: db.lm2:1571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1571)
+  <a id="reading-method-capi_9e7025ec7e151e73"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_get_kind`](../../docs/core_catalog/bindings/db.lm2#L1635)
 
@@ -1118,7 +1202,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_df246187cc8a0e9f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:253 (mongo_c_driver: mcd_rpc_op_msg_section_get_kind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-253) · [LMX adapter: db.lm2:1627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1627)
+  <a id="reading-method-capi_df246187cc8a0e9f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_get_length`](../../docs/core_catalog/bindings/db.lm2#L1611)
 
@@ -1147,7 +1233,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b5d4644142f8f2b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:263 (mongo_c_driver: mcd_rpc_op_msg_section_get_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-263) · [LMX adapter: db.lm2:1603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-1603)
+  <a id="reading-method-capi_b5d4644142f8f2b5"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_set_body`](../../docs/core_catalog/bindings/db.lm2#L2775)
 
@@ -1177,7 +1265,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_36b596fc2d4c0738).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:339 (mongo_c_driver: mcd_rpc_op_msg_section_set_body)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-339) · [LMX adapter: db.lm2:2765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2765)
+  <a id="reading-method-capi_36b596fc2d4c0738"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_set_document_sequence`](../../docs/core_catalog/bindings/db.lm2#L2792)
 
@@ -1207,7 +1297,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_15ad42c5f81826a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:351 (mongo_c_driver: mcd_rpc_op_msg_section_set_document_sequence)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-351) · [LMX adapter: db.lm2:2780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2780)
+  <a id="reading-method-capi_15ad42c5f81826a5"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_set_identifier`](../../docs/core_catalog/bindings/db.lm2#L2760)
 
@@ -1234,7 +1326,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_93e59fd8fbe0fb78).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:328 (mongo_c_driver: mcd_rpc_op_msg_section_set_identifier)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-328) · [LMX adapter: db.lm2:2750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2750)
+  <a id="reading-method-capi_93e59fd8fbe0fb78"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_set_kind`](../../docs/core_catalog/bindings/db.lm2#L2822)
 
@@ -1260,7 +1354,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c94e609ab60334b3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:308 (mongo_c_driver: mcd_rpc_op_msg_section_set_kind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-308) · [LMX adapter: db.lm2:2812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2812)
+  <a id="reading-method-capi_c94e609ab60334b3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_section_set_length`](../../docs/core_catalog/bindings/db.lm2#L2807)
 
@@ -1290,7 +1386,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_491073dd0c358ae3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:319 (mongo_c_driver: mcd_rpc_op_msg_section_set_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-319) · [LMX adapter: db.lm2:2797](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2797)
+  <a id="reading-method-capi_491073dd0c358ae3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_set_checksum`](../../docs/core_catalog/bindings/db.lm2#L2835)
 
@@ -1315,7 +1413,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_303cfd512de544a7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:393 (mongo_c_driver: mcd_rpc_op_msg_set_checksum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-393) · [LMX adapter: db.lm2:2827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2827)
+  <a id="reading-method-capi_303cfd512de544a7"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_set_flag_bits`](../../docs/core_catalog/bindings/db.lm2#L2847)
 
@@ -1340,7 +1440,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_4d2809e7294c99d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:381 (mongo_c_driver: mcd_rpc_op_msg_set_flag_bits)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-381) · [LMX adapter: db.lm2:2839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2839)
+  <a id="reading-method-capi_4d2809e7294c99d6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_msg_set_sections_count`](../../docs/core_catalog/bindings/db.lm2#L2745)
 
@@ -1365,7 +1467,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f77f604e78b45c7d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:387 (mongo_c_driver: mcd_rpc_op_msg_set_sections_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-387) · [LMX adapter: db.lm2:2738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2738)
+  <a id="reading-method-capi_f77f604e78b45c7d"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_get_documents`](../../docs/core_catalog/bindings/db.lm2#L8601)
 
@@ -1392,7 +1496,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_509a57a35bc6f932).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:426 (mongo_c_driver: mcd_rpc_op_reply_get_documents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-426) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_509a57a35bc6f932"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_get_documents_len`](../../docs/core_catalog/bindings/db.lm2#L8763)
 
@@ -1419,7 +1525,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b7599a0d9799cb1a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:434 (mongo_c_driver: mcd_rpc_op_reply_get_documents_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-434) · [LMX adapter: db.lm2:8739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8739)
+  <a id="reading-method-capi_b7599a0d9799cb1a"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_get_number_returned`](../../docs/core_catalog/bindings/db.lm2#L8701)
 
@@ -1444,7 +1552,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ba0623de858e6c48).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:418 (mongo_c_driver: mcd_rpc_op_reply_get_number_returned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-418) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_ba0623de858e6c48"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_get_response_flags`](../../docs/core_catalog/bindings/db.lm2#L8707)
 
@@ -1469,7 +1579,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_cb2aef9e3bedbaa3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:400 (mongo_c_driver: mcd_rpc_op_reply_get_response_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-400) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_cb2aef9e3bedbaa3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_get_starting_from`](../../docs/core_catalog/bindings/db.lm2#L8713)
 
@@ -1494,7 +1606,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a7ffe1799db08df0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:412 (mongo_c_driver: mcd_rpc_op_reply_get_starting_from)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-412) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_a7ffe1799db08df0"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_set_documents`](../../docs/core_catalog/bindings/db.lm2#L2496)
 
@@ -1521,7 +1635,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0901af67c4cc6d94).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:466 (mongo_c_driver: mcd_rpc_op_reply_set_documents)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-466) · [LMX adapter: db.lm2:2478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2478)
+  <a id="reading-method-capi_0901af67c4cc6d94"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_set_number_returned`](../../docs/core_catalog/bindings/db.lm2#L2571)
 
@@ -1546,7 +1662,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f6397ca7ca96cfba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:458 (mongo_c_driver: mcd_rpc_op_reply_set_number_returned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-458) · [LMX adapter: db.lm2:2563](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2563)
+  <a id="reading-method-capi_f6397ca7ca96cfba"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_set_response_flags`](../../docs/core_catalog/bindings/db.lm2#L2651)
 
@@ -1571,7 +1689,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fbb33686292842de).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:440 (mongo_c_driver: mcd_rpc_op_reply_set_response_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-440) · [LMX adapter: db.lm2:2643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2643)
+  <a id="reading-method-capi_fbb33686292842de"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_reply_set_starting_from`](../../docs/core_catalog/bindings/db.lm2#L2675)
 
@@ -1596,7 +1716,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_054b4703a6003627).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:452 (mongo_c_driver: mcd_rpc_op_reply_set_starting_from)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-452) · [LMX adapter: db.lm2:2667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2667)
+  <a id="reading-method-capi_054b4703a6003627"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_get_flags`](../../docs/core_catalog/bindings/db.lm2#L8719)
 
@@ -1621,7 +1743,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c63c1ce6af420225).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:479 (mongo_c_driver: mcd_rpc_op_update_get_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-479) · [LMX adapter: db.lm2:8617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8617)
+  <a id="reading-method-capi_c63c1ce6af420225"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_get_selector`](../../docs/core_catalog/bindings/db.lm2#L8607)
 
@@ -1646,7 +1770,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_537fef85174662dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:485 (mongo_c_driver: mcd_rpc_op_update_get_selector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-485) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_537fef85174662dd"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_get_update`](../../docs/core_catalog/bindings/db.lm2#L8613)
 
@@ -1671,7 +1797,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c0ca6d7e4694bb4c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:491 (mongo_c_driver: mcd_rpc_op_update_get_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-491) · [LMX adapter: db.lm2:8565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-8565)
+  <a id="reading-method-capi_c0ca6d7e4694bb4c"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_set_flags`](../../docs/core_catalog/bindings/db.lm2#L2547)
 
@@ -1696,7 +1824,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_905adad63c0e71b7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:503 (mongo_c_driver: mcd_rpc_op_update_set_flags)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-503) · [LMX adapter: db.lm2:2518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2518)
+  <a id="reading-method-capi_905adad63c0e71b7"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_set_selector`](../../docs/core_catalog/bindings/db.lm2#L2447)
 
@@ -1721,7 +1851,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc03a319a7940979).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:509 (mongo_c_driver: mcd_rpc_op_update_set_selector)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-509) · [LMX adapter: db.lm2:2432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2432)
+  <a id="reading-method-capi_fc03a319a7940979"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mcd_rpc_op_update_set_update`](../../docs/core_catalog/bindings/db.lm2#L2459)
 
@@ -1746,7 +1878,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ba5445b5c846da3f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Document-oriented database](https://en.wikipedia.org/wiki/Document-oriented_database) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [C source: mcd-rpc.h:515 (mongo_c_driver: mcd_rpc_op_update_set_update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmcd-rpc.h&lang=en#line-515) · [LMX adapter: db.lm2:2451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-2451)
+  <a id="reading-method-capi_ba5445b5c846da3f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 ### Sockets and addresses
 
@@ -1772,7 +1906,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_256da4c7fa4f0bed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_256da4c7fa4f0bed"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_accept`](../../docs/core_catalog/bindings/db.lm2#L7161)
 
@@ -1788,7 +1924,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_14ef4ae79714c700).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_14ef4ae79714c700"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_bind`](../../docs/core_catalog/bindings/db.lm2#L7211)
 
@@ -1804,7 +1942,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_373a5604f9fdd8bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_373a5604f9fdd8bb"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11340)
 
@@ -1834,7 +1974,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f1318cc6d8a1348d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f1318cc6d8a1348d"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_close`](../../docs/core_catalog/bindings/db.lm2#L11366)
 
@@ -1850,7 +1992,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f398889238e31a09).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f398889238e31a09"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_connect`](../../docs/core_catalog/bindings/db.lm2#L7228)
 
@@ -1866,7 +2010,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a0da628b8187a3e0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_a0da628b8187a3e0"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_destroy`](../../docs/core_catalog/bindings/db.lm2#L11357)
 
@@ -1882,7 +2028,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_76b0c6453a0845f3).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_76b0c6453a0845f3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_errno`](../../docs/core_catalog/bindings/db.lm2#L11331)
 
@@ -1898,7 +2046,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_3a8ee6d7f888d645).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_3a8ee6d7f888d645"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_getnameinfo`](../../docs/core_catalog/bindings/db.lm2#L11349)
 
@@ -1914,7 +2064,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_0b25d3a543f254ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_0b25d3a543f254ba"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_getsockname`](../../docs/core_catalog/bindings/db.lm2#L7259)
 
@@ -1930,7 +2082,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_ec28b4a52c8c2216).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_ec28b4a52c8c2216"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_inet_ntop`](../../docs/core_catalog/bindings/db.lm2#L7881)
 
@@ -1946,7 +2100,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_708cea12f2e8657c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_708cea12f2e8657c"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_listen`](../../docs/core_catalog/bindings/db.lm2#L7271)
 
@@ -1962,7 +2118,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8fb372e75dcc5b4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_d8fb372e75dcc5b4"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_new`](../../docs/core_catalog/bindings/db.lm2#L1272)
 
@@ -1978,7 +2136,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fc5ac73e84445caa).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_fc5ac73e84445caa"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_poll`](../../docs/core_catalog/bindings/db.lm2#L7131)
 
@@ -1994,7 +2154,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b20f3530cb438d0d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_b20f3530cb438d0d"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_recv`](../../docs/core_catalog/bindings/db.lm2#L7197)
 
@@ -2010,7 +2172,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a6bb2f853cc2f4d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_a6bb2f853cc2f4d2"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_send`](../../docs/core_catalog/bindings/db.lm2#L7148)
 
@@ -2026,7 +2190,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_54f7d12408bb2999).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_54f7d12408bb2999"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_sendv`](../../docs/core_catalog/bindings/db.lm2#L7245)
 
@@ -2042,7 +2208,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_749190dce0ad60ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_749190dce0ad60ba"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_socket_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7178)
 
@@ -2058,7 +2226,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d852689b28afac91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_d852689b28afac91"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_socket_get_socket`](../../docs/core_catalog/bindings/db.lm2#L11395)
 
@@ -2074,7 +2244,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_beb268dd898aabae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_beb268dd898aabae"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_socket_new`](../../docs/core_catalog/bindings/db.lm2#L11375)
 
@@ -2090,7 +2262,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_58b5b487470c1ad6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_58b5b487470c1ad6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 ### Byte streams and transfer configuration
 
@@ -2117,7 +2291,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_757cf63add125718).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_757cf63add125718"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_client_set_stream_initiator`](../../docs/core_catalog/bindings/db.lm2#L5079)
 
@@ -2133,7 +2309,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_f56d9c528973eacb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_f56d9c528973eacb"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_handshake_data_append`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be90ed8e12fcbce7)
 
@@ -2154,7 +2332,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_be90ed8e12fcbce7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_be90ed8e12fcbce7"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_buffered_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152)
 
@@ -2166,7 +2346,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_05035cc02f2de152).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_05035cc02f2de152"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_check_closed`](../../docs/core_catalog/bindings/db.lm2#L11442)
 
@@ -2196,7 +2378,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_45b83623a749cb91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_45b83623a749cb91"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_close`](../../docs/core_catalog/bindings/db.lm2#L11421)
 
@@ -2216,7 +2400,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_007c555a6672ac0a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_007c555a6672ac0a"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_destroy`](../../docs/core_catalog/bindings/db.lm2#L11462)
 
@@ -2234,7 +2420,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9858a54ecd60c858).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_9858a54ecd60c858"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_failed`](../../docs/core_catalog/bindings/db.lm2#L11470)
 
@@ -2252,7 +2440,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_b1445432eb2e2514).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_b1445432eb2e2514"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_file_get_fd`](../../docs/core_catalog/bindings/db.lm2#L11385)
 
@@ -2268,7 +2458,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_9b36b478530fd412).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_9b36b478530fd412"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_file_new`](../../docs/core_catalog/bindings/db.lm2#L1281)
 
@@ -2284,7 +2476,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_315802806209df26).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_315802806209df26"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_file_new_for_path`](../../docs/core_catalog/bindings/db.lm2#L1340)
 
@@ -2300,7 +2494,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_39b284c1c6723f47).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_39b284c1c6723f47"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_flush`](../../docs/core_catalog/bindings/db.lm2#L11428)
 
@@ -2320,7 +2516,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_96ed72cf085d70a2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_96ed72cf085d70a2"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_get_base_stream`](../../docs/core_catalog/bindings/db.lm2#L11405)
 
@@ -2336,7 +2534,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_81dff6b6e4744a91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_81dff6b6e4744a91"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_get_tls_stream`](../../docs/core_catalog/bindings/db.lm2#L11410)
 
@@ -2352,7 +2552,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_dd208adee074b314).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_dd208adee074b314"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_poll`](../../docs/core_catalog/bindings/db.lm2#L7285)
 
@@ -2368,7 +2570,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_638f5fb1c7eaf09b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_638f5fb1c7eaf09b"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_read`](../../docs/core_catalog/bindings/db.lm2#L7398)
 
@@ -2388,7 +2592,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c44f81b93fff1c36).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c44f81b93fff1c36"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_readv`](../../docs/core_catalog/bindings/db.lm2#L7450)
 
@@ -2408,7 +2614,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_c1f77bd7e501e69f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_c1f77bd7e501e69f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L7358)
 
@@ -2424,7 +2632,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_fcc7826f50bd2fc3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_fcc7826f50bd2fc3"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_should_retry`](../../docs/core_catalog/bindings/db.lm2#L11447)
 
@@ -2440,7 +2650,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_bd5edff7af94fea6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_bd5edff7af94fea6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_timed_out`](../../docs/core_catalog/bindings/db.lm2#L11452)
 
@@ -2456,7 +2668,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_7f7e6e7d75228f1c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_7f7e6e7d75228f1c"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_tls_handshake`](../../docs/core_catalog/bindings/db.lm2#L7322)
 
@@ -2481,7 +2695,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e4c0f0934d894425).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_e4c0f0934d894425"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_tls_handshake_block`](../../docs/core_catalog/bindings/db.lm2#L7302)
 
@@ -2497,7 +2713,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d8204866ae1e07ee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_d8204866ae1e07ee"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_tls_new_with_hostname`](../../docs/core_catalog/bindings/db.lm2#L7341)
 
@@ -2524,7 +2742,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_26ab5e748308fd26).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_26ab5e748308fd26"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_tls_openssl_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e21fa4cfa3d9d6)
 
@@ -2558,7 +2778,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_e1e21fa4cfa3d9d6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_e1e21fa4cfa3d9d6"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_tls_secure_channel_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5f856518647a711)
 
@@ -2570,7 +2792,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_d5f856518647a711).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_d5f856518647a711"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_tls_secure_transport_new`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5)
 
@@ -2582,7 +2806,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_164493795b1450b5).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_164493795b1450b5"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_write`](../../docs/core_catalog/bindings/db.lm2#L7377)
 
@@ -2602,7 +2828,9 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_575286f2fe6c729f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_575286f2fe6c729f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 - [`db\document\mongoc_stream_writev`](../../docs/core_catalog/bindings/db.lm2#L7429)
 
@@ -2622,6 +2850,8 @@ A wire message contains a header and fields for its opcode. Streams and sockets 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_11a88e7f389e0b8f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: MongoDB](https://en.wikipedia.org/wiki/MongoDB) · [Repository: mongo_c_driver](https://github.com/mongodb/mongo-c-driver)
+  <a id="reading-method-capi_11a88e7f389e0b8f"></a>
+
+  [Explore: How document databases store and query flexible records](../read.html?doc=html/reading/document-database.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Document databases](db-document.en.md)

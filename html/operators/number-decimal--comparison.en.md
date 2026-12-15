@@ -58,7 +58,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_ac31d07fe619328e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_ac31d07fe619328e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4460)
 
@@ -76,7 +78,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e80856618a2dc53b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e80856618a2dc53b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4468)
 
@@ -92,7 +96,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e4a024fb58323a1a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e4a024fb58323a1a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4397)
 
@@ -108,7 +114,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_df373fc79bf7b89b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_df373fc79bf7b89b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4404)
 
@@ -124,7 +132,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_43585de139fb4697).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_43585de139fb4697"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4411)
 
@@ -140,7 +150,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0506323f97833766).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_0506323f97833766"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6019)
 
@@ -156,7 +168,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4a7f56397e24ee6d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4a7f56397e24ee6d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6024)
 
@@ -172,7 +186,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_398a2b6688534158).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_398a2b6688534158"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6029)
 
@@ -188,7 +204,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_1ca5b3ed73203a21).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_1ca5b3ed73203a21"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6034)
 
@@ -204,7 +222,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5cc161ad10837f8b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_5cc161ad10837f8b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6040)
 
@@ -220,7 +240,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_12a28dbd936a32bc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_12a28dbd936a32bc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6045)
 
@@ -236,7 +258,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_44a72f80968ce10c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_44a72f80968ce10c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6050)
 
@@ -252,7 +276,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_daa6dc5e7999144d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_daa6dc5e7999144d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6055)
 
@@ -268,7 +294,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_cc33c931d917a987).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_cc33c931d917a987"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6060)
 
@@ -284,7 +312,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5a56cc3076209d46).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_5a56cc3076209d46"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6065)
 
@@ -300,7 +330,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_8eaa789ff815b49e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_8eaa789ff815b49e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6070)
 
@@ -316,7 +348,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bc4730646dcaa3da).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_bc4730646dcaa3da"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6075)
 
@@ -332,7 +366,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_df97131449046316).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_df97131449046316"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6080)
 
@@ -348,7 +384,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7d1b531edc0266d5).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7d1b531edc0266d5"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L6085)
 
@@ -364,7 +402,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7546796e9f90586a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7546796e9f90586a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4492)
 
@@ -380,7 +420,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2ce065a21db61d3a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2ce065a21db61d3a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4500)
 
@@ -396,7 +438,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_fa1213c6f40e529e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_fa1213c6f40e529e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4508)
 
@@ -412,7 +456,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_10439ad64401696e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_10439ad64401696e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4516)
 
@@ -428,7 +474,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6b6bfe87e5664498).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6b6bfe87e5664498"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4643)
 
@@ -444,7 +492,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b6b96432816e3d0a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b6b96432816e3d0a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L5977)
 
@@ -460,7 +510,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_de9c8b8a5f57a236).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_de9c8b8a5f57a236"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6267)
 
@@ -478,7 +530,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9c772766a00cc46f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9c772766a00cc46f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-precision"></a>
 ### Configurable precision
@@ -523,7 +577,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_975d5892d3a7c2ba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_975d5892d3a7c2ba"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4873)
 
@@ -539,7 +595,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_48a8fb30259da612).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_48a8fb30259da612"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4881)
 
@@ -555,7 +613,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_dcc5568685397e91).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_dcc5568685397e91"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4890)
 
@@ -571,7 +631,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9d9d1561aa80c83d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9d9d1561aa80c83d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4899)
 
@@ -587,7 +649,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_295b071c8af3b68f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_295b071c8af3b68f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4817)
 
@@ -603,7 +667,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_240244022eaff9d4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_240244022eaff9d4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3833)
 
@@ -621,7 +687,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_406b3dd40005bc77).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_406b3dd40005bc77"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3839)
 
@@ -637,7 +705,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_64b5c74b6749fbcd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_64b5c74b6749fbcd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L4925)
 
@@ -653,7 +723,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_99f1effb978a4964).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_99f1effb978a4964"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4934)
 
@@ -669,7 +741,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f3d8c1a3fb1c5518).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_f3d8c1a3fb1c5518"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L4943)
 
@@ -685,7 +759,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_064f0f7cdf65754d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_064f0f7cdf65754d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L4952)
 
@@ -701,7 +777,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6b36e0c0f89b2ffe).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6b36e0c0f89b2ffe"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L5138)
 
@@ -717,7 +795,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e1df28337a7e007f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e1df28337a7e007f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4824)
 
@@ -733,7 +813,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e19b2e669755bdc0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e19b2e669755bdc0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\check_nan`](../../docs/core_catalog/bindings/number.lm2#L9627)
 
@@ -749,7 +831,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fc7cb7e461644a1c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fc7cb7e461644a1c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\check_nans`](../../docs/core_catalog/bindings/number.lm2#L9370)
 
@@ -765,7 +849,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_238596d59f321874).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_238596d59f321874"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\class`](../../docs/core_catalog/bindings/number.lm2#L7009)
 
@@ -783,7 +869,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_210e99190114787b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_210e99190114787b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\cmp`](../../docs/core_catalog/bindings/number.lm2#L7070)
 
@@ -799,7 +887,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f8f815a30849e2a4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f8f815a30849e2a4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\cmp_total`](../../docs/core_catalog/bindings/number.lm2#L10733)
 
@@ -817,7 +907,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8889ab3be814e46d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8889ab3be814e46d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L10742)
 
@@ -835,7 +927,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_cf962dd08bc51b90).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_cf962dd08bc51b90"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\compare`](../../docs/core_catalog/bindings/number.lm2#L9382)
 
@@ -851,7 +945,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_513390e4d0eabf7c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_513390e4d0eabf7c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\compare_signal`](../../docs/core_catalog/bindings/number.lm2#L9394)
 
@@ -867,7 +963,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_940d8725ef7370e8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_940d8725ef7370e8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\compare_total`](../../docs/core_catalog/bindings/number.lm2#L8845)
 
@@ -885,7 +983,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_14e96d582e165003).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_14e96d582e165003"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L8857)
 
@@ -903,7 +1003,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e6a9e9adeb873489).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e6a9e9adeb873489"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\copy_sign`](../../docs/core_catalog/bindings/number.lm2#L9433)
 
@@ -919,7 +1021,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_143cf3cda58797c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_143cf3cda58797c6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\iscanonical`](../../docs/core_catalog/bindings/number.lm2#L10768)
 
@@ -937,7 +1041,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a2f12331cb3937ba).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a2f12331cb3937ba"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isconst_data`](../../docs/core_catalog/bindings/number.lm2#L10775)
 
@@ -955,7 +1061,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_71ec1312554d65d6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_71ec1312554d65d6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isdynamic`](../../docs/core_catalog/bindings/number.lm2#L10782)
 
@@ -973,7 +1081,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5e5c6e384e7409b8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5e5c6e384e7409b8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L10789)
 
@@ -991,7 +1101,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d73a84583b8f4765).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d73a84583b8f4765"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\iseven`](../../docs/core_catalog/bindings/number.lm2#L10796)
 
@@ -1016,7 +1128,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f5dd710f31057ab6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f5dd710f31057ab6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isfinite`](../../docs/core_catalog/bindings/number.lm2#L10803)
 
@@ -1034,7 +1148,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6a6b415d6a11242a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6a6b415d6a11242a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isinfinite`](../../docs/core_catalog/bindings/number.lm2#L10810)
 
@@ -1052,7 +1168,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c7b483e2e0620cda).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c7b483e2e0620cda"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isinteger`](../../docs/core_catalog/bindings/number.lm2#L10817)
 
@@ -1070,7 +1188,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_fd44a07c1065ed64).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_fd44a07c1065ed64"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isnan`](../../docs/core_catalog/bindings/number.lm2#L10824)
 
@@ -1088,7 +1208,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f9b9bcda6a9ed3b3).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f9b9bcda6a9ed3b3"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isnegative`](../../docs/core_catalog/bindings/number.lm2#L10831)
 
@@ -1106,7 +1228,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_592e38f9dfe2d49d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_592e38f9dfe2d49d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isnormal`](../../docs/core_catalog/bindings/number.lm2#L7023)
 
@@ -1124,7 +1248,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0475f1eeda7df703).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0475f1eeda7df703"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isodd`](../../docs/core_catalog/bindings/number.lm2#L10838)
 
@@ -1149,7 +1275,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e615780f3b646b67).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e615780f3b646b67"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L10845)
 
@@ -1174,7 +1302,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_68c290204d363445).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_68c290204d363445"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isoddword`](../../docs/core_catalog/bindings/number.lm2#L10588)
 
@@ -1199,7 +1329,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_c03cff54fa9a8e02).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_c03cff54fa9a8e02"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\ispositive`](../../docs/core_catalog/bindings/number.lm2#L10852)
 
@@ -1217,7 +1349,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e041158fb91b2036).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e041158fb91b2036"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isqnan`](../../docs/core_catalog/bindings/number.lm2#L10859)
 
@@ -1235,7 +1369,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8f6cb5d4c8418cfc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8f6cb5d4c8418cfc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isshared_data`](../../docs/core_catalog/bindings/number.lm2#L10866)
 
@@ -1253,7 +1389,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1a75c510f43ce698).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_1a75c510f43ce698"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\issigned`](../../docs/core_catalog/bindings/number.lm2#L10873)
 
@@ -1271,7 +1409,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_358fd1cd648c302d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_358fd1cd648c302d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\issnan`](../../docs/core_catalog/bindings/number.lm2#L10880)
 
@@ -1289,7 +1429,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_20e50fd967f98896).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_20e50fd967f98896"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isspecial`](../../docs/core_catalog/bindings/number.lm2#L10887)
 
@@ -1307,7 +1449,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_5061a32c3bfa2262).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_5061a32c3bfa2262"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isstatic`](../../docs/core_catalog/bindings/number.lm2#L10894)
 
@@ -1325,7 +1469,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bcc6e5530a67a0fb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_bcc6e5530a67a0fb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L10901)
 
@@ -1343,7 +1489,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_262d570a2a8963ff).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_262d570a2a8963ff"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\issubnormal`](../../docs/core_catalog/bindings/number.lm2#L7032)
 
@@ -1361,7 +1509,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e046a8b57bffed16).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e046a8b57bffed16"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\iszero`](../../docs/core_catalog/bindings/number.lm2#L10908)
 
@@ -1379,7 +1529,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_e851652c9faba5b2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_e851652c9faba5b2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L10915)
 
@@ -1404,7 +1556,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a8f774903c308497).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a8f774903c308497"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\max`](../../docs/core_catalog/bindings/number.lm2#L9443)
 
@@ -1420,7 +1574,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_93d79bb5ae1d6dfb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_93d79bb5ae1d6dfb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\max_mag`](../../docs/core_catalog/bindings/number.lm2#L9453)
 
@@ -1436,7 +1592,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_a91ab4677f5752cc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_a91ab4677f5752cc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L10138)
 
@@ -1452,7 +1610,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_1befae0ab82d0953).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_1befae0ab82d0953"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\maxcontext`](../../docs/core_catalog/bindings/number.lm2#L11006)
 
@@ -1468,7 +1628,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_2e1278f284eda99b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_2e1278f284eda99b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\min`](../../docs/core_catalog/bindings/number.lm2#L9463)
 
@@ -1484,7 +1646,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_02d329312e25acd8).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_02d329312e25acd8"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\min_mag`](../../docs/core_catalog/bindings/number.lm2#L9473)
 
@@ -1500,7 +1664,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_f4a3d6c350632d60).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_f4a3d6c350632d60"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\minalloc`](../../docs/core_catalog/bindings/number.lm2#L11047)
 
@@ -1518,7 +1684,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_992d33353bcc8903).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_992d33353bcc8903"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\minus`](../../docs/core_catalog/bindings/number.lm2#L9760)
 
@@ -1534,7 +1702,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ee73ef4823f9361a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ee73ef4823f9361a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8609)
 
@@ -1561,7 +1731,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_670008978d38ee2a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_670008978d38ee2a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L8881)
 
@@ -1579,7 +1751,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_bcc60070c8ec89c0).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_bcc60070c8ec89c0"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcmp`](../../docs/core_catalog/bindings/number.lm2#L7087)
 
@@ -1597,7 +1771,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_020356dd5cf38d5f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_020356dd5cf38d5f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcompare`](../../docs/core_catalog/bindings/number.lm2#L8968)
 
@@ -1615,7 +1791,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_7f9ce503b5d41254).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_7f9ce503b5d41254"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8983)
 
@@ -1633,7 +1811,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_efb7fa4825a621ec).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_efb7fa4825a621ec"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qmax`](../../docs/core_catalog/bindings/number.lm2#L9033)
 
@@ -1651,7 +1831,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_9e3d6c3a1bd9eabb).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_9e3d6c3a1bd9eabb"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L9046)
 
@@ -1669,7 +1851,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_0cb14819fcddb332).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_0cb14819fcddb332"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7928)
 
@@ -1687,7 +1871,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_93920f6cab7b1740).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_93920f6cab7b1740"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qmin`](../../docs/core_catalog/bindings/number.lm2#L9060)
 
@@ -1705,7 +1891,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_8a9ca3aa9ce56c3e).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_8a9ca3aa9ce56c3e"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L9073)
 
@@ -1723,7 +1911,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d2a60ea2ddc2db9a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d2a60ea2ddc2db9a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\qminus`](../../docs/core_catalog/bindings/number.lm2#L8734)
 
@@ -1741,7 +1931,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_ef03962884862062).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_ef03962884862062"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\same_quantum`](../../docs/core_catalog/bindings/number.lm2#L10750)
 
@@ -1757,7 +1949,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_efadacc0e1ed6a0d).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_efadacc0e1ed6a0d"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\sign`](../../docs/core_catalog/bindings/number.lm2#L10955)
 
@@ -1775,7 +1969,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_d34a5e3ddeed4266).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_d34a5e3ddeed4266"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\signcpy`](../../docs/core_catalog/bindings/number.lm2#L7965)
 
@@ -1800,7 +1996,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_mpdecimal.md#method-capi_6b30829bfd70e2c6).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: mpdecimal](https://www.bytereef.org/mpdecimal/download.html)
+  <a id="reading-method-capi_6b30829bfd70e2c6"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal128"></a>
 ### decimal128 format
@@ -1841,7 +2039,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7c6b18ee2f4851bf).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7c6b18ee2f4851bf"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5411)
 
@@ -1859,7 +2059,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_bfa83fae26e60a31).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_bfa83fae26e60a31"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5419)
 
@@ -1875,7 +2077,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6a6707d8706aa3ac).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6a6707d8706aa3ac"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5348)
 
@@ -1891,7 +2095,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_53fcd9b15eaddb46).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_53fcd9b15eaddb46"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5355)
 
@@ -1907,7 +2113,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_5171d1b1856921dc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_5171d1b1856921dc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5362)
 
@@ -1923,7 +2131,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_15f94310d8d06b44).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_15f94310d8d06b44"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6143)
 
@@ -1939,7 +2149,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_19c15d4329b203dc).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_19c15d4329b203dc"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6148)
 
@@ -1955,7 +2167,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9b6a6db9be4c643b).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9b6a6db9be4c643b"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6153)
 
@@ -1971,7 +2185,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_374ed0348890e16a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_374ed0348890e16a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6158)
 
@@ -1987,7 +2203,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_2b75e21bd76bca36).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_2b75e21bd76bca36"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6164)
 
@@ -2003,7 +2221,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_9aa9d19ac65da2bd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_9aa9d19ac65da2bd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6169)
 
@@ -2019,7 +2239,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_0a5680cbcf8b3601).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_0a5680cbcf8b3601"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6174)
 
@@ -2035,7 +2257,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_c0cd1e990ad4996c).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_c0cd1e990ad4996c"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6179)
 
@@ -2051,7 +2275,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_545ff471fdaa6145).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_545ff471fdaa6145"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6184)
 
@@ -2067,7 +2293,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_e619483da43eae93).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_e619483da43eae93"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6189)
 
@@ -2083,7 +2311,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7f62b4e285bd603f).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7f62b4e285bd603f"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6194)
 
@@ -2099,7 +2329,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_b2e8103fca5dfb4a).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_b2e8103fca5dfb4a"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6199)
 
@@ -2115,7 +2347,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_478e792455e47f00).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_478e792455e47f00"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6204)
 
@@ -2131,7 +2365,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_46b4d449801064a2).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_46b4d449801064a2"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L6209)
 
@@ -2147,7 +2383,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_482b7ae5b6eb98b4).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_482b7ae5b6eb98b4"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5443)
 
@@ -2163,7 +2401,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_d9f1bf633cf763ce).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_d9f1bf633cf763ce"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5451)
 
@@ -2179,7 +2419,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_f87f10d2dd7114db).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_f87f10d2dd7114db"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5459)
 
@@ -2195,7 +2437,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_06fe49c682046e35).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_06fe49c682046e35"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5467)
 
@@ -2211,7 +2455,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_4da224abc3359f56).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_4da224abc3359f56"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5594)
 
@@ -2227,7 +2473,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_18fe58ef3ee48548).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_18fe58ef3ee48548"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6101)
 
@@ -2243,7 +2491,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_7cb9e2645af1a6b7).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_7cb9e2645af1a6b7"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 - [`number\decimal\decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6245)
 
@@ -2261,7 +2511,9 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_adc44cfb9b739ddd).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_adc44cfb9b739ddd"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 <a id="family-decimal32"></a>
 ### decimal32 format
@@ -2298,6 +2550,8 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_decnumber.md#method-capi_6a5b88abb3794986).
 
-  **Further reading:** [DevDocs: Arithmetic types (related C types)](https://devdocs.io/c/language/arithmetic_types) · [Wikipedia: Decimal floating point](https://en.wikipedia.org/wiki/Decimal_floating_point) · [Author's source: decnumber](https://speleotrove.com/decimal/decnumber.html)
+  <a id="reading-method-capi_6a5b88abb3794986"></a>
+
+  [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Decimal arithmetic](number-decimal.en.md)

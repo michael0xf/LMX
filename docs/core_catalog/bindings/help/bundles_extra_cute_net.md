@@ -66,7 +66,7 @@ net\cute_net\cn_client_connect(input_client input_connect_token)
 
 Source: [cute_net.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-350) · [LMX adapter: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3722) · [cute_net.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-357) · [LMX adapter: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3722)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_87d759b3f449d254"></a>
@@ -99,7 +99,7 @@ net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 inp
 
 Source: [cute_net.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-340) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4003) · [cute_net.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-342) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4003) · [cute_net.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-341) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4003) · [cute_net.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-344) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4003) · [cute_net.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-346) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4003)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_b56355158bb3c14e"></a>
@@ -127,7 +127,7 @@ net\cute_net\cn_client_destroy(input_client)
 
 Source: [cute_net.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-348) · [LMX adapter: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4106)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_4ef42a1202e7ae3b"></a>
@@ -155,7 +155,7 @@ net\cute_net\cn_client_disconnect(input_client)
 
 Source: [cute_net.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-358) · [LMX adapter: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4106)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_74d57b9c65513642"></a>
@@ -187,7 +187,7 @@ net\cute_net\cn_client_enable_network_simulator(input_client input_latency input
 
 Source: [cute_net.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-415) · [LMX adapter: net.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3760)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_86b66e8032b77b4d"></a>
@@ -216,7 +216,7 @@ net\cute_net\cn_client_free_packet(input_client input_packet)
 
 Source: [cute_net.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-370) · [LMX adapter: net.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3792)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_1b1863732546e743"></a>
@@ -246,7 +246,7 @@ net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 
 Source: [cute_net.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-418) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_68112a86a001af33"></a>
@@ -276,7 +276,7 @@ net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 
 Source: [cute_net.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-419) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_35b2ed3e009c996c"></a>
@@ -306,7 +306,7 @@ net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 
 Source: [cute_net.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-416) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_cf0e91312d94f8e9"></a>
@@ -336,7 +336,7 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 
 Source: [cute_net.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-417) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_15e1535b21b03be7"></a>
@@ -371,7 +371,7 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 
 Source: [cute_net.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-365) · [LMX adapter: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3804) · [cute_net.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-369) · [LMX adapter: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3804)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_afdd0f2a9111ebd6"></a>
@@ -432,7 +432,7 @@ packet for every 16 received.
 
 Source: [cute_net.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-372) · [LMX adapter: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3740) · [cute_net.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-397) · [LMX adapter: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3740)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_7198be6c17b22e60"></a>
@@ -462,7 +462,7 @@ net\cute_net\cn_client_state_get(input_client)
 
 Source: [cute_net.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-413) · [LMX adapter: net.lm2:4136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4136)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_e9cea56344ef5cc6"></a>
@@ -492,7 +492,7 @@ net\cute_net\cn_client_state_string(input_state)
 
 Source: [cute_net.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-414) · [LMX adapter: net.lm2:3645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3645)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_d0044db4a141c00b"></a>
@@ -524,7 +524,7 @@ net\cute_net\cn_client_update(input_client input_dt input_current_time)
 
 Source: [cute_net.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-360) · [LMX adapter: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3776) · [cute_net.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-363) · [LMX adapter: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3776)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_fcfea6b32cc1ad85"></a>
@@ -550,7 +550,7 @@ cn_crypto_key_t cn_crypto_generate_key ( )
 
 Source: [cute_net.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-287) · [LMX description: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=en#line-180) · [cute_net.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-290) · [LMX description: bundles_extra_cute_net.lmx:180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_cute_net.lmx&lang=en#line-180)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_289e8abe792de50c"></a>
@@ -594,7 +594,7 @@ Initialise `calls` to zero before processing. An empty queue leaves the count un
 
 Source: [cute_net.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-292) · [LMX adapter: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3710) · [cute_net.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-295) · [LMX adapter: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3710)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_5fd95a1d11d639ca"></a>
@@ -625,7 +625,7 @@ net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
 
 Source: [cute_net.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-297) · [LMX adapter: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3823) · [cute_net.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-300) · [LMX adapter: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3823)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_250538f5fde876c0"></a>
@@ -656,7 +656,7 @@ net\cute_net\cn_endpoint_equals(input_a input_b)
 
 Source: [cute_net.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-279) · [LMX adapter: net.lm2:3655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3655)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_6d407134d422aa73"></a>
@@ -687,7 +687,7 @@ net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 
 Source: [cute_net.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-277) · [LMX adapter: net.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3836)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 <a id="scenario-more_systems_cute_endpoint"></a>
 **Parse a node address and compare endpoints**
@@ -745,7 +745,7 @@ net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size
 
 Source: [cute_net.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-278) · [LMX adapter: net.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3697)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_819d63a9f80afa8d"></a>
@@ -775,7 +775,7 @@ net\cute_net\cn_error_failure(input_details)
 
 Source: [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-576) · [LMX adapter: net.lm2:3687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3687)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_06b89b8b3690784a"></a>
@@ -803,7 +803,7 @@ net\cute_net\cn_error_success()
 
 Source: [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-577) · [LMX adapter: net.lm2:4060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4060)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_93ec65605d376fc0"></a>
@@ -863,7 +863,7 @@ new one and distribute it to your webservice and game servers.
 
 Source: [cute_net.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-302) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-318) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-329) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-330) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-319) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-331) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-322) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-321) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-326) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-327) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-324) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-333) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-334) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021) · [cute_net.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-332) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4021)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_53e1bb4634ea748a"></a>
@@ -893,7 +893,7 @@ net\cute_net\cn_is_error(input_result)
 
 Source: [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-575) · [LMX adapter: net.lm2:3666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3666)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_0550ec2dc5571007"></a>
@@ -921,7 +921,7 @@ net\cute_net\cn_server_config_defaults()
 
 Source: [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-446) · [LMX adapter: net.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4068)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_5afffcee93b17b95"></a>
@@ -951,7 +951,7 @@ net\cute_net\cn_server_create(input_config)
 
 Source: [cute_net.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-457) · [LMX adapter: net.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3676)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_8f6a5eb711991e9f"></a>
@@ -979,7 +979,7 @@ net\cute_net\cn_server_destroy(input_server)
 
 Source: [cute_net.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-458) · [LMX adapter: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4122)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_43dae543cc2f087d"></a>
@@ -1009,7 +1009,7 @@ net\cute_net\cn_server_disconnect_client(input_server input_client_index input_n
 
 Source: [cute_net.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-510) · [LMX adapter: net.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3962)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_812d61668d1143ec"></a>
@@ -1041,7 +1041,7 @@ net\cute_net\cn_server_enable_network_simulator(input_server input_latency input
 
 Source: [cute_net.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-557) · [LMX adapter: net.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3892)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_a3b96de2a6b48baf"></a>
@@ -1071,7 +1071,7 @@ net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 
 Source: [cute_net.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-507) · [LMX adapter: net.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3975)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_9b1f695c0e60fe5a"></a>
@@ -1102,7 +1102,7 @@ net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_inde
 
 Source: [cute_net.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-560) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_33c9fc421c204c25"></a>
@@ -1133,7 +1133,7 @@ net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_inde
 
 Source: [cute_net.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-561) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_bd9073eaade9ba85"></a>
@@ -1164,7 +1164,7 @@ net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 
 Source: [cute_net.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-558) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_5ff53d56cff5b272"></a>
@@ -1195,7 +1195,7 @@ net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 
 Source: [cute_net.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-559) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_8a777f03aeffb190"></a>
@@ -1240,7 +1240,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [cute_net.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-538) · [LMX adapter: net.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3950)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_8d16859e2d296079"></a>
@@ -1287,7 +1287,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [cute_net.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-502) · [LMX adapter: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3988) · [cute_net.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-506) · [LMX adapter: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3988)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How event loops keep programs responsive while operations wait](../../../../html/read.html?doc=html/reading/events-async.en.md&lang=en)
 
 
 <a id="method-capi_7ada3ae9978b32df"></a>
@@ -1349,7 +1349,7 @@ packet for every 16 received.
 
 Source: [cute_net.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-512) · [LMX adapter: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3872) · [cute_net.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-537) · [LMX adapter: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3872)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_5f50bd2ed16fd54f"></a>
@@ -1397,7 +1397,7 @@ For some more info/context you can see the original GitHub issue on this topic: 
 
 Source: [cute_net.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-540) · [LMX adapter: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3860) · [cute_net.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-555) · [LMX adapter: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3860)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_ea836941380d6452"></a>
@@ -1438,7 +1438,7 @@ be good to also provide a way to connect through ipv4.
 
 Source: [cute_net.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-460) · [LMX adapter: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3848) · [cute_net.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-466) · [LMX adapter: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3848)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_7a97c4baaa8f5669"></a>
@@ -1466,7 +1466,7 @@ net\cute_net\cn_server_stop(input_server)
 
 Source: [cute_net.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-467) · [LMX adapter: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4122)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)
 
 
 <a id="method-capi_f24880ae276fdf53"></a>
@@ -1496,4 +1496,4 @@ net\cute_net\cn_server_update(input_server input_dt input_current_time)
 
 Source: [cute_net.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-509) · [LMX adapter: net.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3907)
 
-**Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Repository: cute_net](https://github.com/RandyGaul/cute_headers)
+[Explore: How sockets and packets carry bytes between programs](../../../../html/read.html?doc=html/reading/sockets.en.md&lang=en)

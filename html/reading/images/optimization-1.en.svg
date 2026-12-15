@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Steps on an error landscape</title>
+<desc id="description">Successive points reduce the chosen error; the illustration does not guarantee a global minimum.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Steps on an error landscape</tspan>
+</text>
+<line x1="95" y1="385" x2="825" y2="385" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="95" y1="385" x2="95" y2="135" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<path d="M 120.00 145.00 L 126.50 153.71 L 133.00 162.25 L 139.50 170.61 L 146.00 178.79 L 152.50 186.80 L 159.00 194.63 L 165.50 202.29 L 172.00 209.77 L 178.50 217.07 L 185.00 224.20 L 191.50 231.15 L 198.00 237.93 L 204.50 244.53 L 211.00 250.95 L 217.50 257.20 L 224.00 263.27 L 230.50 269.17 L 237.00 274.89 L 243.50 280.43 L 250.00 285.80 L 256.50 290.99 L 263.00 296.01 L 269.50 300.85 L 276.00 305.51 L 282.50 310.00 L 289.00 314.31 L 295.50 318.45 L 302.00 322.41 L 308.50 326.19 L 315.00 329.80 L 321.50 333.23 L 328.00 336.49 L 334.50 339.57 L 341.00 342.47 L 347.50 345.20 L 354.00 347.75 L 360.50 350.13 L 367.00 352.33 L 373.50 354.35 L 380.00 356.20 L 386.50 357.87 L 393.00 359.37 L 399.50 360.69 L 406.00 361.83 L 412.50 362.80 L 419.00 363.59 L 425.50 364.21 L 432.00 364.65 L 438.50 364.91 L 445.00 365.00 L 451.50 364.91 L 458.00 364.65 L 464.50 364.21 L 471.00 363.59 L 477.50 362.80 L 484.00 361.83 L 490.50 360.69 L 497.00 359.37 L 503.50 357.87 L 510.00 356.20 L 516.50 354.35 L 523.00 352.33 L 529.50 350.13 L 536.00 347.75 L 542.50 345.20 L 549.00 342.47 L 555.50 339.57 L 562.00 336.49 L 568.50 333.23 L 575.00 329.80 L 581.50 326.19 L 588.00 322.41 L 594.50 318.45 L 601.00 314.31 L 607.50 310.00 L 614.00 305.51 L 620.50 300.85 L 627.00 296.01 L 633.50 290.99 L 640.00 285.80 L 646.50 280.43 L 653.00 274.89 L 659.50 269.17 L 666.00 263.27 L 672.50 257.20 L 679.00 250.95 L 685.50 244.53 L 692.00 237.93 L 698.50 231.15 L 705.00 224.20 L 711.50 217.07 L 718.00 209.77 L 724.50 202.29 L 731.00 194.63 L 737.50 186.80 L 744.00 178.79 L 750.50 170.61 L 757.00 162.25 L 763.50 153.71 L 770.00 145.00" fill="none" stroke="#3476b5" stroke-width="7"/>
+<circle cx="146" cy="178.792" r="9" fill="#ef7774" stroke="#24324a" stroke-width="3"/>
+<circle cx="230.5" cy="269.168" r="9" fill="#ef7774" stroke="#24324a" stroke-width="3"/>
+<line x1="152.147" y1="185.366" x2="222.304" y2="260.403" stroke="#24324a" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="315" cy="329.8" r="9" fill="#ef7774" stroke="#24324a" stroke-width="3"/>
+<line x1="237.812" y1="274.415" x2="305.25" y2="322.804" stroke="#24324a" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="386.5" cy="357.872" r="9" fill="#ef7774" stroke="#24324a" stroke-width="3"/>
+<line x1="323.377" y1="333.089" x2="375.33" y2="353.487" stroke="#24324a" stroke-width="3" marker-end="url(#arrow)"/>
+<circle cx="432" cy="364.648" r="9" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
+<line x1="395.402" y1="359.198" x2="420.131" y2="362.88" stroke="#24324a" stroke-width="3" marker-end="url(#arrow)"/>
+<text x="465" y="438" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="465" dy="0">Parameter · Error · Steps</tspan>
+</text>
+</g>
+</svg>

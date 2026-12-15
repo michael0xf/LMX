@@ -44,7 +44,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_fbbcb3cf99ab7549).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_fbbcb3cf99ab7549"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807)
 
@@ -62,7 +64,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_565872ba9edffc6f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_565872ba9edffc6f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633)
 
@@ -89,7 +93,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_5d33fd3aa0ac3aba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_5d33fd3aa0ac3aba"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732)
 
@@ -107,7 +113,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_848f4f22b877663a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_848f4f22b877663a"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754)
 
@@ -125,7 +133,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_0185c22b8fd3ccd9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_0185c22b8fd3ccd9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829)
 
@@ -143,7 +153,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_1cec3b7b8348c78f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_1cec3b7b8348c78f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617)
 
@@ -161,7 +173,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_a890da2b8f3e6d30).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_a890da2b8f3e6d30"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642)
 
@@ -179,7 +193,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_612dda35d37ee29b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_612dda35d37ee29b"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819)
 
@@ -209,7 +225,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_8693b60fab130aa4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_8693b60fab130aa4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702)
 
@@ -238,7 +256,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_404ae28788c9ec88).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_404ae28788c9ec88"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774)
 
@@ -267,7 +287,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_c6f73288fc413dbb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_c6f73288fc413dbb"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797)
 
@@ -296,7 +318,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_7543601591e1a4f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_7543601591e1a4f9"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840)
 
@@ -314,7 +338,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_2943a4e815559b68).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: String (computer science)](https://en.wikipedia.org/wiki/String_%28computer_science%29) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_2943a4e815559b68"></a>
+
+  [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
 - [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857)
 
@@ -332,7 +358,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_93bf8456bc63757f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_93bf8456bc63757f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686)
 
@@ -350,7 +378,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_860d9c2027098f28).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_860d9c2027098f28"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712)
 
@@ -377,7 +407,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_66ebe91fdc60e200).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_66ebe91fdc60e200"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847)
 
@@ -395,7 +427,9 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_e2cd60cd48fc85d7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+  <a id="reading-method-capi_e2cd60cd48fc85d7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Event registration and dispatch
 
@@ -437,7 +471,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aa37703d68629e10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_aa37703d68629e10"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L13134)
 
@@ -476,7 +512,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2778bef8bf38c4f4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2778bef8bf38c4f4"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L13156)
 
@@ -527,7 +565,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_51b37fa35eef5070).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_51b37fa35eef5070"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007)
 
@@ -557,7 +597,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb8d012952d41e6d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_eb8d012952d41e6d"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L15352)
 
@@ -575,7 +617,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac141703798839e9).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ac141703798839e9"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L14321)
 
@@ -606,7 +650,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_112cf53faa61fce1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_112cf53faa61fce1"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036)
 
@@ -645,7 +691,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5e070aac9bcbdc0f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_5e070aac9bcbdc0f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050)
 
@@ -670,7 +718,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0caeb88ecdeb45ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0caeb88ecdeb45ba"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074)
 
@@ -700,7 +750,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f9bfeda706c15992).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f9bfeda706c15992"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022)
 
@@ -720,7 +772,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04f0409438304710).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_04f0409438304710"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187)
 
@@ -747,7 +801,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_119b9432b55ba9d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_119b9432b55ba9d2"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L15177)
 
@@ -778,7 +834,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ed45d876d0d16da8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ed45d876d0d16da8"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L15204)
 
@@ -796,7 +854,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_18d4867401e46262).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_18d4867401e46262"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211)
 
@@ -814,7 +874,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bdf387f0cc5f561c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_bdf387f0cc5f561c"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205)
 
@@ -847,7 +909,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_714cab424469dae7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_714cab424469dae7"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034)
 
@@ -876,7 +940,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efc3bbd289e3c4ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_efc3bbd289e3c4ab"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360)
 
@@ -912,7 +978,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e9b803f2008e5ae7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_e9b803f2008e5ae7"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L14152)
 
@@ -928,7 +996,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f6439cc0eccf628).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_1f6439cc0eccf628"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L15193)
 
@@ -954,7 +1024,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bc8d1f5cbcad48ff).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_bc8d1f5cbcad48ff"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159)
 
@@ -970,7 +1042,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_746a868276127e3e).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_746a868276127e3e"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767)
 
@@ -995,7 +1069,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b312bc72d410bb17).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b312bc72d410bb17"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L14512)
 
@@ -1013,7 +1089,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_876d5ec66524be9a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_876d5ec66524be9a"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465)
 
@@ -1031,7 +1109,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2754c559ffe777be).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2754c559ffe777be"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502)
 
@@ -1049,7 +1129,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_af6efc3fea85cb56).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_af6efc3fea85cb56"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L14522)
 
@@ -1067,7 +1149,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_04636c34fce4a57e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_04636c34fce4a57e"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475)
 
@@ -1085,7 +1169,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_02b8e224202ffb03).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_02b8e224202ffb03"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L14169)
 
@@ -1117,7 +1203,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8de02d7f0609a3eb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_8de02d7f0609a3eb"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485)
 
@@ -1142,7 +1230,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eedf035434ef784a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_eedf035434ef784a"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350)
 
@@ -1174,7 +1264,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ccce22e58de3d749).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ccce22e58de3d749"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187)
 
@@ -1206,7 +1298,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_565dea319d22dc70).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_565dea319d22dc70"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L14176)
 
@@ -1249,7 +1343,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_282483f696452efa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_282483f696452efa"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196)
 
@@ -1280,7 +1376,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b2418429c3610cc0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b2418429c3610cc0"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L14311)
 
@@ -1313,7 +1411,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_69f3cf2b2df44ac0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_69f3cf2b2df44ac0"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L14492)
 
@@ -1347,7 +1447,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ac9ba8148ed8528).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_9ac9ba8148ed8528"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L10175)
 
@@ -1380,7 +1482,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b78a67b32c0d5076).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b78a67b32c0d5076"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266)
 
@@ -1412,7 +1516,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c53d66998a1b17a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c53d66998a1b17a8"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696)
 
@@ -1444,7 +1550,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3431ed0ada413295).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_3431ed0ada413295"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L12724)
 
@@ -1506,7 +1614,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_accc9cbe27e2fbae).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_accc9cbe27e2fbae"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L10520)
 
@@ -1537,7 +1647,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3a71d0a07fff951).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f3a71d0a07fff951"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L10785)
 
@@ -1558,7 +1670,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3d029b55a8ce4e45).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_3d029b55a8ce4e45"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181)
 
@@ -1587,7 +1701,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fce1877ea7d570ea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_fce1877ea7d570ea"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106)
 
@@ -1617,7 +1733,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b4a6eecfbab6efc9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b4a6eecfbab6efc9"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L15298)
 
@@ -1649,7 +1767,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_98430fd82ca93f36).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_98430fd82ca93f36"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276)
 
@@ -1691,7 +1811,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0c0a9029fd0d6ad0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0c0a9029fd0d6ad0"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L13092)
 
@@ -1718,7 +1840,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f3df4d48eb089c26).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f3df4d48eb089c26"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079)
 
@@ -1750,7 +1874,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_13e00eb557254393).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_13e00eb557254393"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091)
 
@@ -1768,7 +1894,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5140adb135a0dd90).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_5140adb135a0dd90"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449)
 
@@ -1806,7 +1934,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3581fd1e57f8cde2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_3581fd1e57f8cde2"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392)
 
@@ -1841,7 +1971,9 @@ An event associates a source with a handler and the base that services it.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_713545821f884f86).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_713545821f884f86"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 ### Event base and loop
 
@@ -1877,7 +2009,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa23c3fd857adaf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_cfa23c3fd857adaf"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230)
 
@@ -1909,7 +2043,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32409816402c5b1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_32409816402c5b1f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799)
 
@@ -1935,7 +2071,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c84316023cb6570f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c84316023cb6570f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610)
 
@@ -1976,7 +2114,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_16e4f7480de8b912).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_16e4f7480de8b912"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L15267)
 
@@ -2005,7 +2145,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4a48b24cff169686).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_4a48b24cff169686"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273)
 
@@ -2023,7 +2165,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_09bd217470e59479).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_09bd217470e59479"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545)
 
@@ -2048,7 +2192,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_92c9cde96a6fb1d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_92c9cde96a6fb1d2"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993)
 
@@ -2068,7 +2214,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2b7b0bbd45a3ad46).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2b7b0bbd45a3ad46"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534)
 
@@ -2088,7 +2236,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_59469cea266f6a57).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_59469cea266f6a57"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342)
 
@@ -2115,7 +2265,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_908f177a39f2cda5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_908f177a39f2cda5"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977)
 
@@ -2163,7 +2315,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f39065169f2b00fa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f39065169f2b00fa"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308)
 
@@ -2189,7 +2343,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dda938c70b4c28b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6dda938c70b4c28b"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963)
 
@@ -2218,7 +2374,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1076e3ce8a395c35).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_1076e3ce8a395c35"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237)
 
@@ -2250,7 +2408,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f4c02001c59e8b83).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f4c02001c59e8b83"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244)
 
@@ -2282,7 +2442,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd4ec49747bbb6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_31fd4ec49747bbb6"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738)
 
@@ -2318,7 +2480,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_078414b9fe964ae4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_078414b9fe964ae4"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251)
 
@@ -2351,7 +2515,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_484f1091a0b8b1ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_484f1091a0b8b1ba"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258)
 
@@ -2388,7 +2554,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfa33e90186fe5db).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_cfa33e90186fe5db"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832)
 
@@ -2421,7 +2589,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6198be5e3c1b5d10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6198be5e3c1b5d10"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L14305)
 
@@ -2448,7 +2618,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_085861865ad929fa).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_085861865ad929fa"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559)
 
@@ -2480,7 +2652,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ee64172afe9db741).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ee64172afe9db741"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L12704)
 
@@ -2515,7 +2689,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc31fc81ea9fdc12).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_cc31fc81ea9fdc12"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746)
 
@@ -2561,7 +2737,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3477461d34689354).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_3477461d34689354"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L12937)
 
@@ -2588,7 +2766,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fcecdccc8b9e7b79).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_fcecdccc8b9e7b79"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284)
 
@@ -2621,7 +2801,9 @@ A base retains registrations and dispatches ready events.
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3ab997edb248fb3a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_3ab997edb248fb3a"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 ### Errors and capabilities
 
@@ -2649,7 +2831,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2cba449e9673969).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a2cba449e9673969"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494)
 
@@ -2676,7 +2860,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b7cd4437c24492f5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b7cd4437c24492f5"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680)
 
@@ -2692,7 +2878,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1b1a87f01fbe8f37).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_1b1a87f01fbe8f37"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373)
 
@@ -2710,7 +2898,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a73f5289c9bd4bbe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a73f5289c9bd4bbe"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523)
 
@@ -2735,7 +2925,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9ffa2d161d62a649).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_9ffa2d161d62a649"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536)
 
@@ -2753,7 +2945,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_205b92e1bfef11a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_205b92e1bfef11a5"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549)
 
@@ -2769,7 +2963,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_583aff84de5e9be8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_583aff84de5e9be8"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507)
 
@@ -2785,7 +2981,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9c1736aaab7c3899).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_9c1736aaab7c3899"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907)
 
@@ -2801,7 +2999,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_396d7e2fcea19f09).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_396d7e2fcea19f09"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924)
 
@@ -2817,7 +3017,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e67709c695dad17d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_e67709c695dad17d"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913)
 
@@ -2833,7 +3035,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ac889936f575ba73).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ac889936f575ba73"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947)
 
@@ -2851,7 +3055,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ed65270cfd88c85).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_7ed65270cfd88c85"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566)
 
@@ -2869,7 +3075,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aaa3fafd20049ab4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_aaa3fafd20049ab4"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932)
 
@@ -2898,7 +3106,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6362a3562a053ec0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6362a3562a053ec0"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581)
 
@@ -2916,7 +3126,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2d7f8083964ed9e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a2d7f8083964ed9e"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595)
 
@@ -2932,7 +3144,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a43c772f8437fa95).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a43c772f8437fa95"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609)
 
@@ -2948,7 +3162,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2abf4d6ab3cef78f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2abf4d6ab3cef78f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380)
 
@@ -2974,7 +3190,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b61b0d604a29379).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_8b61b0d604a29379"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386)
 
@@ -2999,7 +3217,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_47e9edb4d787db76).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_47e9edb4d787db76"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291)
 
@@ -3040,7 +3260,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8fbd39dd6cbf1134).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_8fbd39dd6cbf1134"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671)
 
@@ -3067,7 +3289,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a556fca136a85654).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a556fca136a85654"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102)
 
@@ -3085,7 +3309,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_709ef3674d9f9dea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_709ef3674d9f9dea"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684)
 
@@ -3112,7 +3338,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d81d102dbff6eb1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2d81d102dbff6eb1"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246)
 
@@ -3132,7 +3360,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_092cf97bd2a20bdf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_092cf97bd2a20bdf"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254)
 
@@ -3152,7 +3382,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4dbe4e7338806cf5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_4dbe4e7338806cf5"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986)
 
@@ -3170,7 +3402,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7a38afe9be0d1fcf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_7a38afe9be0d1fcf"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265)
 
@@ -3188,7 +3422,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83d0fce86cd0ec42).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_83d0fce86cd0ec42"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728)
 
@@ -3206,7 +3442,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_91ea42019e662938).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_91ea42019e662938"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197)
 
@@ -3222,7 +3460,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6270ba290809579f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6270ba290809579f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
 
@@ -3236,7 +3476,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ea967dcaf7a05d6e"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368)
 
@@ -3254,7 +3496,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b0a116c36fc022a4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b0a116c36fc022a4"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746)
 
@@ -3272,7 +3516,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b363b678e23e8c46).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b363b678e23e8c46"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 ### Timers and time
 
@@ -3319,7 +3565,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bce747e11186a060).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_bce747e11186a060"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120)
 
@@ -3335,7 +3583,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c6c93794ab16fb9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c6c93794ab16fb9c"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 ### Connection and its state
 
@@ -3362,7 +3612,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_83122e5f5e694a8f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_83122e5f5e694a8f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549)
 
@@ -3380,7 +3632,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0f48d0187b6062ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0f48d0187b6062ec"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566)
 
@@ -3398,7 +3652,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8b3421b0ba1e7d23).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_8b3421b0ba1e7d23"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409)
 
@@ -3447,7 +3703,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_581fac0b0e0521b3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_581fac0b0e0521b3"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851)
 
@@ -3465,7 +3723,9 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_24c991a7dcfeb968).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_24c991a7dcfeb968"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 ### Settings and callbacks
 
@@ -3503,7 +3763,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d53deee1c94b84f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2d53deee1c94b84f"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711)
 
@@ -3546,7 +3808,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ea7fc027bff4e9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_7ea7fc027bff4e9c"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260)
 
@@ -3581,7 +3845,9 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6ce38afd1989eccb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6ce38afd1989eccb"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415)
 
@@ -3620,6 +3886,8 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_57a86b6e7f97c3ea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_57a86b6e7f97c3ea"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)

@@ -91,7 +91,7 @@ if: flag
 
 Источник: [olive.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-743) · [olive.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-427) · [olive.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-427)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:427 (olive: olivec_barycentric)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-427)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_b8fc14b5872f4673"></a>
@@ -154,7 +154,7 @@ if: hasItem
 
 Источник: [olive.c:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-527) · [olive.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-418) · [triangle3d.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle3d.c&lang=ru#line-108) · [olive.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-418)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:418 (olive: olivec_blend_color)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-418)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_4d08bfbc3e4edc02"></a>
@@ -207,7 +207,7 @@ image\olive\olivec_canvas(input_pixels input_width input_height input_stride)
 
 Источник: [olive.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-415) · [dots3d.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-27) · [olive.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-415)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:415 (olive: olivec_canvas)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-415)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 <a id="scenario-more_systems_olive_clipped_rect"></a>
 **Обрезать прямоугольник по краю изображения**
@@ -293,7 +293,7 @@ image\olive\olivec_circle(input_oc input_cx input_cy input_r input_color)
 
 Источник: [olive.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-422) · [dots3d.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-59) · [olive.c:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-422)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:422 (olive: olivec_circle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-422)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_5066820c9d23df8b"></a>
@@ -326,7 +326,7 @@ image\olive\olivec_ellipse(input_oc input_cx input_cy input_rx input_ry input_co
 
 Источник: [olive.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-423) · [olive.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-423)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:423 (olive: olivec_ellipse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-423)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_df883c9ef71b0a37"></a>
@@ -375,7 +375,7 @@ image\olive\olivec_fill(input_oc input_color)
 
 Источник: [olive.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-419) · [dots3d.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-29) · [olive.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-419)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:419 (olive: olivec_fill)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-419)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_e48062f17698344a"></a>
@@ -422,7 +422,7 @@ if: hasItem
 
 Источник: [olive.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-421) · [olive.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-421)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:421 (olive: olivec_frame)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-421)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_72a92ba9e6bc5650"></a>
@@ -454,7 +454,7 @@ image\olive\olivec_in_bounds(input_oc input_x input_y)
 
 Источник: [olive.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-417) · [olive.c:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-417)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:417 (olive: olivec_in_bounds)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-417)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_f122704adca9e1c9"></a>
@@ -496,7 +496,7 @@ TODO: AA для линии
 
 Источник: [olive.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-643) · [olive.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-424) · [olive.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-425) · [olive.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-425)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:425 (olive: olivec_line)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-425)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_40b10d4f82dc2b17"></a>
@@ -541,7 +541,7 @@ Olivec_Normalized_Rect номер = {0}; if (olivec_normalize_rect(x, y, w, h, W
 
 Источник: [olive.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-449) · [olive.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-461) · [olive.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-461)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:461 (olive: olivec_normalize_rect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-461)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_c48b262c45308fc4"></a>
@@ -582,7 +582,7 @@ image\olive\olivec_normalize_triangle(input_width input_height input_x1 input_y1
 
 Источник: [olive.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-426) · [olive.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-426)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:426 (olive: olivec_normalize_triangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-426)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_4722bec7f1f36495"></a>
@@ -630,7 +630,7 @@ matches :int (observed = expected)
 
 Источник: [olive.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-955) · [olive.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-437) · [olive.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-437)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:437 (olive: olivec_pixel_bilinear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-437)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_259a65bacebe7e97"></a>
@@ -663,7 +663,7 @@ image\olive\olivec_rect(input_oc input_x input_y input_w input_h input_color)
 
 Источник: [olive.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-420) · [olive.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-420)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:420 (olive: olivec_rect)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-420)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_53acd31effbfe88a"></a>
@@ -709,7 +709,7 @@ if: hasItem
 
 Источник: [olive.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-434) · [olive.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-434)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:434 (olive: olivec_sprite_blend)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-434)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_1a8016188a31f69b"></a>
@@ -742,7 +742,7 @@ image\olive\olivec_sprite_copy(input_oc input_x input_y input_w input_h input_sp
 
 Источник: [olive.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-435) · [olive.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-435)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:435 (olive: olivec_sprite_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-435)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_d78e2fb7afe62b67"></a>
@@ -775,7 +775,7 @@ image\olive\olivec_sprite_copy_bilinear(input_oc input_x input_y input_w input_h
 
 Источник: [olive.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-436) · [olive.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-436)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:436 (olive: olivec_sprite_copy_bilinear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-436)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_7b79d42358deb4c8"></a>
@@ -829,7 +829,7 @@ image\olive\olivec_subcanvas(input_oc input_x input_y input_w input_h)
 
 Источник: [olive.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-416) · [vc.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fvc.c&lang=ru#line-528) · [olive.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-416)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:416 (olive: olivec_subcanvas)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-416)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_91dd8ebf683f2dd3"></a>
@@ -879,7 +879,7 @@ image\olive\olivec_text(input_oc input_text input_x input_y input_font input_siz
 
 Источник: [olive.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-433) · [dots3d.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Fdots3d.c&lang=ru#line-65) · [olive.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-433)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:433 (olive: olivec_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-433)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_ef98a55772782ac9"></a>
@@ -916,7 +916,7 @@ image\olive\olivec_triangle(input_oc input_x1 input_y1 input_x2 input_y2 input_x
 
 Источник: [olive.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-875) · [olive.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-428) · [olive.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-428)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:428 (olive: olivec_triangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-428)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_67b1a70f34528390"></a>
@@ -973,7 +973,7 @@ image\olive\olivec_triangle3c(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Источник: [olive.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-429) · [triangle.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle.c&lang=ru#line-49) · [olive.c:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-429)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:429 (olive: olivec_triangle3c)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-429)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_a3daab9f275e26b5"></a>
@@ -1017,7 +1017,7 @@ image\olive\olivec_triangle3uv(input_oc input_x1 input_y1 input_x2 input_y2 inpu
 
 Источник: [olive.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-431) · [olive.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-431)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:431 (olive: olivec_triangle3uv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-431)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_1cf1fd9093b0bd61"></a>
@@ -1061,7 +1061,7 @@ image\olive\olivec_triangle3uv_bilinear(input_oc input_x1 input_y1 input_x2 inpu
 
 Источник: [olive.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-432) · [olive.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-432)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:432 (olive: olivec_triangle3uv_bilinear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-432)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
 
 <a id="method-capi_e6b34a0c406fae41"></a>
@@ -1118,4 +1118,4 @@ image\olive\olivec_triangle3z(input_oc input_x1 input_y1 input_x2 input_y2 input
 
 Источник: [olive.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-430) · [triangle3d.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Folive%2Fdemos%2Ftriangle3d.c&lang=ru#line-73) · [olive.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-430)
 
-**По теме:** [DevDocs: Структуры: представление данных в C](https://devdocs.io/c/language/struct) · [Википедия: Растеризация](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D0%B5%D1%80%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8F) · [Исходник C: olive.c:430 (olive: olivec_triangle3z)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=ru#line-430)
+[По теме: Как rasterization превращает линии и фигуры в pixels](../../../../html/read.html?doc=html/reading/raster-vector.ru.md&lang=ru)

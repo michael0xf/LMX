@@ -1,0 +1,15 @@
+{
+  "transport": "real MCP stdio",
+  "implementation": "lmx-dev-stdlib",
+  "stale": false,
+  "rule": "astra.declarations",
+  "exact_text": true,
+  "exact_sha256": true,
+  "source": {
+    "file": "lmx-dev/redesign/astra/01-LMX-rules.ru.md",
+    "anchor": "repair-declarations",
+    "lineStart": 26,
+    "lineEnd": 47
+  },
+  "sectionHash": "719b75fe51b0125e774e962aab3adae68a2cbc78904e65dc26cbe6052129e2d1"
+}

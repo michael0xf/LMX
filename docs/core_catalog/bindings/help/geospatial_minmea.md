@@ -79,7 +79,7 @@ After this call the count is 1 for true and 0 for false.
 
 Source: [minmea.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-204) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704) · [minmea.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:207 (minmea: minmea_check)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-207) · [LMX adapter: geo.lm2:3704](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_72612dea011e4473"></a>
@@ -111,7 +111,7 @@ geo\minmea\minmea_checksum(input_sentence)
 
 Source: [minmea.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-199) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653) · [minmea.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:202 (minmea: minmea_checksum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-202) · [LMX adapter: geo.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_c1d1e5a55f0feeb5"></a>
@@ -145,7 +145,7 @@ geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
 
 Source: [minmea.h:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-253) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875) · [minmea.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:256 (minmea: minmea_getdatetime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-256) · [LMX adapter: geo.lm2:3875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_d2bd8ac8ffe0feae"></a>
@@ -179,7 +179,7 @@ geo\minmea\minmea_gettime(input_ts input_date input_time_)
 
 Source: [minmea.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-258) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860) · [minmea.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:261 (minmea: minmea_gettime)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-261) · [LMX adapter: geo.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_a204273c8c74d68f"></a>
@@ -211,7 +211,7 @@ geo\minmea\minmea_isfield(input_c)
 
 Source: [minmea.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-306) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642) · [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:310 (minmea: minmea_isfield)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) · [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_b16e16f90adabc8f"></a>
@@ -244,7 +244,7 @@ geo\minmea\minmea_parse_gbs(input_frame input_sentence)
 
 Source: [minmea.h:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-240) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733) · [minmea.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:243 (minmea: minmea_parse_gbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-243) · [LMX adapter: geo.lm2:3733](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_c3d5f3b2f957ecaa"></a>
@@ -295,7 +295,7 @@ geo\minmea\minmea_parse_gga(input_frame input_sentence)
 
 Source: [minmea.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748) · [example.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-45)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:245 (minmea: minmea_parse_gga)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-245) · [LMX adapter: geo.lm2:3748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_c0a964df13f1aeac"></a>
@@ -326,7 +326,7 @@ geo\minmea\minmea_parse_gll(input_frame input_sentence)
 
 Source: [minmea.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:247 (minmea: minmea_parse_gll)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-247) · [LMX adapter: geo.lm2:3762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_7bfd3430e1f19f99"></a>
@@ -357,7 +357,7 @@ geo\minmea\minmea_parse_gsa(input_frame input_sentence)
 
 Source: [minmea.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:246 (minmea: minmea_parse_gsa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-246) · [LMX adapter: geo.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_7adef0d696e6d37a"></a>
@@ -408,7 +408,7 @@ geo\minmea\minmea_parse_gst(input_frame input_sentence)
 
 Source: [minmea.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790) · [example.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-55)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:248 (minmea: minmea_parse_gst)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-248) · [LMX adapter: geo.lm2:3790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_57b96ee0349422e6"></a>
@@ -459,7 +459,7 @@ geo\minmea\minmea_parse_gsv(input_frame input_sentence)
 
 Source: [minmea.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804) · [example.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-77)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:249 (minmea: minmea_parse_gsv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-249) · [LMX adapter: geo.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_22ea8328bbc6c294"></a>
@@ -510,7 +510,7 @@ geo\minmea\minmea_parse_rmc(input_frame input_sentence)
 
 Source: [minmea.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818) · [example.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-24)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:244 (minmea: minmea_parse_rmc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-244) · [LMX adapter: geo.lm2:3818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 <a id="scenario-more_science_gps_position"></a>
 **Coordinates from a GPS message**
@@ -589,7 +589,7 @@ geo\minmea\minmea_parse_vtg(input_frame input_sentence)
 
 Source: [minmea.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832) · [example.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-94)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:250 (minmea: minmea_parse_vtg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-250) · [LMX adapter: geo.lm2:3832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_18931d033ad88495"></a>
@@ -640,7 +640,7 @@ geo\minmea\minmea_parse_zda(input_frame input_sentence)
 
 Source: [minmea.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846) · [example.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-111)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:251 (minmea: minmea_parse_zda)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-251) · [LMX adapter: geo.lm2:3846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_2c74ad8341cd0418"></a>
@@ -693,7 +693,7 @@ geo\minmea\minmea_rescale(input_f input_new_scale)
 
 Source: [minmea.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-263) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719) · [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719) · [example.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-30)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:266 (minmea: minmea_rescale)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) · [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_22cb006ea8444816"></a>
@@ -725,7 +725,7 @@ bool minmea_scan ( const char * sentence , const char * format , ... )
 
 Source: [minmea.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-224) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56) · [minmea.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:238 (minmea: minmea_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-238) · [LMX description: geospatial_minmea.lmx:56](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_268fe564b358c56c"></a>
@@ -757,7 +757,7 @@ geo\minmea\minmea_sentence(input_id)
 
 Source: [minmea.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-214) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665) · [minmea.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:217 (minmea: minmea_sentence)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-217) · [LMX adapter: geo.lm2:3665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_a933f08abb88d77f"></a>
@@ -810,7 +810,7 @@ geo\minmea\minmea_sentence_id(input_sentence input_strict)
 
 Source: [minmea.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-219) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690) · [minmea.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690) · [example.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-21)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:222 (minmea: minmea_sentence_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-222) · [LMX adapter: geo.lm2:3690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_567659d9bef60a12"></a>
@@ -843,7 +843,7 @@ geo\minmea\minmea_talker_id(input_talker input_sentence)
 
 Source: [minmea.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-209) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676) · [minmea.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:212 (minmea: minmea_talker_id)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-212) · [LMX adapter: geo.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_d7ad54cddeb8a504"></a>
@@ -895,7 +895,7 @@ geo\minmea\minmea_tocoord(input_f)
 
 Source: [minmea.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-289) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [example.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-34)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:293 (minmea: minmea_tocoord)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)
 
 
 <a id="method-capi_5c12e8e371fabc52"></a>
@@ -947,4 +947,4 @@ geo\minmea\minmea_tofloat(input_f)
 
 Source: [minmea.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-278) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890) · [example.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fminmea%2Fexample.c&lang=en#line-36)
 
-**Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: NMEA 0183](https://en.wikipedia.org/wiki/NMEA_0183) · [C source: minmea.h:282 (minmea: minmea_tofloat)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) · [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
+[Explore: How to measure distances and directions on the Earth](../../../../html/read.html?doc=html/reading/geodesy.en.md&lang=en)

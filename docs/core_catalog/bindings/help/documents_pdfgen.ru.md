@@ -71,7 +71,7 @@ document\pdf\pdfgen\pdf_add_barcode(input_pdf input_page input_code input_x inpu
 
 Источник: [pdfgen.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-507) · [Адаптер LMX: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97612) · [pdfgen.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-520) · [Адаптер LMX: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97612)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:520 (pdfgen: pdf_add_barcode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-520) · [Адаптер LMX: document.lm2:97612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97612)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_03b8acb9845478f8"></a>
@@ -119,7 +119,7 @@ int:
 
 Источник: [pdfgen.h:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-486) · [Адаптер LMX: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97593) · [pdfgen.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97593)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:496 (pdfgen: pdf_add_bookmark)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-496) · [Адаптер LMX: document.lm2:97593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97593)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_b30090617c8d9753"></a>
@@ -158,7 +158,7 @@ document\pdf\pdfgen\pdf_add_circle(input_pdf input_page input_x input_y input_ra
 
 Источник: [pdfgen.h:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-408) · [Адаптер LMX: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97571) · [pdfgen.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-420) · [Адаптер LMX: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97571)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:420 (pdfgen: pdf_add_circle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-420) · [Адаптер LMX: document.lm2:97571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97571)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_1a17667a1f85af20"></a>
@@ -201,7 +201,7 @@ document\pdf\pdfgen\pdf_add_cubic_bezier(input_pdf input_page input_x1 input_y1 
 
 Источник: [pdfgen.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-335) · [Адаптер LMX: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97373) · [pdfgen.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97373)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:351 (pdfgen: pdf_add_cubic_bezier)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-351) · [Адаптер LMX: document.lm2:97373](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97373)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_ca42ffc3b9d6c9a9"></a>
@@ -239,7 +239,7 @@ document\pdf\pdfgen\pdf_add_custom_path(input_pdf input_page input_operations in
 
 Источник: [pdfgen.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-375) · [Адаптер LMX: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97637) · [pdfgen.h:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-386) · [Адаптер LMX: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97637)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:386 (pdfgen: pdf_add_custom_path)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-386) · [Адаптер LMX: document.lm2:97637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97637)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_f413221b3703a0f5"></a>
@@ -279,7 +279,7 @@ document\pdf\pdfgen\pdf_add_ellipse(input_pdf input_page input_x input_y input_x
 
 Источник: [pdfgen.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97422) · [pdfgen.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-404) · [Адаптер LMX: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97422)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:404 (pdfgen: pdf_add_ellipse)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-404) · [Адаптер LMX: document.lm2:97422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97422)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_75e90b0934ed70ed"></a>
@@ -317,7 +317,7 @@ document\pdf\pdfgen\pdf_add_filled_polygon(input_pdf input_page input_x input_y 
 
 Источник: [pdfgen.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-471) · [Адаптер LMX: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320) · [pdfgen.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-482) · [Адаптер LMX: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:482 (pdfgen: pdf_add_filled_polygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-482) · [Адаптер LMX: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_b2271a8e19431571"></a>
@@ -356,7 +356,7 @@ document\pdf\pdfgen\pdf_add_filled_rectangle(input_pdf input_page input_x input_
 
 Источник: [pdfgen.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-440) · [Адаптер LMX: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535) · [pdfgen.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:452 (pdfgen: pdf_add_filled_rectangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-452) · [Адаптер LMX: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_36152f0243ee3de4"></a>
@@ -395,7 +395,7 @@ document\pdf\pdfgen\pdf_add_image_data(input_pdf input_page input_x input_y inpu
 
 Источник: [pdfgen.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-524) · [Адаптер LMX: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97399) · [pdfgen.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-537) · [Адаптер LMX: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97399)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:537 (pdfgen: pdf_add_image_data)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-537) · [Адаптер LMX: document.lm2:97399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97399)
+[По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 
 <a id="method-capi_6f284dd1c94adb4f"></a>
@@ -433,7 +433,7 @@ document\pdf\pdfgen\pdf_add_image_file(input_pdf input_page input_x input_y inpu
 
 Источник: [pdfgen.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-558) · [Адаптер LMX: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97493) · [pdfgen.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-570) · [Адаптер LMX: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97493)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Растровая графика](https://ru.wikipedia.org/wiki/%D0%A0%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B2%D0%B0%D1%8F_%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:570 (pdfgen: pdf_add_image_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-570) · [Адаптер LMX: document.lm2:97493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97493)
+[По теме: Как pixels, цвет и image formats образуют цифровое изображение](../../../../html/read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
 
 <a id="method-capi_02378b6a48c3d7be"></a>
@@ -472,7 +472,7 @@ document\pdf\pdfgen\pdf_add_line(input_pdf input_page input_x1 input_y1 input_x2
 
 Источник: [pdfgen.h:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-320) · [Адаптер LMX: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97514) · [pdfgen.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97514)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:332 (pdfgen: pdf_add_line)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-332) · [Адаптер LMX: document.lm2:97514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97514)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_989a3135dd634eb5"></a>
@@ -510,7 +510,7 @@ document\pdf\pdfgen\pdf_add_polygon(input_pdf input_page input_x input_y input_c
 
 Источник: [pdfgen.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-456) · [Адаптер LMX: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320) · [pdfgen.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-467) · [Адаптер LMX: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:467 (pdfgen: pdf_add_polygon)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-467) · [Адаптер LMX: document.lm2:97320](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97320)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_7c342e1cfffe64f3"></a>
@@ -551,7 +551,7 @@ document\pdf\pdfgen\pdf_add_quadratic_bezier(input_pdf input_page input_x1 input
 
 Источник: [pdfgen.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-356) · [Адаптер LMX: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97445) · [pdfgen.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97445)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:370 (pdfgen: pdf_add_quadratic_bezier)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-370) · [Адаптер LMX: document.lm2:97445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97445)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_0fc9f8b49fc9e63b"></a>
@@ -590,7 +590,7 @@ document\pdf\pdfgen\pdf_add_rectangle(input_pdf input_page input_x input_y input
 
 Источник: [pdfgen.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-424) · [Адаптер LMX: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535) · [pdfgen.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-436) · [Адаптер LMX: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:436 (pdfgen: pdf_add_rectangle)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-436) · [Адаптер LMX: document.lm2:97535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97535)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_61b9e555f702f33d"></a>
@@ -630,7 +630,7 @@ document\pdf\pdfgen\pdf_add_rgb24(input_pdf input_page input_x input_y input_dis
 
 Источник: [pdfgen.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-541) · [Адаптер LMX: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97469) · [pdfgen.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-554) · [Адаптер LMX: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97469)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:554 (pdfgen: pdf_add_rgb24)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-554) · [Адаптер LMX: document.lm2:97469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97469)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_030ad8ee2780a076"></a>
@@ -668,7 +668,7 @@ document\pdf\pdfgen\pdf_add_text(input_pdf input_page input_text input_size inpu
 
 Источник: [pdfgen.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97298) · [pdfgen.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97298)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Типографика](https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:296 (pdfgen: pdf_add_text)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-296) · [Адаптер LMX: document.lm2:97298](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97298)
+[По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 
 <a id="method-capi_8fc3a9675c1fc27c"></a>
@@ -709,7 +709,7 @@ document\pdf\pdfgen\pdf_add_text_wrap(input_pdf input_page input_text input_size
 
 Источник: [pdfgen.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-300) · [Адаптер LMX: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97270) · [pdfgen.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97270)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Типографика](https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:315 (pdfgen: pdf_add_text_wrap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-315) · [Адаптер LMX: document.lm2:97270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97270)
+[По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 
 <a id="method-capi_268c763fd31be329"></a>
@@ -741,7 +741,7 @@ document\pdf\pdfgen\pdf_append_page(input_pdf)
 
 Источник: [pdfgen.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-251) · [Адаптер LMX: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97679) · [pdfgen.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-256) · [Адаптер LMX: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97679)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:256 (pdfgen: pdf_append_page)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-256) · [Адаптер LMX: document.lm2:97679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97679)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_b1892ab295be00ea"></a>
@@ -771,7 +771,7 @@ document\pdf\pdfgen\pdf_clear_err(input_pdf)
 
 Источник: [pdfgen.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-199) · [Адаптер LMX: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690) · [pdfgen.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:203 (pdfgen: pdf_clear_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-203) · [Адаптер LMX: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_500e16312f328667"></a>
@@ -805,7 +805,7 @@ document\pdf\pdfgen\pdf_create(input_width input_height input_info)
 
 Источник: [pdfgen.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97176) · [pdfgen.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97176)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:182 (pdfgen: pdf_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-182) · [Адаптер LMX: document.lm2:97176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97176)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 <a id="scenario-more_data_pdfgen_page"></a>
 **Собрать страницу PDF с текстом**
@@ -871,7 +871,7 @@ document\pdf\pdfgen\pdf_destroy(input_pdf)
 
 Источник: [pdfgen.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-185) · [Адаптер LMX: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690) · [pdfgen.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690)
 
-**По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:189 (pdfgen: pdf_destroy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-189) · [Адаптер LMX: document.lm2:97690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97690)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_fd5d2c46593ba029"></a>
@@ -904,7 +904,7 @@ document\pdf\pdfgen\pdf_get_err(input_pdf input_errval)
 
 Источник: [pdfgen.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-191) · [Адаптер LMX: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97191) · [pdfgen.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97191)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:197 (pdfgen: pdf_get_err)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-197) · [Адаптер LMX: document.lm2:97191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97191)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_c6041e80ea268b49"></a>
@@ -940,7 +940,7 @@ document\pdf\pdfgen\pdf_get_font_text_width(input_pdf input_font_name input_text
 
 Источник: [pdfgen.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-220) · [Адаптер LMX: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97235) · [pdfgen.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97235)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Типографика](https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:234 (pdfgen: pdf_get_font_text_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:97235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97235)
+[По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 
 <a id="method-capi_0664010e65fe2217"></a>
@@ -983,7 +983,7 @@ float: observed := document\pdf\pdfgen\pdf_height(pdf), difference := observed -
 
 Источник: [pdfgen.h:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-237) · [Адаптер LMX: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660) · [pdfgen.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:242 (pdfgen: pdf_height)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-242) · [Адаптер LMX: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_6c560ee1679af1ca"></a>
@@ -1018,7 +1018,7 @@ document\pdf\pdfgen\pdf_page_set_size(input_pdf input_page input_width input_hei
 
 Источник: [pdfgen.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-258) · [Адаптер LMX: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97356) · [pdfgen.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-266) · [Адаптер LMX: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97356)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:266 (pdfgen: pdf_page_set_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-266) · [Адаптер LMX: document.lm2:97356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97356)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_eb75225f4319609c"></a>
@@ -1051,7 +1051,7 @@ document\pdf\pdfgen\pdf_save(input_pdf input_filename)
 
 Источник: [pdfgen.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-269) · [Адаптер LMX: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97205) · [pdfgen.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97205)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:275 (pdfgen: pdf_save)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-275) · [Адаптер LMX: document.lm2:97205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97205)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_0d0fae05dbd2b55f"></a>
@@ -1084,7 +1084,7 @@ document\pdf\pdfgen\pdf_save_file(input_pdf input_fp)
 
 Источник: [pdfgen.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-277) · [Адаптер LMX: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97256) · [pdfgen.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97256)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:283 (pdfgen: pdf_save_file)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-283) · [Адаптер LMX: document.lm2:97256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97256)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)
 
 
 <a id="method-capi_5281e01e5fb4f699"></a>
@@ -1117,7 +1117,7 @@ document\pdf\pdfgen\pdf_set_font(input_pdf input_font)
 
 Источник: [pdfgen.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97218) · [pdfgen.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97218)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Типографика](https://ru.wikipedia.org/wiki/%D0%A2%D0%B8%D0%BF%D0%BE%D0%B3%D1%80%D0%B0%D1%84%D0%B8%D0%BA%D0%B0) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:218 (pdfgen: pdf_set_font)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-218) · [Адаптер LMX: document.lm2:97218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97218)
+[По теме: Как fonts и glyphs превращают символы в строки на экране](../../../../html/read.html?doc=html/reading/fonts.ru.md&lang=ru)
 
 
 <a id="method-capi_69504dbf1022ce9e"></a>
@@ -1149,4 +1149,4 @@ document\pdf\pdfgen\pdf_width(input_pdf)
 
 Источник: [pdfgen.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-244) · [Адаптер LMX: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660) · [pdfgen.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Portable Document Format](https://ru.wikipedia.org/wiki/Portable_Document_Format) · [Исходник C: pdfgen.h:249 (pdfgen: pdf_width)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpdfgen%2Fpdfgen.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:97660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-97660)
+[По теме: Как PDF сохраняет layout, text и graphics страницы](../../../../html/read.html?doc=html/reading/pdf-print.ru.md&lang=ru)

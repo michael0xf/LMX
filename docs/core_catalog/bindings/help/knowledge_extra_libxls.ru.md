@@ -67,7 +67,7 @@ document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
 
 Источник: [xlstool.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-325) · [xlstool.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-42) · [Адаптер LMX: document.lm2:102884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102884)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_4d6e3214891075f1"></a>
@@ -102,7 +102,7 @@ document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
 
 Источник: [xlstool.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-391) · [xlstool.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-45) · [Адаптер LMX: document.lm2:102866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102866)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_01b131cd2962fa7a"></a>
@@ -135,7 +135,7 @@ document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
 
 Источник: [xlstool.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-352) · [xlstool.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:102853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102853)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_be2c6a85a71d6ef9"></a>
@@ -169,7 +169,7 @@ document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
 
 Источник: [xlstool.c:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-360) · [xlstool.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:102884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102884)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_7c4fafdf5f185b00"></a>
@@ -199,7 +199,7 @@ document\sheet\libxls\verbose(input_str)
 
 Источник: [xlstool.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-140) · [xlstool.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-40) · [Адаптер LMX: document.lm2:103007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103007)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_98e5bc973eafaddd"></a>
@@ -229,7 +229,7 @@ document\sheet\libxls\xls(input_debug)
 
 Источник: [xls.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:102817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102817)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_1f58092a9bb2c740"></a>
@@ -261,7 +261,7 @@ document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
 
 Источник: [xls.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:102967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102967)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_d67d553341954d94"></a>
@@ -289,7 +289,7 @@ document\sheet\libxls\xls_close_WB(input_pWB)
 
 Источник: [xls.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-80) · [Адаптер LMX: document.lm2:103094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103094)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_1821ddb66162cc4a"></a>
@@ -317,7 +317,7 @@ document\sheet\libxls\xls_close_WS(input_pWS)
 
 Источник: [xls.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-87) · [Адаптер LMX: document.lm2:103120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103120)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_bea9aa3ea4ae67f0"></a>
@@ -345,7 +345,7 @@ document\sheet\libxls\xls_close_summaryInfo(input_pSI)
 
 Источник: [xls.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-90) · [Адаптер LMX: document.lm2:103062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103062)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_d84bf9d1ce5965e3"></a>
@@ -375,7 +375,7 @@ document\sheet\libxls\xls_getCSS(input_pWB)
 
 Источник: [xlstool.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-56) · [Адаптер LMX: document.lm2:103072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103072)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_ae34785fdcd44863"></a>
@@ -406,7 +406,7 @@ document\sheet\libxls\xls_getColor(input_color input_def)
 
 Источник: [xlstool.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-46) · [Адаптер LMX: document.lm2:102827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102827)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_2cacd2a0f64e557d"></a>
@@ -436,7 +436,7 @@ document\sheet\libxls\xls_getError(input_code)
 
 Источник: [xls.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:103138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103138)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_30011475b41714eb"></a>
@@ -476,7 +476,7 @@ hasAddress :int (address != 0)
 
 Источник: [xls.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:102979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102979)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_ebc55cf8cb3dc39b"></a>
@@ -507,7 +507,7 @@ document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
 
 Источник: [xls.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-86) · [Адаптер LMX: document.lm2:102926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102926)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_6cfd47a35de98340"></a>
@@ -539,7 +539,7 @@ document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
 
 Источник: [xlstool.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-55) · [Адаптер LMX: document.lm2:102939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102939)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_522df0bb30c79432"></a>
@@ -572,7 +572,7 @@ document\sheet\libxls\xls_open(input_file input_charset)
 
 Источник: [xls.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:102805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102805) · [xls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:102805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102805)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_fd9de24b3fa4b246"></a>
@@ -605,7 +605,7 @@ document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset in
 
 Источник: [xls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:102910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102910)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 <a id="scenario-more_data_xls_cells"></a>
 **Прочитать ячейки старого XLS**
@@ -673,7 +673,7 @@ document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
 
 Источник: [xls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102839) · [xls.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102839) · [xls.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-76) · [Адаптер LMX: document.lm2:102839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102839)
 
-**По теме:** [DevDocs: Файловый ввод-вывод C: по теме](https://devdocs.io/c/io) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_cb8934b986ec8584"></a>
@@ -703,7 +703,7 @@ document\sheet\libxls\xls_parseWorkBook(input_pWB)
 
 Источник: [xls.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:103109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103109)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_3dc46c6009dda7cf"></a>
@@ -733,7 +733,7 @@ document\sheet\libxls\xls_parseWorkSheet(input_pWS)
 
 Источник: [xls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-73) · [Адаптер LMX: document.lm2:103128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103128)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_57b635c37b2d674b"></a>
@@ -766,7 +766,7 @@ document\sheet\libxls\xls_row(input_pWS input_cellRow)
 
 Источник: [xls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-92) · [Адаптер LMX: document.lm2:102954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102954) · [xls.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:102954](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102954)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_4a03f59f5356a653"></a>
@@ -794,7 +794,7 @@ document\sheet\libxls\xls_set_formula_hander(input_handler)
 
 Источник: [xls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:103148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103148)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_8a0df3afbdacee4a"></a>
@@ -822,7 +822,7 @@ document\sheet\libxls\xls_showBOF(input_bof)
 
 Источник: [xlstool.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-57) · [Адаптер LMX: document.lm2:102989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102989)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_b918a3a435f86934"></a>
@@ -850,7 +850,7 @@ document\sheet\libxls\xls_showBookInfo(input_pWB)
 
 Источник: [xlstool.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-48) · [Адаптер LMX: document.lm2:103094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103094)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_c7c4829f272a522e"></a>
@@ -878,7 +878,7 @@ document\sheet\libxls\xls_showCell(input_cell)
 
 Источник: [xlstool.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-51) · [Адаптер LMX: document.lm2:103017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103017)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_51680f100faddefa"></a>
@@ -906,7 +906,7 @@ document\sheet\libxls\xls_showColinfo(input_col)
 
 Источник: [xlstool.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:103026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103026)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_350c63804c7d8663"></a>
@@ -934,7 +934,7 @@ document\sheet\libxls\xls_showFont(input_font)
 
 Источник: [xlstool.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-52) · [Адаптер LMX: document.lm2:103035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103035)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_61d28ee1b1af92fa"></a>
@@ -962,7 +962,7 @@ document\sheet\libxls\xls_showFormat(input_format)
 
 Источник: [xlstool.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-54) · [Адаптер LMX: document.lm2:103044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103044)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_b1c61a26b91b3cbd"></a>
@@ -990,7 +990,7 @@ document\sheet\libxls\xls_showROW(input_row)
 
 Источник: [xlstool.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-49) · [Адаптер LMX: document.lm2:103053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103053)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_dedeebe76c3fb80a"></a>
@@ -1018,7 +1018,7 @@ document\sheet\libxls\xls_showXF(input_xf)
 
 Источник: [xlstool.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Flibxls%2Fxlstool.h&lang=ru#line-53) · [Адаптер LMX: document.lm2:102998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-102998)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
 
 <a id="method-capi_530214781561285b"></a>
@@ -1050,4 +1050,4 @@ document\sheet\libxls\xls_summaryInfo(input_pWB)
 
 Источник: [xls.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1757) · [xls.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Finclude%2Fxls.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:103082](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103082)
 
-**По теме:** [DevDocs: Указатели: связанный тип C](https://devdocs.io/c/language/pointer) · [Википедия: Microsoft Excel](https://ru.wikipedia.org/wiki/Microsoft_Excel) · [Репозиторий: libxls](https://github.com/libxls/libxls)
+[По теме: Как spreadsheet хранит cells, formulas и их dependencies](../../../../html/read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)

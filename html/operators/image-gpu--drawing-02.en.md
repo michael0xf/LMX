@@ -42,7 +42,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1f290f1c1e6f4239).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6395 (sokol: sg_alloc_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6395) · [LMX adapter: image.lm2:56095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56095)
+  <a id="reading-method-capi_1f290f1c1e6f4239"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57401)
 
@@ -58,7 +60,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_087c95bdd70e1fc1).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6316 (sokol: sg_apply_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6316) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
+  <a id="reading-method-capi_087c95bdd70e1fc1"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57406)
 
@@ -74,7 +78,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a1a2599832a1157c).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6401 (sokol: sg_dealloc_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6401) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
+  <a id="reading-method-capi_a1a2599832a1157c"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57411)
 
@@ -90,7 +96,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_626ef9fba6e99613).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6307 (sokol: sg_destroy_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6307) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
+  <a id="reading-method-capi_626ef9fba6e99613"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57416)
 
@@ -106,7 +114,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_2d100f4f909997ac).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6419 (sokol: sg_fail_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6419) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
+  <a id="reading-method-capi_2d100f4f909997ac"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55393)
 
@@ -122,7 +132,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_c0710656402da259).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6407 (sokol: sg_init_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6407) · [LMX adapter: image.lm2:55387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55387)
+  <a id="reading-method-capi_c0710656402da259"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56665)
 
@@ -138,7 +150,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b63352b3c89bbde6).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6301 (sokol: sg_make_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6301) · [LMX adapter: image.lm2:56660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56660)
+  <a id="reading-method-capi_b63352b3c89bbde6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57421)
 
@@ -154,7 +168,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9dec7817e6c0bcc3).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6413 (sokol: sg_uninit_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6413) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
+  <a id="reading-method-capi_9dec7817e6c0bcc3"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55487)
 
@@ -170,7 +186,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25fb5c8f94cf28c3).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:858 (sokol: sgl_context_make_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-858) · [LMX adapter: image.lm2:55480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55480)
+  <a id="reading-method-capi_25fb5c8f94cf28c3"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57758)
 
@@ -186,7 +204,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_38ca8a850fa82d96).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:859 (sokol: sgl_destroy_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-859) · [LMX adapter: image.lm2:57754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57754)
+  <a id="reading-method-capi_38ca8a850fa82d96"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56367)
 
@@ -204,7 +224,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_42c7fa91916ee927).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:873 (sokol: sgl_load_default_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-873) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_42c7fa91916ee927"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57763)
 
@@ -220,7 +242,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_bfa25dc48b097ed2).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:874 (sokol: sgl_load_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-874) · [LMX adapter: image.lm2:57754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57754)
+  <a id="reading-method-capi_bfa25dc48b097ed2"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56684)
 
@@ -253,7 +277,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4e0c25d81ab4eef2).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:857 (sokol: sgl_make_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-857) · [LMX adapter: image.lm2:56678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56678)
+  <a id="reading-method-capi_4e0c25d81ab4eef2"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56398)
 
@@ -269,7 +295,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_8529810bf5c52993).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:876 (sokol: sgl_pop_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-876) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_8529810bf5c52993"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56408)
 
@@ -285,7 +313,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_008136473ccbe664).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:875 (sokol: sgl_push_pipeline)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-875) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_008136473ccbe664"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-drawing-compute"></a>
 ### Compute and copying
@@ -311,7 +341,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_56f13cf1957ec1e6).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6322 (sokol: sg_dispatch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6322) · [LMX adapter: image.lm2:54654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54654)
+  <a id="reading-method-capi_56f13cf1957ec1e6"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55354)
 
@@ -340,7 +372,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a79e48141c6eb60e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6323 (sokol: sg_dispatch_indirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6323) · [LMX adapter: image.lm2:55348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55348)
+  <a id="reading-method-capi_a79e48141c6eb60e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-drawing-indirect"></a>
 ### Indirect commands
@@ -378,7 +412,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_9224b9376933d079).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6321 (sokol: sg_draw_indirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6321) · [LMX adapter: image.lm2:55348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55348)
+  <a id="reading-method-capi_9224b9376933d079"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-drawing-geometry"></a>
 ### Geometry and drawing
@@ -406,7 +442,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_04b22cb3e6c17b60).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6319 (sokol: sg_draw)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6319) · [LMX adapter: image.lm2:54579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54579)
+  <a id="reading-method-capi_04b22cb3e6c17b60"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L54575)
 
@@ -422,7 +460,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_51f83e33ee2361ae).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6320 (sokol: sg_draw_ex)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6320) · [LMX adapter: image.lm2:54567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54567)
+  <a id="reading-method-capi_51f83e33ee2361ae"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55693)
 
@@ -440,7 +480,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_25f96e04dc0d3def).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6566 (sokol: sg_mtl_render_command_encoder)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6566) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
+  <a id="reading-method-capi_25f96e04dc0d3def"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L56308)
 
@@ -456,7 +498,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_fb695e57fb81b6d4).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:909 (sokol: sgl_begin_line_strip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-909) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_fb695e57fb81b6d4"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L56313)
 
@@ -472,7 +516,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_98db00389677cf27).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:908 (sokol: sgl_begin_lines)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-908) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_98db00389677cf27"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L56319)
 
@@ -490,7 +536,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_204c33df1aeea532).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:907 (sokol: sgl_begin_points)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-907) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_204c33df1aeea532"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L56324)
 
@@ -506,7 +554,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_14de6b79ade390bd).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:912 (sokol: sgl_begin_quads)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-912) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_14de6b79ade390bd"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L56329)
 
@@ -522,7 +572,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6a7e834834804c21).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:911 (sokol: sgl_begin_triangle_strip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-911) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_6a7e834834804c21"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L56334)
 
@@ -538,7 +590,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_4677b5059928f731).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:910 (sokol: sgl_begin_triangles)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-910) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_4677b5059928f731"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L57739)
 
@@ -554,7 +608,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_049504034cdcbdf7).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:852 (sokol: sgl_context_draw)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-852) · [LMX adapter: image.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57735)
+  <a id="reading-method-capi_049504034cdcbdf7"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L55475)
 
@@ -570,7 +626,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_6c02092d90a094f4).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:854 (sokol: sgl_context_draw_layer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-854) · [LMX adapter: image.lm2:55469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55469)
+  <a id="reading-method-capi_6c02092d90a094f4"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L56351)
 
@@ -588,7 +646,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_5048fe8a00160d67).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:851 (sokol: sgl_draw)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-851) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
+  <a id="reading-method-capi_5048fe8a00160d67"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L54645)
 
@@ -604,7 +664,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_1a739532b9e0943e).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:853 (sokol: sgl_draw_layer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-853) · [LMX adapter: image.lm2:54630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54630)
+  <a id="reading-method-capi_1a739532b9e0943e"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L54344)
 
@@ -633,7 +695,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_ef167be65ddc6c34).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:904 (sokol: sgl_point_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-904) · [LMX adapter: image.lm2:54340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54340)
+  <a id="reading-method-capi_ef167be65ddc6c34"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 <a id="family-drawing-state"></a>
 ### Command settings
@@ -659,7 +723,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_86db32f9d39f32da).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6314 (sokol: sg_apply_scissor_rect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6314) · [LMX adapter: image.lm2:54972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54972)
+  <a id="reading-method-capi_86db32f9d39f32da"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54791)
 
@@ -675,7 +741,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_a2b04e4f0e06e0de).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6315 (sokol: sg_apply_scissor_rectf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6315) · [LMX adapter: image.lm2:54782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54782)
+  <a id="reading-method-capi_a2b04e4f0e06e0de"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57183)
 
@@ -705,7 +773,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_31aaf36b0a60203d).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gfx.h:6294 (sokol: sg_remove_commit_listener)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-6294) · [LMX adapter: image.lm2:57173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57173)
+  <a id="reading-method-capi_31aaf36b0a60203d"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54959)
 
@@ -721,7 +791,9 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_b35f951c7a46b327).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:865 (sokol: sgl_scissor_rect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-865) · [LMX adapter: image.lm2:54950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54950)
+  <a id="reading-method-capi_b35f951c7a46b327"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 - [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54769)
 
@@ -737,6 +809,8 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Full method reference](../../docs/core_catalog/bindings/help/graphics_sokol.md#method-capi_46622a81d022613b).
 
-  **Further reading:** [DevDocs: Structure declaration (related C representation)](https://devdocs.io/c/language/struct) · [Wikipedia: Graphics pipeline](https://en.wikipedia.org/wiki/Graphics_pipeline) · [Wikipedia: Computer graphics](https://en.wikipedia.org/wiki/Computer_graphics) · [C source: sokol_gl.h:866 (sokol: sgl_scissor_rectf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-866) · [LMX adapter: image.lm2:54760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54760)
+  <a id="reading-method-capi_46622a81d022613b"></a>
+
+  [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Graphics and GPU](image-gpu.en.md)

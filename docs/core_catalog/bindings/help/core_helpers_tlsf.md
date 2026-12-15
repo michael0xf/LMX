@@ -65,7 +65,7 @@ os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 
 Source: [tlsf.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-58) · [LMX adapter: os.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5563) · [tlsf.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-59) · [LMX adapter: os.lm2:5563](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5563)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_3fc7eeb5bb58776d"></a>
@@ -101,7 +101,7 @@ os\memory\tlsf\tlsf_align_size()
 
 Source: [tlsf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-73) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_77116bb8edac684c"></a>
@@ -129,7 +129,7 @@ os\memory\tlsf\tlsf_alloc_overhead()
 
 Source: [tlsf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-77) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_f0d9f2e58c0cf353"></a>
@@ -161,7 +161,7 @@ os\memory\tlsf\tlsf_block_size(input_ptr)
 
 Source: [tlsf.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-68) · [LMX adapter: os.lm2:5678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5678) · [tlsf.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-69) · [LMX adapter: os.lm2:5678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5678)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_f0d9dcc7295e2083"></a>
@@ -189,7 +189,7 @@ os\memory\tlsf\tlsf_block_size_max()
 
 Source: [tlsf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-75) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_7cae2946c705ca8a"></a>
@@ -217,7 +217,7 @@ os\memory\tlsf\tlsf_block_size_min()
 
 Source: [tlsf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-74) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_6cd6e0531a558856"></a>
@@ -260,7 +260,7 @@ The call runs once. On a mismatch both the actual and expected values remain ava
 
 Source: [tlsf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-82) · [LMX adapter: os.lm2:5689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5689) · [tlsf.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-83) · [LMX adapter: os.lm2:5689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5689)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_dbe1c9de6b052ea6"></a>
@@ -290,7 +290,7 @@ os\memory\tlsf\tlsf_check_pool(input_pool)
 
 Source: [tlsf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-84) · [LMX adapter: os.lm2:5658](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5658)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_1ee0a5cb384c014b"></a>
@@ -322,7 +322,7 @@ os\memory\tlsf\tlsf_create(input_mem)
 
 Source: [tlsf.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-52) · [LMX adapter: os.lm2:5668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5668) · [tlsf.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-53) · [LMX adapter: os.lm2:5668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5668)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_2240c27fdeb3c84b"></a>
@@ -353,7 +353,7 @@ os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 
 Source: [tlsf.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-54) · [LMX adapter: os.lm2:5529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5529)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 <a id="scenario-more_systems_tlsf_resize"></a>
 **Resize an allocation inside a private pool**
@@ -415,7 +415,7 @@ os\memory\tlsf\tlsf_destroy(input_tlsf)
 
 Source: [tlsf.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-55) · [LMX adapter: os.lm2:5708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5708)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_31a02f439095fba3"></a>
@@ -444,7 +444,7 @@ os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
 
 Source: [tlsf.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-66) · [LMX adapter: os.lm2:5552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5552)
 
-**Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_1444dfad5bbe19a9"></a>
@@ -474,7 +474,7 @@ os\memory\tlsf\tlsf_get_pool(input_tlsf)
 
 Source: [tlsf.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-56) · [LMX adapter: os.lm2:5699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5699)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_461df9bc6b916efa"></a>
@@ -507,7 +507,7 @@ os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 
 Source: [tlsf.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-62) · [LMX adapter: os.lm2:5595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5595) · [tlsf.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-63) · [LMX adapter: os.lm2:5595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5595)
 
-**Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_95e289a10228409f"></a>
@@ -539,7 +539,7 @@ os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 
 Source: [tlsf.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-64) · [LMX adapter: os.lm2:5608](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5608)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_2bbccca5cf0ba6e6"></a>
@@ -569,7 +569,7 @@ os\memory\tlsf\tlsf_pool_overhead()
 
 Source: [tlsf.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-965) · [tlsf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-76) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_c81c88dc3c771f71"></a>
@@ -603,7 +603,7 @@ os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 
 Source: [tlsf.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-1195) · [tlsf.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-65) · [LMX adapter: os.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5577)
 
-**Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_d7ec2c6ba1a89a6f"></a>
@@ -632,7 +632,7 @@ os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 
 Source: [tlsf.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-60) · [LMX adapter: os.lm2:5541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5541)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_3d226a183b34852d"></a>
@@ -682,7 +682,7 @@ The test is false for 15 and true for 16. The measured value remains available.
 
 Source: [tlsf.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=en#line-941) · [tlsf.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-71) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620) · [tlsf.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-72) · [LMX adapter: os.lm2:5620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5620)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)
 
 
 <a id="method-capi_d07765b0f992f17d"></a>
@@ -712,4 +712,4 @@ os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 
 Source: [tlsf.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.h&lang=en#line-81) · [LMX adapter: os.lm2:5516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5516)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management) · [Repository: tlsf](https://github.com/mattconte/tlsf)
+[Explore: How a program allocates memory and releases it after use](../../../../html/read.html?doc=html/reading/memory.en.md&lang=en)

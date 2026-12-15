@@ -45,7 +45,9 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_3269b6dba5e31cab).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:477 (liblbfgs: lbfgs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-477) · [LMX adapter: math.lm2:36516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36516)
+  <a id="reading-method-capi_3269b6dba5e31cab"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
   <a id="scenario-more_science_quadratic_minimum"></a>
   **Minimizing a quadratic function**
@@ -95,7 +97,9 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_1dc3cc24d811870c).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:516 (liblbfgs: lbfgs_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-516) · [LMX adapter: math.lm2:36562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36562)
+  <a id="reading-method-capi_1dc3cc24d811870c"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\optimize\lbfgs_malloc`](../../docs/core_catalog/bindings/math.lm2#L36511)
 
@@ -136,7 +140,9 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_8e3faacc08ad183c).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:508 (liblbfgs: lbfgs_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-508) · [LMX adapter: math.lm2:36505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36505)
+  <a id="reading-method-capi_8e3faacc08ad183c"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\optimize\lbfgs_parameter_init`](../../docs/core_catalog/bindings/math.lm2#L36557)
 
@@ -162,7 +168,9 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e3835af35a545eca).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:495 (liblbfgs: lbfgs_parameter_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-495) · [LMX adapter: math.lm2:36552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36552)
+  <a id="reading-method-capi_e3835af35a545eca"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 - [`math\optimize\lbfgs_strerror`](../../docs/core_catalog/bindings/math.lm2#L36501)
 
@@ -180,7 +188,9 @@ L-BFGS minimizes a multivariable function using its value and gradient. Supply a
 
   [Full method reference](../../docs/core_catalog/bindings/help/knowledge_extra_liblbfgs.md#method-capi_e8f10d24b8998dfb).
 
-  **Further reading:** [DevDocs: Mathematical functions (related C reference)](https://devdocs.io/c/numeric/math) · [Wikipedia: Limited-memory BFGS](https://en.wikipedia.org/wiki/Limited-memory_BFGS) · [Wikipedia: Mathematical optimization](https://en.wikipedia.org/wiki/Mathematical_optimization) · [C source: lbfgs.h:523 (liblbfgs: lbfgs_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=en#line-523) · [LMX adapter: math.lm2:36495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36495)
+  <a id="reading-method-capi_e8f10d24b8998dfb"></a>
+
+  [Explore: How optimisation fits parameters and reduces error step by step](../read.html?doc=html/reading/optimization.en.md&lang=en)
 
 <a id="example-capi_3269b6dba5e31cab"></a>
 ### LMX example · `lbfgs`

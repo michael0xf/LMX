@@ -53,7 +53,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a0999f2735e6cf5f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclosePortal](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a0999f2735e6cf5f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389)
 
@@ -100,7 +102,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40aedac9b316bbf2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_40aedac9b316bbf2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807)
 
@@ -141,7 +145,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eef84ccdc21c5c80).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_eef84ccdc21c5c80"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814)
 
@@ -206,7 +212,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2ddfc3605fd1818d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectdb](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2ddfc3605fd1818d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698)
 
@@ -222,7 +230,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c3a619e8250a7eeb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionNeedsPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c3a619e8250a7eeb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703)
 
@@ -238,7 +248,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3567d8859dfc4107).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionUsedGSSAPI](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_3567d8859dfc4107"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708)
 
@@ -254,7 +266,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fd90d2e5a36024f0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectionUsedPassword](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fd90d2e5a36024f0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019)
 
@@ -272,7 +286,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1848d80ca12651af).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1848d80ca12651af"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572)
 
@@ -318,7 +334,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_135fd64ce24116bc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQfinish](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_135fd64ce24116bc"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871)
 
@@ -346,7 +364,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a93daf5c6108986).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQinitOpenSSL](https://www.postgresql.org/docs/18/libpq-ssl.html#LIBPQ-SSL-INITIALIZE) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9a93daf5c6108986"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578)
 
@@ -372,7 +392,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2a5e68a16c1c201c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQreset](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2a5e68a16c1c201c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395)
 
@@ -390,7 +412,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c1e3bbf5e177a551).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresetPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c1e3bbf5e177a551"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470)
 
@@ -418,7 +442,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb6b9afa7f627f9e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQresetStart](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fb6b9afa7f627f9e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269)
 
@@ -452,7 +478,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1574e6bb85dda079).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendClosePortal](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1574e6bb85dda079"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784)
 
@@ -468,7 +496,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_841abab3e29dbefb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetSSLKeyPassHook_OpenSSL](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_841abab3e29dbefb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072)
 
@@ -488,7 +518,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a0419a6ef21d4ade).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_a0419a6ef21d4ade"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206)
 
@@ -516,7 +548,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dc9920e6c348060).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_1dc9920e6c348060"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188)
 
@@ -566,7 +600,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_75d9368837832de1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_75d9368837832de1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28372)
 
@@ -611,7 +647,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb59b44b1ad13b08).
 
-  **Further reading:** [DevDocs: sqlite3_close](https://devdocs.io/sqlite/c3ref/close) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_close](https://www.sqlite.org/c3ref/close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cb59b44b1ad13b08"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378)
 
@@ -627,7 +665,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f934fefe31fd494d).
 
-  **Further reading:** [DevDocs: sqlite3_close_v2](https://devdocs.io/sqlite/c3ref/close) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_close_v2](https://www.sqlite.org/c3ref/close.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f934fefe31fd494d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L24497)
 
@@ -760,7 +800,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b1344ff538ee4437).
 
-  **Further reading:** [DevDocs: sqlite3_open](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b1344ff538ee4437"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24539)
 
@@ -778,7 +820,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f3f4e2577c4c258b).
 
-  **Further reading:** [DevDocs: sqlite3_open16](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open16](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f3f4e2577c4c258b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513)
 
@@ -794,7 +838,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bfa0ea99e1c243fe).
 
-  **Further reading:** [DevDocs: sqlite3_open_v2](https://devdocs.io/sqlite/c3ref/open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_open_v2](https://www.sqlite.org/c3ref/open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bfa0ea99e1c243fe"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Connection and access settings
 
@@ -819,7 +865,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8dde6bdd53981b7c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_8dde6bdd53981b7c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563)
 
@@ -844,7 +892,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6cf3398d17f83664).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfo](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6cf3398d17f83664"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620)
 
@@ -862,7 +912,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_52121c86e83cf04b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoFree](https://www.postgresql.org/docs/18/libpq-misc.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_52121c86e83cf04b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979)
 
@@ -899,7 +951,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_40dd27759e00f603).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconninfoParse](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_40dd27759e00f603"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
   <a id="scenario-more_data_libpq_conninfo"></a>
   **Validate PostgreSQL connection settings locally**
@@ -964,7 +1018,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_eb9f0e6c4b851751).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQisBusy](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_eb9f0e6c4b851751"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767)
 
@@ -980,7 +1036,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_659cd3481e2a06ac).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQoptions](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_659cd3481e2a06ac"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232)
 
@@ -996,7 +1054,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c0ec5f7560a1f09c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetClientEncoding](https://www.postgresql.org/docs/18/libpq-control.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c0ec5f7560a1f09c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221)
 
@@ -1012,7 +1072,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e13bce1f165db1d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslAttribute](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_e13bce1f165db1d9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404)
 
@@ -1028,7 +1090,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_168a90da81afb603).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslAttributeNames](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_168a90da81afb603"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495)
 
@@ -1046,7 +1110,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6437f8275ec19391).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslInUse](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6437f8275ec19391"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385)
 
@@ -1062,7 +1128,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_ebbc602c948bdeef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsslStruct](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_ebbc602c948bdeef"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007)
 
@@ -1108,7 +1176,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fe74d2bb7cd96f4d).
 
-  **Further reading:** [DevDocs: sqlite3_busy_handler](https://devdocs.io/sqlite/c3ref/busy_handler) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_handler](https://www.sqlite.org/c3ref/busy_handler.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fe74d2bb7cd96f4d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396)
 
@@ -1144,7 +1214,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_38df05db6916d7dd).
 
-  **Further reading:** [DevDocs: sqlite3_busy_timeout](https://devdocs.io/sqlite/c3ref/busy_timeout) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_busy_timeout](https://www.sqlite.org/c3ref/busy_timeout.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_38df05db6916d7dd"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331)
 
@@ -1174,7 +1246,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef40bfcfae99a6b).
 
-  **Further reading:** [DevDocs: sqlite3_compileoption_get](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_compileoption_get](https://www.sqlite.org/c3ref/compileoption_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5ef40bfcfae99a6b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286)
 
@@ -1213,7 +1287,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_741f8af29f4db37b).
 
-  **Further reading:** [DevDocs: sqlite3_compileoption_used](https://devdocs.io/sqlite/c3ref/compileoption_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_compileoption_used](https://www.sqlite.org/c3ref/compileoption_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_741f8af29f4db37b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
@@ -1244,7 +1320,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423).
 
-  **Further reading:** [DevDocs: sqlite3_config](https://devdocs.io/sqlite/c3ref/config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_config](https://www.sqlite.org/c3ref/config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ef68998fd2592423"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
@@ -1271,7 +1349,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13).
 
-  **Further reading:** [DevDocs: sqlite3_db_config](https://devdocs.io/sqlite/c3ref/db_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_config](https://www.sqlite.org/c3ref/db_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_807cf0845ec7fe13"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513)
 
@@ -1306,7 +1386,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e62820e6929cc853).
 
-  **Further reading:** [DevDocs: sqlite3_setlk_timeout](https://devdocs.io/sqlite/c3ref/setlk_timeout) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_setlk_timeout](https://www.sqlite.org/c3ref/setlk_timeout.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e62820e6929cc853"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Connection and resource information
 
@@ -1354,7 +1436,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9a1e18835fd02f0a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconndefaults](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9a1e18835fd02f0a"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747)
 
@@ -1379,7 +1463,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_800110ccae66107f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdb](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_800110ccae66107f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446)
 
@@ -1404,7 +1490,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_22504fbe18361486).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_22504fbe18361486"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757)
 
@@ -1420,7 +1508,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fa1a70c2384010a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQhost](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fa1a70c2384010a5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762)
 
@@ -1436,7 +1526,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f345c1bfb592b769).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQhostaddr](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_f345c1bfb592b769"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772)
 
@@ -1452,7 +1544,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fe7ea39cdccb8474).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpass](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fe7ea39cdccb8474"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21796)
 
@@ -1477,7 +1571,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6e2d3baf67cf8618).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQping](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6e2d3baf67cf8618"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23777)
 
@@ -1493,7 +1589,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_608f8b8d54740278).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQport](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_608f8b8d54740278"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724)
 
@@ -1509,7 +1607,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1536917162c64970).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprotocolVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1536917162c64970"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729)
 
@@ -1525,7 +1625,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_49d20a699dab8821).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQserverVersion](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_49d20a699dab8821"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851)
 
@@ -1557,7 +1659,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_07cb86e3c1e643f5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsetdbLogin](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_07cb86e3c1e643f5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737)
 
@@ -1595,7 +1699,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_0973d5d1bdfcd4a4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsocket](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_0973d5d1bdfcd4a4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024)
 
@@ -1628,7 +1734,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7c0046fbe1bb1c37).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsocketPoll](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_7c0046fbe1bb1c37"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661)
 
@@ -1664,7 +1772,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_9b2050117e282cc1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQstatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_9b2050117e282cc1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783)
 
@@ -1682,7 +1792,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_accd3a7c7c3ee010).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtty](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_accd3a7c7c3ee010"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788)
 
@@ -1698,7 +1810,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d1d4ae74e15e059b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQuser](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_d1d4ae74e15e059b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242)
 
@@ -1718,7 +1832,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ec09b7891bd18b77).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ec09b7891bd18b77"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260)
 
@@ -1738,7 +1854,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_614a4ae39d730047).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_614a4ae39d730047"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692)
 
@@ -1774,7 +1892,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e030dfc1904c4ae).
 
-  **Further reading:** [DevDocs: sqlite3_context_db_handle](https://devdocs.io/sqlite/c3ref/context_db_handle) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_context_db_handle](https://www.sqlite.org/c3ref/context_db_handle.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4e030dfc1904c4ae"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441)
 
@@ -1827,7 +1947,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0e2c4b8eee4cad2).
 
-  **Further reading:** [DevDocs: sqlite3_create_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b0e2c4b8eee4cad2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388)
 
@@ -1865,7 +1987,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ff01cf500b14c235).
 
-  **Further reading:** [DevDocs: sqlite3_db_cacheflush](https://devdocs.io/sqlite/c3ref/db_cacheflush) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_cacheflush](https://www.sqlite.org/c3ref/db_cacheflush.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ff01cf500b14c235"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263)
 
@@ -1908,7 +2032,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8fbf4fc0ef0a09ef).
 
-  **Further reading:** [DevDocs: sqlite3_db_filename](https://devdocs.io/sqlite/c3ref/db_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_filename](https://www.sqlite.org/c3ref/db_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8fbf4fc0ef0a09ef"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945)
 
@@ -1940,7 +2066,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ee27609a8233fe47).
 
-  **Further reading:** [DevDocs: sqlite3_db_handle](https://devdocs.io/sqlite/c3ref/db_handle) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_handle](https://www.sqlite.org/c3ref/db_handle.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ee27609a8233fe47"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481)
 
@@ -1969,7 +2097,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8467ada5f9df7b03).
 
-  **Further reading:** [DevDocs: sqlite3_db_mutex](https://devdocs.io/sqlite/c3ref/db_mutex) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_mutex](https://www.sqlite.org/c3ref/db_mutex.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8467ada5f9df7b03"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26428)
 
@@ -2001,7 +2131,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_053651a828523ed2).
 
-  **Further reading:** [DevDocs: sqlite3_db_name](https://devdocs.io/sqlite/c3ref/db_name) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_name](https://www.sqlite.org/c3ref/db_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_053651a828523ed2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247)
 
@@ -2031,7 +2163,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cd46868aab6f2840).
 
-  **Further reading:** [DevDocs: sqlite3_db_readonly](https://devdocs.io/sqlite/c3ref/db_readonly) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_readonly](https://www.sqlite.org/c3ref/db_readonly.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cd46868aab6f2840"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398)
 
@@ -2063,7 +2197,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b467eea7e8963018).
 
-  **Further reading:** [DevDocs: sqlite3_db_release_memory](https://devdocs.io/sqlite/c3ref/db_release_memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_release_memory](https://www.sqlite.org/c3ref/db_release_memory.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b467eea7e8963018"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26615)
 
@@ -2098,7 +2234,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a057499e65c4bea).
 
-  **Further reading:** [DevDocs: sqlite3_db_status](https://devdocs.io/sqlite/c3ref/db_status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_status](https://www.sqlite.org/c3ref/db_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3a057499e65c4bea"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661)
 
@@ -2114,7 +2252,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0c0ccfdab8d73ac1).
 
-  **Further reading:** [DevDocs: sqlite3_db_status64](https://devdocs.io/sqlite/c3ref/db_status) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_db_status64](https://www.sqlite.org/c3ref/db_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_0c0ccfdab8d73ac1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355)
 
@@ -2163,7 +2303,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a5f8e0423f9f73ca).
 
-  **Further reading:** [DevDocs: sqlite3_enable_shared_cache](https://devdocs.io/sqlite/c3ref/enable_shared_cache) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_enable_shared_cache](https://www.sqlite.org/c3ref/enable_shared_cache.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a5f8e0423f9f73ca"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312)
 
@@ -2198,7 +2340,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3105247726da05c6).
 
-  **Further reading:** [DevDocs: sqlite3_filename_database](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_database](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3105247726da05c6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318)
 
@@ -2214,7 +2358,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7a44ff40296cf362).
 
-  **Further reading:** [DevDocs: sqlite3_filename_journal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_journal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7a44ff40296cf362"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324)
 
@@ -2242,7 +2388,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_81d7b9ac367ec0c9).
 
-  **Further reading:** [DevDocs: sqlite3_filename_wal](https://devdocs.io/sqlite/c3ref/filename_database) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_filename_wal](https://www.sqlite.org/c3ref/filename_database.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_81d7b9ac367ec0c9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333)
 
@@ -2258,7 +2406,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1ec15449ce437cb1).
 
-  **Further reading:** [DevDocs: sqlite3_free_filename](https://devdocs.io/sqlite/c3ref/create_filename) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_free_filename](https://www.sqlite.org/c3ref/create_filename.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1ec15449ce437cb1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347)
 
@@ -2276,7 +2426,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_96addae727b9c47b).
 
-  **Further reading:** [DevDocs: sqlite3_hard_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_hard_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_96addae727b9c47b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26496)
 
@@ -2322,7 +2474,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_55cb1f20c8f9f1e2).
 
-  **Further reading:** [DevDocs: sqlite3_limit](https://devdocs.io/sqlite/c3ref/limit) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_limit](https://www.sqlite.org/c3ref/limit.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_55cb1f20c8f9f1e2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342)
 
@@ -2349,7 +2503,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51f30e3e2f6cc9a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_51f30e3e2f6cc9a5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356)
 
@@ -2407,7 +2563,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f5f0c1e1305103c7).
 
-  **Further reading:** [DevDocs: sqlite3_soft_heap_limit64](https://devdocs.io/sqlite/c3ref/hard_heap_limit64) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_soft_heap_limit64](https://www.sqlite.org/c3ref/hard_heap_limit64.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f5f0c1e1305103c7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018)
 
@@ -2423,7 +2581,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5900abc2d7735c9b).
 
-  **Further reading:** [DevDocs: sqlite3_uri_boolean](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_boolean](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5900abc2d7735c9b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034)
 
@@ -2439,7 +2599,9 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fb2baf64b4c94840).
 
-  **Further reading:** [DevDocs: sqlite3_uri_int64](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_int64](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fb2baf64b4c94840"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047)
 
@@ -2455,6 +2617,8 @@ Open a connection with database options, then configure encoding, limits and cal
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f8e6219babec8ef6).
 
-  **Further reading:** [DevDocs: sqlite3_uri_key](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_key](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f8e6219babec8ef6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)

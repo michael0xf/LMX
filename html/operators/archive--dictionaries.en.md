@@ -41,7 +41,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cef05ddcb09d3baa).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:474 (zstd: ZDICT_addEntropyTablesFromBuffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-474) · [LMX description: archives_zstd.lmx:57](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-57)
+  <a id="reading-method-capi_cef05ddcb09d3baa"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_finalizeDictionary`](../../docs/core_catalog/bindings/archive.lm2#L15523)
 
@@ -85,7 +87,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b18c051e098d0327).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:262 (zstd: ZDICT_finalizeDictionary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-262) · [LMX adapter: archive.lm2:15499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15499)
+  <a id="reading-method-capi_b18c051e098d0327"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_getDictHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L13992)
 
@@ -117,7 +121,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6db03808d7ca41c3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:270 (zstd: ZDICT_getDictHeaderSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-270) · [LMX adapter: archive.lm2:13984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13984)
+  <a id="reading-method-capi_6db03808d7ca41c3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_getDictID`](../../docs/core_catalog/bindings/archive.lm2#L14004)
 
@@ -135,7 +141,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_04d3c199196dab74).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:269 (zstd: ZDICT_getDictID)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-269) · [LMX adapter: archive.lm2:13996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13996)
+  <a id="reading-method-capi_04d3c199196dab74"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16051)
 
@@ -151,7 +159,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9a6a17c6da99e008).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:272 (zstd: ZDICT_getErrorName)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-272) · [LMX adapter: archive.lm2:16046](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16046)
+  <a id="reading-method-capi_9a6a17c6da99e008"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_isError`](../../docs/core_catalog/bindings/archive.lm2#L16060)
 
@@ -167,7 +177,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b3a9cb40516483b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:271 (zstd: ZDICT_isError)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-271) · [LMX adapter: archive.lm2:16055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16055)
+  <a id="reading-method-capi_b3a9cb40516483b6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_optimizeTrainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15398)
 
@@ -195,7 +207,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_94bd8f06bee54e81).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:374 (zstd: ZDICT_optimizeTrainFromBuffer_cover)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-374) · [LMX adapter: archive.lm2:15378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15378)
+  <a id="reading-method-capi_94bd8f06bee54e81"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_optimizeTrainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15424)
 
@@ -224,7 +238,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a95b7bf003875787).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:418 (zstd: ZDICT_optimizeTrainFromBuffer_fastCover)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-418) · [LMX adapter: archive.lm2:15403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15403)
+  <a id="reading-method-capi_a95b7bf003875787"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_trainFromBuffer`](../../docs/core_catalog/bindings/archive.lm2#L15297)
 
@@ -242,7 +258,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6b3f975322b406cf).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:210 (zstd: ZDICT_trainFromBuffer)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-210) · [LMX adapter: archive.lm2:15279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15279)
+  <a id="reading-method-capi_6b3f975322b406cf"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_trainFromBuffer_cover`](../../docs/core_catalog/bindings/archive.lm2#L15322)
 
@@ -260,7 +278,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ea0c70926df0a9f3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:352 (zstd: ZDICT_trainFromBuffer_cover)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-352) · [LMX adapter: archive.lm2:15302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15302)
+  <a id="reading-method-capi_ea0c70926df0a9f3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_trainFromBuffer_fastCover`](../../docs/core_catalog/bindings/archive.lm2#L15347)
 
@@ -278,7 +298,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_adcd988bc86cb263).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:395 (zstd: ZDICT_trainFromBuffer_fastCover)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-395) · [LMX adapter: archive.lm2:15327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15327)
+  <a id="reading-method-capi_adcd988bc86cb263"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ZDICT_trainFromBuffer_legacy`](../../docs/core_catalog/bindings/archive.lm2#L15373)
 
@@ -296,7 +318,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6252951d0241d27c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zdict.h:443 (zstd: ZDICT_trainFromBuffer_legacy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzdict.h&lang=en#line-443) · [LMX adapter: archive.lm2:15352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15352)
+  <a id="reading-method-capi_6252951d0241d27c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getDictID_fromCDict`](../../docs/core_catalog/bindings/archive.lm2#L15989)
 
@@ -314,7 +338,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1a6f075cf11d4ffb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1098 (zstd: ZSTD_getDictID_fromCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1098) · [LMX adapter: archive.lm2:15981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15981)
+  <a id="reading-method-capi_1a6f075cf11d4ffb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getDictID_fromDDict`](../../docs/core_catalog/bindings/archive.lm2#L16031)
 
@@ -352,7 +378,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6ae584679becb71d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1104 (zstd: ZSTD_getDictID_fromDDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1104) · [LMX adapter: archive.lm2:16023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16023)
+  <a id="reading-method-capi_6ae584679becb71d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getDictID_fromDict`](../../docs/core_catalog/bindings/archive.lm2#L14017)
 
@@ -370,7 +398,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_041813f41e26ad9d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1092 (zstd: ZSTD_getDictID_fromDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1092) · [LMX adapter: archive.lm2:14008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14008)
+  <a id="reading-method-capi_041813f41e26ad9d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getDictID_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14074)
 
@@ -417,7 +447,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c5e192fbf915632c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1116 (zstd: ZSTD_getDictID_fromFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1116) · [LMX adapter: archive.lm2:14063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14063)
+  <a id="reading-method-capi_c5e192fbf915632c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Preparing and attaching dictionaries
 
@@ -457,7 +489,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_3f7c1ab22daa31ba).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:708 (lz4: LZ4F_createCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-708) · [LMX adapter: archive.lm2:1496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1496)
+  <a id="reading-method-capi_3f7c1ab22daa31ba"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1274)
 
@@ -475,7 +509,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2189444d6c02c9db).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:900 (lz4: LZ4F_createCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-900) · [LMX adapter: archive.lm2:1262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1262)
+  <a id="reading-method-capi_2189444d6c02c9db"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L2733)
 
@@ -491,7 +527,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_87a1ab23603124d8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:709 (lz4: LZ4F_freeCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-709) · [LMX adapter: archive.lm2:2729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2729)
+  <a id="reading-method-capi_87a1ab23603124d8"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\attach_HC_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2093)
 
@@ -535,7 +573,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_827d28a166c98c79).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_827d28a166c98c79"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\attach_dictionary`](../../docs/core_catalog/bindings/archive.lm2#L2185)
 
@@ -588,7 +628,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_dffbd32229c9d603).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:424 (lz4: LZ4_attach_dictionary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-424) · [LMX adapter: archive.lm2:2177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2177)
+  <a id="reading-method-capi_dffbd32229c9d603"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\loadDict`](../../docs/core_catalog/bindings/archive.lm2#L2112)
 
@@ -608,7 +650,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b474b88fc128f4f6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:380 (lz4: LZ4_loadDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-380) · [LMX adapter: archive.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2098)
+  <a id="reading-method-capi_b474b88fc128f4f6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\loadDictHC`](../../docs/core_catalog/bindings/archive.lm2#L1973)
 
@@ -626,7 +670,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b136e0761dcffdad).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_b136e0761dcffdad"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\loadDictSlow`](../../docs/core_catalog/bindings/archive.lm2#L2123)
 
@@ -646,7 +692,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_21664c960e7bcfe3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:389 (lz4: LZ4_loadDictSlow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-389) · [LMX adapter: archive.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2098)
+  <a id="reading-method-capi_21664c960e7bcfe3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\saveDict`](../../docs/core_catalog/bindings/archive.lm2#L2172)
 
@@ -679,7 +727,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_245644ee0e8808fc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:459 (lz4: LZ4_saveDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-459) · [LMX adapter: archive.lm2:2158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2158)
+  <a id="reading-method-capi_245644ee0e8808fc"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\saveDictHC`](../../docs/core_catalog/bindings/archive.lm2#L2079)
 
@@ -712,7 +762,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6a54d0b127fd9d33).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_6a54d0b127fd9d33"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14357)
 
@@ -744,7 +796,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3f17413822328e60).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1153 (zstd: ZSTD_CCtx_loadDictionary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1153) · [LMX adapter: archive.lm2:14336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
+  <a id="reading-method-capi_3f17413822328e60"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14432)
 
@@ -762,7 +816,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_607374ecf6587de3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1170 (zstd: ZSTD_CCtx_loadDictionary_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1170) · [LMX adapter: archive.lm2:14415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14415)
+  <a id="reading-method-capi_607374ecf6587de3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_refCDict`](../../docs/core_catalog/bindings/archive.lm2#L14762)
 
@@ -786,7 +842,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_62bb525677bb6a1d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1184 (zstd: ZSTD_CCtx_refCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1184) · [LMX adapter: archive.lm2:14747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14747)
+  <a id="reading-method-capi_62bb525677bb6a1d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_loadDictionary`](../../docs/core_catalog/bindings/archive.lm2#L14909)
 
@@ -815,7 +873,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc837f674d445e3a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1225 (zstd: ZSTD_DCtx_loadDictionary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1225) · [LMX adapter: archive.lm2:14890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
+  <a id="reading-method-capi_cc837f674d445e3a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_loadDictionary_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14993)
 
@@ -833,7 +893,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7ce5520a8506281b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1232 (zstd: ZSTD_DCtx_loadDictionary_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1232) · [LMX adapter: archive.lm2:14976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14976)
+  <a id="reading-method-capi_7ce5520a8506281b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_refDDict`](../../docs/core_catalog/bindings/archive.lm2#L15115)
 
@@ -873,7 +935,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_32a0586a4f99cba0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1258 (zstd: ZSTD_DCtx_refDDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1258) · [LMX adapter: archive.lm2:15103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15103)
+  <a id="reading-method-capi_32a0586a4f99cba0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCDict`](../../docs/core_catalog/bindings/archive.lm2#L14208)
 
@@ -922,7 +986,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_06471215fc1afac5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1034 (zstd: ZSTD_createCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1034) · [LMX adapter: archive.lm2:14195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
+  <a id="reading-method-capi_06471215fc1afac5"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14170)
 
@@ -938,7 +1004,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b6bcc1abbb1b473e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1965 (zstd: ZSTD_createCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1965) · [LMX adapter: archive.lm2:14153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14153)
+  <a id="reading-method-capi_b6bcc1abbb1b473e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCDict_advanced2`](../../docs/core_catalog/bindings/archive.lm2#L14148)
 
@@ -956,7 +1024,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5af12ec3d6fa4b3b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1991 (zstd: ZSTD_createCDict_advanced2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1991) · [LMX adapter: archive.lm2:14130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14130)
+  <a id="reading-method-capi_5af12ec3d6fa4b3b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDDict`](../../docs/core_catalog/bindings/archive.lm2#L13971)
 
@@ -994,7 +1064,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6a8ab66afd95b092).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1058 (zstd: ZSTD_createDDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1058) · [LMX adapter: archive.lm2:13962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
+  <a id="reading-method-capi_6a8ab66afd95b092"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDDict_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14190)
 
@@ -1010,7 +1082,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7e3c880dff31b96).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1998 (zstd: ZSTD_createDDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1998) · [LMX adapter: archive.lm2:14175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14175)
+  <a id="reading-method-capi_d7e3c880dff31b96"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15665)
 
@@ -1028,7 +1102,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7b98909dc81e2d4a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1891 (zstd: ZSTD_estimateCDictSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1891) · [LMX adapter: archive.lm2:15654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15654)
+  <a id="reading-method-capi_7b98909dc81e2d4a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCDictSize_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15636)
 
@@ -1044,7 +1120,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5af7d6123f171e3b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1892 (zstd: ZSTD_estimateCDictSize_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1892) · [LMX adapter: archive.lm2:15626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15626)
+  <a id="reading-method-capi_5af7d6123f171e3b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateDDictSize`](../../docs/core_catalog/bindings/archive.lm2#L15649)
 
@@ -1060,7 +1138,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e774c65661fac9f3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1893 (zstd: ZSTD_estimateDDictSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1893) · [LMX adapter: archive.lm2:15641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15641)
+  <a id="reading-method-capi_e774c65661fac9f3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeCDict`](../../docs/core_catalog/bindings/archive.lm2#L15844)
 
@@ -1094,7 +1174,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b8f26b19fb621e5a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1040 (zstd: ZSTD_freeCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1040) · [LMX adapter: archive.lm2:15838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15838)
+  <a id="reading-method-capi_b8f26b19fb621e5a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeDDict`](../../docs/core_catalog/bindings/archive.lm2#L15900)
 
@@ -1128,7 +1210,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8194a25f0ec8d847).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1070 (zstd: ZSTD_freeDDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1070) · [LMX adapter: archive.lm2:15894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15894)
+  <a id="reading-method-capi_8194a25f0ec8d847"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initCStream_usingCDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a)
 
@@ -1140,7 +1224,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d73c0b39a455dd4a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2765 (zstd: ZSTD_initCStream_usingCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2765) · [LMX description: archives_zstd.lmx:215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-215)
+  <a id="reading-method-capi_d73c0b39a455dd4a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initCStream_usingCDict_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549)
 
@@ -1152,7 +1238,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a2f606ed3fcaf549).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2781 (zstd: ZSTD_initCStream_usingCDict_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2781) · [LMX description: archives_zstd.lmx:216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-216)
+  <a id="reading-method-capi_a2f606ed3fcaf549"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initCStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e)
 
@@ -1164,7 +1252,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_cc19338a9fd0065e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2732 (zstd: ZSTD_initCStream_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2732) · [LMX description: archives_zstd.lmx:217](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-217)
+  <a id="reading-method-capi_cc19338a9fd0065e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initDStream_usingDDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271)
 
@@ -1176,7 +1266,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db92c717ae962271).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2864 (zstd: ZSTD_initDStream_usingDDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2864) · [LMX description: archives_zstd.lmx:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-219)
+  <a id="reading-method-capi_db92c717ae962271"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initDStream_usingDict`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d)
 
@@ -1188,7 +1280,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf58228fbdd4a13d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2853 (zstd: ZSTD_initDStream_usingDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2853) · [LMX description: archives_zstd.lmx:220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-220)
+  <a id="reading-method-capi_bf58228fbdd4a13d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStaticCDict`](../../docs/core_catalog/bindings/archive.lm2#L15472)
 
@@ -1204,7 +1298,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fa5375ef900d0d39).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1925 (zstd: ZSTD_initStaticCDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1925) · [LMX adapter: archive.lm2:15451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15451)
+  <a id="reading-method-capi_fa5375ef900d0d39"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStaticDDict`](../../docs/core_catalog/bindings/archive.lm2#L15494)
 
@@ -1220,7 +1316,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c4f5334b719e9e88).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1932 (zstd: ZSTD_initStaticDDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1932) · [LMX adapter: archive.lm2:15477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15477)
+  <a id="reading-method-capi_c4f5334b719e9e88"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeof_CDict`](../../docs/core_catalog/bindings/archive.lm2#L15977)
 
@@ -1248,7 +1346,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8fe3f13389cb8466).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1310 (zstd: ZSTD_sizeof_CDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1310) · [LMX adapter: archive.lm2:15972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15972)
+  <a id="reading-method-capi_8fe3f13389cb8466"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeof_DDict`](../../docs/core_catalog/bindings/archive.lm2#L16019)
 
@@ -1264,7 +1364,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_072bdc2ab5be510c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1311 (zstd: ZSTD_sizeof_DDict)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1311) · [LMX adapter: archive.lm2:16014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16014)
+  <a id="reading-method-capi_072bdc2ab5be510c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14366)
 
@@ -1282,7 +1384,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a586a20ce5d40c8b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2089 (zstd: ZSTD_CCtx_loadDictionary_byReference)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2089) · [LMX adapter: archive.lm2:14336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14336)
+  <a id="reading-method-capi_a586a20ce5d40c8b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_loadDictionary_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14919)
 
@@ -1300,7 +1404,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c96cee22f3ba266f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2530 (zstd: ZSTD_DCtx_loadDictionary_byReference)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2530) · [LMX adapter: archive.lm2:14890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14890)
+  <a id="reading-method-capi_c96cee22f3ba266f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L14218)
 
@@ -1318,7 +1424,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_64643ee7b93df014).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2015 (zstd: ZSTD_createCDict_byReference)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2015) · [LMX adapter: archive.lm2:14195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14195)
+  <a id="reading-method-capi_64643ee7b93df014"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDDict_byReference`](../../docs/core_catalog/bindings/archive.lm2#L13980)
 
@@ -1336,7 +1444,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5b939b11f335548d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Dictionary coder](https://en.wikipedia.org/wiki/Dictionary_coder) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1065 (zstd: ZSTD_createDDict_byReference)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1065) · [LMX adapter: archive.lm2:13962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13962)
+  <a id="reading-method-capi_5b939b11f335548d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Frame and block information
 
@@ -1389,7 +1499,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_ec3c95732054f619).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:448 (lz4: LZ4F_flush)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-448) · [LMX adapter: archive.lm2:1684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1684)
+  <a id="reading-method-capi_ec3c95732054f619"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_getBlockSize`](../../docs/core_catalog/bindings/archive.lm2#L1207)
 
@@ -1409,7 +1521,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_b5fdfcd9b267dfe1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:826 (lz4: LZ4F_getBlockSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-826) · [LMX adapter: archive.lm2:1200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1200)
+  <a id="reading-method-capi_b5fdfcd9b267dfe1"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_getFrameInfo`](../../docs/core_catalog/bindings/archive.lm2#L1772)
 
@@ -1487,7 +1601,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_81734c5f1e7c9f60).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:567 (lz4: LZ4F_getFrameInfo)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-567) · [LMX adapter: archive.lm2:1750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1750)
+  <a id="reading-method-capi_81734c5f1e7c9f60"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_headerSize`](../../docs/core_catalog/bindings/archive.lm2#L1524)
 
@@ -1520,7 +1636,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f89a1e927bcd6da3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:521 (lz4: LZ4F_headerSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-521) · [LMX adapter: archive.lm2:1512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1512)
+  <a id="reading-method-capi_f89a1e927bcd6da3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_resumeFrame`](../../docs/core_catalog/bindings/archive.lm2#L1861)
 
@@ -1556,7 +1674,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_50eaa9b6efe028c6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:870 (lz4: LZ4F_resumeFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-870) · [LMX adapter: archive.lm2:1840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1840)
+  <a id="reading-method-capi_50eaa9b6efe028c6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_MoveBlock`](../../docs/core_catalog/bindings/archive.lm2#L6998)
 
@@ -1572,7 +1692,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2f61eaf6328d196d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_2f61eaf6328d196d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzBlock_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5957)
 
@@ -1586,7 +1708,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_384306a894335c5d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_384306a894335c5d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzBlock_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L5944)
 
@@ -1600,7 +1724,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b5a103ed4d363a4a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b5a103ed4d363a4a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xzs_GetNumBlocks`](../../docs/core_catalog/bindings/archive.lm2#L7483)
 
@@ -1614,7 +1740,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b4022215fd42b336).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b4022215fd42b336"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateDStreamSize_fromFrame`](../../docs/core_catalog/bindings/archive.lm2#L14038)
 
@@ -1630,7 +1758,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a522d9c627454efb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1882 (zstd: ZSTD_estimateDStreamSize_fromFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1882) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+  <a id="reading-method-capi_a522d9c627454efb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\frameHeaderSize`](../../docs/core_catalog/bindings/archive.lm2#L14059)
 
@@ -1665,7 +1795,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d0600b77263e088d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1598 (zstd: ZSTD_frameHeaderSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1598) · [LMX adapter: archive.lm2:14021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14021)
+  <a id="reading-method-capi_d0600b77263e088d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getBlockSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118)
 
@@ -1677,7 +1809,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d220f0cceac8118).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3283 (zstd: ZSTD_getBlockSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3283) · [LMX description: archives_zstd.lmx:197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-197)
+  <a id="reading-method-capi_6d220f0cceac8118"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getFrameContentSize`](../../docs/core_catalog/bindings/archive.lm2#L14125)
 
@@ -1743,7 +1877,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_13af5c9a3b508a69).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:205 (zstd: ZSTD_getFrameContentSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-205) · [LMX adapter: archive.lm2:14078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14078)
+  <a id="reading-method-capi_13af5c9a3b508a69"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
   <a id="scenario-zstd-frame-size"></a>
   **Read the decoded size from a Zstandard frame**
@@ -1805,7 +1941,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a271e91beaeb99ec).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:249 (zstd: ZSTD_getFrameHeader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-249) · [LMX adapter: archive.lm2:15168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15168)
+  <a id="reading-method-capi_a271e91beaeb99ec"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getFrameHeader_advanced`](../../docs/core_catalog/bindings/archive.lm2#L15199)
 
@@ -1823,7 +1961,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2346f1c391c9ea22).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1603 (zstd: ZSTD_getFrameHeader_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1603) · [LMX adapter: archive.lm2:15186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15186)
+  <a id="reading-method-capi_2346f1c391c9ea22"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getFrameProgression`](../../docs/core_catalog/bindings/archive.lm2#L15941)
 
@@ -1841,7 +1981,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_87f801e8240409ad).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2824 (zstd: ZSTD_getFrameProgression)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2824) · [LMX adapter: archive.lm2:15933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15933)
+  <a id="reading-method-capi_87f801e8240409ad"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\insertBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f)
 
@@ -1855,7 +1997,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_357cc420a044f45f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3289 (zstd: ZSTD_insertBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3289) · [LMX description: archives_zstd.lmx:227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-227)
+  <a id="reading-method-capi_357cc420a044f45f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\isFrame`](../../docs/core_catalog/bindings/archive.lm2#L13951)
 
@@ -1873,7 +2017,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e42cdb55c836df41).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2523 (zstd: ZSTD_isFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2523) · [LMX adapter: archive.lm2:13941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
+  <a id="reading-method-capi_e42cdb55c836df41"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\isSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L13958)
 
@@ -1891,7 +2037,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9dad9af652a2116d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1818 (zstd: ZSTD_isSkippableFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1818) · [LMX adapter: archive.lm2:13941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13941)
+  <a id="reading-method-capi_9dad9af652a2116d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\mergeBlockDelimiters`](../../docs/core_catalog/bindings/archive.lm2#L15215)
 
@@ -1922,7 +2070,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_78817dc0b704ec5a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1710 (zstd: ZSTD_mergeBlockDelimiters)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1710) · [LMX adapter: archive.lm2:15204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15204)
+  <a id="reading-method-capi_78817dc0b704ec5a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\readSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15588)
 
@@ -1953,7 +2103,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c2bf796aa3e0957d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1811 (zstd: ZSTD_readSkippableFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1811) · [LMX adapter: archive.lm2:15571](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15571)
+  <a id="reading-method-capi_c2bf796aa3e0957d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\writeSkippableFrame`](../../docs/core_catalog/bindings/archive.lm2#L15566)
 
@@ -1986,7 +2138,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8e7ef085db6d9595).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1796 (zstd: ZSTD_writeSkippableFrame)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1796) · [LMX adapter: archive.lm2:15551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15551)
+  <a id="reading-method-capi_8e7ef085db6d9595"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Error codes and messages
 
@@ -2025,7 +2179,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_9d8371761afd7873).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:815 (lz4: LZ4F_getErrorCode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-815) · [LMX adapter: archive.lm2:2936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2936)
+  <a id="reading-method-capi_9d8371761afd7873"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L1218)
 
@@ -2043,7 +2199,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d0700752777414d1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:120 (lz4: LZ4F_getErrorName)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-120) · [LMX adapter: archive.lm2:1212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1212)
+  <a id="reading-method-capi_d0700752777414d1"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_isError`](../../docs/core_catalog/bindings/archive.lm2#L1228)
 
@@ -2061,7 +2219,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_961ebc4ec0dc51a1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:119 (lz4: LZ4F_isError)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-119) · [LMX adapter: archive.lm2:1222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-1222)
+  <a id="reading-method-capi_961ebc4ec0dc51a1"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Parameters, memory and versions
 
@@ -2100,7 +2260,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_90399fc52058e896).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:905 (lz4: LZ4F_cctx_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-905) · [LMX adapter: archive.lm2:2858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2858)
+  <a id="reading-method-capi_90399fc52058e896"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_dctx_size`](../../docs/core_catalog/bindings/archive.lm2#L2876)
 
@@ -2116,7 +2278,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_19025645f5c9748a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:906 (lz4: LZ4F_dctx_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-906) · [LMX adapter: archive.lm2:2870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2870)
+  <a id="reading-method-capi_19025645f5c9748a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_getMaxNbWorkers`](../../docs/core_catalog/bindings/archive.lm2#L2713)
 
@@ -2138,7 +2302,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4feb96acae0c09df).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:833 (lz4: LZ4F_getMaxNbWorkers)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-833) · [LMX adapter: archive.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2704)
+  <a id="reading-method-capi_4feb96acae0c09df"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LZ4F_getVersion`](../../docs/core_catalog/bindings/archive.lm2#L2718)
 
@@ -2154,7 +2320,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_6c992c810a9d4bf8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4frame.h:337 (lz4: LZ4F_getVersion)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.h&lang=en#line-337) · [LMX adapter: archive.lm2:2704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2704)
+  <a id="reading-method-capi_6c992c810a9d4bf8"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtxParams_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15621)
 
@@ -2174,7 +2342,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ded0f917ca2b318a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2489 (zstd: ZSTD_CCtxParams_getParameter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2489) · [LMX adapter: archive.lm2:15609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15609)
+  <a id="reading-method-capi_ded0f917ca2b318a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtxParams_init`](../../docs/core_catalog/bindings/archive.lm2#L14482)
 
@@ -2192,7 +2362,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_801eefdd93e7c15b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2466 (zstd: ZSTD_CCtxParams_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2466) · [LMX adapter: archive.lm2:14473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14473)
+  <a id="reading-method-capi_801eefdd93e7c15b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtxParams_init_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14468)
 
@@ -2236,7 +2408,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_69505a85fb6391d9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2472 (zstd: ZSTD_CCtxParams_init_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2472) · [LMX adapter: archive.lm2:14454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14454)
+  <a id="reading-method-capi_69505a85fb6391d9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtxParams_reset`](../../docs/core_catalog/bindings/archive.lm2#L15827)
 
@@ -2254,7 +2428,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f8f424ebeb24753e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2460 (zstd: ZSTD_CCtxParams_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2460) · [LMX adapter: archive.lm2:15821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
+  <a id="reading-method-capi_f8f424ebeb24753e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtxParams_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14449)
 
@@ -2275,7 +2451,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2970801b0014132e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2482 (zstd: ZSTD_CCtxParams_setParameter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2482) · [LMX adapter: archive.lm2:14437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14437)
+  <a id="reading-method-capi_2970801b0014132e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L15604)
 
@@ -2295,7 +2473,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a84059c77d420e5f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2434 (zstd: ZSTD_CCtx_getParameter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2434) · [LMX adapter: archive.lm2:15593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15593)
+  <a id="reading-method-capi_a84059c77d420e5f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14391)
 
@@ -2323,7 +2503,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_f2b4d49ad6f0de55).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1205 (zstd: ZSTD_CCtx_refPrefix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1205) · [LMX adapter: archive.lm2:14370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14370)
+  <a id="reading-method-capi_f2b4d49ad6f0de55"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14410)
 
@@ -2341,7 +2523,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_db33a091ad0af70f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2094 (zstd: ZSTD_CCtx_refPrefix_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2094) · [LMX adapter: archive.lm2:14396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14396)
+  <a id="reading-method-capi_db33a091ad0af70f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_setCParams`](../../docs/core_catalog/bindings/archive.lm2#L14302)
 
@@ -2362,7 +2546,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_743e7d1d99721176).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2047 (zstd: ZSTD_CCtx_setCParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2047) · [LMX adapter: archive.lm2:14291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14291)
+  <a id="reading-method-capi_743e7d1d99721176"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_setFParams`](../../docs/core_catalog/bindings/archive.lm2#L14317)
 
@@ -2382,7 +2568,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8e4e9c64711e31fd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2053 (zstd: ZSTD_CCtx_setFParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2053) · [LMX adapter: archive.lm2:14307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14307)
+  <a id="reading-method-capi_8e4e9c64711e31fd"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14286)
 
@@ -2429,7 +2617,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_93c9693e62b6a194).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:595 (zstd: ZSTD_CCtx_setParameter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-595) · [LMX adapter: archive.lm2:14273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14273)
+  <a id="reading-method-capi_93c9693e62b6a194"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_setParametersUsingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L14742)
 
@@ -2447,7 +2637,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_6d0a56829cd2948f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2498 (zstd: ZSTD_CCtx_setParametersUsingCCtxParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2498) · [LMX adapter: archive.lm2:14732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14732)
+  <a id="reading-method-capi_6d0a56829cd2948f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_setParams`](../../docs/core_catalog/bindings/archive.lm2#L14331)
 
@@ -2467,7 +2659,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de4aab0228e56298).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2059 (zstd: ZSTD_CCtx_setParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2059) · [LMX adapter: archive.lm2:14322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14322)
+  <a id="reading-method-capi_de4aab0228e56298"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_getParameter`](../../docs/core_catalog/bindings/archive.lm2#L14885)
 
@@ -2487,7 +2681,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_61a80d3a9f791f59).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2553 (zstd: ZSTD_DCtx_getParameter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2553) · [LMX adapter: archive.lm2:14874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14874)
+  <a id="reading-method-capi_61a80d3a9f791f59"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_refPrefix`](../../docs/core_catalog/bindings/archive.lm2#L14951)
 
@@ -2535,7 +2731,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_5756e43130beb926).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1298 (zstd: ZSTD_DCtx_refPrefix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1298) · [LMX adapter: archive.lm2:14930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14930)
+  <a id="reading-method-capi_5756e43130beb926"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_refPrefix_advanced`](../../docs/core_catalog/bindings/archive.lm2#L14971)
 
@@ -2553,7 +2751,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2d37a56a395a1ca0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2537 (zstd: ZSTD_DCtx_refPrefix_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2537) · [LMX adapter: archive.lm2:14956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14956)
+  <a id="reading-method-capi_2d37a56a395a1ca0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_setFormat`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687)
 
@@ -2565,7 +2765,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d3c29a0d00eaf687).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2677 (zstd: ZSTD_DCtx_setFormat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2677) · [LMX description: archives_zstd.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-101)
+  <a id="reading-method-capi_d3c29a0d00eaf687"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_setMaxWindowSize`](../../docs/core_catalog/bindings/archive.lm2#L15137)
 
@@ -2585,7 +2787,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_80731b804c70b4db).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2546 (zstd: ZSTD_DCtx_setMaxWindowSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2546) · [LMX adapter: archive.lm2:15126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15126)
+  <a id="reading-method-capi_80731b804c70b4db"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_setParameter`](../../docs/core_catalog/bindings/archive.lm2#L14869)
 
@@ -2605,7 +2809,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a93ca57ef335f1e9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:712 (zstd: ZSTD_DCtx_setParameter)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-712) · [LMX adapter: archive.lm2:14856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14856)
+  <a id="reading-method-capi_a93ca57ef335f1e9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\adjustCParams`](../../docs/core_catalog/bindings/archive.lm2#L13936)
 
@@ -2623,7 +2829,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_af69013399075e52).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2038 (zstd: ZSTD_adjustCParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2038) · [LMX adapter: archive.lm2:13923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13923)
+  <a id="reading-method-capi_af69013399075e52"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\cParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13819)
 
@@ -2645,7 +2853,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0638446e33efbb21).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:582 (zstd: ZSTD_cParam_getBounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-582) · [LMX adapter: archive.lm2:13810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13810)
+  <a id="reading-method-capi_0638446e33efbb21"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\checkCParams`](../../docs/core_catalog/bindings/archive.lm2#L13845)
 
@@ -2665,7 +2875,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b869fe1f5d9a625d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2030 (zstd: ZSTD_checkCParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2030) · [LMX adapter: archive.lm2:13838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13838)
+  <a id="reading-method-capi_b869fe1f5d9a625d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15725)
 
@@ -2691,7 +2903,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_3dc4ec7ad278a871).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2454 (zstd: ZSTD_createCCtxParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2454) · [LMX adapter: archive.lm2:15716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15716)
+  <a id="reading-method-capi_3dc4ec7ad278a871"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\dParam_getBounds`](../../docs/core_catalog/bindings/archive.lm2#L13896)
 
@@ -2713,7 +2927,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_566072334303ae06).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:703 (zstd: ZSTD_dParam_getBounds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-703) · [LMX adapter: archive.lm2:13887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13887)
+  <a id="reading-method-capi_566072334303ae06"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCCtxSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15962)
 
@@ -2729,7 +2945,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_63daf399bfb00f0a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1855 (zstd: ZSTD_estimateCCtxSize_usingCCtxParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1855) · [LMX adapter: archive.lm2:15957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
+  <a id="reading-method-capi_63daf399bfb00f0a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCCtxSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13829)
 
@@ -2745,7 +2963,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7d6a878e04b7eca).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1854 (zstd: ZSTD_estimateCCtxSize_usingCParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1854) · [LMX adapter: archive.lm2:13824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
+  <a id="reading-method-capi_d7d6a878e04b7eca"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCStreamSize_usingCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15967)
 
@@ -2761,7 +2981,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e17b59ec85ca081b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1880 (zstd: ZSTD_estimateCStreamSize_usingCCtxParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1880) · [LMX adapter: archive.lm2:15957](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15957)
+  <a id="reading-method-capi_e17b59ec85ca081b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCStreamSize_usingCParams`](../../docs/core_catalog/bindings/archive.lm2#L13834)
 
@@ -2777,7 +2999,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_af004c4456b31fea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1879 (zstd: ZSTD_estimateCStreamSize_usingCParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1879) · [LMX adapter: archive.lm2:13824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13824)
+  <a id="reading-method-capi_af004c4456b31fea"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeCCtxParams`](../../docs/core_catalog/bindings/archive.lm2#L15833)
 
@@ -2795,7 +3019,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a988b594bb4a21c9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2455 (zstd: ZSTD_freeCCtxParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2455) · [LMX adapter: archive.lm2:15821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15821)
+  <a id="reading-method-capi_a988b594bb4a21c9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getCParams`](../../docs/core_catalog/bindings/archive.lm2#L14235)
 
@@ -2814,7 +3040,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a3addaaba370fde2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2020 (zstd: ZSTD_getCParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2020) · [LMX adapter: archive.lm2:14223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14223)
+  <a id="reading-method-capi_a3addaaba370fde2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getParams`](../../docs/core_catalog/bindings/archive.lm2#L14252)
 
@@ -2832,7 +3060,9 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_622bc55c200ead3e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2025 (zstd: ZSTD_getParams)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2025) · [LMX adapter: archive.lm2:14239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14239)
+  <a id="reading-method-capi_622bc55c200ead3e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzsetparams`](../../docs/core_catalog/bindings/archive.lm2#L12139)
 
@@ -2862,6 +3092,8 @@ Prepare a dictionary for the chosen format, then pass it to the encoder or decod
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_f2ad655befc6e27c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_f2ad655befc6e27c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

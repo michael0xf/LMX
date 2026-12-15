@@ -88,7 +88,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_65187046eaffcf92).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:226 (qrcodegen: qrcodegen_encodeBinary)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-226) · [LMX adapter: image.lm2:1938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1938)
+  <a id="reading-method-capi_65187046eaffcf92"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
   <a id="scenario-qr-binary-capacity"></a>
   **Choose a QR size for binary data**
@@ -198,7 +200,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d3a76b5635b38a20).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:263 (qrcodegen: qrcodegen_encodeSegments)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-263) · [LMX adapter: image.lm2:1856](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1856)
+  <a id="reading-method-capi_d3a76b5635b38a20"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_encodeSegmentsAdvanced`](../../docs/core_catalog/bindings/image.lm2#L1851)
 
@@ -253,7 +257,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_7f218d1787f90060).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:302 (qrcodegen: qrcodegen_encodeSegmentsAdvanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-302) · [LMX adapter: image.lm2:1830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1830)
+  <a id="reading-method-capi_7f218d1787f90060"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_encodeText`](../../docs/core_catalog/bindings/image.lm2#L1825)
 
@@ -330,7 +336,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_8accdad006b01311).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:187 (qrcodegen: qrcodegen_encodeText)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-187) · [LMX adapter: image.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1806)
+  <a id="reading-method-capi_8accdad006b01311"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
   <a id="scenario-qr-text-grid"></a>
   **Turn short text into a QR module grid**
@@ -417,7 +425,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_b8f00c94c4a07583).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:354 (qrcodegen: qrcodegen_makeAlphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-354) · [LMX adapter: image.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1792)
+  <a id="reading-method-capi_b8f00c94c4a07583"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_makeBytes`](../../docs/core_catalog/bindings/image.lm2#L1902)
 
@@ -462,7 +472,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_0fd95e0845734005).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:340 (qrcodegen: qrcodegen_makeBytes)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-340) · [LMX adapter: image.lm2:1891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1891)
+  <a id="reading-method-capi_0fd95e0845734005"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_makeEci`](../../docs/core_catalog/bindings/image.lm2#L1933)
 
@@ -487,7 +499,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_56f12dbc5a34ae1f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:361 (qrcodegen: qrcodegen_makeEci)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-361) · [LMX adapter: image.lm2:1924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1924)
+  <a id="reading-method-capi_56f12dbc5a34ae1f"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_makeNumeric`](../../docs/core_catalog/bindings/image.lm2#L1788)
 
@@ -548,7 +562,9 @@ Build a QR symbol from text, bytes or prepared segments. Segments select the enc
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_d61d105219a1b755).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:346 (qrcodegen: qrcodegen_makeNumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-346) · [LMX adapter: image.lm2:1780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1780)
+  <a id="reading-method-capi_d61d105219a1b755"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 <a id="purpose-modules"></a>
 ## Code modules and geometry
@@ -612,7 +628,9 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_32335b1553244aae).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:332 (qrcodegen: qrcodegen_calcSegmentBufferSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-332) · [LMX adapter: image.lm2:1907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1907)
+  <a id="reading-method-capi_32335b1553244aae"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_getModule`](../../docs/core_catalog/bindings/image.lm2#L1886)
 
@@ -655,7 +673,9 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_a122e965b5e2274b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:380 (qrcodegen: qrcodegen_getModule)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-380) · [LMX adapter: image.lm2:1875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1875)
+  <a id="reading-method-capi_a122e965b5e2274b"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_getSize`](../../docs/core_catalog/bindings/image.lm2#L1775)
 
@@ -713,7 +733,9 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_be22a293de9daf6d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:372 (qrcodegen: qrcodegen_getSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-372) · [LMX adapter: image.lm2:1767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1767)
+  <a id="reading-method-capi_be22a293de9daf6d"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_resize`](../../docs/core_catalog/bindings/image.lm2#L2066)
 
@@ -739,7 +761,9 @@ A module is one square cell of a QR symbol. After encoding, obtain the grid size
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b1a990fe277e9878).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:45 (quirc: quirc_resize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-45) · [LMX adapter: image.lm2:2057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2057)
+  <a id="reading-method-capi_b1a990fe277e9878"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 <a id="purpose-configuration"></a>
 ## Data and options
@@ -778,7 +802,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_afdcdccab64f388a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:318 (qrcodegen: qrcodegen_isAlphanumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-318) · [LMX adapter: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1747)
+  <a id="reading-method-capi_afdcdccab64f388a"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\qrcodegen_isNumeric`](../../docs/core_catalog/bindings/image.lm2#L1762)
 
@@ -803,7 +829,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_qrcodegen.md#method-capi_4768e115539dce6b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: qrcodegen.h:310 (qrcodegen: qrcodegen_isNumeric)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqrcodegen%2Fc%2Fqrcodegen.h&lang=en#line-310) · [LMX adapter: image.lm2:1747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-1747)
+  <a id="reading-method-capi_4768e115539dce6b"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_begin`](../../docs/core_catalog/bindings/image.lm2#L2082)
 
@@ -830,7 +858,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_03f6ef7bc55621cb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:56 (quirc: quirc_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-56) · [LMX adapter: image.lm2:2071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2071)
+  <a id="reading-method-capi_03f6ef7bc55621cb"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_count`](../../docs/core_catalog/bindings/image.lm2#L2123)
 
@@ -848,7 +878,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_ec93b02db9ed6c17).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:161 (quirc: quirc_count)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-161) · [LMX adapter: image.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2117)
+  <a id="reading-method-capi_ec93b02db9ed6c17"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_decode`](../../docs/core_catalog/bindings/image.lm2#L2038)
 
@@ -866,7 +898,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_e61edb7fe7deb593).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:168 (quirc: quirc_decode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-168) · [LMX adapter: image.lm2:2030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2030)
+  <a id="reading-method-capi_e61edb7fe7deb593"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_destroy`](../../docs/core_catalog/bindings/image.lm2#L2133)
 
@@ -884,7 +918,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_4138438764bdc40f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:37 (quirc: quirc_destroy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-37) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2128)
+  <a id="reading-method-capi_4138438764bdc40f"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_end`](../../docs/core_catalog/bindings/image.lm2#L2138)
 
@@ -900,7 +936,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8de134e55c0f39b8).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:57 (quirc: quirc_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-57) · [LMX adapter: image.lm2:2128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2128)
+  <a id="reading-method-capi_8de134e55c0f39b8"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_extract`](../../docs/core_catalog/bindings/image.lm2#L2052)
 
@@ -918,7 +956,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_924cbcce0b44151b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:164 (quirc: quirc_extract)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-164) · [LMX adapter: image.lm2:2043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2043)
+  <a id="reading-method-capi_924cbcce0b44151b"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_flip`](../../docs/core_catalog/bindings/image.lm2#L2148)
 
@@ -936,7 +976,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8965102ceee75c04).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:172 (quirc: quirc_flip)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-172) · [LMX adapter: image.lm2:2143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2143)
+  <a id="reading-method-capi_8965102ceee75c04"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_new`](../../docs/core_catalog/bindings/image.lm2#L2101)
 
@@ -954,7 +996,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_10f25b8a0ab13248).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:34 (quirc: quirc_new)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-34) · [LMX adapter: image.lm2:2095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2095)
+  <a id="reading-method-capi_10f25b8a0ab13248"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
   <a id="scenario-more_systems_quirc_read_code"></a>
   **Read a QR code from an in-memory image**
@@ -1031,7 +1075,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_b0acb2607813b0a1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:78 (quirc: quirc_strerror)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-78) · [LMX adapter: image.lm2:2106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2106)
+  <a id="reading-method-capi_b0acb2607813b0a1"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 - [`image\code\quirc_version`](../../docs/core_catalog/bindings/image.lm2#L2092)
 
@@ -1061,7 +1107,9 @@ Numeric and alphanumeric modes accept different character sets. Mode checks help
 
   [Full method reference](../../docs/core_catalog/bindings/help/extras_quirc.md#method-capi_8f7438bdf0f21bf5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: QR code](https://en.wikipedia.org/wiki/QR_code) · [C source: quirc.h:29 (quirc: quirc_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquirc%2Flib%2Fquirc.h&lang=en#line-29) · [LMX adapter: image.lm2:2086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2086)
+  <a id="reading-method-capi_8f7438bdf0f21bf5"></a>
+
+  [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
 <a id="example-capi_4768e115539dce6b"></a>
 ### LMX example · `qrcodegen_isNumeric`

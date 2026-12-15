@@ -42,7 +42,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a840e354f802908e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a840e354f802908e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AutoResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5137)
 
@@ -56,7 +58,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_90914f9d3a13ff56).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_90914f9d3a13ff56"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AutoResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6731)
 
@@ -70,7 +74,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_45ec1972e46fec82).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_45ec1972e46fec82"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AutoResetEvent_OptCreate_And_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6736)
 
@@ -84,7 +90,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_28d847c3263ec752).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_28d847c3263ec752"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\BigAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7499)
 
@@ -98,7 +106,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eae20e335b424a73).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_eae20e335b424a73"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\BigFree`](../../docs/core_catalog/bindings/archive.lm2#L6675)
 
@@ -112,7 +122,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_81c2d4af3b85613f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_81c2d4af3b85613f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createStream`](../../docs/core_catalog/bindings/archive.lm2#L2683)
 
@@ -142,7 +154,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_3ba7b90f4e0e1228).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:340 (lz4: LZ4_createStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-340) · [LMX adapter: archive.lm2:2677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2677)
+  <a id="reading-method-capi_3ba7b90f4e0e1228"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2674)
 
@@ -167,7 +181,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_67b9f928e1b7b43e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_67b9f928e1b7b43e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeStream`](../../docs/core_catalog/bindings/archive.lm2#L2810)
 
@@ -183,7 +199,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_44ea28d740122cb9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:341 (lz4: LZ4_freeStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-341) · [LMX adapter: archive.lm2:2805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2805)
+  <a id="reading-method-capi_44ea28d740122cb9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2800)
 
@@ -199,7 +217,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f4a4e9f9feb23246).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_f4a4e9f9feb23246"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ManualResetEvent_Create`](../../docs/core_catalog/bindings/archive.lm2#L5415)
 
@@ -213,7 +233,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fc64aeac41e0f916).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_fc64aeac41e0f916"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ManualResetEvent_CreateNotSignaled`](../../docs/core_catalog/bindings/archive.lm2#L6957)
 
@@ -227,7 +249,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4d3679c85b996b1f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_4d3679c85b996b1f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinderMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L5444)
 
@@ -241,7 +265,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_15551a859b7b8309).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_15551a859b7b8309"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinderMt_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5456)
 
@@ -255,7 +281,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_02ae59eb95277dff).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_02ae59eb95277dff"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Create`](../../docs/core_catalog/bindings/archive.lm2#L5502)
 
@@ -269,7 +297,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ec1d568e1489a8eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ec1d568e1489a8eb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5514)
 
@@ -283,7 +313,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9aee373ca7867b61).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_9aee373ca7867b61"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Free`](../../docs/core_catalog/bindings/archive.lm2#L5467)
 
@@ -297,7 +329,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c2cdd034a93dcdfa).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c2cdd034a93dcdfa"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MidAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7504)
 
@@ -311,7 +345,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_35ec9d373ef14646).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_35ec9d373ef14646"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MidFree`](../../docs/core_catalog/bindings/archive.lm2#L6680)
 
@@ -325,7 +361,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_6dca5f3800472f9b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_6dca5f3800472f9b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtProgressThunk_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7131)
 
@@ -339,7 +377,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9f871b498a7b2046).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_9f871b498a7b2046"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MyAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7522)
 
@@ -355,7 +395,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fdaaec6546c064eb).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_fdaaec6546c064eb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MyFree`](../../docs/core_catalog/bindings/archive.lm2#L6685)
 
@@ -369,7 +411,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_50edf92c04c9fa3d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_50edf92c04c9fa3d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MyRealloc`](../../docs/core_catalog/bindings/archive.lm2#L6324)
 
@@ -383,7 +427,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_995b18af81b1d421).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_995b18af81b1d421"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Alloc`](../../docs/core_catalog/bindings/archive.lm2#L5609)
 
@@ -399,7 +445,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a4393a2a7c06427f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a4393a2a7c06427f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Free`](../../docs/core_catalog/bindings/archive.lm2#L5595)
 
@@ -415,7 +463,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_66ee8b34b2b5e9a7).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_66ee8b34b2b5e9a7"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Semaphore_Create`](../../docs/core_catalog/bindings/archive.lm2#L5673)
 
@@ -429,7 +479,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_50f6fe8945c11884).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_50f6fe8945c11884"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Semaphore_OptCreateInit`](../../docs/core_catalog/bindings/archive.lm2#L5680)
 
@@ -443,7 +495,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_643fd9fea1b0664d).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_643fd9fea1b0664d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Thread_Create`](../../docs/core_catalog/bindings/archive.lm2#L5877)
 
@@ -457,7 +511,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_001f7fa8d8478dc0).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_001f7fa8d8478dc0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Thread_Create_With_Affinity`](../../docs/core_catalog/bindings/archive.lm2#L5893)
 
@@ -471,7 +527,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d2724a75ee394086).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_d2724a75ee394086"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Thread_Create_With_CpuSet`](../../docs/core_catalog/bindings/archive.lm2#L5909)
 
@@ -485,7 +543,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5f33c35acd21637f).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5f33c35acd21637f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Thread_Create_With_Group`](../../docs/core_catalog/bindings/archive.lm2#L5927)
 
@@ -499,7 +559,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b9ee5d4d4e242871).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b9ee5d4d4e242871"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_Free`](../../docs/core_catalog/bindings/archive.lm2#L6031)
 
@@ -513,7 +575,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63e63a3775cbcf5b).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_63e63a3775cbcf5b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xzs_Free`](../../docs/core_catalog/bindings/archive.lm2#L6155)
 
@@ -527,7 +591,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1f42c4c91a787cc2).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_1f42c4c91a787cc2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15713)
 
@@ -563,7 +629,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_48a996bd5f8619db).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:303 (zstd: ZSTD_createCCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-303) · [LMX adapter: archive.lm2:15708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15708)
+  <a id="reading-method-capi_48a996bd5f8619db"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13855)
 
@@ -579,7 +647,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_2ef482ee099ffa8e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1960 (zstd: ZSTD_createCCtx_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1960) · [LMX adapter: archive.lm2:13850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13850)
+  <a id="reading-method-capi_2ef482ee099ffa8e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCStream`](../../docs/core_catalog/bindings/archive.lm2#L15733)
 
@@ -595,7 +665,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_de49286640ae8dd7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:809 (zstd: ZSTD_createCStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-809) · [LMX adapter: archive.lm2:15728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15728)
+  <a id="reading-method-capi_de49286640ae8dd7"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createCStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13864)
 
@@ -611,7 +683,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0c816f0d0bef0ce0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1961 (zstd: ZSTD_createCStream_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1961) · [LMX adapter: archive.lm2:13859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13859)
+  <a id="reading-method-capi_0c816f0d0bef0ce0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15741)
 
@@ -647,7 +721,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9717a8c1ea09e8b2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:326 (zstd: ZSTD_createDCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-326) · [LMX adapter: archive.lm2:15736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15736)
+  <a id="reading-method-capi_9717a8c1ea09e8b2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDCtx_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13873)
 
@@ -663,7 +739,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b0b8b0ddbe49a107).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1962 (zstd: ZSTD_createDCtx_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1962) · [LMX adapter: archive.lm2:13868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13868)
+  <a id="reading-method-capi_b0b8b0ddbe49a107"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDStream`](../../docs/core_catalog/bindings/archive.lm2#L15749)
 
@@ -679,7 +757,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_27799ab343d77f2b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:941 (zstd: ZSTD_createDStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-941) · [LMX adapter: archive.lm2:15744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15744)
+  <a id="reading-method-capi_27799ab343d77f2b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createDStream_advanced`](../../docs/core_catalog/bindings/archive.lm2#L13882)
 
@@ -695,7 +775,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_23d5343fcde9726c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1963 (zstd: ZSTD_createDStream_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1963) · [LMX adapter: archive.lm2:13877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13877)
+  <a id="reading-method-capi_23d5343fcde9726c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\createThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L16088)
 
@@ -711,7 +793,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_90a57ad6d60eae0c).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1983 (zstd: ZSTD_createThreadPool)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1983) · [LMX adapter: archive.lm2:16083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16083)
+  <a id="reading-method-capi_90a57ad6d60eae0c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15805)
 
@@ -749,7 +833,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e3f5c3c6e141fcc6).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:304 (zstd: ZSTD_freeCCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-304) · [LMX adapter: archive.lm2:15799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
+  <a id="reading-method-capi_e3f5c3c6e141fcc6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeCStream`](../../docs/core_catalog/bindings/archive.lm2#L15855)
 
@@ -767,7 +853,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e48f3c63ea7fe5c7).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:810 (zstd: ZSTD_freeCStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-810) · [LMX adapter: archive.lm2:15849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15849)
+  <a id="reading-method-capi_e48f3c63ea7fe5c7"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15884)
 
@@ -805,7 +893,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9519bc16376e96aa).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:327 (zstd: ZSTD_freeDCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-327) · [LMX adapter: archive.lm2:15869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15869)
+  <a id="reading-method-capi_9519bc16376e96aa"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeDStream`](../../docs/core_catalog/bindings/archive.lm2#L15911)
 
@@ -823,7 +913,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_529d7b119ee8f933).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:942 (zstd: ZSTD_freeDStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-942) · [LMX adapter: archive.lm2:15905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
+  <a id="reading-method-capi_529d7b119ee8f933"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\freeThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L15928)
 
@@ -841,7 +933,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b625862812a3c2ab).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1984 (zstd: ZSTD_freeThreadPool)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1984) · [LMX adapter: archive.lm2:15923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15923)
+  <a id="reading-method-capi_b625862812a3c2ab"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\miniz_def_alloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8791)
 
@@ -857,7 +951,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_7687a9cdfa1ee41d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+  <a id="reading-method-capi_7687a9cdfa1ee41d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\miniz_def_free_func`](../../docs/core_catalog/bindings/archive.lm2#L9964)
 
@@ -873,7 +969,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_58f211be646b16de).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+  <a id="reading-method-capi_58f211be646b16de"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\miniz_def_realloc_func`](../../docs/core_catalog/bindings/archive.lm2#L8747)
 
@@ -889,7 +987,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ffb49fc8737b301).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [Repository: miniz](https://github.com/richgel999/miniz)
+  <a id="reading-method-capi_0ffb49fc8737b301"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\mz_free`](../../docs/core_catalog/bindings/archive.lm2#L9975)
 
@@ -907,7 +1007,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_0ec4fb639fcb5067).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:246 (miniz: mz_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-246) · [LMX adapter: archive.lm2:9968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9968)
+  <a id="reading-method-capi_0ec4fb639fcb5067"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_AlignedAlloc`](../../docs/core_catalog/bindings/archive.lm2#L7509)
 
@@ -921,7 +1023,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f1defc5b6872b893).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_f1defc5b6872b893"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_AlignedFree`](../../docs/core_catalog/bindings/archive.lm2#L6699)
 
@@ -935,7 +1039,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bbdda0adf6b5f3a9).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_bbdda0adf6b5f3a9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Threads, events and synchronization
 
@@ -956,7 +1062,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f75c164ad7ec90b1).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_f75c164ad7ec90b1"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CriticalSection_Enter`](../../docs/core_catalog/bindings/archive.lm2#L6802)
 
@@ -970,7 +1078,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2c069425a15a5aea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_2c069425a15a5aea"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CriticalSection_Init`](../../docs/core_catalog/bindings/archive.lm2#L6816)
 
@@ -984,7 +1094,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0e29c4cc0e1cc50d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_0e29c4cc0e1cc50d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CriticalSection_Leave`](../../docs/core_catalog/bindings/archive.lm2#L6807)
 
@@ -998,7 +1110,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_154423e34bfa02f4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_154423e34bfa02f4"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Event_Close`](../../docs/core_catalog/bindings/archive.lm2#L6841)
 
@@ -1012,7 +1126,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_019441e4d53cf820).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_019441e4d53cf820"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Event_Reset`](../../docs/core_catalog/bindings/archive.lm2#L6846)
 
@@ -1026,7 +1142,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a6c750fdea97b767).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a6c750fdea97b767"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Event_Set`](../../docs/core_catalog/bindings/archive.lm2#L6851)
 
@@ -1040,7 +1158,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_42860ba0a64c2595).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_42860ba0a64c2595"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Event_Wait`](../../docs/core_catalog/bindings/archive.lm2#L6856)
 
@@ -1054,7 +1174,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1ccd7fff138dfe5b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_1ccd7fff138dfe5b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Handle_WaitObject`](../../docs/core_catalog/bindings/archive.lm2#L4186)
 
@@ -1068,7 +1190,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0e9f6d0a4fac6cf0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_0e9f6d0a4fac6cf0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\InterlockedDecrement`](../../docs/core_catalog/bindings/archive.lm2#L7410)
 
@@ -1082,7 +1206,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_b50c3dff15bacb2e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_b50c3dff15bacb2e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\InterlockedIncrement`](../../docs/core_catalog/bindings/archive.lm2#L7415)
 
@@ -1096,7 +1222,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8619afe34679b9b0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_8619afe34679b9b0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtCoder_Code`](../../docs/core_catalog/bindings/archive.lm2#L7038)
 
@@ -1110,7 +1238,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c1e196b2e7279b82).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c1e196b2e7279b82"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtCoder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7046)
 
@@ -1124,7 +1254,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_996a3b21e3253d90).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_996a3b21e3253d90"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtCoder_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7051)
 
@@ -1138,7 +1270,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_24b6c73f3d88ef09).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_24b6c73f3d88ef09"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtProgress_GetError`](../../docs/core_catalog/bindings/archive.lm2#L7115)
 
@@ -1167,7 +1301,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0572204ee180fa13).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_0572204ee180fa13"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtProgress_Init`](../../docs/core_catalog/bindings/archive.lm2#L5558)
 
@@ -1181,7 +1317,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_378cd2be3c74be7f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_378cd2be3c74be7f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtProgress_ProgressAdd`](../../docs/core_catalog/bindings/archive.lm2#L5584)
 
@@ -1195,7 +1333,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_700ad6e3c0bcadef).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_700ad6e3c0bcadef"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtProgress_Progress_ST`](../../docs/core_catalog/bindings/archive.lm2#L7121)
 
@@ -1209,7 +1349,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d634784551208bb4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_d634784551208bb4"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MtProgress_SetError`](../../docs/core_catalog/bindings/archive.lm2#L5570)
 
@@ -1223,7 +1365,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_1c7a3683e020d9ab).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_1c7a3683e020d9ab"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Semaphore_Close`](../../docs/core_catalog/bindings/archive.lm2#L7229)
 
@@ -1237,7 +1381,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_cbbac3ae80ea81f9).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_cbbac3ae80ea81f9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Semaphore_Release1`](../../docs/core_catalog/bindings/archive.lm2#L7234)
 
@@ -1251,7 +1397,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5066e7d365b195a9).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5066e7d365b195a9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Semaphore_ReleaseN`](../../docs/core_catalog/bindings/archive.lm2#L5660)
 
@@ -1265,7 +1413,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2db4164d6bc8d494).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_2db4164d6bc8d494"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Semaphore_Wait`](../../docs/core_catalog/bindings/archive.lm2#L7239)
 
@@ -1279,7 +1429,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c2112f2f32071215).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c2112f2f32071215"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ThreadNextGroup_GetNext`](../../docs/core_catalog/bindings/archive.lm2#L7309)
 
@@ -1293,7 +1445,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e78321a45061d3f5).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_e78321a45061d3f5"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\ThreadNextGroup_Init`](../../docs/core_catalog/bindings/archive.lm2#L5863)
 
@@ -1307,7 +1461,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a024fae4902e247a).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a024fae4902e247a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Thread_Close`](../../docs/core_catalog/bindings/archive.lm2#L7294)
 
@@ -1321,7 +1477,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_256df3f9057a57c2).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_256df3f9057a57c2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Thread_Wait_Close`](../../docs/core_catalog/bindings/archive.lm2#L7299)
 
@@ -1335,7 +1493,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2264742d1be4ffc3).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_2264742d1be4ffc3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_refThreadPool`](../../docs/core_catalog/bindings/archive.lm2#L14531)
 
@@ -1351,7 +1511,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_7e3f469b101f525b).
 
-  **Further reading:** [DevDocs: Concurrency support (related C reference)](https://devdocs.io/c/thread) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1985 (zstd: ZSTD_CCtx_refThreadPool)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1985) · [LMX adapter: archive.lm2:14524](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14524)
+  <a id="reading-method-capi_7e3f469b101f525b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Processor capabilities
 
@@ -1374,7 +1536,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c582f59ae58c28ad).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c582f59ae58c28ad"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_AVX`](../../docs/core_catalog/bindings/archive.lm2#L6520)
 
@@ -1392,7 +1556,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_52cfaa9f009e8a94).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_52cfaa9f009e8a94"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6525)
 
@@ -1408,7 +1574,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a47506ef3bc93ebb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a47506ef3bc93ebb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_AVX512F_AVX512VL`](../../docs/core_catalog/bindings/archive.lm2#L6530)
 
@@ -1424,7 +1592,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_d7824457f35ea9ff).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_d7824457f35ea9ff"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_CMOV`](../../docs/core_catalog/bindings/archive.lm2#L6535)
 
@@ -1440,7 +1610,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f04d01dd518d977e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_f04d01dd518d977e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_CRYPTO`](../../docs/core_catalog/bindings/archive.lm2#L6545)
 
@@ -1456,7 +1628,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_565a367ae57cb878).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_565a367ae57cb878"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_NEON`](../../docs/core_catalog/bindings/archive.lm2#L6550)
 
@@ -1472,7 +1646,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c8150c777608f132).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c8150c777608f132"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_PageGB`](../../docs/core_catalog/bindings/archive.lm2#L6555)
 
@@ -1488,7 +1664,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7c7518aadd760ace).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_7c7518aadd760ace"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_SSE`](../../docs/core_catalog/bindings/archive.lm2#L6581)
 
@@ -1504,7 +1682,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9da3ab7cee06be3a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_9da3ab7cee06be3a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_SSE2`](../../docs/core_catalog/bindings/archive.lm2#L6586)
 
@@ -1520,7 +1700,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4af4cf51e493b35e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_4af4cf51e493b35e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_SSE41`](../../docs/core_catalog/bindings/archive.lm2#L6591)
 
@@ -1536,7 +1718,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ffccfa8f4b710e81).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ffccfa8f4b710e81"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_SSSE3`](../../docs/core_catalog/bindings/archive.lm2#L6596)
 
@@ -1552,7 +1736,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_bb2ed2a38975b3de).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_bb2ed2a38975b3de"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CPU_IsSupported_VAES_AVX2`](../../docs/core_catalog/bindings/archive.lm2#L6601)
 
@@ -1568,7 +1754,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_8010c6263cdb9338).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_8010c6263cdb9338"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConvSt_X86_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4945)
 
@@ -1582,7 +1770,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ff151bc923abdc1f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ff151bc923abdc1f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_ARM64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4824)
 
@@ -1596,7 +1786,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c9ce546919d813e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_0c9ce546919d813e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_ARMT_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4840)
 
@@ -1610,7 +1802,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_35bfc5d3cd7c5b31).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_35bfc5d3cd7c5b31"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_ARM_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4856)
 
@@ -1624,7 +1818,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_eef83e40d737c30b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_eef83e40d737c30b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_IA64_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4872)
 
@@ -1638,7 +1834,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_83b03597fad83491).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_83b03597fad83491"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_PPC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4888)
 
@@ -1652,7 +1850,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_18ed28288f3866e2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_18ed28288f3866e2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_RISCV_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4904)
 
@@ -1666,7 +1866,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_dc33850622dff097).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_dc33850622dff097"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_BranchConv_SPARC_Dec`](../../docs/core_catalog/bindings/archive.lm2#L4920)
 
@@ -1680,7 +1882,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_faec3c867d44ea03).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_faec3c867d44ea03"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_LargePage_Set`](../../docs/core_catalog/bindings/archive.lm2#L4755)
 
@@ -1694,7 +1898,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c062609fa27ee2a7).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c062609fa27ee2a7"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_SwapBytes2`](../../docs/core_catalog/bindings/archive.lm2#L6185)
 
@@ -1723,7 +1929,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_af4a9199a63fb5ff).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_af4a9199a63fb5ff"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_SwapBytes4`](../../docs/core_catalog/bindings/archive.lm2#L6300)
 
@@ -1737,7 +1945,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5458b0869ad0b376).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5458b0869ad0b376"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_SwapBytesPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6657)
 
@@ -1751,7 +1961,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5a9b04cfcbe9285d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5a9b04cfcbe9285d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_sysctlbyname_Get`](../../docs/core_catalog/bindings/archive.lm2#L4797)
 
@@ -1769,7 +1981,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_19e9ddf857a22d2f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_19e9ddf857a22d2f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_sysctlbyname_Get_UInt32`](../../docs/core_catalog/bindings/archive.lm2#L4782)
 
@@ -1785,7 +1999,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3108367a2ce8d9cc).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_3108367a2ce8d9cc"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_x86_cpuid`](../../docs/core_catalog/bindings/archive.lm2#L4715)
 
@@ -1801,7 +2017,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_63c63ab0931369dd).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_63c63ab0931369dd"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\z7_x86_cpuid_GetMaxFunc`](../../docs/core_catalog/bindings/archive.lm2#L6633)
 
@@ -1817,7 +2035,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ca4d8666c20ba872).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ca4d8666c20ba872"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Keys and block encryption
 
@@ -1840,7 +2060,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2676b74105034e19).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_2676b74105034e19"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AesCtr_Code`](../../docs/core_catalog/bindings/archive.lm2#L6240)
 
@@ -1854,7 +2076,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_20946b57b8db9665).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_20946b57b8db9665"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AesCtr_Code_HW`](../../docs/core_catalog/bindings/archive.lm2#L6248)
 
@@ -1868,7 +2092,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_05da4b3a9aca36f0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_05da4b3a9aca36f0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AesCtr_Code_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6256)
 
@@ -1882,7 +2108,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a0c674a8a37988a6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a0c674a8a37988a6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\AesGenTables`](../../docs/core_catalog/bindings/archive.lm2#L6610)
 
@@ -1911,7 +2139,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fc7b57454c26dcce).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_fc7b57454c26dcce"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Aes_SetKey_Dec`](../../docs/core_catalog/bindings/archive.lm2#L6282)
 
@@ -1925,7 +2155,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7892b6e326a9b602).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_7892b6e326a9b602"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 ### Codec parameters and version information
 
@@ -1951,7 +2183,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_a3e61d7d0c1b5b30).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:252 (lz4: LZ4_sizeofState)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-252) · [LMX adapter: archive.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2626)
+  <a id="reading-method-capi_a3e61d7d0c1b5b30"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeofStateHC`](../../docs/core_catalog/bindings/archive.lm2#L2648)
 
@@ -1969,7 +2203,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_1622b4c3fd922208).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_1622b4c3fd922208"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L2654)
 
@@ -1996,7 +2232,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_f872f19f87a72ee1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:146 (lz4: LZ4_versionNumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-146) · [LMX adapter: archive.lm2:2626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2626)
+  <a id="reading-method-capi_f872f19f87a72ee1"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\versionString`](../../docs/core_catalog/bindings/archive.lm2#L2623)
 
@@ -2014,7 +2252,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_0e8e0a9aaf11a490).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:147 (lz4: LZ4_versionString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-147) · [LMX adapter: archive.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2617)
+  <a id="reading-method-capi_0e8e0a9aaf11a490"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzFlags_GetCheckSize`](../../docs/core_catalog/bindings/archive.lm2#L4176)
 
@@ -2028,7 +2268,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_35830e5254859224).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_35830e5254859224"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_setPledgedSrcSize`](../../docs/core_catalog/bindings/archive.lm2#L14784)
 
@@ -2057,7 +2299,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e32c63bc2283ddaf).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:612 (zstd: ZSTD_CCtx_setPledgedSrcSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-612) · [LMX adapter: archive.lm2:14767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14767)
+  <a id="reading-method-capi_e32c63bc2283ddaf"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15761)
 
@@ -2108,7 +2352,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ae0e367a636eb2e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:872 (zstd: ZSTD_CStreamInSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-872) · [LMX adapter: archive.lm2:15752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+  <a id="reading-method-capi_4ae0e367a636eb2e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15767)
 
@@ -2146,7 +2392,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_1ba8316f8ac7e521).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:873 (zstd: ZSTD_CStreamOutSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-873) · [LMX adapter: archive.lm2:15752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+  <a id="reading-method-capi_1ba8316f8ac7e521"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DStreamInSize`](../../docs/core_catalog/bindings/archive.lm2#L15773)
 
@@ -2196,7 +2444,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4d8d9157edf28331).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:983 (zstd: ZSTD_DStreamInSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-983) · [LMX adapter: archive.lm2:15752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+  <a id="reading-method-capi_4d8d9157edf28331"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DStreamOutSize`](../../docs/core_catalog/bindings/archive.lm2#L15780)
 
@@ -2234,7 +2484,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_c144a9956e42118b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:984 (zstd: ZSTD_DStreamOutSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-984) · [LMX adapter: archive.lm2:15752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+  <a id="reading-method-capi_c144a9956e42118b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L13909)
 
@@ -2278,7 +2530,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_71d2b336e05d254d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1853 (zstd: ZSTD_estimateCCtxSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1853) · [LMX adapter: archive.lm2:13901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
+  <a id="reading-method-capi_71d2b336e05d254d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateCStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L13918)
 
@@ -2317,7 +2571,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_54b1dee9d87ca3d2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1878 (zstd: ZSTD_estimateCStreamSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1878) · [LMX adapter: archive.lm2:13901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13901)
+  <a id="reading-method-capi_54b1dee9d87ca3d2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateDCtxSize`](../../docs/core_catalog/bindings/archive.lm2#L15785)
 
@@ -2333,7 +2589,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4593046add561c9c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1856 (zstd: ZSTD_estimateDCtxSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1856) · [LMX adapter: archive.lm2:15752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15752)
+  <a id="reading-method-capi_4593046add561c9c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\estimateDStreamSize`](../../docs/core_catalog/bindings/archive.lm2#L16079)
 
@@ -2349,7 +2607,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b12d9dc9727f1800).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1881 (zstd: ZSTD_estimateDStreamSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1881) · [LMX adapter: archive.lm2:16074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16074)
+  <a id="reading-method-capi_b12d9dc9727f1800"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getErrorCode`](../../docs/core_catalog/bindings/archive.lm2#L16070)
 
@@ -2367,7 +2627,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_76814638b8f45501).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:282 (zstd: ZSTD_getErrorCode)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-282) · [LMX adapter: archive.lm2:16064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16064)
+  <a id="reading-method-capi_76814638b8f45501"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getErrorName`](../../docs/core_catalog/bindings/archive.lm2#L16098)
 
@@ -2385,7 +2647,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_44bbfeb8d8ce01cb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:283 (zstd: ZSTD_getErrorName)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-283) · [LMX adapter: archive.lm2:16092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16092)
+  <a id="reading-method-capi_44bbfeb8d8ce01cb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\getErrorString`](../../docs/core_catalog/bindings/archive.lm2#L13805)
 
@@ -2403,7 +2667,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_58f634ae736cf2c3).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd_errors.h:100 (zstd: ZSTD_getErrorString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd_errors.h&lang=en#line-100) · [LMX adapter: archive.lm2:13799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13799)
+  <a id="reading-method-capi_58f634ae736cf2c3"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initCStream_srcSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5)
 
@@ -2415,7 +2681,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_e78c155bac5860e5).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2714 (zstd: ZSTD_initCStream_srcSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2714) · [LMX description: archives_zstd.lmx:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-214)
+  <a id="reading-method-capi_e78c155bac5860e5"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\isError`](../../docs/core_catalog/bindings/archive.lm2#L16109)
 
@@ -2455,7 +2723,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_9dd75f33780541a0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:281 (zstd: ZSTD_isError)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-281) · [LMX adapter: archive.lm2:16102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16102)
+  <a id="reading-method-capi_9dd75f33780541a0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeof_CCtx`](../../docs/core_catalog/bindings/archive.lm2#L15952)
 
@@ -2473,7 +2743,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_94accdbfaea32920).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1306 (zstd: ZSTD_sizeof_CCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1306) · [LMX adapter: archive.lm2:15945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15945)
+  <a id="reading-method-capi_94accdbfaea32920"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeof_CStream`](../../docs/core_catalog/bindings/archive.lm2#L15999)
 
@@ -2489,7 +2761,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_ca2a92c5df8c382a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1308 (zstd: ZSTD_sizeof_CStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1308) · [LMX adapter: archive.lm2:15994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15994)
+  <a id="reading-method-capi_ca2a92c5df8c382a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeof_DCtx`](../../docs/core_catalog/bindings/archive.lm2#L16009)
 
@@ -2505,7 +2779,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0831aef15fc5b10a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1307 (zstd: ZSTD_sizeof_DCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1307) · [LMX adapter: archive.lm2:16004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16004)
+  <a id="reading-method-capi_0831aef15fc5b10a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\sizeof_DStream`](../../docs/core_catalog/bindings/archive.lm2#L16041)
 
@@ -2521,7 +2797,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_df7c54bc0fbf57d6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1309 (zstd: ZSTD_sizeof_DStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1309) · [LMX adapter: archive.lm2:16036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-16036)
+  <a id="reading-method-capi_df7c54bc0fbf57d6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\zstd\versionNumber`](../../docs/core_catalog/bindings/archive.lm2#L15794)
 
@@ -2547,7 +2825,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4ff949c990ba23b6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:119 (zstd: ZSTD_versionNumber)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-119) · [LMX adapter: archive.lm2:15788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15788)
+  <a id="reading-method-capi_4ff949c990ba23b6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\zstd\versionString`](../../docs/core_catalog/bindings/archive.lm2#L15675)
 
@@ -2565,7 +2845,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fb3d37ab8d5de945).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:128 (zstd: ZSTD_versionString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-128) · [LMX adapter: archive.lm2:15669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15669)
+  <a id="reading-method-capi_fb3d37ab8d5de945"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\zError`](../../docs/core_catalog/bindings/archive.lm2#L8294)
 
@@ -2581,7 +2863,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_60cab15d4f2f811e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:591 (miniz: zError)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-591) · [LMX adapter: archive.lm2:8283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8283)
+  <a id="reading-method-capi_60cab15d4f2f811e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\mz_error`](../../docs/core_catalog/bindings/archive.lm2#L8289)
 
@@ -2599,7 +2883,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_4b26e7e3cf4f523a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:448 (miniz: mz_error)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-448) · [LMX adapter: archive.lm2:8283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8283)
+  <a id="reading-method-capi_4b26e7e3cf4f523a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\mz_version`](../../docs/core_catalog/bindings/archive.lm2#L9936)
 
@@ -2617,7 +2903,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_miniz.md#method-capi_52afddc21123888e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Deflate](https://en.wikipedia.org/wiki/Deflate) · [C source: miniz.h:352 (miniz: mz_version)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=en#line-352) · [LMX adapter: archive.lm2:9930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-9930)
+  <a id="reading-method-capi_52afddc21123888e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\zlibVersion`](../../docs/core_catalog/bindings/archive.lm2#L12955)
 
@@ -2635,7 +2923,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_c55900f765c0a145).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_c55900f765c0a145"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\zlib\zError`](../../docs/core_catalog/bindings/archive.lm2#L12045)
 
@@ -2661,7 +2951,9 @@ Codec contexts, buffers, lookup tables and parallel-processing facilities suppor
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_8b91dc377e55149b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_8b91dc377e55149b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 <a id="example-capi_4ff949c990ba23b6"></a>
 #### LMX example · `ZSTD_versionNumber`
@@ -2718,7 +3010,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a5ff9fe9acfe68f4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a5ff9fe9acfe68f4"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\GetMatchesSpec1`](../../docs/core_catalog/bindings/archive.lm2#L4703)
 
@@ -2732,7 +3026,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_76e59a883c275a6a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_76e59a883c275a6a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\HandlePtr_Close`](../../docs/core_catalog/bindings/archive.lm2#L7400)
 
@@ -2748,7 +3044,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_231a075e47eb45ea).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_231a075e47eb45ea"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\HeapSort`](../../docs/core_catalog/bindings/archive.lm2#L6312)
 
@@ -2764,7 +3062,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c92c38cdfc7401b4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c92c38cdfc7401b4"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStream`](../../docs/core_catalog/bindings/archive.lm2#L2444)
 
@@ -2796,7 +3096,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4d134e20d5a29623).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:766 (lz4: LZ4_initStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-766) · [LMX adapter: archive.lm2:2435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2435)
+  <a id="reading-method-capi_4d134e20d5a29623"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStreamHC`](../../docs/core_catalog/bindings/archive.lm2#L2431)
 
@@ -2814,7 +3116,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_2ca520f16aa82984).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_2ca520f16aa82984"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\resetStream`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4a91aca907d594e4)
 
@@ -2836,7 +3140,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_4a91aca907d594e4).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:863 (lz4: LZ4_resetStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-863) · [LMX description: systems_lz4.lmx:155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fsystems_lz4.lmx&lang=en#line-155)
+  <a id="reading-method-capi_4a91aca907d594e4"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\resetStreamHC`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24)
 
@@ -2857,7 +3163,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_61605422b5ff3e24).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_61605422b5ff3e24"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\resetStreamHC_fast`](../../docs/core_catalog/bindings/archive.lm2#L2060)
 
@@ -2918,7 +3226,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_d6d68f9b9b0081ca).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [Repository: lz4](https://github.com/lz4/lz4)
+  <a id="reading-method-capi_d6d68f9b9b0081ca"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\resetStream_fast`](../../docs/core_catalog/bindings/archive.lm2#L2820)
 
@@ -2959,7 +3269,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_c044169c122a1ba6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZ4 (compression algorithm)](https://en.wikipedia.org/wiki/LZ4_%28compression_algorithm%29) · [C source: lz4.h:367 (lz4: LZ4_resetStream_fast)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.h&lang=en#line-367) · [LMX adapter: archive.lm2:2814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-2814)
+  <a id="reading-method-capi_c044169c122a1ba6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LoadSecurityDlls`](../../docs/core_catalog/bindings/archive.lm2#L6640)
 
@@ -2973,7 +3285,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_0c8db74485af222b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_0c8db74485af222b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\LzFindPrepare`](../../docs/core_catalog/bindings/archive.lm2#L6645)
 
@@ -2987,7 +3301,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_83e70464d4cc3ad9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_83e70464d4cc3ad9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinderMt_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7023)
 
@@ -3003,7 +3319,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_2decd468b05e047f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_2decd468b05e047f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinderMt_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L5426)
 
@@ -3017,7 +3335,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f85d5c0243dc442b).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_f85d5c0243dc442b"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinderMt_InitMt`](../../docs/core_catalog/bindings/archive.lm2#L7014)
 
@@ -3033,7 +3353,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_653465804516f13d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_653465804516f13d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinderMt_ReleaseStream`](../../docs/core_catalog/bindings/archive.lm2#L7028)
 
@@ -3047,7 +3369,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3f477c10165e161d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_3f477c10165e161d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6977)
 
@@ -3061,7 +3385,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9386629ab08056eb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_9386629ab08056eb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Init`](../../docs/core_catalog/bindings/archive.lm2#L6694)
 
@@ -3077,7 +3403,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c4a4fe4a12ab3a91).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c4a4fe4a12ab3a91"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Init_4`](../../docs/core_catalog/bindings/archive.lm2#L6982)
 
@@ -3091,7 +3419,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_7c5847136ffb4713).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_7c5847136ffb4713"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_NeedMove`](../../docs/core_catalog/bindings/archive.lm2#L6969)
 
@@ -3107,7 +3437,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5101770240f841b1).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5101770240f841b1"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Normalize3`](../../docs/core_catalog/bindings/archive.lm2#L4742)
 
@@ -3121,7 +3453,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_04364e121ba41e3d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_04364e121ba41e3d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_ReadIfRequired`](../../docs/core_catalog/bindings/archive.lm2#L7003)
 
@@ -3135,7 +3469,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_89f4e0a903af3406).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_89f4e0a903af3406"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\My_SetDefaultDllDirectories`](../../docs/core_catalog/bindings/archive.lm2#L6616)
 
@@ -3151,7 +3487,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e9065355e35f6e3e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_e9065355e35f6e3e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7155)
 
@@ -3167,7 +3505,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_4ad7b33260f1f11d).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_4ad7b33260f1f11d"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Init`](../../docs/core_catalog/bindings/archive.lm2#L5633)
 
@@ -3183,7 +3523,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_463e36d7276ad98c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_463e36d7276ad98c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_MakeEscFreq`](../../docs/core_catalog/bindings/archive.lm2#L5648)
 
@@ -3199,7 +3541,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_268116de36e5df14).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_268116de36e5df14"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Update1`](../../docs/core_catalog/bindings/archive.lm2#L7160)
 
@@ -3215,7 +3559,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_9a420dc2b9529c3e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_9a420dc2b9529c3e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Update1_0`](../../docs/core_catalog/bindings/archive.lm2#L7165)
 
@@ -3231,7 +3577,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_67008ba256df9164).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_67008ba256df9164"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Ppmd7_Update2`](../../docs/core_catalog/bindings/archive.lm2#L7172)
 
@@ -3249,7 +3597,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_f4cfc7d0816c0c7f).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_f4cfc7d0816c0c7f"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzCheck_Final`](../../docs/core_catalog/bindings/archive.lm2#L5984)
 
@@ -3263,7 +3613,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_87cb8e97d322f752).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_87cb8e97d322f752"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzCheck_Init`](../../docs/core_catalog/bindings/archive.lm2#L5996)
 
@@ -3277,7 +3629,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_722b45497f850207).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_722b45497f850207"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzCheck_Update`](../../docs/core_catalog/bindings/archive.lm2#L5971)
 
@@ -3291,7 +3645,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_49f8f083c267fd22).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_49f8f083c267fd22"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\XzStatInfo_Clear`](../../docs/core_catalog/bindings/archive.lm2#L7349)
 
@@ -3305,7 +3661,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_50f69c9e8bc1bf20).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_50f69c9e8bc1bf20"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7358)
 
@@ -3319,7 +3677,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fcdd9923d1554325).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_fcdd9923d1554325"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_ParseHeader`](../../docs/core_catalog/bindings/archive.lm2#L6020)
 
@@ -3333,7 +3693,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_204286e8e6b2c457).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_204286e8e6b2c457"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_ReadHeader`](../../docs/core_catalog/bindings/archive.lm2#L6008)
 
@@ -3347,7 +3709,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_208413b13a59d0cf).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_208413b13a59d0cf"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_ReadVarInt`](../../docs/core_catalog/bindings/archive.lm2#L6355)
 
@@ -3363,7 +3727,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_ee478932fdf30738).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_ee478932fdf30738"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_StateCoder_Bc_SetFromMethod_Func`](../../docs/core_catalog/bindings/archive.lm2#L6172)
 
@@ -3377,7 +3743,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_fc3533fc3bb7331a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_fc3533fc3bb7331a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xz_WriteVarInt`](../../docs/core_catalog/bindings/archive.lm2#L4966)
 
@@ -3391,7 +3759,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_e35c24a860241f74).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_e35c24a860241f74"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xzs_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7389)
 
@@ -3405,7 +3775,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_5abc4ae0f7388288).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_5abc4ae0f7388288"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\Xzs_ReadBackward`](../../docs/core_catalog/bindings/archive.lm2#L6143)
 
@@ -3421,7 +3793,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_3d5563a82d6a5a9c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_3d5563a82d6a5a9c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\CCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14268)
 
@@ -3450,7 +3824,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_d7bc88eb5f8d7f87).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:635 (zstd: ZSTD_CCtx_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-635) · [LMX adapter: archive.lm2:14257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14257)
+  <a id="reading-method-capi_d7bc88eb5f8d7f87"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\DCtx_reset`](../../docs/core_catalog/bindings/archive.lm2#L14851)
 
@@ -3470,7 +3846,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_49eb19328ba53014).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:724 (zstd: ZSTD_DCtx_reset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-724) · [LMX adapter: archive.lm2:14839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14839)
+  <a id="reading-method-capi_49eb19328ba53014"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\defaultCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15684)
 
@@ -3488,7 +3866,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_dfaf2482220625de).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:286 (zstd: ZSTD_defaultCLevel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-286) · [LMX adapter: archive.lm2:15678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+  <a id="reading-method-capi_dfaf2482220625de"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\endStream`](../../docs/core_catalog/bindings/archive.lm2#L14810)
 
@@ -3506,7 +3886,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fe1d50c3f54854fe).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:903 (zstd: ZSTD_endStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-903) · [LMX adapter: archive.lm2:14802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
+  <a id="reading-method-capi_fe1d50c3f54854fe"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\flushStream`](../../docs/core_catalog/bindings/archive.lm2#L14817)
 
@@ -3524,7 +3906,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_0edae9e26573f9c2).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:901 (zstd: ZSTD_flushStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-901) · [LMX adapter: archive.lm2:14802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14802)
+  <a id="reading-method-capi_0edae9e26573f9c2"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initCStream`](../../docs/core_catalog/bindings/archive.lm2#L14797)
 
@@ -3554,7 +3938,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_fe3cad5a76fe302e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:892 (zstd: ZSTD_initCStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-892) · [LMX adapter: archive.lm2:14789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-14789)
+  <a id="reading-method-capi_fe3cad5a76fe302e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initCStream_advanced`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002)
 
@@ -3566,7 +3952,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_36ff9e540b219002).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2750 (zstd: ZSTD_initCStream_advanced)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2750) · [LMX description: archives_zstd.lmx:213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-213)
+  <a id="reading-method-capi_36ff9e540b219002"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initDStream`](../../docs/core_catalog/bindings/archive.lm2#L15918)
 
@@ -3593,7 +3981,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4b578587d85d89db).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:954 (zstd: ZSTD_initDStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-954) · [LMX adapter: archive.lm2:15905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15905)
+  <a id="reading-method-capi_4b578587d85d89db"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStaticCCtx`](../../docs/core_catalog/bindings/archive.lm2#L15239)
 
@@ -3625,7 +4015,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b674299c1eca324c).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1919 (zstd: ZSTD_initStaticCCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1919) · [LMX adapter: archive.lm2:15220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15220)
+  <a id="reading-method-capi_b674299c1eca324c"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStaticCStream`](../../docs/core_catalog/bindings/archive.lm2#L15251)
 
@@ -3643,7 +4035,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bcd3b262c5c0ff73).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1920 (zstd: ZSTD_initStaticCStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1920) · [LMX adapter: archive.lm2:15243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15243)
+  <a id="reading-method-capi_bcd3b262c5c0ff73"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStaticDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15262)
 
@@ -3659,7 +4053,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_eb12b2fe87c7e12e).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1922 (zstd: ZSTD_initStaticDCtx)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1922) · [LMX adapter: archive.lm2:15255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15255)
+  <a id="reading-method-capi_eb12b2fe87c7e12e"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\initStaticDStream`](../../docs/core_catalog/bindings/archive.lm2#L15274)
 
@@ -3677,7 +4073,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_956e2742c7fd5dd6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:1923 (zstd: ZSTD_initStaticDStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-1923) · [LMX adapter: archive.lm2:15266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15266)
+  <a id="reading-method-capi_956e2742c7fd5dd6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\isDeterministicBuild`](../../docs/core_catalog/bindings/archive.lm2#L15693)
 
@@ -3695,7 +4093,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_b631dccf97cf6f6a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3236 (zstd: ZSTD_isDeterministicBuild)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3236) · [LMX adapter: archive.lm2:15678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+  <a id="reading-method-capi_b631dccf97cf6f6a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\maxCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15699)
 
@@ -3713,7 +4113,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4e215c2c331de2c6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:285 (zstd: ZSTD_maxCLevel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-285) · [LMX adapter: archive.lm2:15678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+  <a id="reading-method-capi_4e215c2c331de2c6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\minCLevel`](../../docs/core_catalog/bindings/archive.lm2#L15705)
 
@@ -3731,7 +4133,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_97ca6b7d954da259).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:284 (zstd: ZSTD_minCLevel)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-284) · [LMX adapter: archive.lm2:15678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15678)
+  <a id="reading-method-capi_97ca6b7d954da259"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\nextInputType`](../../docs/core_catalog/bindings/archive.lm2#L15865)
 
@@ -3747,7 +4151,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_43befd72b02b80f0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:3222 (zstd: ZSTD_nextInputType)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-3222) · [LMX adapter: archive.lm2:15860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15860)
+  <a id="reading-method-capi_43befd72b02b80f0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\resetCStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213)
 
@@ -3759,7 +4165,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_29cc3122c194a213).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2806 (zstd: ZSTD_resetCStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2806) · [LMX description: archives_zstd.lmx:239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-239)
+  <a id="reading-method-capi_29cc3122c194a213"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\resetDStream`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682)
 
@@ -3771,7 +4179,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_8a854b1a8d75c682).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2874 (zstd: ZSTD_resetDStream)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2874) · [LMX description: archives_zstd.lmx:240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Farchives_zstd.lmx&lang=en#line-240)
+  <a id="reading-method-capi_8a854b1a8d75c682"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\toFlushNow`](../../docs/core_catalog/bindings/archive.lm2#L15816)
 
@@ -3797,7 +4207,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_4838977939ca9de9).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zstd](https://en.wikipedia.org/wiki/Zstd) · [C source: zstd.h:2839 (zstd: ZSTD_toFlushNow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzstd%2Flib%2Fzstd.h&lang=en#line-2839) · [LMX adapter: archive.lm2:15799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-15799)
+  <a id="reading-method-capi_4838977939ca9de9"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\call_zopen64`](../../docs/core_catalog/bindings/archive.lm2#L10836)
 
@@ -3822,7 +4234,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_543c76eec78cad8d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+  <a id="reading-method-capi_543c76eec78cad8d"></a>
+
+  [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
 - [`archive\call_zseek64`](../../docs/core_catalog/bindings/archive.lm2#L10866)
 
@@ -3838,7 +4252,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_ec8ac7575e83e714).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+  <a id="reading-method-capi_ec8ac7575e83e714"></a>
+
+  [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
 - [`archive\call_ztell64`](../../docs/core_catalog/bindings/archive.lm2#L10849)
 
@@ -3854,7 +4270,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/xlsxio_minizip.md#method-capi_1b1f2f90001348d1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: ZIP (file format)](https://en.wikipedia.org/wiki/ZIP_%28file_format%29) · [Repository: minizip](https://github.com/madler/zlib)
+  <a id="reading-method-capi_1b1f2f90001348d1"></a>
+
+  [Explore: How archives package many files and recover them again](../read.html?doc=html/reading/archives.en.md&lang=en)
 
 - [`archive\gzbuffer`](../../docs/core_catalog/bindings/archive.lm2#L12186)
 
@@ -3895,7 +4313,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a1e00c410ab43255).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_a1e00c410ab43255"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzdirect`](../../docs/core_catalog/bindings/archive.lm2#L11997)
 
@@ -3924,7 +4344,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_0a6af755a632c4c0).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_0a6af755a632c4c0"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzdopen`](../../docs/core_catalog/bindings/archive.lm2#L12263)
 
@@ -3999,7 +4421,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9a76d5faa4712f98).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_9a76d5faa4712f98"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzfread`](../../docs/core_catalog/bindings/archive.lm2#L12541)
 
@@ -4056,7 +4480,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_9098d5c5caac5b42).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_9098d5c5caac5b42"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzfwrite`](../../docs/core_catalog/bindings/archive.lm2#L12559)
 
@@ -4083,7 +4509,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a868d4771011d947).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_a868d4771011d947"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzgets`](../../docs/core_catalog/bindings/archive.lm2#L12154)
 
@@ -4115,7 +4543,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_286f3946baacb07a).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_286f3946baacb07a"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzoffset`](../../docs/core_catalog/bindings/archive.lm2#L11957)
 
@@ -4148,7 +4578,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_823ffe2616e2fc21).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_823ffe2616e2fc21"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzoffset64`](../../docs/core_catalog/bindings/archive.lm2#L11941)
 
@@ -4166,7 +4598,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_18ac386cd974b6da).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_18ac386cd974b6da"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzrewind`](../../docs/core_catalog/bindings/archive.lm2#L12022)
 
@@ -4209,7 +4643,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_39d5fe2fcc1c1a22).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_39d5fe2fcc1c1a22"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzungetc`](../../docs/core_catalog/bindings/archive.lm2#L12278)
 
@@ -4243,7 +4679,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_4ae43767855c2781).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_4ae43767855c2781"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\gzvprintf`](../../docs/core_catalog/bindings/archive.lm2#L12089)
 
@@ -4261,7 +4699,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_a065b82e35cc92ed).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_a065b82e35cc92ed"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\zlibCompileFlags`](../../docs/core_catalog/bindings/archive.lm2#L12974)
 
@@ -4287,7 +4727,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_348355c35ddef6e6).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: Zlib](https://en.wikipedia.org/wiki/Zlib) · [Repository: zlib](https://github.com/madler/zlib)
+  <a id="reading-method-capi_348355c35ddef6e6"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Init_HighHash`](../../docs/core_catalog/bindings/archive.lm2#L6987)
 
@@ -4301,7 +4743,9 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_a85fa87d89593bbb).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_a85fa87d89593bbb"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 - [`archive\MatchFinder_Init_LowHash`](../../docs/core_catalog/bindings/archive.lm2#L6992)
 
@@ -4315,6 +4759,8 @@ Version 1.6.0 gives 10600. A single numeric comparison covers all three parts.
 
   [Full method reference](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_c4d3981d8c654952).
 
-  **Further reading:** [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array) · [Wikipedia: LZMA](https://en.wikipedia.org/wiki/LZMA) · [Repository: lzma_sdk](https://github.com/ip7z/7zip)
+  <a id="reading-method-capi_c4d3981d8c654952"></a>
+
+  [Explore: How repetition and probability help compress data](../read.html?doc=html/reading/compression.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Archives and compression](archive.en.md)

@@ -78,7 +78,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_607ebb38b6676160).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQcancelReset](https://www.postgresql.org/docs/18/libpq-cancel.html#LIBPQ-CANCEL-FUNCTIONS) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_607ebb38b6676160"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQclosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22355)
 
@@ -111,7 +113,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7fb238ddd3fa4ec1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQclosePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_7fb238ddd3fa4ec1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQdescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22362)
 
@@ -146,7 +150,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_3017c31eab3c2758).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQdescribePrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_3017c31eab3c2758"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQexec`](../../docs/core_catalog/bindings/db.lm2#L22322)
 
@@ -199,7 +205,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d8646e2ff435cf8c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexec](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_d8646e2ff435cf8c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQexecPrepared`](../../docs/core_catalog/bindings/db.lm2#L22539)
 
@@ -217,7 +225,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bb1789318fb9f97d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexecPrepared](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_bb1789318fb9f97d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQprepare`](../../docs/core_catalog/bindings/db.lm2#L22467)
 
@@ -247,7 +257,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_bc7928d0325a346f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQprepare](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_bc7928d0325a346f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendClosePrepared`](../../docs/core_catalog/bindings/db.lm2#L22335)
 
@@ -268,7 +280,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_18d98ab5b962c8d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendClosePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_18d98ab5b962c8d6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendDescribePrepared`](../../docs/core_catalog/bindings/db.lm2#L22343)
 
@@ -289,7 +303,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_45aaef07403f834e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendDescribePrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_45aaef07403f834e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendPrepare`](../../docs/core_catalog/bindings/db.lm2#L22449)
 
@@ -310,7 +326,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f7b62e287666405b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendPrepare](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_f7b62e287666405b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendQuery`](../../docs/core_catalog/bindings/db.lm2#L22310)
 
@@ -355,7 +373,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_21d3c3e6b8fb80da).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendQuery](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_21d3c3e6b8fb80da"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendQueryPrepared`](../../docs/core_catalog/bindings/db.lm2#L22515)
 
@@ -373,7 +393,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_58f09a7b71f4a2ea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendQueryPrepared](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_58f09a7b71f4a2ea"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_pquery`](../../docs/core_catalog/bindings/db.lm2#L21306)
 
@@ -393,7 +415,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4306b2ba5257e0f7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4306b2ba5257e0f7"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_prepare`](../../docs/core_catalog/bindings/db.lm2#L21282)
 
@@ -438,7 +462,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ca87bd9112208903).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ca87bd9112208903"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_pselect`](../../docs/core_catalog/bindings/db.lm2#L21418)
 
@@ -458,7 +484,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_301b14438ea34b9d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_301b14438ea34b9d"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_query`](../../docs/core_catalog/bindings/db.lm2#L21120)
 
@@ -478,7 +506,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2dfcaea9b96b059f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_2dfcaea9b96b059f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\exec`](../../docs/core_catalog/bindings/db.lm2#L25844)
 
@@ -522,7 +552,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d4598a6a337d4a98).
 
-  **Further reading:** [DevDocs: sqlite3_exec](https://devdocs.io/sqlite/c3ref/exec) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_exec](https://www.sqlite.org/c3ref/exec.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d4598a6a337d4a98"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\finalize`](../../docs/core_catalog/bindings/db.lm2#L29011)
 
@@ -563,7 +595,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8067b64f25a36e2b).
 
-  **Further reading:** [DevDocs: sqlite3_finalize](https://devdocs.io/sqlite/c3ref/finalize) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_finalize](https://www.sqlite.org/c3ref/finalize.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8067b64f25a36e2b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\next_stmt`](../../docs/core_catalog/bindings/db.lm2#L26800)
 
@@ -597,7 +631,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c7cbab6993113a77).
 
-  **Further reading:** [DevDocs: sqlite3_next_stmt](https://devdocs.io/sqlite/c3ref/next_stmt) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_next_stmt](https://www.sqlite.org/c3ref/next_stmt.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c7cbab6993113a77"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\prepare`](../../docs/core_catalog/bindings/db.lm2#L25584)
 
@@ -654,7 +690,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c53574f474aa4a74).
 
-  **Further reading:** [DevDocs: sqlite3_prepare](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c53574f474aa4a74"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\prepare16`](../../docs/core_catalog/bindings/db.lm2#L25951)
 
@@ -670,7 +708,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_82c2148ebd0bdb9f).
 
-  **Further reading:** [DevDocs: sqlite3_prepare16](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare16](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_82c2148ebd0bdb9f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\prepare16_v2`](../../docs/core_catalog/bindings/db.lm2#L25960)
 
@@ -686,7 +726,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a0f38d1799dc3709).
 
-  **Further reading:** [DevDocs: sqlite3_prepare16_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare16_v2](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a0f38d1799dc3709"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\prepare16_v3`](../../docs/core_catalog/bindings/db.lm2#L25980)
 
@@ -702,7 +744,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_504403d036672ca8).
 
-  **Further reading:** [DevDocs: sqlite3_prepare16_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare16_v3](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_504403d036672ca8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\prepare_v2`](../../docs/core_catalog/bindings/db.lm2#L25593)
 
@@ -718,7 +762,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_21c8419b9f214b37).
 
-  **Further reading:** [DevDocs: sqlite3_prepare_v2](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare_v2](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_21c8419b9f214b37"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\prepare_v3`](../../docs/core_catalog/bindings/db.lm2#L25613)
 
@@ -734,7 +780,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807b9b2c6ae18481).
 
-  **Further reading:** [DevDocs: sqlite3_prepare_v3](https://devdocs.io/sqlite/c3ref/prepare) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_prepare_v3](https://www.sqlite.org/c3ref/prepare.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_807b9b2c6ae18481"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\reset`](../../docs/core_catalog/bindings/db.lm2#L29021)
 
@@ -778,7 +826,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6a126a5f3df0195c).
 
-  **Further reading:** [DevDocs: sqlite3_reset](https://devdocs.io/sqlite/c3ref/reset) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_reset](https://www.sqlite.org/c3ref/reset.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_6a126a5f3df0195c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\rtree_query_callback`](../../docs/core_catalog/bindings/db.lm2#L25884)
 
@@ -796,7 +846,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_89cd9c108036fa3e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQL](https://en.wikipedia.org/wiki/SQL) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_89cd9c108036fa3e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\step`](../../docs/core_catalog/bindings/db.lm2#L28921)
 
@@ -849,7 +901,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a529e58f3c6fcc32).
 
-  **Further reading:** [DevDocs: sqlite3_step](https://devdocs.io/sqlite/c3ref/step) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_step](https://www.sqlite.org/c3ref/step.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a529e58f3c6fcc32"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_busy`](../../docs/core_catalog/bindings/db.lm2#L28931)
 
@@ -880,7 +934,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5dff6ca0edcdafbe).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_busy](https://devdocs.io/sqlite/c3ref/stmt_busy) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_busy](https://www.sqlite.org/c3ref/stmt_busy.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5dff6ca0edcdafbe"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_explain`](../../docs/core_catalog/bindings/db.lm2#L27533)
 
@@ -917,7 +973,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_51056f5c6cb36146).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_explain](https://devdocs.io/sqlite/c3ref/stmt_explain) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_explain](https://www.sqlite.org/c3ref/stmt_explain.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_51056f5c6cb36146"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_isexplain`](../../docs/core_catalog/bindings/db.lm2#L29031)
 
@@ -947,7 +1005,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e478cab2baf1cc8c).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_isexplain](https://devdocs.io/sqlite/c3ref/stmt_isexplain) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_isexplain](https://www.sqlite.org/c3ref/stmt_isexplain.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e478cab2baf1cc8c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_readonly`](../../docs/core_catalog/bindings/db.lm2#L29041)
 
@@ -991,7 +1051,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c1ea8e4fa8c2fa9e).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_readonly](https://devdocs.io/sqlite/c3ref/stmt_readonly) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_readonly](https://www.sqlite.org/c3ref/stmt_readonly.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c1ea8e4fa8c2fa9e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_scanstatus`](../../docs/core_catalog/bindings/db.lm2#L27733)
 
@@ -1028,7 +1090,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c112a505449d3779).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_scanstatus](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_scanstatus](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c112a505449d3779"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_scanstatus_reset`](../../docs/core_catalog/bindings/db.lm2#L28957)
 
@@ -1059,7 +1123,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_be9efe1182b5deca).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_scanstatus_reset](https://devdocs.io/sqlite/c3ref/stmt_scanstatus_reset) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_scanstatus_reset](https://www.sqlite.org/c3ref/stmt_scanstatus_reset.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_be9efe1182b5deca"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_scanstatus_v2`](../../docs/core_catalog/bindings/db.lm2#L27714)
 
@@ -1075,7 +1141,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_13d40be35b8d9e79).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_scanstatus_v2](https://devdocs.io/sqlite/c3ref/stmt_scanstatus) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_scanstatus_v2](https://www.sqlite.org/c3ref/stmt_scanstatus.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_13d40be35b8d9e79"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\stmt_status`](../../docs/core_catalog/bindings/db.lm2#L27698)
 
@@ -1108,7 +1176,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_07fee3bab546c83b).
 
-  **Further reading:** [DevDocs: sqlite3_stmt_status](https://devdocs.io/sqlite/c3ref/stmt_status) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_stmt_status](https://www.sqlite.org/c3ref/stmt_status.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_07fee3bab546c83b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\str_reset`](../../docs/core_catalog/bindings/db.lm2#L29107)
 
@@ -1124,7 +1194,9 @@ A prepared statement separates SQL from parameter values. SQLite steps through i
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cde1da168cb4febf).
 
-  **Further reading:** [DevDocs: sqlite3_str_reset](https://devdocs.io/sqlite/c3ref/str_append) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_str_reset](https://www.sqlite.org/c3ref/str_append.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cde1da168cb4febf"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 <a id="purpose-binding"></a>
 ## Parameters and value binding
@@ -1177,7 +1249,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4b1e62b8ab47b6d0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectStartParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_4b1e62b8ab47b6d0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQconnectdbParams`](../../docs/core_catalog/bindings/db.lm2#L21938)
 
@@ -1219,7 +1293,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_c898e74dc9435a92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQconnectdbParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_c898e74dc9435a92"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L22008)
 
@@ -1235,7 +1311,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4801a5bb6dee5f76).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_4801a5bb6dee5f76"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQescapeByteaConn`](../../docs/core_catalog/bindings/db.lm2#L22629)
 
@@ -1251,7 +1329,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_2dcf6f0593c42d6d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeByteaConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_2dcf6f0593c42d6d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQescapeIdentifier`](../../docs/core_catalog/bindings/db.lm2#L22606)
 
@@ -1267,7 +1347,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_fb072368b8ed0801).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeIdentifier](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_fb072368b8ed0801"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQescapeLiteral`](../../docs/core_catalog/bindings/db.lm2#L22613)
 
@@ -1283,7 +1365,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_755f7e79098d9688).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeLiteral](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_755f7e79098d9688"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQescapeString`](../../docs/core_catalog/bindings/db.lm2#L23003)
 
@@ -1301,7 +1385,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_cb809d9831100d05).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeString](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_cb809d9831100d05"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQescapeStringConn`](../../docs/core_catalog/bindings/db.lm2#L22872)
 
@@ -1319,7 +1405,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7a104d6b4d9c65ba).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQescapeStringConn](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_7a104d6b4d9c65ba"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQexecParams`](../../docs/core_catalog/bindings/db.lm2#L22592)
 
@@ -1357,7 +1445,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_7cca44c86807a073).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQexecParams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-MAIN) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_7cca44c86807a073"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQnparams`](../../docs/core_catalog/bindings/db.lm2#L23829)
 
@@ -1375,7 +1465,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a14ba45879f8d0ca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQnparams](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a14ba45879f8d0ca"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQparameterStatus`](../../docs/core_catalog/bindings/db.lm2#L23044)
 
@@ -1391,7 +1483,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6a20c39eea6ac8ad).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQparameterStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6a20c39eea6ac8ad"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQparamtype`](../../docs/core_catalog/bindings/db.lm2#L23166)
 
@@ -1409,7 +1503,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8b8b260757aca338).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQparamtype](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-SELECT-INFO) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_8b8b260757aca338"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQpingParams`](../../docs/core_catalog/bindings/db.lm2#L21917)
 
@@ -1434,7 +1530,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f7efc3a945203fa4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQpingParams](https://www.postgresql.org/docs/18/libpq-connect.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_f7efc3a945203fa4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQsendQueryParams`](../../docs/core_catalog/bindings/db.lm2#L22566)
 
@@ -1452,7 +1550,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f666e02076d960fb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQsendQueryParams](https://www.postgresql.org/docs/18/libpq-async.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_f666e02076d960fb"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQunescapeBytea`](../../docs/core_catalog/bindings/db.lm2#L21994)
 
@@ -1480,7 +1580,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6336daac7f012c89).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQunescapeBytea](https://www.postgresql.org/docs/18/libpq-exec.html#LIBPQ-EXEC-ESCAPE-STRING) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6336daac7f012c89"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_escape`](../../docs/core_catalog/bindings/db.lm2#L21168)
 
@@ -1500,7 +1602,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_accc3489094b6d87).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_accc3489094b6d87"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\bind_blob`](../../docs/core_catalog/bindings/db.lm2#L27598)
 
@@ -1573,7 +1677,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4b88e6185656bda2).
 
-  **Further reading:** [DevDocs: sqlite3_bind_blob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_blob](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4b88e6185656bda2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_blob64`](../../docs/core_catalog/bindings/db.lm2#L27638)
 
@@ -1589,7 +1695,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2a6bd9ac6654fef6).
 
-  **Further reading:** [DevDocs: sqlite3_bind_blob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_blob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_2a6bd9ac6654fef6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_double`](../../docs/core_catalog/bindings/db.lm2#L27653)
 
@@ -1605,7 +1713,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5fceffb6a8c90c8d).
 
-  **Further reading:** [DevDocs: sqlite3_bind_double](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_double](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5fceffb6a8c90c8d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_int`](../../docs/core_catalog/bindings/db.lm2#L27667)
 
@@ -1621,7 +1731,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_de6428445d4f8c48).
 
-  **Further reading:** [DevDocs: sqlite3_bind_int](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_de6428445d4f8c48"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
   <a id="scenario-data_sqlite_bound_total"></a>
   **An order total with SQL parameters**
@@ -1685,7 +1797,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3dd3e1520f137066).
 
-  **Further reading:** [DevDocs: sqlite3_bind_int64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_int64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3dd3e1520f137066"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_null`](../../docs/core_catalog/bindings/db.lm2#L27414)
 
@@ -1701,7 +1815,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_fa82b371cd451190).
 
-  **Further reading:** [DevDocs: sqlite3_bind_null](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_null](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_fa82b371cd451190"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_parameter_count`](../../docs/core_catalog/bindings/db.lm2#L28892)
 
@@ -1748,7 +1864,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_579dfd6c2576c7ba).
 
-  **Further reading:** [DevDocs: sqlite3_bind_parameter_count](https://devdocs.io/sqlite/c3ref/bind_parameter_count) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_count](https://www.sqlite.org/c3ref/bind_parameter_count.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_579dfd6c2576c7ba"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_parameter_index`](../../docs/core_catalog/bindings/db.lm2#L27285)
 
@@ -1777,7 +1895,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_23a68b4083209536).
 
-  **Further reading:** [DevDocs: sqlite3_bind_parameter_index](https://devdocs.io/sqlite/c3ref/bind_parameter_index) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_index](https://www.sqlite.org/c3ref/bind_parameter_index.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_23a68b4083209536"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_parameter_name`](../../docs/core_catalog/bindings/db.lm2#L27329)
 
@@ -1815,7 +1935,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ed30168210232fa0).
 
-  **Further reading:** [DevDocs: sqlite3_bind_parameter_name](https://devdocs.io/sqlite/c3ref/bind_parameter_name) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_parameter_name](https://www.sqlite.org/c3ref/bind_parameter_name.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ed30168210232fa0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_pointer`](../../docs/core_catalog/bindings/db.lm2#L27753)
 
@@ -1831,7 +1953,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5ef09556ab33e07e).
 
-  **Further reading:** [DevDocs: sqlite3_bind_pointer](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_pointer](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5ef09556ab33e07e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_text`](../../docs/core_catalog/bindings/db.lm2#L27553)
 
@@ -1847,7 +1971,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_adf86a231048feef).
 
-  **Further reading:** [DevDocs: sqlite3_bind_text](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_text](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_adf86a231048feef"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_text16`](../../docs/core_catalog/bindings/db.lm2#L27618)
 
@@ -1863,7 +1989,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_269f6b394356755f).
 
-  **Further reading:** [DevDocs: sqlite3_bind_text16](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_text16](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_269f6b394356755f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_text64`](../../docs/core_catalog/bindings/db.lm2#L27575)
 
@@ -1879,7 +2007,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_957927c1345f2728).
 
-  **Further reading:** [DevDocs: sqlite3_bind_text64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_text64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_957927c1345f2728"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_value`](../../docs/core_catalog/bindings/db.lm2#L27815)
 
@@ -1895,7 +2025,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_959cec1556151451).
 
-  **Further reading:** [DevDocs: sqlite3_bind_value](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_value](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_959cec1556151451"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_zeroblob`](../../docs/core_catalog/bindings/db.lm2#L27681)
 
@@ -1911,7 +2043,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_69d4ddcff1e0cbd0).
 
-  **Further reading:** [DevDocs: sqlite3_bind_zeroblob](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_zeroblob](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_69d4ddcff1e0cbd0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\bind_zeroblob64`](../../docs/core_catalog/bindings/db.lm2#L27846)
 
@@ -1927,7 +2061,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3efae8bf0a97287c).
 
-  **Further reading:** [DevDocs: sqlite3_bind_zeroblob64](https://devdocs.io/sqlite/c3ref/bind_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_bind_zeroblob64](https://www.sqlite.org/c3ref/bind_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3efae8bf0a97287c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\carray_bind`](../../docs/core_catalog/bindings/db.lm2#L27799)
 
@@ -1945,7 +2081,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_02e74ddf4bf8b466).
 
-  **Further reading:** [DevDocs: sqlite3_carray_bind](https://devdocs.io/sqlite/c3ref/carray_bind) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_carray_bind](https://www.sqlite.org/c3ref/carray_bind.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_02e74ddf4bf8b466"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\carray_bind_v2`](../../docs/core_catalog/bindings/db.lm2#L27778)
 
@@ -1990,7 +2128,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2e2b77e247af4594).
 
-  **Further reading:** [DevDocs: sqlite3_carray_bind_v2](https://devdocs.io/sqlite/c3ref/carray_bind) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_carray_bind_v2](https://www.sqlite.org/c3ref/carray_bind.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_2e2b77e247af4594"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\clear_bindings`](../../docs/core_catalog/bindings/db.lm2#L28901)
 
@@ -2019,7 +2159,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_128f9e8b5fcf0c29).
 
-  **Further reading:** [DevDocs: sqlite3_clear_bindings](https://devdocs.io/sqlite/c3ref/clear_bindings) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_clear_bindings](https://www.sqlite.org/c3ref/clear_bindings.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_128f9e8b5fcf0c29"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\transfer_bindings`](../../docs/core_catalog/bindings/db.lm2#L28878)
 
@@ -2037,7 +2179,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_424b9c201b1e612b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_424b9c201b1e612b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\uri_parameter`](../../docs/core_catalog/bindings/db.lm2#L28003)
 
@@ -2086,7 +2230,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e821ff11397cf67c).
 
-  **Further reading:** [DevDocs: sqlite3_uri_parameter](https://devdocs.io/sqlite/c3ref/uri_boolean) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_uri_parameter](https://www.sqlite.org/c3ref/uri_boolean.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e821ff11397cf67c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\value_frombind`](../../docs/core_catalog/bindings/db.lm2#L29193)
 
@@ -2104,7 +2250,9 @@ Pass parameters separately from SQL text. Escaping functions help construct text
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_88f79c8c3ec89077).
 
-  **Further reading:** [DevDocs: sqlite3_value_frombind](https://devdocs.io/sqlite/c3ref/value_blob) · [Wikipedia: Prepared statement](https://en.wikipedia.org/wiki/Prepared_statement) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_value_frombind](https://www.sqlite.org/c3ref/value_blob.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_88f79c8c3ec89077"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 <a id="purpose-large-objects"></a>
 ## Large objects and streaming data
@@ -2143,7 +2291,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_dc07b41fde6a582f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputCopyData](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_dc07b41fde6a582f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQputCopyEnd`](../../docs/core_catalog/bindings/db.lm2#L22244)
 
@@ -2170,7 +2320,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_d8bd8e97a94ab97e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputCopyEnd](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-SEND) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_d8bd8e97a94ab97e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\PQputline`](../../docs/core_catalog/bindings/db.lm2#L22374)
 
@@ -2197,7 +2349,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_8c4e46202d2e9589).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQputline](https://www.postgresql.org/docs/18/libpq-copy.html#LIBPQ-COPY-DEPRECATED) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_8c4e46202d2e9589"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_close`](../../docs/core_catalog/bindings/db.lm2#L22666)
 
@@ -2223,7 +2377,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b73d4797df732f6b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_b73d4797df732f6b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_creat`](../../docs/core_catalog/bindings/db.lm2#L22709)
 
@@ -2249,7 +2405,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5d119dfa6bd9dafe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_5d119dfa6bd9dafe"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_create`](../../docs/core_catalog/bindings/db.lm2#L22080)
 
@@ -2275,7 +2433,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_be672b335b628e40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_be672b335b628e40"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_export`](../../docs/core_catalog/bindings/db.lm2#L22107)
 
@@ -2293,7 +2453,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_f215e8ad605065c6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_f215e8ad605065c6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_import`](../../docs/core_catalog/bindings/db.lm2#L22256)
 
@@ -2319,7 +2481,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_1caf7baff5337260).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_1caf7baff5337260"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_import_with_oid`](../../docs/core_catalog/bindings/db.lm2#L22400)
 
@@ -2345,7 +2509,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_6890e9f26bc40f9e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_6890e9f26bc40f9e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_lseek`](../../docs/core_catalog/bindings/db.lm2#L22773)
 
@@ -2363,7 +2529,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_be303b7b603bdd67).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_be303b7b603bdd67"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_lseek64`](../../docs/core_catalog/bindings/db.lm2#L22758)
 
@@ -2381,7 +2549,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_cf15bec7a2e71bb0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_cf15bec7a2e71bb0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_open`](../../docs/core_catalog/bindings/db.lm2#L22122)
 
@@ -2410,7 +2580,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_e564f94d327dea04).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_e564f94d327dea04"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_read`](../../docs/core_catalog/bindings/db.lm2#L22790)
 
@@ -2436,7 +2608,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_20788dcc76eaf198).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_20788dcc76eaf198"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_tell`](../../docs/core_catalog/bindings/db.lm2#L22673)
 
@@ -2465,7 +2639,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_41757a893ccf2860).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_41757a893ccf2860"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_tell64`](../../docs/core_catalog/bindings/db.lm2#L22685)
 
@@ -2483,7 +2659,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_94e9269a9d49e41e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_94e9269a9d49e41e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_truncate`](../../docs/core_catalog/bindings/db.lm2#L22828)
 
@@ -2509,7 +2687,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_b63d35d389fbf0a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_b63d35d389fbf0a3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_truncate64`](../../docs/core_catalog/bindings/db.lm2#L22741)
 
@@ -2535,7 +2715,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_4e08eab15b69b572).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_4e08eab15b69b572"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_unlink`](../../docs/core_catalog/bindings/db.lm2#L22092)
 
@@ -2553,7 +2735,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_a2ba3fefd354c8f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_a2ba3fefd354c8f1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\lo_write`](../../docs/core_catalog/bindings/db.lm2#L22726)
 
@@ -2578,7 +2762,9 @@ Open a PostgreSQL large object through its own descriptor. COPY transfers rows o
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_5ee0d41b18ff9158).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_5ee0d41b18ff9158"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 <a id="purpose-extensions"></a>
 ## Custom functions and extensions
@@ -2635,7 +2821,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_e1cc24bef5c63f33).
 
-  **Further reading:** [DevDocs: sqlite3_aggregate_context](https://devdocs.io/sqlite/c3ref/aggregate_context) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_aggregate_context](https://www.sqlite.org/c3ref/aggregate_context.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_e1cc24bef5c63f33"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\aggregate_count`](../../docs/core_catalog/bindings/db.lm2#L28655)
 
@@ -2670,7 +2858,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_56b29468625ce303).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_56b29468625ce303"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29283)
 
@@ -2710,7 +2900,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c30f9febd05f0729).
 
-  **Further reading:** [DevDocs: sqlite3_auto_extension](https://devdocs.io/sqlite/c3ref/auto_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_auto_extension](https://www.sqlite.org/c3ref/auto_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c30f9febd05f0729"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\cancel_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L29298)
 
@@ -2745,7 +2937,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7fdfdaa979aac69c).
 
-  **Further reading:** [DevDocs: sqlite3_cancel_auto_extension](https://devdocs.io/sqlite/c3ref/cancel_auto_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_cancel_auto_extension](https://www.sqlite.org/c3ref/cancel_auto_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7fdfdaa979aac69c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\collation_needed`](../../docs/core_catalog/bindings/db.lm2#L26782)
 
@@ -2781,7 +2975,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9424d673e14467f2).
 
-  **Further reading:** [DevDocs: sqlite3_collation_needed](https://devdocs.io/sqlite/c3ref/collation_needed) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_collation_needed](https://www.sqlite.org/c3ref/collation_needed.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9424d673e14467f2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\collation_needed16`](../../docs/core_catalog/bindings/db.lm2#L26762)
 
@@ -2799,7 +2995,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d044925e89887ca6).
 
-  **Further reading:** [DevDocs: sqlite3_collation_needed16](https://devdocs.io/sqlite/c3ref/collation_needed) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_collation_needed16](https://www.sqlite.org/c3ref/collation_needed.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d044925e89887ca6"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_collation`](../../docs/core_catalog/bindings/db.lm2#L25541)
 
@@ -2861,7 +3059,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f6c428424784cdee).
 
-  **Further reading:** [DevDocs: sqlite3_create_collation](https://devdocs.io/sqlite/c3ref/create_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_collation](https://www.sqlite.org/c3ref/create_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f6c428424784cdee"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_collation16`](../../docs/core_catalog/bindings/db.lm2#L25933)
 
@@ -2879,7 +3079,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3a8d729435fd0530).
 
-  **Further reading:** [DevDocs: sqlite3_create_collation16](https://devdocs.io/sqlite/c3ref/create_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_collation16](https://www.sqlite.org/c3ref/create_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3a8d729435fd0530"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_collation_v2`](../../docs/core_catalog/bindings/db.lm2#L25517)
 
@@ -2897,7 +3099,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5682692c21a93532).
 
-  **Further reading:** [DevDocs: sqlite3_create_collation_v2](https://devdocs.io/sqlite/c3ref/create_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_collation_v2](https://www.sqlite.org/c3ref/create_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5682692c21a93532"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_function`](../../docs/core_catalog/bindings/db.lm2#L25440)
 
@@ -2958,7 +3162,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d132d1088f54f0e9).
 
-  **Further reading:** [DevDocs: sqlite3_create_function](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_function](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d132d1088f54f0e9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_function16`](../../docs/core_catalog/bindings/db.lm2#L25912)
 
@@ -2974,7 +3180,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cb1c3cb3c8181415).
 
-  **Further reading:** [DevDocs: sqlite3_create_function16](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_function16](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cb1c3cb3c8181415"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_function_v2`](../../docs/core_catalog/bindings/db.lm2#L25408)
 
@@ -2990,7 +3198,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a454d992d93140a2).
 
-  **Further reading:** [DevDocs: sqlite3_create_function_v2](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_function_v2](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a454d992d93140a2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_module`](../../docs/core_catalog/bindings/db.lm2#L25664)
 
@@ -3025,7 +3235,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_33f58545b6168db9).
 
-  **Further reading:** [DevDocs: sqlite3_create_module](https://devdocs.io/sqlite/c3ref/create_module) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_module](https://www.sqlite.org/c3ref/create_module.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_33f58545b6168db9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_module_v2`](../../docs/core_catalog/bindings/db.lm2#L25682)
 
@@ -3041,7 +3253,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9eb114e65b7ef038).
 
-  **Further reading:** [DevDocs: sqlite3_create_module_v2](https://devdocs.io/sqlite/c3ref/create_module) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_module_v2](https://www.sqlite.org/c3ref/create_module.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9eb114e65b7ef038"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\create_window_function`](../../docs/core_catalog/bindings/db.lm2#L25473)
 
@@ -3057,7 +3271,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4b7674e6e82f4ae7).
 
-  **Further reading:** [DevDocs: sqlite3_create_window_function](https://devdocs.io/sqlite/c3ref/create_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_create_window_function](https://www.sqlite.org/c3ref/create_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4b7674e6e82f4ae7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\declare_vtab`](../../docs/core_catalog/bindings/db.lm2#L25216)
 
@@ -3088,7 +3304,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9bec26b758685e98).
 
-  **Further reading:** [DevDocs: sqlite3_declare_vtab](https://devdocs.io/sqlite/c3ref/declare_vtab) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_declare_vtab](https://www.sqlite.org/c3ref/declare_vtab.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9bec26b758685e98"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\drop_modules`](../../docs/core_catalog/bindings/db.lm2#L25629)
 
@@ -3120,7 +3338,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_72642a09848bf6db).
 
-  **Further reading:** [DevDocs: sqlite3_drop_modules](https://devdocs.io/sqlite/c3ref/drop_modules) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_drop_modules](https://www.sqlite.org/c3ref/drop_modules.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_72642a09848bf6db"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\enable_load_extension`](../../docs/core_catalog/bindings/db.lm2#L26460)
 
@@ -3156,7 +3376,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_765210a3574f3ad4).
 
-  **Further reading:** [DevDocs: sqlite3_enable_load_extension](https://devdocs.io/sqlite/c3ref/enable_load_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_enable_load_extension](https://www.sqlite.org/c3ref/enable_load_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_765210a3574f3ad4"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\load_extension`](../../docs/core_catalog/bindings/db.lm2#L25359)
 
@@ -3195,7 +3417,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b542938561bb8be).
 
-  **Further reading:** [DevDocs: sqlite3_load_extension](https://devdocs.io/sqlite/c3ref/load_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_load_extension](https://www.sqlite.org/c3ref/load_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1b542938561bb8be"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\overload_function`](../../docs/core_catalog/bindings/db.lm2#L25378)
 
@@ -3235,7 +3459,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cc94764d6cfe1520).
 
-  **Further reading:** [DevDocs: sqlite3_overload_function](https://devdocs.io/sqlite/c3ref/overload_function) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_overload_function](https://www.sqlite.org/c3ref/overload_function.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cc94764d6cfe1520"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\reset_auto_extension`](../../docs/core_catalog/bindings/db.lm2#L28247)
 
@@ -3264,7 +3490,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ecd28999897e73ab).
 
-  **Further reading:** [DevDocs: sqlite3_reset_auto_extension](https://devdocs.io/sqlite/c3ref/reset_auto_extension) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_reset_auto_extension](https://www.sqlite.org/c3ref/reset_auto_extension.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ecd28999897e73ab"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vfs_find`](../../docs/core_catalog/bindings/db.lm2#L24308)
 
@@ -3300,7 +3528,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_c39c0f5f2346922f).
 
-  **Further reading:** [DevDocs: sqlite3_vfs_find](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_find](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_c39c0f5f2346922f"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vfs_register`](../../docs/core_catalog/bindings/db.lm2#L27986)
 
@@ -3318,7 +3548,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cac70e656999c107).
 
-  **Further reading:** [DevDocs: sqlite3_vfs_register](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_register](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cac70e656999c107"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vfs_unregister`](../../docs/core_catalog/bindings/db.lm2#L29268)
 
@@ -3349,7 +3581,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8d4407d8b68419b8).
 
-  **Further reading:** [DevDocs: sqlite3_vfs_unregister](https://devdocs.io/sqlite/c3ref/vfs_find) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vfs_unregister](https://www.sqlite.org/c3ref/vfs_find.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8d4407d8b68419b8"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_collation`](../../docs/core_catalog/bindings/db.lm2#L26344)
 
@@ -3400,7 +3634,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_435f75d82979ea37).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_collation](https://devdocs.io/sqlite/c3ref/vtab_collation) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_collation](https://www.sqlite.org/c3ref/vtab_collation.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_435f75d82979ea37"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8004521cee66e694)
 
@@ -3427,7 +3663,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8004521cee66e694).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_config](https://devdocs.io/sqlite/c3ref/vtab_config) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_config](https://www.sqlite.org/c3ref/vtab_config.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8004521cee66e694"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_distinct`](../../docs/core_catalog/bindings/db.lm2#L28729)
 
@@ -3475,7 +3713,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_71b5daf6e387da22).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_distinct](https://devdocs.io/sqlite/c3ref/vtab_distinct) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_distinct](https://www.sqlite.org/c3ref/vtab_distinct.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_71b5daf6e387da22"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_in`](../../docs/core_catalog/bindings/db.lm2#L26362)
 
@@ -3524,7 +3764,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f398c596bc8a5f45).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_in](https://devdocs.io/sqlite/c3ref/vtab_in) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in](https://www.sqlite.org/c3ref/vtab_in.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f398c596bc8a5f45"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_in_first`](../../docs/core_catalog/bindings/db.lm2#L27962)
 
@@ -3564,7 +3806,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2bf073cd39c96c05).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_in_first](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in_first](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_2bf073cd39c96c05"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_in_next`](../../docs/core_catalog/bindings/db.lm2#L27972)
 
@@ -3582,7 +3826,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3246dd7ed98745e9).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_in_next](https://devdocs.io/sqlite/c3ref/vtab_in_first) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_in_next](https://www.sqlite.org/c3ref/vtab_in_first.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3246dd7ed98745e9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_nochange`](../../docs/core_catalog/bindings/db.lm2#L28664)
 
@@ -3626,7 +3872,9 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_90b5ffe7716920f9).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_nochange](https://devdocs.io/sqlite/c3ref/vtab_nochange) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_nochange](https://www.sqlite.org/c3ref/vtab_nochange.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_90b5ffe7716920f9"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\vtab_on_conflict`](../../docs/core_catalog/bindings/db.lm2#L28468)
 
@@ -3659,6 +3907,8 @@ An SQLite extension registers functions, aggregates, collations or virtual table
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_dcd37d9098dd0fa7).
 
-  **Further reading:** [DevDocs: sqlite3_vtab_on_conflict](https://devdocs.io/sqlite/c3ref/vtab_on_conflict) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_vtab_on_conflict](https://www.sqlite.org/c3ref/vtab_on_conflict.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_dcd37d9098dd0fa7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

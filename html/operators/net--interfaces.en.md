@@ -41,7 +41,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_907798970a2bc82c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_907798970a2bc82c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\acd_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23816)
 
@@ -57,7 +59,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_395fb0360b2dee01).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_395fb0360b2dee01"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\acd_remove`](../../docs/core_catalog/bindings/net.lm2#L20986)
 
@@ -73,7 +77,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2299749bf298ca43).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2299749bf298ca43"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\acd_start`](../../docs/core_catalog/bindings/net.lm2#L21014)
 
@@ -89,7 +95,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d3f90e1c08523466).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d3f90e1c08523466"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\acd_stop`](../../docs/core_catalog/bindings/net.lm2#L23544)
 
@@ -105,7 +113,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2eb24ef827204025).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2eb24ef827204025"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\acd_tmr`](../../docs/core_catalog/bindings/net.lm2#L23120)
 
@@ -123,7 +133,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e1a2e1ecd5a902fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e1a2e1ecd5a902fc"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_accept_packet`](../../docs/core_catalog/bindings/net.lm2#L20688)
 
@@ -141,7 +153,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f1e41b6874cf469f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f1e41b6874cf469f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_network_changed_link_down`](../../docs/core_catalog/bindings/net.lm2#L23822)
 
@@ -168,7 +182,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f66c684f6afeff86).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f66c684f6afeff86"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23828)
 
@@ -194,7 +210,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ab92322c56f6b8b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ab92322c56f6b8b1"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_remove_struct`](../../docs/core_catalog/bindings/net.lm2#L23833)
 
@@ -210,7 +228,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9f86d64a069be10a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9f86d64a069be10a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21025)
 
@@ -226,7 +246,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2a52ae5f6d71607f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2a52ae5f6d71607f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_start`](../../docs/core_catalog/bindings/net.lm2#L23748)
 
@@ -242,7 +264,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_118617fdabd5d75e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_118617fdabd5d75e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\autoip_stop`](../../docs/core_catalog/bindings/net.lm2#L23753)
 
@@ -258,7 +282,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4ef8ea9ffeb8a5cb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4ef8ea9ffeb8a5cb"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23839)
 
@@ -276,7 +302,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e2da781a28557e8b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e2da781a28557e8b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_disable`](../../docs/core_catalog/bindings/net.lm2#L23844)
 
@@ -292,7 +320,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f613129591c2b502).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f613129591c2b502"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_enable_stateful`](../../docs/core_catalog/bindings/net.lm2#L23758)
 
@@ -308,7 +338,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0a74f7ca5b43eb03).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0a74f7ca5b43eb03"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_enable_stateless`](../../docs/core_catalog/bindings/net.lm2#L23763)
 
@@ -324,7 +356,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a796aa71c1db6222).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a796aa71c1db6222"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22965)
 
@@ -340,7 +374,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c68fb5f378c3c7a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c68fb5f378c3c7a5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21047)
 
@@ -356,7 +392,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6a6878cced9053f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_6a6878cced9053f1"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23131)
 
@@ -382,7 +420,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e3c73f8aa70b0479).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e3c73f8aa70b0479"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23850)
 
@@ -400,7 +440,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ed5e0240268671df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ed5e0240268671df"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_coarse_tmr`](../../docs/core_catalog/bindings/net.lm2#L23137)
 
@@ -426,7 +468,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a53b589669814bf8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_a53b589669814bf8"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_fine_tmr`](../../docs/core_catalog/bindings/net.lm2#L23143)
 
@@ -455,7 +499,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_eacd092dbb91bfee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_eacd092dbb91bfee"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_inform`](../../docs/core_catalog/bindings/net.lm2#L23855)
 
@@ -471,7 +517,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fe9b04d40546e076).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_fe9b04d40546e076"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_network_changed_link_up`](../../docs/core_catalog/bindings/net.lm2#L23861)
 
@@ -497,7 +545,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f2e1406464ca804f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f2e1406464ca804f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_release`](../../docs/core_catalog/bindings/net.lm2#L23768)
 
@@ -513,7 +563,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3e14345f8bf765d1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3e14345f8bf765d1"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_release_and_stop`](../../docs/core_catalog/bindings/net.lm2#L23866)
 
@@ -529,7 +581,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cd411715f7345edd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_cd411715f7345edd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_renew`](../../docs/core_catalog/bindings/net.lm2#L23773)
 
@@ -545,7 +599,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2fb3ee10a85a5f64).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2fb3ee10a85a5f64"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_set_ntp_servers`](../../docs/core_catalog/bindings/net.lm2#L22952)
 
@@ -561,7 +617,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_07d1c8f1ff2654e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_07d1c8f1ff2654e2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_set_struct`](../../docs/core_catalog/bindings/net.lm2#L21036)
 
@@ -577,7 +635,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_60c2f2e62bf4f5a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_60c2f2e62bf4f5a9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_start`](../../docs/core_catalog/bindings/net.lm2#L23779)
 
@@ -609,7 +669,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_6894b861e4d9b024).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_6894b861e4d9b024"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp_stop`](../../docs/core_catalog/bindings/net.lm2#L23871)
 
@@ -625,7 +687,9 @@ Configuration and conflict detection coordinate an interface address with its ne
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bcf8de7c1f1bd33e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_bcf8de7c1f1bd33e"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### ARP and neighbor discovery
 
@@ -654,7 +718,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_42f66d3a4f6f2ddd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_42f66d3a4f6f2ddd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\dhcp6_nd6_ra_trigger`](../../docs/core_catalog/bindings/net.lm2#L21212)
 
@@ -672,7 +738,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_46104737c1e4af67).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_46104737c1e4af67"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_acd_announce`](../../docs/core_catalog/bindings/net.lm2#L20731)
 
@@ -694,7 +762,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_312aaa78ceaf49e7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_312aaa78ceaf49e7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_acd_probe`](../../docs/core_catalog/bindings/net.lm2#L20740)
 
@@ -716,7 +786,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c351bfc9cf71538d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c351bfc9cf71538d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_add_static_entry`](../../docs/core_catalog/bindings/net.lm2#L19723)
 
@@ -736,7 +808,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8f2d4eb2ab8a59ca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_8f2d4eb2ab8a59ca"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23879)
 
@@ -761,7 +835,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0ef08da96bd50972).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0ef08da96bd50972"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_get_entry`](../../docs/core_catalog/bindings/net.lm2#L22791)
 
@@ -781,7 +857,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_40aea94f9effbf16).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_40aea94f9effbf16"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_input`](../../docs/core_catalog/bindings/net.lm2#L21692)
 
@@ -809,7 +887,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4e88d873d0be72e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4e88d873d0be72e8"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_output`](../../docs/core_catalog/bindings/net.lm2#L21089)
 
@@ -842,7 +922,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9899343a133ddb9c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9899343a133ddb9c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_query`](../../docs/core_catalog/bindings/net.lm2#L20872)
 
@@ -887,7 +969,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cc883c437a424632).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_cc883c437a424632"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_remove_static_entry`](../../docs/core_catalog/bindings/net.lm2#L23398)
 
@@ -909,7 +993,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e50fe97fdd682966).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e50fe97fdd682966"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_request`](../../docs/core_catalog/bindings/net.lm2#L20749)
 
@@ -931,7 +1017,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_70f8b298ed8e449f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_70f8b298ed8e449f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\etharp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23162)
 
@@ -957,7 +1045,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4f239176f94d27ee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_4f239176f94d27ee"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_add_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20969)
 
@@ -973,7 +1063,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_aa863d246e086e7f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_aa863d246e086e7f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_remove_arp_entry`](../../docs/core_catalog/bindings/net.lm2#L20975)
 
@@ -987,7 +1079,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c3224574f1cf001d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c3224574f1cf001d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_adjust_mld_membership`](../../docs/core_catalog/bindings/net.lm2#L21173)
 
@@ -1005,7 +1099,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0077a721975b5bef).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_0077a721975b5bef"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_cleanup_netif`](../../docs/core_catalog/bindings/net.lm2#L23897)
 
@@ -1023,7 +1119,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_de31049dae22e6e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_de31049dae22e6e2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_clear_destination_cache`](../../docs/core_catalog/bindings/net.lm2#L23232)
 
@@ -1049,7 +1147,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b4a0d16f3bf0ad06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b4a0d16f3bf0ad06"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_find_route`](../../docs/core_catalog/bindings/net.lm2#L23434)
 
@@ -1089,7 +1189,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b1a9f029ea1ca89b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b1a9f029ea1ca89b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_get_destination_mtu`](../../docs/core_catalog/bindings/net.lm2#L19767)
 
@@ -1109,7 +1211,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_dfdea0c0b621b850).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_dfdea0c0b621b850"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_input`](../../docs/core_catalog/bindings/net.lm2#L21673)
 
@@ -1127,7 +1231,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c243659f5a6a242d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c243659f5a6a242d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_reachability_hint`](../../docs/core_catalog/bindings/net.lm2#L23445)
 
@@ -1145,7 +1251,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c9410607e4a10e11).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c9410607e4a10e11"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_restart_netif`](../../docs/core_catalog/bindings/net.lm2#L23903)
 
@@ -1163,7 +1271,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_42ce915fb24ba7f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_42ce915fb24ba7f1"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\nd6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23238)
 
@@ -1193,7 +1303,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db79dd845028272f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_db79dd845028272f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_arp_add`](../../docs/core_catalog/bindings/net.lm2#L19737)
 
@@ -1207,7 +1319,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_df342eb4b91db5a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_df342eb4b91db5a3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_arp_remove`](../../docs/core_catalog/bindings/net.lm2#L19692)
 
@@ -1221,7 +1335,9 @@ These protocols maintain information about neighboring nodes and link-layer addr
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c1812061a00274e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_c1812061a00274e2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Interface state and routes
 
@@ -1267,7 +1383,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_29bf98ae91968c32).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_29bf98ae91968c32"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip4_route`](../../docs/core_catalog/bindings/net.lm2#L23369)
 
@@ -1299,7 +1417,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_16d7d9553fafaa51).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_16d7d9553fafaa51"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip4_route_src`](../../docs/core_catalog/bindings/net.lm2#L23410)
 
@@ -1317,7 +1437,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1a66d6533ad6d85b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1a66d6533ad6d85b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip4_set_default_multicast_netif`](../../docs/core_catalog/bindings/net.lm2#L23739)
 
@@ -1333,7 +1455,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_69cefb56b8280869).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_69cefb56b8280869"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\ip6_route`](../../docs/core_catalog/bindings/net.lm2#L23460)
 
@@ -1360,7 +1484,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ad155e1d9b9d3264).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ad155e1d9b9d3264"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_add_ip4`](../../docs/core_catalog/bindings/net.lm2#L23950)
 
@@ -1376,7 +1502,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5203b0521c95e3d5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5203b0521c95e3d5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_add_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22986)
 
@@ -1390,7 +1518,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e6d254a3a5081903).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_e6d254a3a5081903"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_netif_added`](../../docs/core_catalog/bindings/net.lm2#L23956)
 
@@ -1406,7 +1536,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_90ed24bc31f6ab2f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_90ed24bc31f6ab2f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_netif_removed`](../../docs/core_catalog/bindings/net.lm2#L23961)
 
@@ -1420,7 +1552,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fc288ed8a8dcc284).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_fc288ed8a8dcc284"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_remove_ip4`](../../docs/core_catalog/bindings/net.lm2#L23966)
 
@@ -1434,7 +1568,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5933a92fa3dff48f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5933a92fa3dff48f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_remove_route_ip4`](../../docs/core_catalog/bindings/net.lm2#L22992)
 
@@ -1448,7 +1584,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5d64d18566764310).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_5d64d18566764310"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_udp_bind`](../../docs/core_catalog/bindings/net.lm2#L24173)
 
@@ -1464,7 +1602,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f3cb358d030f7da6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f3cb358d030f7da6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mib2_udp_unbind`](../../docs/core_catalog/bindings/net.lm2#L24178)
 
@@ -1478,7 +1618,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_28ae781bea111340).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_28ae781bea111340"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_add`](../../docs/core_catalog/bindings/net.lm2#L20789)
 
@@ -1494,7 +1636,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_35529b994836cf07).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:434 (lwip: netif_add)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-434) · [LMX adapter: net.lm2:20774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20774)
+  <a id="reading-method-capi_35529b994836cf07"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_add_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L19980)
 
@@ -1510,7 +1654,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a204c6682593bc24).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:679 (lwip: netif_add_ext_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-679) · [LMX adapter: net.lm2:19974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19974)
+  <a id="reading-method-capi_a204c6682593bc24"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_alloc_client_data_id`](../../docs/core_catalog/bindings/net.lm2#L23106)
 
@@ -1526,7 +1672,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_03593eb47009e65d).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:231 (lwip: netif_alloc_client_data_id)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-231) · [LMX adapter: net.lm2:23101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23101)
+  <a id="reading-method-capi_03593eb47009e65d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_find`](../../docs/core_catalog/bindings/net.lm2#L18727)
 
@@ -1544,7 +1692,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f4b723c11549279b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:448 (lwip: netif_find)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-448) · [LMX adapter: net.lm2:18719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18719)
+  <a id="reading-method-capi_f4b723c11549279b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_get_by_index`](../../docs/core_catalog/bindings/net.lm2#L24388)
 
@@ -1560,7 +1710,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a0295b7154379415).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:575 (lwip: netif_get_by_index)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-575) · [LMX adapter: net.lm2:24383](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24383)
+  <a id="reading-method-capi_a0295b7154379415"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_get_loopif`](../../docs/core_catalog/bindings/net.lm2#L23050)
 
@@ -1576,7 +1728,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_feefafc097b56ff4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:690 (lwip: netif_get_loopif)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-690) · [LMX adapter: net.lm2:23045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23045)
+  <a id="reading-method-capi_feefafc097b56ff4"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22928)
 
@@ -1592,7 +1746,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4c979b25e57cf4bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:574 (lwip: netif_index_to_name)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-574) · [LMX adapter: net.lm2:22921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22921)
+  <a id="reading-method-capi_4c979b25e57cf4bb"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_init`](../../docs/core_catalog/bindings/net.lm2#L23253)
 
@@ -1608,7 +1764,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_5d18722e49727f89).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:429 (lwip: netif_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-429) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
+  <a id="reading-method-capi_5d18722e49727f89"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_input`](../../docs/core_catalog/bindings/net.lm2#L21635)
 
@@ -1624,7 +1782,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_abd89e473fe62380).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:529 (lwip: netif_input)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-529) · [LMX adapter: net.lm2:21600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
+  <a id="reading-method-capi_abd89e473fe62380"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_invoke_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L20595)
 
@@ -1642,7 +1802,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_c8642f30d3661118).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:681 (lwip: netif_invoke_ext_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-681) · [LMX adapter: net.lm2:20586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20586)
+  <a id="reading-method-capi_c8642f30d3661118"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_loop_output`](../../docs/core_catalog/bindings/net.lm2#L21072)
 
@@ -1661,7 +1823,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ffc15dab90e065ea).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:522 (lwip: netif_loop_output)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-522) · [LMX adapter: net.lm2:21064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21064)
+  <a id="reading-method-capi_ffc15dab90e065ea"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L18736)
 
@@ -1677,7 +1841,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1d0923af3de69e40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:573 (lwip: netif_name_to_index)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-573) · [LMX adapter: net.lm2:18731](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18731)
+  <a id="reading-method-capi_1d0923af3de69e40"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_poll`](../../docs/core_catalog/bindings/net.lm2#L23911)
 
@@ -1695,7 +1861,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f575f96bfec1aa93).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:523 (lwip: netif_poll)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-523) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_f575f96bfec1aa93"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\netif_poll_all`](../../docs/core_catalog/bindings/net.lm2#L23259)
 
@@ -1713,7 +1881,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_522e0a31b7c9120b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:525 (lwip: netif_poll_all)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-525) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
+  <a id="reading-method-capi_522e0a31b7c9120b"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`net\netif_remove`](../../docs/core_catalog/bindings/net.lm2#L23916)
 
@@ -1729,7 +1899,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_04871a337bcf44d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:442 (lwip: netif_remove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-442) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_04871a337bcf44d4"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_remove_ext_callback`](../../docs/core_catalog/bindings/net.lm2#L23534)
 
@@ -1745,7 +1917,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_e8d72d0d47d1d530).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:680 (lwip: netif_remove_ext_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-680) · [LMX adapter: net.lm2:23530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23530)
+  <a id="reading-method-capi_e8d72d0d47d1d530"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_default`](../../docs/core_catalog/bindings/net.lm2#L23921)
 
@@ -1761,7 +1935,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b269b28cb5e4ff12).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:450 (lwip: netif_set_default)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-450) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_b269b28cb5e4ff12"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_down`](../../docs/core_catalog/bindings/net.lm2#L23926)
 
@@ -1777,7 +1953,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_16635fd59f351bde).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:475 (lwip: netif_set_down)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-475) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_16635fd59f351bde"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_gw`](../../docs/core_catalog/bindings/net.lm2#L20717)
 
@@ -1800,7 +1978,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_0cebaa745abd6dc5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:455 (lwip: netif_set_gw)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-455) · [LMX adapter: net.lm2:20711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20711)
+  <a id="reading-method-capi_0cebaa745abd6dc5"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_link_callback`](../../docs/core_catalog/bindings/net.lm2#L20608)
 
@@ -1818,7 +1998,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_fe218f40c8657c6c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:494 (lwip: netif_set_link_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-494) · [LMX adapter: net.lm2:20600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20600)
+  <a id="reading-method-capi_fe218f40c8657c6c"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_link_down`](../../docs/core_catalog/bindings/net.lm2#L23931)
 
@@ -1834,7 +2016,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_4a43a6c6f8c6acc2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:489 (lwip: netif_set_link_down)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-489) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_4a43a6c6f8c6acc2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_link_up`](../../docs/core_catalog/bindings/net.lm2#L23936)
 
@@ -1850,7 +2034,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_00d2eb4c22c1f45a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:488 (lwip: netif_set_link_up)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-488) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_00d2eb4c22c1f45a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_netmask`](../../docs/core_catalog/bindings/net.lm2#L20769)
 
@@ -1874,7 +2060,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_44ce142747b79a91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:454 (lwip: netif_set_netmask)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-454) · [LMX adapter: net.lm2:20763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20763)
+  <a id="reading-method-capi_44ce142747b79a91"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_remove_callback`](../../docs/core_catalog/bindings/net.lm2#L20619)
 
@@ -1890,7 +2078,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_7673b90c0527cf01).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:485 (lwip: netif_set_remove_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-485) · [LMX adapter: net.lm2:20612](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20612)
+  <a id="reading-method-capi_7673b90c0527cf01"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_status_callback`](../../docs/core_catalog/bindings/net.lm2#L20630)
 
@@ -1906,7 +2096,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_83f5b2991594798d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:482 (lwip: netif_set_status_callback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-482) · [LMX adapter: net.lm2:20623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20623)
+  <a id="reading-method-capi_83f5b2991594798d"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netif_set_up`](../../docs/core_catalog/bindings/net.lm2#L23941)
 
@@ -1922,7 +2114,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_21727c4f53e30489).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [C source: netif.h:474 (lwip: netif_set_up)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetif.h&lang=en#line-474) · [LMX adapter: net.lm2:23812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23812)
+  <a id="reading-method-capi_21727c4f53e30489"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_netif_add`](../../docs/core_catalog/bindings/net.lm2#L20808)
 
@@ -1936,7 +2130,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_edd96b6887cb2dd3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_edd96b6887cb2dd3"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_netif_common`](../../docs/core_catalog/bindings/net.lm2#L20646)
 
@@ -1950,7 +2146,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_613a2e0e994f9dfb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_613a2e0e994f9dfb"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_netif_index_to_name`](../../docs/core_catalog/bindings/net.lm2#L22939)
 
@@ -1964,7 +2162,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cd9b1fd312e9f766).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_cd9b1fd312e9f766"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\netifapi_netif_name_to_index`](../../docs/core_catalog/bindings/net.lm2#L19113)
 
@@ -1978,7 +2178,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d0a145bd2ffb61d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d0a145bd2ffb61d9"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\raw_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22098)
 
@@ -2001,7 +2203,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_829cc4a62fcccfc0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_829cc4a62fcccfc0"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\tcp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22292)
 
@@ -2017,7 +2221,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_9542d41d1d963855).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Transmission Control Protocol](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_9542d41d1d963855"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\udp_bind_netif`](../../docs/core_catalog/bindings/net.lm2#L22464)
 
@@ -2040,7 +2246,9 @@ An interface stores addresses and attachment state; routes select an outgoing pa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_18413ef7ead8d318).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_18413ef7ead8d318"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 ### Multicast groups
 
@@ -2075,7 +2283,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_28edd3dfacc9e0c6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_28edd3dfacc9e0c6"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_input`](../../docs/core_catalog/bindings/net.lm2#L21720)
 
@@ -2093,7 +2303,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_b2ae3fa1da364186).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_b2ae3fa1da364186"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23380)
 
@@ -2111,7 +2323,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_68f997ba96dc24b0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_68f997ba96dc24b0"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20700)
 
@@ -2129,7 +2343,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_063946f401726412).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_063946f401726412"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23387)
 
@@ -2147,7 +2363,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_1c5b0b76a00cc19a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_1c5b0b76a00cc19a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20707)
 
@@ -2165,7 +2383,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8ad03bc7770b955a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_8ad03bc7770b955a"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20676)
 
@@ -2198,7 +2418,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_54f1c6edf2a1cf79).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_54f1c6edf2a1cf79"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23885)
 
@@ -2216,7 +2438,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_089bfc5f1e0f49b2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_089bfc5f1e0f49b2"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_start`](../../docs/core_catalog/bindings/net.lm2#L23785)
 
@@ -2234,7 +2458,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_bc87f0e253f3b8aa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_bc87f0e253f3b8aa"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_stop`](../../docs/core_catalog/bindings/net.lm2#L23791)
 
@@ -2252,7 +2478,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f602e99b05a8741b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f602e99b05a8741b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\igmp_tmr`](../../docs/core_catalog/bindings/net.lm2#L23175)
 
@@ -2270,7 +2498,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d92ef356058a4a25).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d92ef356058a4a25"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_input`](../../docs/core_catalog/bindings/net.lm2#L21666)
 
@@ -2288,7 +2518,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_33f510e43b8bd59b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_33f510e43b8bd59b"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_joingroup`](../../docs/core_catalog/bindings/net.lm2#L23472)
 
@@ -2306,7 +2538,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_25a4cb7da8e8634f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_25a4cb7da8e8634f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_joingroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20910)
 
@@ -2324,7 +2558,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_3f07cbc5eea1ae07).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_3f07cbc5eea1ae07"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_leavegroup`](../../docs/core_catalog/bindings/net.lm2#L23480)
 
@@ -2342,7 +2578,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_2e7a79f70ca23a16).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_2e7a79f70ca23a16"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_leavegroup_netif`](../../docs/core_catalog/bindings/net.lm2#L20917)
 
@@ -2360,7 +2598,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_d8fc0866c21dde92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_d8fc0866c21dde92"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_lookfor_group`](../../docs/core_catalog/bindings/net.lm2#L20886)
 
@@ -2381,7 +2621,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_cae7d0d9a52cc2b7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_cae7d0d9a52cc2b7"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_report_groups`](../../docs/core_catalog/bindings/net.lm2#L23891)
 
@@ -2399,7 +2641,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_ba9da664485343fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_ba9da664485343fd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_stop`](../../docs/core_catalog/bindings/net.lm2#L23797)
 
@@ -2417,7 +2661,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_f7fe6660942bc19f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_f7fe6660942bc19f"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\mld6_tmr`](../../docs/core_catalog/bindings/net.lm2#L23226)
 
@@ -2442,7 +2688,9 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_960fc2472e5436cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_960fc2472e5436cd"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 - [`net\stats_display_igmp`](../../docs/core_catalog/bindings/net.lm2#L22153)
 
@@ -2458,6 +2706,8 @@ Joining or leaving a group changes the multicast messages received by an interfa
 
   [Full method reference](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_60e5e7a3b4cfb1e8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: LwIP](https://en.wikipedia.org/wiki/LwIP) · [Repository: lwip](https://github.com/lwip-tcpip/lwip)
+  <a id="reading-method-capi_60e5e7a3b4cfb1e8"></a>
+
+  [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Network operations](net.en.md)

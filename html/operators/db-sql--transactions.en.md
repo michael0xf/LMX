@@ -41,7 +41,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/postgresql_postgresql_libpq.md#method-capi_aaca8b2eac1f832c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) · [Documentation: PQtransactionStatus](https://www.postgresql.org/docs/18/libpq-status.html) · [Repository: postgresql-libpq](https://git.postgresql.org/gitweb/?p=postgresql.git)
+  <a id="reading-method-capi_aaca8b2eac1f832c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434)
 
@@ -61,7 +63,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_7db1e1860bf07ebe).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_7db1e1860bf07ebe"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134)
 
@@ -94,7 +98,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0de1514c4ba9fff3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0de1514c4ba9fff3"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150)
 
@@ -114,7 +120,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_3f9f461b6f2e2de6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_3f9f461b6f2e2de6"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346)
 
@@ -146,7 +154,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_737c2c23dc136946).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_737c2c23dc136946"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025)
 
@@ -185,7 +195,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_18b9c5930973fb5a).
 
-  **Further reading:** [DevDocs: sqlite3_commit_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_commit_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_18b9c5930973fb5a"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408)
 
@@ -221,7 +233,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1c39635259c472c1).
 
-  **Further reading:** [DevDocs: sqlite3_get_autocommit](https://devdocs.io/sqlite/c3ref/get_autocommit) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_get_autocommit](https://www.sqlite.org/c3ref/get_autocommit.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1c39635259c472c1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
   <a id="scenario-data_sqlite_rollback"></a>
   **Roll back a transaction**
@@ -280,7 +294,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8541dc0d6cda2251).
 
-  **Further reading:** [DevDocs: sqlite3_rollback_hook](https://devdocs.io/sqlite/c3ref/commit_hook) · [Wikipedia: Database transaction](https://en.wikipedia.org/wiki/Database_transaction) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_rollback_hook](https://www.sqlite.org/c3ref/commit_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8541dc0d6cda2251"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### Backups
 
@@ -304,7 +320,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_848f9f2442847981).
 
-  **Further reading:** [DevDocs: sqlite3_backup_finish](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_finish](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupfinish) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_848f9f2442847981"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761)
 
@@ -402,7 +420,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_47dbd8a055218cee).
 
-  **Further reading:** [DevDocs: sqlite3_backup_init](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_init](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupinit) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_47dbd8a055218cee"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579)
 
@@ -431,7 +451,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_634eb57b6bb82d58).
 
-  **Further reading:** [DevDocs: sqlite3_backup_pagecount](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_pagecount](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backuppagecount) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_634eb57b6bb82d58"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585)
 
@@ -449,7 +471,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8e71cdc34bef7cba).
 
-  **Further reading:** [DevDocs: sqlite3_backup_remaining](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_remaining](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupremaining) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8e71cdc34bef7cba"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787)
 
@@ -467,7 +491,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_2b921eceea567b06).
 
-  **Further reading:** [DevDocs: sqlite3_backup_step](https://devdocs.io/sqlite/c3ref/backup_finish) · [Wikipedia: Backup](https://en.wikipedia.org/wiki/Backup) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_backup_step](https://www.sqlite.org/c3ref/backup_finish.html#sqlite3backupstep) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_2b921eceea567b06"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
   <a id="scenario-data_sqlite_snapshot"></a>
   **Make an independent database copy**
@@ -559,7 +585,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cad4b378a2cf8565).
 
-  **Further reading:** [DevDocs: sqlite3_snapshot_cmp](https://devdocs.io/sqlite/c3ref/snapshot_cmp) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_cmp](https://www.sqlite.org/c3ref/snapshot_cmp.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cad4b378a2cf8565"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847)
 
@@ -603,7 +631,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_36de700cd1d32470).
 
-  **Further reading:** [DevDocs: sqlite3_snapshot_free](https://devdocs.io/sqlite/c3ref/snapshot_free) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_free](https://www.sqlite.org/c3ref/snapshot_free.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_36de700cd1d32470"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741)
 
@@ -651,7 +681,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d304c51f744ac869).
 
-  **Further reading:** [DevDocs: sqlite3_snapshot_get](https://devdocs.io/sqlite/c3ref/snapshot_get) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_get](https://www.sqlite.org/c3ref/snapshot_get.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d304c51f744ac869"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799)
 
@@ -690,7 +722,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_9c09a16711476334).
 
-  **Further reading:** [DevDocs: sqlite3_snapshot_open](https://devdocs.io/sqlite/c3ref/snapshot_open) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_open](https://www.sqlite.org/c3ref/snapshot_open.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_9c09a16711476334"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279)
 
@@ -726,7 +760,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7f77e63380f1b9c3).
 
-  **Further reading:** [DevDocs: sqlite3_snapshot_recover](https://devdocs.io/sqlite/c3ref/snapshot_recover) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_snapshot_recover](https://www.sqlite.org/c3ref/snapshot_recover.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7f77e63380f1b9c3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 ### WAL and state persistence
 
@@ -785,7 +821,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_80d10de21a109dd1).
 
-  **Further reading:** [DevDocs: sqlite3_wal_autocheckpoint](https://devdocs.io/sqlite/c3ref/wal_autocheckpoint) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_autocheckpoint](https://www.sqlite.org/c3ref/wal_autocheckpoint.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_80d10de21a109dd1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290)
 
@@ -820,7 +858,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_0a1c8391469b1256).
 
-  **Further reading:** [DevDocs: sqlite3_wal_checkpoint](https://devdocs.io/sqlite/c3ref/wal_checkpoint) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_checkpoint](https://www.sqlite.org/c3ref/wal_checkpoint.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_0a1c8391469b1256"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562)
 
@@ -885,7 +925,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4e031fb5a1b3cb62).
 
-  **Further reading:** [DevDocs: sqlite3_wal_checkpoint_v2](https://devdocs.io/sqlite/c3ref/wal_checkpoint_v2) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_checkpoint_v2](https://www.sqlite.org/c3ref/wal_checkpoint_v2.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4e031fb5a1b3cb62"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187)
 
@@ -928,7 +970,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5f23495b42d7a29c).
 
-  **Further reading:** [DevDocs: sqlite3_wal_hook](https://devdocs.io/sqlite/c3ref/wal_hook) · [Wikipedia: Write-ahead logging](https://en.wikipedia.org/wiki/Write-ahead_logging) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Documentation: sqlite3_wal_hook](https://www.sqlite.org/c3ref/wal_hook.html) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5f23495b42d7a29c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988)
 
@@ -972,7 +1016,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a4a5f269247467f5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a4a5f269247467f5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040)
 
@@ -1005,7 +1051,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_1b0af884a9d4dbc5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_1b0af884a9d4dbc5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075)
 
@@ -1023,7 +1071,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6db4532509aadad7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_6db4532509aadad7"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862)
 
@@ -1066,7 +1116,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef390ffb8ee283be).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ef390ffb8ee283be"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936)
 
@@ -1095,7 +1147,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_6901362ece7ab082).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_6901362ece7ab082"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006)
 
@@ -1144,7 +1198,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_3eb5bfbaa0183d53).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_3eb5bfbaa0183d53"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955)
 
@@ -1181,7 +1237,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_5e60b5306dcf627a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_5e60b5306dcf627a"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878)
 
@@ -1210,7 +1268,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_25d9f9da26106d93).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_25d9f9da26106d93"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898)
 
@@ -1239,7 +1299,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_eb98eeb0137f011e).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_eb98eeb0137f011e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971)
 
@@ -1268,7 +1330,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4bb73412a4a2d046).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4bb73412a4a2d046"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617)
 
@@ -1308,7 +1372,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_437514c827c5037a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_437514c827c5037a"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312)
 
@@ -1353,7 +1419,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_727374fec09cac73).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_727374fec09cac73"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024)
 
@@ -1387,7 +1455,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ca3450039d05d6c3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ca3450039d05d6c3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091)
 
@@ -1405,7 +1475,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a92f59441818cabf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a92f59441818cabf"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059)
 
@@ -1442,7 +1514,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b20764d7b0196c9b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b20764d7b0196c9b"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699)
 
@@ -1471,7 +1545,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_f2a3208cfcb6b88d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_f2a3208cfcb6b88d"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325)
 
@@ -1500,7 +1576,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_b0291872bd99dc07).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_b0291872bd99dc07"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790)
 
@@ -1529,7 +1607,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_a2f6946f1d136e90).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_a2f6946f1d136e90"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722)
 
@@ -1558,7 +1638,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_deb542c4af9d8b92).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_deb542c4af9d8b92"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744)
 
@@ -1576,7 +1658,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_beeccb619a412569).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_beeccb619a412569"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815)
 
@@ -1625,7 +1709,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_4626439567666dd2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_4626439567666dd2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603)
 
@@ -1664,7 +1750,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ec6ed651229c9f77).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ec6ed651229c9f77"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722)
 
@@ -1699,7 +1787,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_7962fd7e9d2a92a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_7962fd7e9d2a92a1"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835)
 
@@ -1730,7 +1820,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d2ffd7ed60140f23).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d2ffd7ed60140f23"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834)
 
@@ -1779,7 +1871,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8bca689cbb705c6e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8bca689cbb705c6e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849)
 
@@ -1812,7 +1906,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_8144953da61c8de2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_8144953da61c8de2"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864)
 
@@ -1850,7 +1946,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_d54dc8c78a1edcd3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_d54dc8c78a1edcd3"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803)
 
@@ -1882,7 +1980,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_cbcc6ec156c6ab6c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_cbcc6ec156c6ab6c"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823)
 
@@ -1911,7 +2011,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_bc6c53a119a941c5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_bc6c53a119a941c5"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881)
 
@@ -1940,7 +2042,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_566fc9d9dd64a5f0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_566fc9d9dd64a5f0"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916)
 
@@ -1976,7 +2080,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ebcad9c7f9975360).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_ebcad9c7f9975360"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948)
 
@@ -1994,7 +2100,9 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_faa40046c9489353).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_faa40046c9489353"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 - [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966)
 
@@ -2021,6 +2129,8 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Full method reference](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_93208dd99399029e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: SQLite](https://en.wikipedia.org/wiki/SQLite) · [Repository: sqlite3](https://www.sqlite.org/src/)
+  <a id="reading-method-capi_93208dd99399029e"></a>
+
+  [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [SQL databases](db-sql.en.md)

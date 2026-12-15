@@ -70,7 +70,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0c4e7861afb94ae4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:120 (hiredis: redisAsyncConnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-120) · [LMX adapter: db.lm2:17235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17235)
+  <a id="reading-method-capi_0c4e7861afb94ae4"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncConnectBind`](../../docs/core_catalog/bindings/db.lm2#L17275)
 
@@ -86,7 +88,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_83edad76e9bec3a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:121 (hiredis: redisAsyncConnectBind)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-121) · [LMX adapter: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+  <a id="reading-method-capi_83edad76e9bec3a1"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncConnectBindWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17282)
 
@@ -102,7 +106,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_09de4a221fa36d19).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:122 (hiredis: redisAsyncConnectBindWithReuse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-122) · [LMX adapter: db.lm2:17266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17266)
+  <a id="reading-method-capi_09de4a221fa36d19"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16849)
 
@@ -118,7 +124,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ecfffa584a16868).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:124 (hiredis: redisAsyncConnectUnix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-124) · [LMX adapter: db.lm2:16844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16844)
+  <a id="reading-method-capi_1ecfffa584a16868"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19255)
 
@@ -148,7 +156,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6ec48896532c5ceb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:119 (hiredis: redisAsyncConnectWithOptions)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-119) · [LMX adapter: db.lm2:19248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19248)
+  <a id="reading-method-capi_6ec48896532c5ceb"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncDisconnect`](../../docs/core_catalog/bindings/db.lm2#L19350)
 
@@ -186,7 +196,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_58e2fd3c29629174).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:131 (hiredis: redisAsyncDisconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-131) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_58e2fd3c29629174"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncHandleTimeout`](../../docs/core_catalog/bindings/db.lm2#L19369)
 
@@ -202,7 +214,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4c8f658626d0a607).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:137 (hiredis: redisAsyncHandleTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-137) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_4c8f658626d0a607"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncSetConnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17852)
 
@@ -238,7 +252,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ef18b315062a682b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:125 (hiredis: redisAsyncSetConnectCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-125) · [LMX adapter: db.lm2:17845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17845)
+  <a id="reading-method-capi_ef18b315062a682b"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncSetConnectCallbackNC`](../../docs/core_catalog/bindings/db.lm2#L17864)
 
@@ -254,7 +270,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dd0ed4396cfc86f6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:126 (hiredis: redisAsyncSetConnectCallbackNC)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-126) · [LMX adapter: db.lm2:17857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17857)
+  <a id="reading-method-capi_dd0ed4396cfc86f6"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncSetDisconnectCallback`](../../docs/core_catalog/bindings/db.lm2#L17876)
 
@@ -290,7 +308,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_06aaf1ab1be2401e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:127 (hiredis: redisAsyncSetDisconnectCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-127) · [LMX adapter: db.lm2:17869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17869)
+  <a id="reading-method-capi_06aaf1ab1be2401e"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17925)
 
@@ -306,7 +326,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2e09b5ef036246fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:130 (hiredis: redisAsyncSetTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-130) · [LMX adapter: db.lm2:17917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17917)
+  <a id="reading-method-capi_2e09b5ef036246fd"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisConnectUnixWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17230)
 
@@ -342,7 +364,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b8a2746a2ea4b2f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:308 (hiredis: redisConnectUnixWithTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-308) · [LMX adapter: db.lm2:17222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17222)
+  <a id="reading-method-capi_3b8a2746a2ea4b2f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectWithTimeout`](../../docs/core_catalog/bindings/db.lm2#L17337)
 
@@ -378,7 +402,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_13bae3d6d987b06a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:301 (hiredis: redisConnectWithTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-301) · [LMX adapter: db.lm2:17327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17327)
+  <a id="reading-method-capi_13bae3d6d987b06a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisContextSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18203)
 
@@ -394,7 +420,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b9af3248c2275f09).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b9af3248c2275f09"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisContextSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18034)
 
@@ -410,7 +438,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_08d3713f7c867bd6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_08d3713f7c867bd6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17544)
 
@@ -426,7 +456,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_54cea881b9a358c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_54cea881b9a358c0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevTimeout`](../../docs/core_catalog/bindings/db.lm2#L17450)
 
@@ -442,7 +474,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b3e309904b2c4613).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b3e309904b2c4613"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17551)
 
@@ -458,7 +492,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11c24d239d2f500f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_11c24d239d2f500f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17558)
 
@@ -474,7 +510,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_078c112a5b96652b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_078c112a5b96652b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvTimeout`](../../docs/core_catalog/bindings/db.lm2#L19314)
 
@@ -490,7 +528,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f74289522acbe4c3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f74289522acbe4c3"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17583)
 
@@ -506,7 +546,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ed609415ae2b81f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9ed609415ae2b81f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventTimeoutHandler`](../../docs/core_catalog/bindings/db.lm2#L18330)
 
@@ -522,7 +564,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02bca6d5c05d6513).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_02bca6d5c05d6513"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17565)
 
@@ -538,7 +582,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2525806e8b941f68).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2525806e8b941f68"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvTimeout`](../../docs/core_catalog/bindings/db.lm2#L18415)
 
@@ -554,7 +600,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51f37cf36ff3fa1f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_51f37cf36ff3fa1f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L17572)
 
@@ -570,7 +618,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a9e5f631d07221ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a9e5f631d07221ae"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleTimeout`](../../docs/core_catalog/bindings/db.lm2#L17490)
 
@@ -586,7 +636,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5e9bf1dc624607b2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5e9bf1dc624607b2"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisSetTcpUserTimeout`](../../docs/core_catalog/bindings/db.lm2#L18210)
 
@@ -604,7 +656,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fab36c0cf739fdb4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:327 (hiredis: redisSetTcpUserTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-327) · [LMX adapter: db.lm2:18196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18196)
+  <a id="reading-method-capi_fab36c0cf739fdb4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisSetTimeout`](../../docs/core_catalog/bindings/db.lm2#L18042)
 
@@ -622,7 +676,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_88032263b64c4a77).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:324 (hiredis: redisSetTimeout)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-324) · [LMX adapter: db.lm2:18026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18026)
+  <a id="reading-method-capi_88032263b64c4a77"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Creating and configuring connections
 
@@ -646,7 +702,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f8b85a8c33b2c87).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5f8b85a8c33b2c87"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnect`](../../docs/core_catalog/bindings/db.lm2#L17255)
 
@@ -664,7 +722,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f369f836396b201).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:300 (hiredis: redisConnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-300) · [LMX adapter: db.lm2:17246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+  <a id="reading-method-capi_0f369f836396b201"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectBindNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17295)
 
@@ -680,7 +740,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8056b9b91dddc767).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:303 (hiredis: redisConnectBindNonBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-303) · [LMX adapter: db.lm2:17286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+  <a id="reading-method-capi_8056b9b91dddc767"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectBindNonBlockWithReuse`](../../docs/core_catalog/bindings/db.lm2#L17302)
 
@@ -696,7 +758,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_99d77ffa2485b14b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:305 (hiredis: redisConnectBindNonBlockWithReuse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-305) · [LMX adapter: db.lm2:17286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17286)
+  <a id="reading-method-capi_99d77ffa2485b14b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectFd`](../../docs/core_catalog/bindings/db.lm2#L18877)
 
@@ -712,7 +776,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_94582831454d18d9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:310 (hiredis: redisConnectFd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-310) · [LMX adapter: db.lm2:18872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18872)
+  <a id="reading-method-capi_94582831454d18d9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectNonBlock`](../../docs/core_catalog/bindings/db.lm2#L17261)
 
@@ -728,7 +794,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2df90ea392573b13).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:302 (hiredis: redisConnectNonBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-302) · [LMX adapter: db.lm2:17246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17246)
+  <a id="reading-method-capi_2df90ea392573b13"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L16858)
 
@@ -744,7 +812,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7eb0d7c9a7b51076).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:307 (hiredis: redisConnectUnix)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-307) · [LMX adapter: db.lm2:16853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+  <a id="reading-method-capi_7eb0d7c9a7b51076"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectUnixNonBlock`](../../docs/core_catalog/bindings/db.lm2#L16863)
 
@@ -760,7 +830,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9e08f133778f5b47).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:309 (hiredis: redisConnectUnixNonBlock)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-309) · [LMX adapter: db.lm2:16853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16853)
+  <a id="reading-method-capi_9e08f133778f5b47"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisConnectWithOptions`](../../docs/core_catalog/bindings/db.lm2#L19265)
 
@@ -796,7 +868,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_56cc03626d7bd5c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:299 (hiredis: redisConnectWithOptions)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-299) · [LMX adapter: db.lm2:19259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19259)
+  <a id="reading-method-capi_56cc03626d7bd5c0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisInitiateSSL`](../../docs/core_catalog/bindings/db.lm2#L18191)
 
@@ -814,7 +888,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_881242c51dc4465a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_881242c51dc4465a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisInitiateSSLWithContext`](../../docs/core_catalog/bindings/db.lm2#L18156)
 
@@ -844,7 +920,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bbf6dab8cef20c5c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bbf6dab8cef20c5c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisReconnect`](../../docs/core_catalog/bindings/db.lm2#L19413)
 
@@ -884,7 +962,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44152a5735857fa5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:321 (hiredis: redisReconnect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-321) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  <a id="reading-method-capi_44152a5735857fa5"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Transport and event-loop integration
 
@@ -909,7 +989,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3ce92b3f6ff183).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2d3ce92b3f6ff183"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisContextConnectTcp`](../../docs/core_catalog/bindings/db.lm2#L17941)
 
@@ -925,7 +1007,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_755dc136337c847d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_755dc136337c847d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisContextConnectUnix`](../../docs/core_catalog/bindings/db.lm2#L17973)
 
@@ -941,7 +1025,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c80eaa03ef3b2bda).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c80eaa03ef3b2bda"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisCreateSSLContext`](../../docs/core_catalog/bindings/db.lm2#L17129)
 
@@ -984,7 +1070,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_128bca8e69906960).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_128bca8e69906960"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisCreateSSLContextWithOptions`](../../docs/core_catalog/bindings/db.lm2#L18251)
 
@@ -1012,7 +1100,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45a93c32c3d73347).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_45a93c32c3d73347"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFreeSSLContext`](../../docs/core_catalog/bindings/db.lm2#L19500)
 
@@ -1030,7 +1120,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fbc98851836ec6dd).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fbc98851836ec6dd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisInitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L18836)
 
@@ -1057,7 +1149,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5b6ff81e5e32a64c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5b6ff81e5e32a64c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisSSLContextGetError`](../../docs/core_catalog/bindings/db.lm2#L18888)
 
@@ -1094,7 +1188,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_568167b3f322b8d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_568167b3f322b8d6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_bind`](../../docs/core_catalog/bindings/db.lm2#L17091)
 
@@ -1110,7 +1206,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d8ac9ee770ed0bec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d8ac9ee770ed0bec"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_connect`](../../docs/core_catalog/bindings/db.lm2#L17098)
 
@@ -1126,7 +1224,9 @@ A synchronous context waits for command replies. An asynchronous context attache
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e6b308cc80313b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0e6b308cc80313b5"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="purpose-commands"></a>
 ## Commands and arguments
@@ -1150,7 +1250,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_17e4234e0279bd7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:347 (hiredis: redisAppendCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-347) · [LMX description: databases_hiredis.lmx:314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-314)
+  <a id="reading-method-capi_17e4234e0279bd7a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAppendCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18076)
 
@@ -1166,7 +1268,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_61a4b4b1d14d8b7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:348 (hiredis: redisAppendCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-348) · [LMX adapter: db.lm2:18065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18065)
+  <a id="reading-method-capi_61a4b4b1d14d8b7a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAppendFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17989)
 
@@ -1184,7 +1288,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22ad5640fbe781bb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:342 (hiredis: redisAppendFormattedCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-342) · [LMX adapter: db.lm2:17978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17978)
+  <a id="reading-method-capi_22ad5640fbe781bb"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAsyncCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18)
 
@@ -1216,7 +1322,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b1ee0ce1c286c18).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:144 (hiredis: redisAsyncCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-144) · [LMX description: databases_hiredis.lmx:317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-317)
+  <a id="reading-method-capi_0b1ee0ce1c286c18"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAsyncCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L17840)
 
@@ -1232,7 +1340,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a431c12dac94a1fb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:145 (hiredis: redisAsyncCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-145) · [LMX adapter: db.lm2:17825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17825)
+  <a id="reading-method-capi_a431c12dac94a1fb"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAsyncFormattedCommand`](../../docs/core_catalog/bindings/db.lm2#L17800)
 
@@ -1248,7 +1358,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ebf5fb4dd47db3ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:146 (hiredis: redisAsyncFormattedCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-146) · [LMX adapter: db.lm2:17787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17787)
+  <a id="reading-method-capi_ebf5fb4dd47db3ec"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2)
 
@@ -1280,7 +1392,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_180454d543fad9c2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:356 (hiredis: redisCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-356) · [LMX description: databases_hiredis.lmx:343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-343)
+  <a id="reading-method-capi_180454d543fad9c2"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18091)
 
@@ -1316,7 +1430,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b917bba49abc7171).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:357 (hiredis: redisCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-357) · [LMX adapter: db.lm2:18080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18080)
+  <a id="reading-method-capi_b917bba49abc7171"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFormatCommand`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432)
 
@@ -1328,7 +1444,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2d3cb82f2fc80432).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:141 (hiredis: redisFormatCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-141) · [LMX description: databases_hiredis.lmx:367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-367)
+  <a id="reading-method-capi_2d3cb82f2fc80432"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFormatCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18285)
 
@@ -1346,7 +1464,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b605fa0d5546549d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:142 (hiredis: redisFormatCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-142) · [LMX adapter: db.lm2:18271](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18271)
+  <a id="reading-method-capi_b605fa0d5546549d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFormatSdsCommandArgv`](../../docs/core_catalog/bindings/db.lm2#L18361)
 
@@ -1364,7 +1484,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4a84191e1a0e863d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:143 (hiredis: redisFormatSdsCommandArgv)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-143) · [LMX adapter: db.lm2:18347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18347)
+  <a id="reading-method-capi_4a84191e1a0e863d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFreeCommand`](../../docs/core_catalog/bindings/db.lm2#L19243)
 
@@ -1380,7 +1502,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2f2e9b9f58f0ccdd).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:144 (hiredis: redisFreeCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-144) · [LMX adapter: db.lm2:19239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19239)
+  <a id="reading-method-capi_2f2e9b9f58f0ccdd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFreeSdsCommand`](../../docs/core_catalog/bindings/db.lm2#L19543)
 
@@ -1409,7 +1533,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4b805eb7ae50ca2a).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:145 (hiredis: redisFreeSdsCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-145) · [LMX adapter: db.lm2:19539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19539)
+  <a id="reading-method-capi_4b805eb7ae50ca2a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisvAppendCommand`](../../docs/core_catalog/bindings/db.lm2#L18004)
 
@@ -1427,7 +1553,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dbfbe2817adb86ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:346 (hiredis: redisvAppendCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-346) · [LMX adapter: db.lm2:17994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17994)
+  <a id="reading-method-capi_dbfbe2817adb86ab"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisvAsyncCommand`](../../docs/core_catalog/bindings/db.lm2#L17820)
 
@@ -1445,7 +1573,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22af62533c2900ae).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:143 (hiredis: redisvAsyncCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-143) · [LMX adapter: db.lm2:17805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17805)
+  <a id="reading-method-capi_22af62533c2900ae"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisvCommand`](../../docs/core_catalog/bindings/db.lm2#L18021)
 
@@ -1463,7 +1593,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7574b3cb7b6069d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:355 (hiredis: redisvCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-355) · [LMX adapter: db.lm2:18008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18008)
+  <a id="reading-method-capi_7574b3cb7b6069d2"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisvFormatCommand`](../../docs/core_catalog/bindings/db.lm2#L18266)
 
@@ -1481,7 +1613,9 @@ Supply a command as a format string or an argument array with lengths. Append qu
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a0bf8e8a4c09416).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:140 (hiredis: redisvFormatCommand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-140) · [LMX adapter: db.lm2:18256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18256)
+  <a id="reading-method-capi_1a0bf8e8a4c09416"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="example-capi_4a84191e1a0e863d"></a>
 ### LMX example · `redisFormatSdsCommandArgv`
@@ -1532,7 +1666,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_40b401407505a808).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_40b401407505a808"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_double_simple`](../../docs/core_catalog/bindings/db.lm2#L18780)
 
@@ -1550,7 +1686,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1d9bc786dd3ccf3f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1d9bc786dd3ccf3f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_float`](../../docs/core_catalog/bindings/db.lm2#L18809)
 
@@ -1566,7 +1704,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1f91e9b907ca0bc7).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1f91e9b907ca0bc7"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_float_simple`](../../docs/core_catalog/bindings/db.lm2#L18795)
 
@@ -1584,7 +1724,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_51d67e7a15bf968f).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_51d67e7a15bf968f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_i32`](../../docs/core_catalog/bindings/db.lm2#L18702)
 
@@ -1600,7 +1742,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c414a583cbf0fbd3).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c414a583cbf0fbd3"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_i32_simple`](../../docs/core_catalog/bindings/db.lm2#L18639)
 
@@ -1616,7 +1760,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_486ca6eb613bbb8b).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_486ca6eb613bbb8b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_i64`](../../docs/core_catalog/bindings/db.lm2#L18718)
 
@@ -1632,7 +1778,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44a0be4da138442c).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_44a0be4da138442c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_i64_simple`](../../docs/core_catalog/bindings/db.lm2#L18656)
 
@@ -1650,7 +1798,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_155d64650e0de4f0).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_155d64650e0de4f0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_json_number`](../../docs/core_catalog/bindings/db.lm2#L17189)
 
@@ -1683,7 +1833,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2ad69eaf16e0f6e6).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2ad69eaf16e0f6e6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_options_default`](../../docs/core_catalog/bindings/db.lm2#L18827)
 
@@ -1701,7 +1853,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47c6178c8c2bca40).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_47c6178c8c2bca40"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_u32`](../../docs/core_catalog/bindings/db.lm2#L18734)
 
@@ -1717,7 +1871,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d416b928c9cdea1d).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d416b928c9cdea1d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_u32_simple`](../../docs/core_catalog/bindings/db.lm2#L18671)
 
@@ -1733,7 +1889,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_184dd47bcb413711).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_184dd47bcb413711"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_u64`](../../docs/core_catalog/bindings/db.lm2#L18750)
 
@@ -1749,7 +1907,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_014edf9043f2ce65).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_014edf9043f2ce65"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_parse_u64_simple`](../../docs/core_catalog/bindings/db.lm2#L18686)
 
@@ -1765,7 +1925,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_88b5858c0731f8fc).
 
-  **Further reading:** [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_88b5858c0731f8fc"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Incremental RESP parsing
 
@@ -1788,7 +1950,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_24f2ad1183e3ec27).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:134 (hiredis: redisReaderCreate)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-134) · [LMX adapter: db.lm2:18845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18845)
+  <a id="reading-method-capi_24f2ad1183e3ec27"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisReaderCreateWithFunctions`](../../docs/core_catalog/bindings/db.lm2#L19489)
 
@@ -1818,7 +1982,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b43120338b695dd9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b43120338b695dd9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisReaderFeed`](../../docs/core_catalog/bindings/db.lm2#L18224)
 
@@ -1834,7 +2000,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c5165d3c00919540).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c5165d3c00919540"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
   <a id="scenario-more_data_hiredis_resp"></a>
   **Parse a Redis reply in chunks**
@@ -1884,7 +2052,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4d82c0eef00b0154).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_4d82c0eef00b0154"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisReaderGetReply`](../../docs/core_catalog/bindings/db.lm2#L18236)
 
@@ -1900,7 +2070,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_79e1f0601dcfe170).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_79e1f0601dcfe170"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Replies and input-byte transfer
 
@@ -1953,7 +2125,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_622ed1acc07f52ac).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:137 (hiredis: freeReplyObject)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-137) · [LMX adapter: db.lm2:19160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19160)
+  <a id="reading-method-capi_622ed1acc07f52ac"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeAddRead`](../../docs/core_catalog/bindings/db.lm2#L18938)
 
@@ -1969,7 +2143,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7662d148aeb4ac9f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7662d148aeb4ac9f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeDelRead`](../../docs/core_catalog/bindings/db.lm2#L18953)
 
@@ -1985,7 +2161,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ab61925b09a6219d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ab61925b09a6219d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17598)
 
@@ -2001,7 +2179,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7475fa512fa446ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7475fa512fa446ec"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAsyncHandleRead`](../../docs/core_catalog/bindings/db.lm2#L19364)
 
@@ -2027,7 +2207,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3ec6cf1138b5bda5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:135 (hiredis: redisAsyncHandleRead)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-135) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_3ec6cf1138b5bda5"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncRead`](../../docs/core_catalog/bindings/db.lm2#L19379)
 
@@ -2043,7 +2225,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e069a9fa84543ce1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:138 (hiredis: redisAsyncRead)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-138) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_e069a9fa84543ce1"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisBufferRead`](../../docs/core_catalog/bindings/db.lm2#L19396)
 
@@ -2080,7 +2264,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0105c75108213bcd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:330 (hiredis: redisBufferRead)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-330) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  <a id="reading-method-capi_0105c75108213bcd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisGetReply`](../../docs/core_catalog/bindings/db.lm2#L18171)
 
@@ -2098,7 +2284,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f7ac7d2f306ce3e6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:337 (hiredis: redisGetReply)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-337) · [LMX adapter: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+  <a id="reading-method-capi_f7ac7d2f306ce3e6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisGetReplyFromReader`](../../docs/core_catalog/bindings/db.lm2#L18178)
 
@@ -2116,7 +2304,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa0c23fefdb1d5e7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:338 (hiredis: redisGetReplyFromReader)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-338) · [LMX adapter: db.lm2:18161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18161)
+  <a id="reading-method-capi_fa0c23fefdb1d5e7"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisAddRead`](../../docs/core_catalog/bindings/db.lm2#L18963)
 
@@ -2132,7 +2322,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6d2b8c8fc8f22c10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6d2b8c8fc8f22c10"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisDelRead`](../../docs/core_catalog/bindings/db.lm2#L18978)
 
@@ -2148,7 +2340,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f15ba7c54ba3f3dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f15ba7c54ba3f3dd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisReadEvent`](../../docs/core_catalog/bindings/db.lm2#L18897)
 
@@ -2164,7 +2358,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dc3a8b21b9b1293c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_dc3a8b21b9b1293c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevAddRead`](../../docs/core_catalog/bindings/db.lm2#L18988)
 
@@ -2180,7 +2376,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_02a4049c28ffb981).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_02a4049c28ffb981"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevDelRead`](../../docs/core_catalog/bindings/db.lm2#L19003)
 
@@ -2196,7 +2394,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc3a4bc04700f739).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fc3a4bc04700f739"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17433)
 
@@ -2212,7 +2412,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8556d3d5c1bc4691).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_8556d3d5c1bc4691"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19018)
 
@@ -2228,7 +2430,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5c09ff19cea7bfc0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5c09ff19cea7bfc0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19033)
 
@@ -2244,7 +2448,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bfd091d35727bf0c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bfd091d35727bf0c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19043)
 
@@ -2260,7 +2466,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0fa11ede812434e4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0fa11ede812434e4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19058)
 
@@ -2276,7 +2484,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7422f34038b6941d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7422f34038b6941d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventAddRead`](../../docs/core_catalog/bindings/db.lm2#L19173)
 
@@ -2292,7 +2502,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_39983d8dd78b434c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_39983d8dd78b434c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventDelRead`](../../docs/core_catalog/bindings/db.lm2#L19188)
 
@@ -2308,7 +2520,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc13878078c43c12).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fc13878078c43c12"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvAddRead`](../../docs/core_catalog/bindings/db.lm2#L19068)
 
@@ -2324,7 +2538,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_11147d9c163b7a08).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_11147d9c163b7a08"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvDelRead`](../../docs/core_catalog/bindings/db.lm2#L19083)
 
@@ -2340,7 +2556,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_19d5e8b55e0611ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_19d5e8b55e0611ec"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSAddRead`](../../docs/core_catalog/bindings/db.lm2#L19093)
 
@@ -2356,7 +2574,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93e33681b3af9750).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_93e33681b3af9750"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSDelRead`](../../docs/core_catalog/bindings/db.lm2#L19108)
 
@@ -2372,7 +2592,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c0622d992e302e6d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c0622d992e302e6d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleAddRead`](../../docs/core_catalog/bindings/db.lm2#L19118)
 
@@ -2388,7 +2610,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ad03d3962b1d439).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1ad03d3962b1d439"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleDelRead`](../../docs/core_catalog/bindings/db.lm2#L19133)
 
@@ -2404,7 +2628,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058c456774b376fc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_058c456774b376fc"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleReadEvent`](../../docs/core_catalog/bindings/db.lm2#L17415)
 
@@ -2420,7 +2646,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a2392adc836261a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6a2392adc836261a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisNetRead`](../../docs/core_catalog/bindings/db.lm2#L18105)
 
@@ -2436,7 +2664,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_596f8725306fd670).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_596f8725306fd670"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollAddRead`](../../docs/core_catalog/bindings/db.lm2#L18910)
 
@@ -2452,7 +2682,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_43dd209abb78b890).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_43dd209abb78b890"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollDelRead`](../../docs/core_catalog/bindings/db.lm2#L18925)
 
@@ -2468,7 +2700,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9a7aa526e2cc8594).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9a7aa526e2cc8594"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_add_read`](../../docs/core_catalog/bindings/db.lm2#L16926)
 
@@ -2484,7 +2718,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e21ced71d3f77542).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e21ced71d3f77542"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_del_read`](../../docs/core_catalog/bindings/db.lm2#L16941)
 
@@ -2500,7 +2736,9 @@ The RESP parser accepts byte chunks and builds a reply tree. Numeric helpers par
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_41b5d1a93d1a3243).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_41b5d1a93d1a3243"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="purpose-async"></a>
 ## Asynchronous events and callbacks
@@ -2527,7 +2765,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7fd1700a46455e14).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7fd1700a46455e14"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17606)
 
@@ -2543,7 +2783,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5638c67dfc8c135e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5638c67dfc8c135e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAsyncFree`](../../docs/core_catalog/bindings/db.lm2#L19358)
 
@@ -2561,7 +2803,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_90ab66d82a8938c0).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:132 (hiredis: redisAsyncFree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-132) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_90ab66d82a8938c0"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncHandleWrite`](../../docs/core_catalog/bindings/db.lm2#L19374)
 
@@ -2577,7 +2821,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d0b3b4254736f724).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:136 (hiredis: redisAsyncHandleWrite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-136) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_d0b3b4254736f724"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L17782)
 
@@ -2593,7 +2839,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a64d0373cb5c13d2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:129 (hiredis: redisAsyncSetPushCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-129) · [LMX adapter: db.lm2:17775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17775)
+  <a id="reading-method-capi_a64d0373cb5c13d2"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisAsyncWrite`](../../docs/core_catalog/bindings/db.lm2#L19384)
 
@@ -2609,7 +2857,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a69c5aa3d3c638dc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: async.h:139 (hiredis: redisAsyncWrite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fasync.h&lang=en#line-139) · [LMX adapter: db.lm2:19342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19342)
+  <a id="reading-method-capi_a69c5aa3d3c638dc"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisIvykisWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L18902)
 
@@ -2625,7 +2875,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_930d0977ca12c002).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_930d0977ca12c002"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17439)
 
@@ -2641,7 +2893,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cd6cf4616ddb9db4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_cd6cf4616ddb9db4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19023)
 
@@ -2657,7 +2911,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_af62d21f7f06c418).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_af62d21f7f06c418"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17888)
 
@@ -2673,7 +2929,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c6e4e6e5477893e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c6e4e6e5477893e9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19028)
 
@@ -2689,7 +2947,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c42ca7051f0207bf).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c42ca7051f0207bf"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19038)
 
@@ -2705,7 +2965,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_acc6f5d049aaac6a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_acc6f5d049aaac6a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19459)
 
@@ -2721,7 +2983,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7ee98ea449cf96e8).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_7ee98ea449cf96e8"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventHandler`](../../docs/core_catalog/bindings/db.lm2#L17390)
 
@@ -2737,7 +3001,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6831c51d87ce20ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6831c51d87ce20ec"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibeventUpdate`](../../docs/core_catalog/bindings/db.lm2#L17503)
 
@@ -2753,7 +3019,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f5c3504e33072eee).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f5c3504e33072eee"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvHandleEvents`](../../docs/core_catalog/bindings/db.lm2#L19294)
 
@@ -2769,7 +3037,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a68bcc66ed08af3e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a68bcc66ed08af3e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19178)
 
@@ -2785,7 +3055,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_757142c2eface892).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_757142c2eface892"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventAttach`](../../docs/core_catalog/bindings/db.lm2#L17900)
 
@@ -2801,7 +3073,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0213ccb5fa33199a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0213ccb5fa33199a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventCleanup`](../../docs/core_catalog/bindings/db.lm2#L19183)
 
@@ -2817,7 +3091,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7ce0a505eccb1aa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a7ce0a505eccb1aa"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19193)
 
@@ -2833,7 +3109,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bf028fa7dbefae66).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bf028fa7dbefae66"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventDestroy`](../../docs/core_catalog/bindings/db.lm2#L19469)
 
@@ -2849,7 +3127,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3eee01950962774b).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_3eee01950962774b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibsdeventHandler`](../../docs/core_catalog/bindings/db.lm2#L18316)
 
@@ -2865,7 +3145,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_47223b057b754518).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_47223b057b754518"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvPoll`](../../docs/core_catalog/bindings/db.lm2#L18404)
 
@@ -2881,7 +3163,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_afd9b90c2c11f934).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_afd9b90c2c11f934"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSAsyncCallback`](../../docs/core_catalog/bindings/db.lm2#L16995)
 
@@ -2897,7 +3181,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ba029d60e4b996f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Asynchronous I/O](https://en.wikipedia.org/wiki/Asynchronous_I/O) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ba029d60e4b996f1"></a>
+
+  [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
 - [`db\redis\redisModuleWriteEvent`](../../docs/core_catalog/bindings/db.lm2#L17422)
 
@@ -2913,7 +3199,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1bceb9a0ad00e5ed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1bceb9a0ad00e5ed"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18915)
 
@@ -2929,7 +3217,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8ee4f1a9f53c0f8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b8ee4f1a9f53c0f8"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollAttach`](../../docs/core_catalog/bindings/db.lm2#L19329)
 
@@ -2965,7 +3255,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_da040babca26d447).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_da040babca26d447"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollCleanup`](../../docs/core_catalog/bindings/db.lm2#L18920)
 
@@ -2981,7 +3273,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e473b63e32f63b44).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e473b63e32f63b44"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18930)
 
@@ -2997,7 +3291,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4470f35adac0394).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b4470f35adac0394"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollGetNow`](../../docs/core_catalog/bindings/db.lm2#L18818)
 
@@ -3024,7 +3320,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_747b5fe698787578).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_747b5fe698787578"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollScheduleTimer`](../../docs/core_catalog/bindings/db.lm2#L17533)
 
@@ -3040,7 +3338,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2bfe5df84cc577d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2bfe5df84cc577d6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollTick`](../../docs/core_catalog/bindings/db.lm2#L17745)
 
@@ -3074,7 +3374,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84c7c7d74a5b2376).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_84c7c7d74a5b2376"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisPollTimevalToDouble`](../../docs/core_catalog/bindings/db.lm2#L19520)
 
@@ -3090,7 +3392,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8e22746b40b4a3f1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_8e22746b40b4a3f1"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisSetPushCallback`](../../docs/core_catalog/bindings/db.lm2#L18142)
 
@@ -3108,7 +3412,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_689f3fd55904c3b9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:323 (hiredis: redisSetPushCallback)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-323) · [LMX adapter: db.lm2:18134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18134)
+  <a id="reading-method-capi_689f3fd55904c3b9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_poll`](../../docs/core_catalog/bindings/db.lm2#L18392)
 
@@ -3124,7 +3430,9 @@ An event-loop adapter registers reads, writes and timers for an asynchronous con
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0ef10083ac492e03).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0ef10083ac492e03"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="purpose-strings"></a>
 ## Strings and buffers
@@ -3155,7 +3463,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ea7d1363dddcc81).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:270 (hiredis: sdsAllocPtr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-270) · [LMX adapter: db.lm2:19558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19558)
+  <a id="reading-method-capi_5ea7d1363dddcc81"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsAllocSize`](../../docs/core_catalog/bindings/db.lm2#L19576)
 
@@ -3185,7 +3495,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c372b436a49df255).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:269 (hiredis: sdsAllocSize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-269) · [LMX adapter: db.lm2:19569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19569)
+  <a id="reading-method-capi_c372b436a49df255"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsIncrLen`](../../docs/core_catalog/bindings/db.lm2#L18554)
 
@@ -3227,7 +3539,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d65909a53c2109f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:267 (hiredis: sdsIncrLen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-267) · [LMX adapter: db.lm2:18546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18546)
+  <a id="reading-method-capi_d65909a53c2109f9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsMakeRoomFor`](../../docs/core_catalog/bindings/db.lm2#L18584)
 
@@ -3257,7 +3571,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_625857ea8da979dd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:266 (hiredis: sdsMakeRoomFor)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-266) · [LMX adapter: db.lm2:18576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18576)
+  <a id="reading-method-capi_625857ea8da979dd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsRemoveFreeSpace`](../../docs/core_catalog/bindings/db.lm2#L19554)
 
@@ -3283,7 +3599,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0e8553d2517efa63).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:268 (hiredis: sdsRemoveFreeSpace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-268) · [LMX adapter: db.lm2:19547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19547)
+  <a id="reading-method-capi_0e8553d2517efa63"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsTest`](../../docs/core_catalog/bindings/db.lm2#L17402)
 
@@ -3297,7 +3615,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3140008981a5ca51).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:281 (hiredis: sdsTest)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-281) · [LMX adapter: db.lm2:17395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17395)
+  <a id="reading-method-capi_3140008981a5ca51"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sds_free`](../../docs/core_catalog/bindings/db.lm2#L19156)
 
@@ -3313,7 +3633,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cff81671f128a4bf).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:278 (hiredis: sds_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-278) · [LMX adapter: db.lm2:19147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19147)
+  <a id="reading-method-capi_cff81671f128a4bf"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sds_malloc`](../../docs/core_catalog/bindings/db.lm2#L19640)
 
@@ -3342,7 +3664,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1195bd3f70855df0).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:276 (hiredis: sds_malloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-276) · [LMX adapter: db.lm2:19627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19627)
+  <a id="reading-method-capi_1195bd3f70855df0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sds_realloc`](../../docs/core_catalog/bindings/db.lm2#L17521)
 
@@ -3358,7 +3682,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d5f2eea9b536de88).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:277 (hiredis: sds_realloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-277) · [LMX adapter: db.lm2:17508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17508)
+  <a id="reading-method-capi_d5f2eea9b536de88"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsalloc`](../../docs/core_catalog/bindings/db.lm2#L16907)
 
@@ -3376,7 +3702,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a07f1f7b78e3037c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:190 (hiredis: sdsalloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-190) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  <a id="reading-method-capi_a07f1f7b78e3037c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsavail`](../../docs/core_catalog/bindings/db.lm2#L16912)
 
@@ -3392,7 +3720,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6f092252bab7e64b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:114 (hiredis: sdsavail)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-114) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  <a id="reading-method-capi_6f092252bab7e64b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscat`](../../docs/core_catalog/bindings/db.lm2#L18441)
 
@@ -3418,7 +3748,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c663a12f3c6c3465).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:235 (hiredis: sdscat)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-235) · [LMX adapter: db.lm2:18433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433)
+  <a id="reading-method-capi_c663a12f3c6c3465"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscatfmt`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90)
 
@@ -3430,7 +3762,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ea1817eabf280a90).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:248 (hiredis: sdscatfmt)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-248) · [LMX description: databases_hiredis.lmx:518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-518)
+  <a id="reading-method-capi_ea1817eabf280a90"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscatlen`](../../docs/core_catalog/bindings/db.lm2#L18541)
 
@@ -3456,7 +3790,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_770021b9490020c8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:234 (hiredis: sdscatlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-234) · [LMX adapter: db.lm2:18530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18530)
+  <a id="reading-method-capi_770021b9490020c8"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscatprintf`](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab)
 
@@ -3468,7 +3804,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_22804c7b2d8d47ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:242 (hiredis: sdscatprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-242) · [LMX description: databases_hiredis.lmx:520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fdatabases_hiredis.lmx&lang=en#line-520)
+  <a id="reading-method-capi_22804c7b2d8d47ab"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscatrepr`](../../docs/core_catalog/bindings/db.lm2#L18482)
 
@@ -3494,7 +3832,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_15a8ebc275173bed).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:259 (hiredis: sdscatrepr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-259) · [LMX adapter: db.lm2:18471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18471)
+  <a id="reading-method-capi_15a8ebc275173bed"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscatsds`](../../docs/core_catalog/bindings/db.lm2#L18525)
 
@@ -3520,7 +3860,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1219456f18aa2970).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:236 (hiredis: sdscatsds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-236) · [LMX adapter: db.lm2:18517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18517)
+  <a id="reading-method-capi_1219456f18aa2970"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscatvprintf`](../../docs/core_catalog/bindings/db.lm2#L18512)
 
@@ -3538,7 +3880,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_36effcd5d7e6769b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:240 (hiredis: sdscatvprintf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-240) · [LMX adapter: db.lm2:18502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18502)
+  <a id="reading-method-capi_36effcd5d7e6769b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsclear`](../../docs/core_catalog/bindings/db.lm2#L19587)
 
@@ -3556,7 +3900,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_904e39db26b10c4f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:252 (hiredis: sdsclear)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-252) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  <a id="reading-method-capi_904e39db26b10c4f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscmp`](../../docs/core_catalog/bindings/db.lm2#L16887)
 
@@ -3582,7 +3928,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eb5f7451e448fa2e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:253 (hiredis: sdscmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-253) · [LMX adapter: db.lm2:16877](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16877)
+  <a id="reading-method-capi_eb5f7451e448fa2e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscpy`](../../docs/core_catalog/bindings/db.lm2#L18449)
 
@@ -3600,7 +3948,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b4ce178c3dd22948).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:238 (hiredis: sdscpy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-238) · [LMX adapter: db.lm2:18433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18433)
+  <a id="reading-method-capi_b4ce178c3dd22948"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdscpylen`](../../docs/core_catalog/bindings/db.lm2#L18497)
 
@@ -3618,7 +3968,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_208fff52ff97d2c0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:237 (hiredis: sdscpylen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-237) · [LMX adapter: db.lm2:18486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18486)
+  <a id="reading-method-capi_208fff52ff97d2c0"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsdup`](../../docs/core_catalog/bindings/db.lm2#L16897)
 
@@ -3636,7 +3988,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2573fd0ba47db05c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:231 (hiredis: sdsdup)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-231) · [LMX adapter: db.lm2:16891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16891)
+  <a id="reading-method-capi_2573fd0ba47db05c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsempty`](../../docs/core_catalog/bindings/db.lm2#L18859)
 
@@ -3654,7 +4008,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_71b9a254666d4ec2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:230 (hiredis: sdsempty)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-230) · [LMX adapter: db.lm2:18853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18853)
+  <a id="reading-method-capi_71b9a254666d4ec2"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsfree`](../../docs/core_catalog/bindings/db.lm2#L19593)
 
@@ -3672,7 +4028,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_571e7a3d75625160).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:232 (hiredis: sdsfree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-232) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  <a id="reading-method-capi_571e7a3d75625160"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsfreesplitres`](../../docs/core_catalog/bindings/db.lm2#L18342)
 
@@ -3690,7 +4048,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6070977ddb5dcee7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:255 (hiredis: sdsfreesplitres)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-255) · [LMX adapter: db.lm2:18335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18335)
+  <a id="reading-method-capi_6070977ddb5dcee7"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsfromlonglong`](../../docs/core_catalog/bindings/db.lm2#L16978)
 
@@ -3715,7 +4075,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7bc95fdc5e030697).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:258 (hiredis: sdsfromlonglong)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-258) · [LMX adapter: db.lm2:16972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16972)
+  <a id="reading-method-capi_7bc95fdc5e030697"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsgrowzero`](../../docs/core_catalog/bindings/db.lm2#L18607)
 
@@ -3741,7 +4103,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e28f98ce51d45b5a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:233 (hiredis: sdsgrowzero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-233) · [LMX adapter: db.lm2:18598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18598)
+  <a id="reading-method-capi_e28f98ce51d45b5a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsinclen`](../../docs/core_catalog/bindings/db.lm2#L18594)
 
@@ -3757,7 +4121,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ac4646f1a3f022cb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:164 (hiredis: sdsinclen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-164) · [LMX adapter: db.lm2:18588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18588)
+  <a id="reading-method-capi_ac4646f1a3f022cb"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsjoin`](../../docs/core_catalog/bindings/db.lm2#L18300)
 
@@ -3775,7 +4141,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_62cc635fee6ac47e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:262 (hiredis: sdsjoin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-262) · [LMX adapter: db.lm2:18290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18290)
+  <a id="reading-method-capi_62cc635fee6ac47e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsjoinsds`](../../docs/core_catalog/bindings/db.lm2#L18378)
 
@@ -3793,7 +4161,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1aeb3ac667375cb6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:263 (hiredis: sdsjoinsds)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-263) · [LMX adapter: db.lm2:18366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18366)
+  <a id="reading-method-capi_1aeb3ac667375cb6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdslen`](../../docs/core_catalog/bindings/db.lm2#L16917)
 
@@ -3809,7 +4179,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7c33f7f035161c35).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:97 (hiredis: sdslen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-97) · [LMX adapter: db.lm2:16901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16901)
+  <a id="reading-method-capi_7c33f7f035161c35"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsmapchars`](../../docs/core_catalog/bindings/db.lm2#L18466)
 
@@ -3838,7 +4210,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cb6a6d6763f47f98).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:261 (hiredis: sdsmapchars)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-261) · [LMX adapter: db.lm2:18454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18454)
+  <a id="reading-method-capi_cb6a6d6763f47f98"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsnew`](../../docs/core_catalog/bindings/db.lm2#L16840)
 
@@ -3856,7 +4230,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de12b44eb4bf15d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:229 (hiredis: sdsnew)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-229) · [LMX adapter: db.lm2:16834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-16834)
+  <a id="reading-method-capi_de12b44eb4bf15d6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsnewlen`](../../docs/core_catalog/bindings/db.lm2#L17377)
 
@@ -3888,7 +4264,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_de7fa1cce642e54b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:228 (hiredis: sdsnewlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-228) · [LMX adapter: db.lm2:17368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17368)
+  <a id="reading-method-capi_de7fa1cce642e54b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsrange`](../../docs/core_catalog/bindings/db.lm2#L18571)
 
@@ -3927,7 +4305,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_89268329fd5df91a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:250 (hiredis: sdsrange)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-250) · [LMX adapter: db.lm2:18559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18559)
+  <a id="reading-method-capi_89268329fd5df91a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdssetalloc`](../../docs/core_catalog/bindings/db.lm2#L18617)
 
@@ -3943,7 +4323,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b8a0ebd788edd852).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:207 (hiredis: sdssetalloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-207) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+  <a id="reading-method-capi_b8a0ebd788edd852"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdssetlen`](../../docs/core_catalog/bindings/db.lm2#L18623)
 
@@ -3959,7 +4341,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1ef63e9b3ad0032a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:140 (hiredis: sdssetlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-140) · [LMX adapter: db.lm2:18611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18611)
+  <a id="reading-method-capi_1ef63e9b3ad0032a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdssplitargs`](../../docs/core_catalog/bindings/db.lm2#L17350)
 
@@ -3998,7 +4382,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ecdf24d0dd115d4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:260 (hiredis: sdssplitargs)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-260) · [LMX adapter: db.lm2:17342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17342)
+  <a id="reading-method-capi_9ecdf24d0dd115d4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdssplitlen`](../../docs/core_catalog/bindings/db.lm2#L17322)
 
@@ -4033,7 +4419,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b17891cf6ecd908).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:254 (hiredis: sdssplitlen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-254) · [LMX adapter: db.lm2:17307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-17307)
+  <a id="reading-method-capi_0b17891cf6ecd908"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdstolower`](../../docs/core_catalog/bindings/db.lm2#L19599)
 
@@ -4051,7 +4439,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_dcd2fb8040cfc31d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:256 (hiredis: sdstolower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-256) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  <a id="reading-method-capi_dcd2fb8040cfc31d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdstoupper`](../../docs/core_catalog/bindings/db.lm2#L19605)
 
@@ -4069,7 +4459,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c891d56da70276e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:257 (hiredis: sdstoupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-257) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  <a id="reading-method-capi_6c891d56da70276e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdstrim`](../../docs/core_catalog/bindings/db.lm2#L18429)
 
@@ -4103,7 +4495,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0b44087a60a6b5ad).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:249 (hiredis: sdstrim)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-249) · [LMX adapter: db.lm2:18420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18420)
+  <a id="reading-method-capi_0b44087a60a6b5ad"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\sdsupdatelen`](../../docs/core_catalog/bindings/db.lm2#L19612)
 
@@ -4138,7 +4532,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_945373c122e9a167).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: sds.h:251 (hiredis: sdsupdatelen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fsds.h&lang=en#line-251) · [LMX adapter: db.lm2:19580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19580)
+  <a id="reading-method-capi_945373c122e9a167"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Allocators and cleanup
 
@@ -4161,7 +4557,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_488d49dfcff1691e).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_488d49dfcff1691e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hi_calloc`](../../docs/core_catalog/bindings/db.lm2#L19623)
 
@@ -4179,7 +4577,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bdfd54abc10f2e40).
 
-  **Further reading:** [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bdfd54abc10f2e40"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hi_free`](../../docs/core_catalog/bindings/db.lm2#L19151)
 
@@ -4197,7 +4597,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7b9f5be111eda8f).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d7b9f5be111eda8f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hi_malloc`](../../docs/core_catalog/bindings/db.lm2#L19632)
 
@@ -4215,7 +4617,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_db3d2228f8aae427).
 
-  **Further reading:** [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_db3d2228f8aae427"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hi_realloc`](../../docs/core_catalog/bindings/db.lm2#L17515)
 
@@ -4233,7 +4637,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5ee611f80c09ef31).
 
-  **Further reading:** [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5ee611f80c09ef31"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hi_strdup`](../../docs/core_catalog/bindings/db.lm2#L16872)
 
@@ -4251,7 +4657,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_561f2934b320712c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_561f2934b320712c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hiredisResetAllocators`](../../docs/core_catalog/bindings/db.lm2#L18867)
 
@@ -4269,7 +4677,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5f2e7f93f9abcdca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5f2e7f93f9abcdca"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\hiredisSetAllocators`](../../docs/core_catalog/bindings/db.lm2#L19305)
 
@@ -4302,7 +4712,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1deb0c51eaec7ca4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1deb0c51eaec7ca4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFree`](../../docs/core_catalog/bindings/db.lm2#L19444)
 
@@ -4338,7 +4750,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_14aab942ef923835).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:328 (hiredis: redisFree)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-328) · [LMX adapter: db.lm2:19440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19440)
+  <a id="reading-method-capi_14aab942ef923835"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisFreeKeepFd`](../../docs/core_catalog/bindings/db.lm2#L19436)
 
@@ -4354,7 +4768,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a5f503659de112ca).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:329 (hiredis: redisFreeKeepFd)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-329) · [LMX adapter: db.lm2:19431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19431)
+  <a id="reading-method-capi_a5f503659de112ca"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_freeaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L19509)
 
@@ -4370,7 +4786,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5720252c7608f449).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5720252c7608f449"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Connection buffers
 
@@ -4418,7 +4836,9 @@ SDS strings track length and capacity separately from content. They can grow or 
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a52bcefafbc2c14e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:331 (hiredis: redisBufferWrite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-331) · [LMX adapter: db.lm2:18121](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18121)
+  <a id="reading-method-capi_a52bcefafbc2c14e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 <a id="purpose-resources"></a>
 ## Support operations
@@ -4459,7 +4879,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_02111ffbc879e844).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_02111ffbc879e844"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_create`](../../docs/core_catalog/bindings/db.lm2#L16378)
 
@@ -4477,7 +4899,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_d0e1566f5fa06fc1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_d0e1566f5fa06fc1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_decr`](../../docs/core_catalog/bindings/db.lm2#L16470)
 
@@ -4495,7 +4919,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_eaa565f194e81e59).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_eaa565f194e81e59"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_delete`](../../docs/core_catalog/bindings/db.lm2#L16510)
 
@@ -4513,7 +4939,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_58d75b1a88e7f02f).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_58d75b1a88e7f02f"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_disable_server`](../../docs/core_catalog/bindings/db.lm2#L16617)
 
@@ -4531,7 +4959,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a3d190135de4c7e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0a3d190135de4c7e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_enable_server`](../../docs/core_catalog/bindings/db.lm2#L16624)
 
@@ -4549,7 +4979,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_adb2913a005881ce).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_adb2913a005881ce"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_find_server`](../../docs/core_catalog/bindings/db.lm2#L16495)
 
@@ -4569,7 +5001,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_6c9ccb4c518c0e89).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_6c9ccb4c518c0e89"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_find_server_hash`](../../docs/core_catalog/bindings/db.lm2#L16453)
 
@@ -4608,7 +5042,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0ea96f1bf90f2e84).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0ea96f1bf90f2e84"></a>
+
+  [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 - [`db\redis\redis_find_server_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16361)
 
@@ -4626,7 +5062,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_a13472fb8435ba91).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_a13472fb8435ba91"></a>
+
+  [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 - [`db\redis\redis_getp`](../../docs/core_catalog/bindings/db.lm2#L16588)
 
@@ -4644,7 +5082,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_f21095fc223f0872).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_f21095fc223f0872"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_hash`](../../docs/core_catalog/bindings/db.lm2#L16527)
 
@@ -4664,7 +5104,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b24fb25c54aac5c7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_b24fb25c54aac5c7"></a>
+
+  [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 - [`db\redis\redis_hash_crc32`](../../docs/core_catalog/bindings/db.lm2#L16336)
 
@@ -4682,7 +5124,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_4505ddcc0ec4daa8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_4505ddcc0ec4daa8"></a>
+
+  [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 - [`db\redis\redis_hash_default`](../../docs/core_catalog/bindings/db.lm2#L16345)
 
@@ -4700,7 +5144,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_960531d96badc468).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Hash table](https://en.wikipedia.org/wiki/Hash_table) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_960531d96badc468"></a>
+
+  [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
 - [`db\redis\redis_incr`](../../docs/core_catalog/bindings/db.lm2#L16479)
 
@@ -4718,7 +5164,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_ef8ec22de442f1ba).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_ef8ec22de442f1ba"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_info`](../../docs/core_catalog/bindings/db.lm2#L16431)
 
@@ -4736,7 +5184,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_38172d803dec10d1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_38172d803dec10d1"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_multgetp`](../../docs/core_catalog/bindings/db.lm2#L16604)
 
@@ -4754,7 +5204,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_b6263fa623c9a745).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_b6263fa623c9a745"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_ping`](../../docs/core_catalog/bindings/db.lm2#L16647)
 
@@ -4772,7 +5224,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_11ab2d4c063bdbd4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_11ab2d4c063bdbd4"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_server_create`](../../docs/core_catalog/bindings/db.lm2#L16401)
 
@@ -4797,7 +5251,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_412f78c8ad3acb3e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_412f78c8ad3acb3e"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_set`](../../docs/core_catalog/bindings/db.lm2#L16546)
 
@@ -4815,7 +5271,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_80c8ecce28d0e018).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_80c8ecce28d0e018"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_setex`](../../docs/core_catalog/bindings/db.lm2#L16567)
 
@@ -4833,7 +5291,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_0a2ec092cfb05510).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_0a2ec092cfb05510"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_stats`](../../docs/core_catalog/bindings/db.lm2#L16416)
 
@@ -4851,7 +5311,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_583fa44a8e49f382).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_583fa44a8e49f382"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 - [`db\redis\redis_version`](../../docs/core_catalog/bindings/db.lm2#L16439)
 
@@ -4869,7 +5331,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_1dba297c8f4325cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime) · [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+  <a id="reading-method-capi_1dba297c8f4325cd"></a>
+
+  [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
 ### Parsing numbers from a range
 
@@ -4891,7 +5355,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c20f64d947d812e6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c20f64d947d812e6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_from_chars_double_options`](../../docs/core_catalog/bindings/db.lm2#L17176)
 
@@ -4907,7 +5373,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9f6bb8556ee14c00).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9f6bb8556ee14c00"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_from_chars_float`](../../docs/core_catalog/bindings/db.lm2#L17202)
 
@@ -4938,7 +5406,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84adb41ef766db8e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_84adb41ef766db8e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\ffc_from_chars_float_options`](../../docs/core_catalog/bindings/db.lm2#L17217)
 
@@ -4954,7 +5424,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_f85d584416170f96).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_f85d584416170f96"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Event-loop integration
 
@@ -4977,7 +5449,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a729ce022c8e7f65).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a729ce022c8e7f65"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeAttach`](../../docs/core_catalog/bindings/db.lm2#L17618)
 
@@ -4993,7 +5467,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_52bd84af92e0f68e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_52bd84af92e0f68e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeCleanup`](../../docs/core_catalog/bindings/db.lm2#L18948)
 
@@ -5009,7 +5485,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_061c000d7963d72d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_061c000d7963d72d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisAeDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18958)
 
@@ -5025,7 +5503,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_bae0f1fffd9ea52f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_bae0f1fffd9ea52f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18968)
 
@@ -5041,7 +5521,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5344a5e34dddbe7a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5344a5e34dddbe7a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisAttach`](../../docs/core_catalog/bindings/db.lm2#L19324)
 
@@ -5057,7 +5539,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_803804b828958406).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_803804b828958406"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisCleanup`](../../docs/core_catalog/bindings/db.lm2#L18973)
 
@@ -5073,7 +5557,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ad04ea2705820db9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ad04ea2705820db9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisIvykisDelWrite`](../../docs/core_catalog/bindings/db.lm2#L18983)
 
@@ -5089,7 +5575,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a420727fbda1435).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2a420727fbda1435"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevAddWrite`](../../docs/core_catalog/bindings/db.lm2#L18993)
 
@@ -5105,7 +5593,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0f5f29223203528c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0f5f29223203528c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevAttach`](../../docs/core_catalog/bindings/db.lm2#L19204)
 
@@ -5132,7 +5622,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d697c81ed25abb1d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d697c81ed25abb1d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevCleanup`](../../docs/core_catalog/bindings/db.lm2#L18998)
 
@@ -5148,7 +5640,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9d87d56092f09fcd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9d87d56092f09fcd"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19008)
 
@@ -5164,7 +5658,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fa768db5a9553699).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fa768db5a9553699"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibevStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19013)
 
@@ -5180,7 +5676,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d7e12583337ca943).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d7e12583337ca943"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19048)
 
@@ -5196,7 +5694,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6964d195f2d3ff73).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6964d195f2d3ff73"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvAttach`](../../docs/core_catalog/bindings/db.lm2#L17770)
 
@@ -5212,7 +5712,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512c7fb10db7b3e9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_512c7fb10db7b3e9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19053)
 
@@ -5228,7 +5730,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_182d170259738625).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_182d170259738625"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibhvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19063)
 
@@ -5244,7 +5748,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a83fa4edba7662e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a83fa4edba7662e2"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19073)
 
@@ -5260,7 +5766,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9ee686d3535eca00).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9ee686d3535eca00"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvAttach`](../../docs/core_catalog/bindings/db.lm2#L17912)
 
@@ -5276,7 +5784,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_0903a6bfd11a53df).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_0903a6bfd11a53df"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvCleanup`](../../docs/core_catalog/bindings/db.lm2#L19078)
 
@@ -5292,7 +5802,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_876b7bc4111d9397).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_876b7bc4111d9397"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisLibuvDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19088)
 
@@ -5308,7 +5820,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fc56578a3e0ac071).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fc56578a3e0ac071"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 ### Context, settings and support operations
 
@@ -5330,7 +5844,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cafc2c3b84540eff).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_cafc2c3b84540eff"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\c99_vsnprintf`](../../docs/core_catalog/bindings/db.lm2#L17634)
 
@@ -5346,7 +5862,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45d67b73f59a1b65).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_45d67b73f59a1b65"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictAdd`](../../docs/core_catalog/bindings/db.lm2#L17697)
 
@@ -5364,7 +5882,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6c985de3d60a1217).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6c985de3d60a1217"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictCreate`](../../docs/core_catalog/bindings/db.lm2#L17659)
 
@@ -5382,7 +5902,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b88b58751d0c0b8d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b88b58751d0c0b8d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictDelete`](../../docs/core_catalog/bindings/db.lm2#L17672)
 
@@ -5400,7 +5922,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_84f36d21d82a24e4).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_84f36d21d82a24e4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictExpand`](../../docs/core_catalog/bindings/db.lm2#L17719)
 
@@ -5418,7 +5942,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eab6179b517c14eb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_eab6179b517c14eb"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictFind`](../../docs/core_catalog/bindings/db.lm2#L17683)
 
@@ -5434,7 +5960,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_44143ce98ef4e967).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_44143ce98ef4e967"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictGenHashFunction`](../../docs/core_catalog/bindings/db.lm2#L17363)
 
@@ -5472,7 +6000,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b61fc4bffd70b419).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b61fc4bffd70b419"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictInitIterator`](../../docs/core_catalog/bindings/db.lm2#L17645)
 
@@ -5488,7 +6018,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_8674c7657b82480d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_8674c7657b82480d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictNext`](../../docs/core_catalog/bindings/db.lm2#L19285)
 
@@ -5504,7 +6036,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1222f651ba47fe69).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1222f651ba47fe69"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictRelease`](../../docs/core_catalog/bindings/db.lm2#L19275)
 
@@ -5522,7 +6056,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_eec8535436eb8863).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_eec8535436eb8863"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\dictReplace`](../../docs/core_catalog/bindings/db.lm2#L17706)
 
@@ -5540,7 +6076,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0afef6809a7fa0e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e0afef6809a7fa0e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\on_timer_close`](../../docs/core_catalog/bindings/db.lm2#L19534)
 
@@ -5556,7 +6094,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0726c60d4af8a88).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e0726c60d4af8a88"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisCheckSocketError`](../../docs/core_catalog/bindings/db.lm2#L19401)
 
@@ -5572,7 +6112,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_559ad4b4f88b4b10).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_559ad4b4f88b4b10"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisEnableKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L19407)
 
@@ -5590,7 +6132,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_955be16b68d646f4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:325 (hiredis: redisEnableKeepAlive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-325) · [LMX adapter: db.lm2:19389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-19389)
+  <a id="reading-method-capi_955be16b68d646f4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisEnableKeepAliveWithInterval`](../../docs/core_catalog/bindings/db.lm2#L18054)
 
@@ -5606,7 +6150,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_7f76854790dd2ded).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [C source: hiredis.h:326 (hiredis: redisEnableKeepAliveWithInterval)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhiredis%2Fhiredis.h&lang=en#line-326) · [LMX adapter: db.lm2:18047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18047)
+  <a id="reading-method-capi_7f76854790dd2ded"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L18060)
 
@@ -5622,7 +6168,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_1a890f2e8ae171a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_1a890f2e8ae171a5"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19098)
 
@@ -5638,7 +6186,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2695bb2b37d2fcd6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2695bb2b37d2fcd6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSAttach`](../../docs/core_catalog/bindings/db.lm2#L17731)
 
@@ -5654,7 +6204,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_16f3d21c09ed15a4).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_16f3d21c09ed15a4"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSCleanup`](../../docs/core_catalog/bindings/db.lm2#L19103)
 
@@ -5670,7 +6222,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_2a6f21834bd8d1de).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_2a6f21834bd8d1de"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisMacOSDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19113)
 
@@ -5686,7 +6240,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_cf81fd622f32f667).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_cf81fd622f32f667"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleAddWrite`](../../docs/core_catalog/bindings/db.lm2#L19123)
 
@@ -5702,7 +6258,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_9eb677e93dfe3e5e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_9eb677e93dfe3e5e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleAttach`](../../docs/core_catalog/bindings/db.lm2#L17758)
 
@@ -5718,7 +6276,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e0f05508d838d2e2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e0f05508d838d2e2"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleCleanup`](../../docs/core_catalog/bindings/db.lm2#L19128)
 
@@ -5734,7 +6294,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_57cf7dc4da8adab9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_57cf7dc4da8adab9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleCompatibilityCheck`](../../docs/core_catalog/bindings/db.lm2#L18842)
 
@@ -5752,7 +6314,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_512bbb171abeae85).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_512bbb171abeae85"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleDelWrite`](../../docs/core_catalog/bindings/db.lm2#L19138)
 
@@ -5768,7 +6332,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_e1f7947ecaa73fd3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_e1f7947ecaa73fd3"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisModuleStopTimer`](../../docs/core_catalog/bindings/db.lm2#L19143)
 
@@ -5784,7 +6350,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_b45cf12e162eb917).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_b45cf12e162eb917"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisNetClose`](../../docs/core_catalog/bindings/db.lm2#L19449)
 
@@ -5800,7 +6368,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c8c1f4162486ba59).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c8c1f4162486ba59"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisNetWrite`](../../docs/core_catalog/bindings/db.lm2#L19427)
 
@@ -5816,7 +6386,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34fec9fb989d494c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_34fec9fb989d494c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redisSetTcpNoDelay`](../../docs/core_catalog/bindings/db.lm2#L19418)
 
@@ -5832,7 +6404,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_45f0944409996f9b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_45f0944409996f9b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_add_write`](../../docs/core_catalog/bindings/db.lm2#L16931)
 
@@ -5848,7 +6422,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_4add2314b4811bfb).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_4add2314b4811bfb"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_check`](../../docs/core_catalog/bindings/db.lm2#L19215)
 
@@ -5864,7 +6440,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d79dc39de175364d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d79dc39de175364d"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_cleanup`](../../docs/core_catalog/bindings/db.lm2#L16936)
 
@@ -5880,7 +6458,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_34b877c2c0ab18a9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_34b877c2c0ab18a9"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_del_write`](../../docs/core_catalog/bindings/db.lm2#L16946)
 
@@ -5896,7 +6476,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c447784ef3bbdf40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c447784ef3bbdf40"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_dispatch`](../../docs/core_catalog/bindings/db.lm2#L17466)
 
@@ -5912,7 +6494,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_d6ba2717bf01f030).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_d6ba2717bf01f030"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_finalize`](../../docs/core_catalog/bindings/db.lm2#L19224)
 
@@ -5928,7 +6512,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_058192825da3ede6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_058192825da3ede6"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_new`](../../docs/core_catalog/bindings/db.lm2#L19338)
 
@@ -5944,7 +6530,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_ff9f3f142ed2ba79).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_ff9f3f142ed2ba79"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\redis_source_prepare`](../../docs/core_catalog/bindings/db.lm2#L17479)
 
@@ -5960,7 +6548,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_93d55d746da9d125).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_93d55d746da9d125"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_close`](../../docs/core_catalog/bindings/db.lm2#L16829)
 
@@ -5976,7 +6566,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_a7762eb72fa5f09e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_a7762eb72fa5f09e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_gai_strerror`](../../docs/core_catalog/bindings/db.lm2#L16967)
 
@@ -5992,7 +6584,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6a67ff95e916f58c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6a67ff95e916f58c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_getaddrinfo`](../../docs/core_catalog/bindings/db.lm2#L17146)
 
@@ -6010,7 +6604,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_5101ecdadc8fa69f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_5101ecdadc8fa69f"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_getsockopt`](../../docs/core_catalog/bindings/db.lm2#L17059)
 
@@ -6026,7 +6622,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3b181a98bef1d52c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_3b181a98bef1d52c"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_ioctl`](../../docs/core_catalog/bindings/db.lm2#L17112)
 
@@ -6042,7 +6640,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_c7627eb20901d8dc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_c7627eb20901d8dc"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_recv`](../../docs/core_catalog/bindings/db.lm2#L17077)
 
@@ -6058,7 +6658,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_fec60fdb93692e5e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_fec60fdb93692e5e"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_redisKeepAlive`](../../docs/core_catalog/bindings/db.lm2#L17025)
 
@@ -6074,7 +6676,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_6cafc390fc89a60a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_6cafc390fc89a60a"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_send`](../../docs/core_catalog/bindings/db.lm2#L17012)
 
@@ -6090,7 +6694,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_3494eb43032b7283).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_3494eb43032b7283"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_setsockopt`](../../docs/core_catalog/bindings/db.lm2#L17042)
 
@@ -6106,7 +6712,9 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_397aa8afc2818807).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_397aa8afc2818807"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 - [`db\redis\win32_socket`](../../docs/core_catalog/bindings/db.lm2#L16958)
 
@@ -6122,6 +6730,8 @@ Support interfaces select servers, manage timers, read statistics and connect cl
 
   [Full method reference](../../docs/core_catalog/bindings/help/databases_hiredis.md#method-capi_65f8b3864284898b).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: Redis](https://en.wikipedia.org/wiki/Redis) · [Repository: hiredis](https://github.com/redis/hiredis)
+  <a id="reading-method-capi_65f8b3864284898b"></a>
+
+  [Explore: How a key-value store finds data by name](../read.html?doc=html/reading/key-value.en.md&lang=en)
 
 [All operator groups](../operators.en.md)

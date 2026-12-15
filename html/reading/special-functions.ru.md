@@ -1,0 +1,463 @@
+<a id="reading-navigation-top"></a>
+
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions)
+
+<details>
+<summary>К разделам полной справки (182)</summary>
+
+**base:cephes — справка по методам**
+
+- [lmx\_cephes\_airy](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4471672649e43562)
+- [lmx\_cephes\_bdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_944098d887a1b712)
+- [lmx\_cephes\_bdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_cade60fb8ada0294)
+- [lmx\_cephes\_bdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b89a6ce7ab3a785c)
+- [lmx\_cephes\_beta](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_3d4cb6851988156f)
+- [lmx\_cephes\_btdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_97ca91320d4524d0)
+- [lmx\_cephes\_cabs](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c97bb84f7b8a882e)
+- [lmx\_cephes\_cadd](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_1891ff982e551417)
+- [lmx\_cephes\_ccot](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_21d837b2e725e75e)
+- [lmx\_cephes\_cdiv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_849cbfc54ee1a1ad)
+- [lmx\_cephes\_chbevl](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_66074631b0733a60)
+- [lmx\_cephes\_chdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4b624741c193ecc4)
+- [lmx\_cephes\_chdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7bd4717bd33137aa)
+- [lmx\_cephes\_chdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_604d86165337f9ca)
+- [lmx\_cephes\_cmov](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b0d7f99d1ecf9620)
+- [lmx\_cephes\_cmul](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4a7215282768c204)
+- [lmx\_cephes\_cneg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_38193f032414c977)
+- [lmx\_cephes\_cosdg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_3b1a44b875dcf302)
+- [lmx\_cephes\_cosm1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_800edf20ab65f556)
+- [lmx\_cephes\_cot](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_20613088699937fa)
+- [lmx\_cephes\_cotdg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ac1e6f999e920703)
+- [lmx\_cephes\_csub](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_476aee6ffab92ca6)
+- [lmx\_cephes\_drand](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_abc34594e0e81356)
+- [lmx\_cephes\_erf](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_24f08cafb8396540)
+- [lmx\_cephes\_erfc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2244a9b566f386bc)
+- [lmx\_cephes\_exp10](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_97202826a3bde671)
+- [lmx\_cephes\_expx2](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_0bbde0c5eb7d50c6)
+- [lmx\_cephes\_fabs](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2603c5b1ed9f2fc2)
+- [lmx\_cephes\_fdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c453e31f54c0feda)
+- [lmx\_cephes\_fdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_996fbef5919c8956)
+- [lmx\_cephes\_fdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_dcae7805832092b5)
+- [lmx\_cephes\_gamma](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_6bf54a6c5d8fab87)
+- [lmx\_cephes\_gdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_41ebe945bc9f9968)
+- [lmx\_cephes\_gdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_566a23eb87d7595d)
+- [lmx\_cephes\_hyp2f0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c15fae9fbbe95bd2)
+- [lmx\_cephes\_hyp2f1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_50287f84c7eb321c)
+- [lmx\_cephes\_hyperg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2ab82dd99bb7d232)
+- [lmx\_cephes\_hypot](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_20a89ab2d387434d)
+- [lmx\_cephes\_i0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7b69cf027ab912fc)
+- [lmx\_cephes\_i0e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_59ef14d2fa826279)
+- [lmx\_cephes\_i1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b394033154b56874)
+- [lmx\_cephes\_i1e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_f40f329e00ddff66)
+- [lmx\_cephes\_igam](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ed9f71827176b4eb)
+- [lmx\_cephes\_igamc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ff5664c65ac90418)
+- [lmx\_cephes\_igami](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_30214e8682b4a6d1)
+- [lmx\_cephes\_incbet](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_be93f7badc87f7dd)
+- [lmx\_cephes\_incbi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_58112c544d8114ce)
+- [lmx\_cephes\_isfinite](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_df723c3806466f09)
+- [lmx\_cephes\_isnan](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fb1d2f31c3d08586)
+- [lmx\_cephes\_iv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4c2d3f6dc47dd96f)
+- [lmx\_cephes\_j0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_616cc384f435c862)
+- [lmx\_cephes\_j1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fde57f70be327a65)
+- [lmx\_cephes\_jn](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_017328047092df67)
+- [lmx\_cephes\_jv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fbe34eb57b8fec77)
+- [lmx\_cephes\_k0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_8a8f219dc59e0f23)
+- [lmx\_cephes\_k0e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7783b2f99901ada6)
+- [lmx\_cephes\_k1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_082329147ff27dab)
+- [lmx\_cephes\_k1e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fe3606bfbf803200)
+- [lmx\_cephes\_kn](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_1f8627eb51453e62)
+- [lmx\_cephes\_kolmogi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_8d0c572c6f8a0a5f)
+- [lmx\_cephes\_kolmogorov](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_352d21b2df962a7b)
+- [lmx\_cephes\_lbeta](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c9fb036b4deff8fa)
+- [lmx\_cephes\_lgam](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_80a79e8e9c782b07)
+- [lmx\_cephes\_log1p](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ac06760dd65e0edb)
+- [lmx\_cephes\_mtherr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2a187df77e099022)
+- [lmx\_cephes\_nbdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ea507ad91d925964)
+- [lmx\_cephes\_nbdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7807d590b7e6205e)
+- [lmx\_cephes\_nbdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b073c73baa3ee385)
+- [lmx\_cephes\_ndtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b6c2d7ef91645c69)
+- [lmx\_cephes\_ndtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_f95e398fdfa64a9a)
+- [lmx\_cephes\_onef2](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_3887f01ee3306290)
+- [lmx\_cephes\_p1evl](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a055bd6490b30c33)
+- [lmx\_cephes\_pdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_16fdb4ea79d2f459)
+- [lmx\_cephes\_pdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_091c70c14424b659)
+- [lmx\_cephes\_pdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a5ad1332305dd793)
+- [lmx\_cephes\_polevl](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_36c7d9582c3b9667)
+- [lmx\_cephes\_psi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_9c1524978f2145f9)
+- [lmx\_cephes\_radian](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b34f901217b6203d)
+- [lmx\_cephes\_signbit](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_48b8519ef3f82eda)
+- [lmx\_cephes\_sindg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_e5fb67267e74e3fb)
+- [lmx\_cephes\_smirnov](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a81ee6f87fe5c0a3)
+- [lmx\_cephes\_smirnovi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_63f7fc0bed4fb38b)
+- [lmx\_cephes\_stdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_bf6f05ddc57f5e64)
+- [lmx\_cephes\_stdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_e26c6f443f5d18d0)
+- [lmx\_cephes\_struve](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_e6aa6da07e327a33)
+- [lmx\_cephes\_tandg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7997c922227d0171)
+- [lmx\_cephes\_threef0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b682b2a0c3c3a97c)
+- [lmx\_cephes\_y0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_85e7ada6e657044e)
+- [lmx\_cephes\_y1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_978dd0d6fe5fa5f7)
+- [lmx\_cephes\_yn](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a8eb03180ce9191b)
+- [lmx\_cephes\_yv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_8c7bbe4f67ddc74f)
+
+**Математические операторы**
+
+- [lmx\_cephes\_struve](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_e6aa6da07e327a33)
+- [lmx\_cephes\_isfinite](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_df723c3806466f09)
+- [lmx\_cephes\_isnan](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fb1d2f31c3d08586)
+- [lmx\_cephes\_signbit](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_48b8519ef3f82eda)
+- [lmx\_cephes\_fabs](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2603c5b1ed9f2fc2)
+- [lmx\_cephes\_incbet](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_be93f7badc87f7dd)
+- [lmx\_cephes\_incbi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_58112c544d8114ce)
+- [lmx\_cephes\_cosdg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_3b1a44b875dcf302)
+- [lmx\_cephes\_cosm1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_800edf20ab65f556)
+- [lmx\_cephes\_cot](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_20613088699937fa)
+- [lmx\_cephes\_cotdg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ac1e6f999e920703)
+- [lmx\_cephes\_hypot](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_20a89ab2d387434d)
+- [lmx\_cephes\_radian](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b34f901217b6203d)
+- [lmx\_cephes\_sindg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_e5fb67267e74e3fb)
+- [lmx\_cephes\_tandg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7997c922227d0171)
+- [lmx\_cephes\_airy](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4471672649e43562)
+- [lmx\_cephes\_beta](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_3d4cb6851988156f)
+- [lmx\_cephes\_erf](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_24f08cafb8396540)
+- [lmx\_cephes\_erfc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2244a9b566f386bc)
+- [lmx\_cephes\_exp10](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_97202826a3bde671)
+- [lmx\_cephes\_expx2](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_0bbde0c5eb7d50c6)
+- [lmx\_cephes\_gamma](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_6bf54a6c5d8fab87)
+- [lmx\_cephes\_hyp2f0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c15fae9fbbe95bd2)
+- [lmx\_cephes\_hyp2f1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_50287f84c7eb321c)
+- [lmx\_cephes\_hyperg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2ab82dd99bb7d232)
+- [lmx\_cephes\_i0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7b69cf027ab912fc)
+- [lmx\_cephes\_i0e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_59ef14d2fa826279)
+- [lmx\_cephes\_i1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b394033154b56874)
+- [lmx\_cephes\_i1e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_f40f329e00ddff66)
+- [lmx\_cephes\_igam](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ed9f71827176b4eb)
+- [lmx\_cephes\_igamc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ff5664c65ac90418)
+- [lmx\_cephes\_igami](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_30214e8682b4a6d1)
+- [lmx\_cephes\_iv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4c2d3f6dc47dd96f)
+- [lmx\_cephes\_j0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_616cc384f435c862)
+- [lmx\_cephes\_j1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fde57f70be327a65)
+- [lmx\_cephes\_jn](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_017328047092df67)
+- [lmx\_cephes\_jv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fbe34eb57b8fec77)
+- [lmx\_cephes\_k0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_8a8f219dc59e0f23)
+- [lmx\_cephes\_k0e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7783b2f99901ada6)
+- [lmx\_cephes\_k1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_082329147ff27dab)
+- [lmx\_cephes\_k1e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fe3606bfbf803200)
+- [lmx\_cephes\_kn](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_1f8627eb51453e62)
+- [lmx\_cephes\_lbeta](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c9fb036b4deff8fa)
+- [lmx\_cephes\_lgam](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_80a79e8e9c782b07)
+- [lmx\_cephes\_log1p](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ac06760dd65e0edb)
+- [lmx\_cephes\_onef2](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_3887f01ee3306290)
+- [lmx\_cephes\_psi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_9c1524978f2145f9)
+- [lmx\_cephes\_threef0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b682b2a0c3c3a97c)
+- [lmx\_cephes\_y0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_85e7ada6e657044e)
+- [lmx\_cephes\_y1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_978dd0d6fe5fa5f7)
+- [lmx\_cephes\_yn](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a8eb03180ce9191b)
+- [lmx\_cephes\_yv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_8c7bbe4f67ddc74f)
+- [lmx\_cephes\_cabs](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c97bb84f7b8a882e)
+- [lmx\_cephes\_cadd](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_1891ff982e551417)
+- [lmx\_cephes\_ccot](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_21d837b2e725e75e)
+- [lmx\_cephes\_cdiv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_849cbfc54ee1a1ad)
+- [lmx\_cephes\_cmov](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b0d7f99d1ecf9620)
+- [lmx\_cephes\_cmul](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4a7215282768c204)
+- [lmx\_cephes\_cneg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_38193f032414c977)
+- [lmx\_cephes\_csub](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_476aee6ffab92ca6)
+- [lmx\_cephes\_chbevl](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_66074631b0733a60)
+- [lmx\_cephes\_p1evl](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a055bd6490b30c33)
+- [lmx\_cephes\_polevl](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_36c7d9582c3b9667)
+- [lmx\_cephes\_bdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_944098d887a1b712)
+- [lmx\_cephes\_bdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_cade60fb8ada0294)
+- [lmx\_cephes\_bdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b89a6ce7ab3a785c)
+- [lmx\_cephes\_btdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_97ca91320d4524d0)
+- [lmx\_cephes\_chdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4b624741c193ecc4)
+- [lmx\_cephes\_chdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7bd4717bd33137aa)
+- [lmx\_cephes\_chdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_604d86165337f9ca)
+- [lmx\_cephes\_drand](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_abc34594e0e81356)
+- [lmx\_cephes\_fdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c453e31f54c0feda)
+- [lmx\_cephes\_fdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_996fbef5919c8956)
+- [lmx\_cephes\_fdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_dcae7805832092b5)
+- [lmx\_cephes\_gdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_41ebe945bc9f9968)
+- [lmx\_cephes\_gdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_566a23eb87d7595d)
+- [lmx\_cephes\_kolmogi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_8d0c572c6f8a0a5f)
+- [lmx\_cephes\_kolmogorov](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_352d21b2df962a7b)
+- [lmx\_cephes\_nbdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ea507ad91d925964)
+- [lmx\_cephes\_nbdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7807d590b7e6205e)
+- [lmx\_cephes\_nbdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b073c73baa3ee385)
+- [lmx\_cephes\_ndtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b6c2d7ef91645c69)
+- [lmx\_cephes\_ndtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_f95e398fdfa64a9a)
+- [lmx\_cephes\_pdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_16fdb4ea79d2f459)
+- [lmx\_cephes\_pdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_091c70c14424b659)
+- [lmx\_cephes\_pdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a5ad1332305dd793)
+- [lmx\_cephes\_smirnov](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a81ee6f87fe5c0a3)
+- [lmx\_cephes\_smirnovi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_63f7fc0bed4fb38b)
+- [lmx\_cephes\_stdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_bf6f05ddc57f5e64)
+- [lmx\_cephes\_stdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_e26c6f443f5d18d0)
+- [lmx\_cephes\_mtherr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2a187df77e099022)
+
+</details>
+
+<a id="reading-content"></a>
+
+# Зачем нужны special functions и где они возникают
+
+Special functions — именованные функции, которые регулярно возникают в важных задачах. Их названия позволяют обсуждать сложные зависимости без повторного вывода всей математики каждый раз.
+
+## Имя собирает повторяющуюся задачу
+
+Bessel functions появляются в задачах с цилиндрической симметрией, gamma function расширяет связь с factorial, а error function связана с интегралом гауссовой формы. Это не один общий алгоритм, а семейство разных объектов. Чтобы выбрать нужный, сначала определяют математическую модель, её параметры и условия на границе рассматриваемой области.
+
+<a id="reading-connection-elementary-functions"></a>
+
+[Elementary functions](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-content) служат знакомой отправной точкой для понимания более специализированных семейств.
+
+![Разные задачи — разные функции](images/special-functions-1.ru.svg)
+
+Ветви обозначают отдельные семейства; выбор определяется задачей, а не сходством названий.
+
+<a id="reading-quote-1"></a>
+
+> Special functions — конкретные mathematical functions, имеющие более или менее установившиеся названия и обозначения благодаря важности для mathematical analysis, functional analysis, geometry, physics или других применений.
+
+[Источник: Special functions](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text).
+
+
+## Одна формула не всегда удобна всюду
+
+Ряд может быстро сходиться около одной точки и медленно — далеко от неё. Recurrence связывает соседние значения, но направление вычисления влияет на устойчивость. Asymptotic approximation помогает при больших аргументах. Поэтому библиотека нередко выбирает разные методы для разных областей, сохраняя общий интерфейс для пользователя.
+
+![Выбор численного метода](images/special-functions-2.ru.svg)
+
+Разные области аргумента могут требовать разных способов вычисления одной функции.
+
+<a id="reading-quote-2"></a>
+
+> Многие special functions возникают как решения differential equations или integrals от elementary functions. Поэтому таблицы integrals обычно включают описания special functions, а таблицы special functions содержат важнейшие integrals, по крайней мере integral representations этих функций.
+
+[Источник: Special functions](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions).
+
+
+## Важны область и масштаб результата
+
+Возле нулей относительная ошибка может быть огромной даже при малой абсолютной. Около особенностей результат способен быстро расти. Иногда удобнее вычислить логарифм функции или её масштабированный вариант. Хороший пример использования сообщает не только название функции, но также диапазон аргументов, требуемую точность и способ обработки особых значений.
+
+<a id="reading-sources"></a>
+
+## Источники, переводы и права
+
+<a id="reading-source-1"></a>
+
+1. **Special functions** — [выбранное место статьи](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#mw-content-text), [авторы и история изменений](https://en.wikipedia.org/wiki/Special_functions?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Выдержка переведена с английского для LMX; технические термины сохранены. Английский оригинал доступен по ссылке на выбранное место статьи.
+
+<a id="reading-source-2"></a>
+
+2. **Special functions** — [выбранное место статьи](https://en.wikipedia.org/w/index.php?title=Special_functions&oldid=1373742460#Tables_of_special_functions), [авторы и история изменений](https://en.wikipedia.org/wiki/Special_functions?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Выдержка переведена с английского для LMX; технические термины сохранены. Английский оригинал доступен по ссылке на выбранное место статьи.
+
+Новые пояснения, переводы и SVG-рисунки этой страницы подготовлены для проекта LMX и доступны по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). При распространении указывайте эту страницу, перечисленные источники, лицензию и собственные изменения. Все рисунки здесь созданы заново; изображения из чужих статей не копировались.
+
+<details>
+<summary>Все связанные материалы из справки (4)</summary>
+
+Внешние руководства, DevDocs, исходники и репозитории сохраняют собственные лицензии. DevDocs объединяет документацию разных проектов: её условия следует смотреть у соответствующего upstream. Приведённые ниже ссылки не переносят чужую документацию или код под лицензию этой страницы.
+
+- [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math)
+- [DevDocs: fabs (связанная операция C)](https://devdocs.io/c/numeric/math/fabs)
+- [Репозиторий: cephes](https://github.com/jeremybarnes/cephes)
+- [Википедия: Специальные функции](https://ru.wikipedia.org/wiki/%D0%A1%D0%BF%D0%B5%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B5_%D1%84%D1%83%D0%BD%D0%BA%D1%86%D0%B8%D0%B8)
+
+</details>
+
+<a id="reading-navigation-bottom"></a>
+
+**К разделам занимательного чтения:** [Числа и вычислительные методы / Функции и геометрия чисел](../read.html?doc=html/reading/index.ru.md&lang=ru#reading-math-functions) · [Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru#reading-connection-special-functions)
+
+<details>
+<summary>К разделам полной справки (182)</summary>
+
+**base:cephes — справка по методам**
+
+- [lmx\_cephes\_airy](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4471672649e43562)
+- [lmx\_cephes\_bdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_944098d887a1b712)
+- [lmx\_cephes\_bdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_cade60fb8ada0294)
+- [lmx\_cephes\_bdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b89a6ce7ab3a785c)
+- [lmx\_cephes\_beta](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_3d4cb6851988156f)
+- [lmx\_cephes\_btdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_97ca91320d4524d0)
+- [lmx\_cephes\_cabs](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c97bb84f7b8a882e)
+- [lmx\_cephes\_cadd](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_1891ff982e551417)
+- [lmx\_cephes\_ccot](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_21d837b2e725e75e)
+- [lmx\_cephes\_cdiv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_849cbfc54ee1a1ad)
+- [lmx\_cephes\_chbevl](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_66074631b0733a60)
+- [lmx\_cephes\_chdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4b624741c193ecc4)
+- [lmx\_cephes\_chdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7bd4717bd33137aa)
+- [lmx\_cephes\_chdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_604d86165337f9ca)
+- [lmx\_cephes\_cmov](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b0d7f99d1ecf9620)
+- [lmx\_cephes\_cmul](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4a7215282768c204)
+- [lmx\_cephes\_cneg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_38193f032414c977)
+- [lmx\_cephes\_cosdg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_3b1a44b875dcf302)
+- [lmx\_cephes\_cosm1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_800edf20ab65f556)
+- [lmx\_cephes\_cot](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_20613088699937fa)
+- [lmx\_cephes\_cotdg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ac1e6f999e920703)
+- [lmx\_cephes\_csub](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_476aee6ffab92ca6)
+- [lmx\_cephes\_drand](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_abc34594e0e81356)
+- [lmx\_cephes\_erf](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_24f08cafb8396540)
+- [lmx\_cephes\_erfc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2244a9b566f386bc)
+- [lmx\_cephes\_exp10](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_97202826a3bde671)
+- [lmx\_cephes\_expx2](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_0bbde0c5eb7d50c6)
+- [lmx\_cephes\_fabs](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2603c5b1ed9f2fc2)
+- [lmx\_cephes\_fdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c453e31f54c0feda)
+- [lmx\_cephes\_fdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_996fbef5919c8956)
+- [lmx\_cephes\_fdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_dcae7805832092b5)
+- [lmx\_cephes\_gamma](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_6bf54a6c5d8fab87)
+- [lmx\_cephes\_gdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_41ebe945bc9f9968)
+- [lmx\_cephes\_gdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_566a23eb87d7595d)
+- [lmx\_cephes\_hyp2f0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c15fae9fbbe95bd2)
+- [lmx\_cephes\_hyp2f1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_50287f84c7eb321c)
+- [lmx\_cephes\_hyperg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2ab82dd99bb7d232)
+- [lmx\_cephes\_hypot](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_20a89ab2d387434d)
+- [lmx\_cephes\_i0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7b69cf027ab912fc)
+- [lmx\_cephes\_i0e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_59ef14d2fa826279)
+- [lmx\_cephes\_i1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b394033154b56874)
+- [lmx\_cephes\_i1e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_f40f329e00ddff66)
+- [lmx\_cephes\_igam](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ed9f71827176b4eb)
+- [lmx\_cephes\_igamc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ff5664c65ac90418)
+- [lmx\_cephes\_igami](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_30214e8682b4a6d1)
+- [lmx\_cephes\_incbet](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_be93f7badc87f7dd)
+- [lmx\_cephes\_incbi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_58112c544d8114ce)
+- [lmx\_cephes\_isfinite](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_df723c3806466f09)
+- [lmx\_cephes\_isnan](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fb1d2f31c3d08586)
+- [lmx\_cephes\_iv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_4c2d3f6dc47dd96f)
+- [lmx\_cephes\_j0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_616cc384f435c862)
+- [lmx\_cephes\_j1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fde57f70be327a65)
+- [lmx\_cephes\_jn](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_017328047092df67)
+- [lmx\_cephes\_jv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fbe34eb57b8fec77)
+- [lmx\_cephes\_k0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_8a8f219dc59e0f23)
+- [lmx\_cephes\_k0e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7783b2f99901ada6)
+- [lmx\_cephes\_k1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_082329147ff27dab)
+- [lmx\_cephes\_k1e](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_fe3606bfbf803200)
+- [lmx\_cephes\_kn](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_1f8627eb51453e62)
+- [lmx\_cephes\_kolmogi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_8d0c572c6f8a0a5f)
+- [lmx\_cephes\_kolmogorov](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_352d21b2df962a7b)
+- [lmx\_cephes\_lbeta](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_c9fb036b4deff8fa)
+- [lmx\_cephes\_lgam](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_80a79e8e9c782b07)
+- [lmx\_cephes\_log1p](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ac06760dd65e0edb)
+- [lmx\_cephes\_mtherr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_2a187df77e099022)
+- [lmx\_cephes\_nbdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_ea507ad91d925964)
+- [lmx\_cephes\_nbdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7807d590b7e6205e)
+- [lmx\_cephes\_nbdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b073c73baa3ee385)
+- [lmx\_cephes\_ndtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b6c2d7ef91645c69)
+- [lmx\_cephes\_ndtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_f95e398fdfa64a9a)
+- [lmx\_cephes\_onef2](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_3887f01ee3306290)
+- [lmx\_cephes\_p1evl](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a055bd6490b30c33)
+- [lmx\_cephes\_pdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_16fdb4ea79d2f459)
+- [lmx\_cephes\_pdtrc](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_091c70c14424b659)
+- [lmx\_cephes\_pdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a5ad1332305dd793)
+- [lmx\_cephes\_polevl](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_36c7d9582c3b9667)
+- [lmx\_cephes\_psi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_9c1524978f2145f9)
+- [lmx\_cephes\_radian](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b34f901217b6203d)
+- [lmx\_cephes\_signbit](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_48b8519ef3f82eda)
+- [lmx\_cephes\_sindg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_e5fb67267e74e3fb)
+- [lmx\_cephes\_smirnov](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a81ee6f87fe5c0a3)
+- [lmx\_cephes\_smirnovi](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_63f7fc0bed4fb38b)
+- [lmx\_cephes\_stdtr](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_bf6f05ddc57f5e64)
+- [lmx\_cephes\_stdtri](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_e26c6f443f5d18d0)
+- [lmx\_cephes\_struve](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_e6aa6da07e327a33)
+- [lmx\_cephes\_tandg](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_7997c922227d0171)
+- [lmx\_cephes\_threef0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_b682b2a0c3c3a97c)
+- [lmx\_cephes\_y0](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_85e7ada6e657044e)
+- [lmx\_cephes\_y1](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_978dd0d6fe5fa5f7)
+- [lmx\_cephes\_yn](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_a8eb03180ce9191b)
+- [lmx\_cephes\_yv](../read.html?doc=docs/core_catalog/bindings/help/base_cephes.ru.md&lang=ru#method-capi_8c7bbe4f67ddc74f)
+
+**Математические операторы**
+
+- [lmx\_cephes\_struve](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_e6aa6da07e327a33)
+- [lmx\_cephes\_isfinite](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_df723c3806466f09)
+- [lmx\_cephes\_isnan](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fb1d2f31c3d08586)
+- [lmx\_cephes\_signbit](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_48b8519ef3f82eda)
+- [lmx\_cephes\_fabs](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2603c5b1ed9f2fc2)
+- [lmx\_cephes\_incbet](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_be93f7badc87f7dd)
+- [lmx\_cephes\_incbi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_58112c544d8114ce)
+- [lmx\_cephes\_cosdg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_3b1a44b875dcf302)
+- [lmx\_cephes\_cosm1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_800edf20ab65f556)
+- [lmx\_cephes\_cot](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_20613088699937fa)
+- [lmx\_cephes\_cotdg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ac1e6f999e920703)
+- [lmx\_cephes\_hypot](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_20a89ab2d387434d)
+- [lmx\_cephes\_radian](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b34f901217b6203d)
+- [lmx\_cephes\_sindg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_e5fb67267e74e3fb)
+- [lmx\_cephes\_tandg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7997c922227d0171)
+- [lmx\_cephes\_airy](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4471672649e43562)
+- [lmx\_cephes\_beta](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_3d4cb6851988156f)
+- [lmx\_cephes\_erf](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_24f08cafb8396540)
+- [lmx\_cephes\_erfc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2244a9b566f386bc)
+- [lmx\_cephes\_exp10](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_97202826a3bde671)
+- [lmx\_cephes\_expx2](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_0bbde0c5eb7d50c6)
+- [lmx\_cephes\_gamma](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_6bf54a6c5d8fab87)
+- [lmx\_cephes\_hyp2f0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c15fae9fbbe95bd2)
+- [lmx\_cephes\_hyp2f1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_50287f84c7eb321c)
+- [lmx\_cephes\_hyperg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2ab82dd99bb7d232)
+- [lmx\_cephes\_i0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7b69cf027ab912fc)
+- [lmx\_cephes\_i0e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_59ef14d2fa826279)
+- [lmx\_cephes\_i1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b394033154b56874)
+- [lmx\_cephes\_i1e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_f40f329e00ddff66)
+- [lmx\_cephes\_igam](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ed9f71827176b4eb)
+- [lmx\_cephes\_igamc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ff5664c65ac90418)
+- [lmx\_cephes\_igami](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_30214e8682b4a6d1)
+- [lmx\_cephes\_iv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4c2d3f6dc47dd96f)
+- [lmx\_cephes\_j0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_616cc384f435c862)
+- [lmx\_cephes\_j1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fde57f70be327a65)
+- [lmx\_cephes\_jn](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_017328047092df67)
+- [lmx\_cephes\_jv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fbe34eb57b8fec77)
+- [lmx\_cephes\_k0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_8a8f219dc59e0f23)
+- [lmx\_cephes\_k0e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7783b2f99901ada6)
+- [lmx\_cephes\_k1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_082329147ff27dab)
+- [lmx\_cephes\_k1e](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_fe3606bfbf803200)
+- [lmx\_cephes\_kn](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_1f8627eb51453e62)
+- [lmx\_cephes\_lbeta](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c9fb036b4deff8fa)
+- [lmx\_cephes\_lgam](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_80a79e8e9c782b07)
+- [lmx\_cephes\_log1p](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ac06760dd65e0edb)
+- [lmx\_cephes\_onef2](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_3887f01ee3306290)
+- [lmx\_cephes\_psi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_9c1524978f2145f9)
+- [lmx\_cephes\_threef0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b682b2a0c3c3a97c)
+- [lmx\_cephes\_y0](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_85e7ada6e657044e)
+- [lmx\_cephes\_y1](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_978dd0d6fe5fa5f7)
+- [lmx\_cephes\_yn](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a8eb03180ce9191b)
+- [lmx\_cephes\_yv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_8c7bbe4f67ddc74f)
+- [lmx\_cephes\_cabs](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c97bb84f7b8a882e)
+- [lmx\_cephes\_cadd](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_1891ff982e551417)
+- [lmx\_cephes\_ccot](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_21d837b2e725e75e)
+- [lmx\_cephes\_cdiv](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_849cbfc54ee1a1ad)
+- [lmx\_cephes\_cmov](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b0d7f99d1ecf9620)
+- [lmx\_cephes\_cmul](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4a7215282768c204)
+- [lmx\_cephes\_cneg](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_38193f032414c977)
+- [lmx\_cephes\_csub](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_476aee6ffab92ca6)
+- [lmx\_cephes\_chbevl](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_66074631b0733a60)
+- [lmx\_cephes\_p1evl](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a055bd6490b30c33)
+- [lmx\_cephes\_polevl](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_36c7d9582c3b9667)
+- [lmx\_cephes\_bdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_944098d887a1b712)
+- [lmx\_cephes\_bdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_cade60fb8ada0294)
+- [lmx\_cephes\_bdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b89a6ce7ab3a785c)
+- [lmx\_cephes\_btdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_97ca91320d4524d0)
+- [lmx\_cephes\_chdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_4b624741c193ecc4)
+- [lmx\_cephes\_chdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7bd4717bd33137aa)
+- [lmx\_cephes\_chdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_604d86165337f9ca)
+- [lmx\_cephes\_drand](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_abc34594e0e81356)
+- [lmx\_cephes\_fdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_c453e31f54c0feda)
+- [lmx\_cephes\_fdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_996fbef5919c8956)
+- [lmx\_cephes\_fdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_dcae7805832092b5)
+- [lmx\_cephes\_gdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_41ebe945bc9f9968)
+- [lmx\_cephes\_gdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_566a23eb87d7595d)
+- [lmx\_cephes\_kolmogi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_8d0c572c6f8a0a5f)
+- [lmx\_cephes\_kolmogorov](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_352d21b2df962a7b)
+- [lmx\_cephes\_nbdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_ea507ad91d925964)
+- [lmx\_cephes\_nbdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_7807d590b7e6205e)
+- [lmx\_cephes\_nbdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b073c73baa3ee385)
+- [lmx\_cephes\_ndtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_b6c2d7ef91645c69)
+- [lmx\_cephes\_ndtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_f95e398fdfa64a9a)
+- [lmx\_cephes\_pdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_16fdb4ea79d2f459)
+- [lmx\_cephes\_pdtrc](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_091c70c14424b659)
+- [lmx\_cephes\_pdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a5ad1332305dd793)
+- [lmx\_cephes\_smirnov](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_a81ee6f87fe5c0a3)
+- [lmx\_cephes\_smirnovi](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_63f7fc0bed4fb38b)
+- [lmx\_cephes\_stdtr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_bf6f05ddc57f5e64)
+- [lmx\_cephes\_stdtri](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_e26c6f443f5d18d0)
+- [lmx\_cephes\_mtherr](../read.html?doc=html/operators/math.ru.md&lang=ru#reading-method-capi_2a187df77e099022)
+
+</details>

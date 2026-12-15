@@ -971,6 +971,7 @@ def current_method_help(catalogue, index, help_index):
     from method_help import enrich_binding_contracts
     from argument_help import enrich_argument_meanings, load_argument_help
     from external_references import enrich_external_references, load_external_references
+    from reading_links import attach_reading_topics, load_reading_topics
     from build_adapter_drafts import source_locations
     from implementation_help import enrich_records, load_index
 
@@ -982,6 +983,7 @@ def current_method_help(catalogue, index, help_index):
             "third_party/lmx_c99_compact/SOURCES.json").read_bytes())
         components = {row["id"]: row for row in source_document["components"]}
         records = enrich_external_references(records, components, reference_config)
+    records = attach_reading_topics(records, load_reading_topics(catalogue))
     locations = {}
     for record in records.values():
         if not record["available"]:
@@ -1157,6 +1159,16 @@ def sitemap_document(base):
             source = "docs/spec/patterns/" + name
             docs.append(source)
             paths[lang] = "html/read.html?" + urlencode({"doc": source, "lang": lang})
+        add_pair(paths)
+    # The same leaves belong to the reference and the reading hierarchy.
+    # Publish each language pair once; no separate copies for the two trees.
+    for source in sorted((ROOT / "html/reading").glob("*.en.md")):
+        stem = source.name.removesuffix(".en.md")
+        paths = {}
+        for lang in languages:
+            name = f"html/reading/{stem}.{lang}.md"
+            docs.append(name)
+            paths[lang] = "html/read.html?" + urlencode({"doc": name, "lang": lang})
         add_pair(paths)
     for name in docs:
         if not (ROOT / name).is_file():

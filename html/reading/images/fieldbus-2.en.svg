@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<title id="title">Identifiers and payloads have different roles</title>
+<desc id="description">This schematic frame separates identification or priority, data and error detection; exact structure depends on the protocol.</desc>
+<metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#fff9ef"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<tspan x="460" dy="0">Identifiers and payloads have different roles</tspan>
+</text>
+<rect x="80" y="185" width="142" height="155" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
+<text x="151" y="268.77" text-anchor="middle" font-size="19" fill="#24324a">
+<tspan x="151" dy="0">Identifier</tspan>
+</text>
+<rect x="230" y="185" width="272" height="155" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
+<text x="366" y="270.42" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="366" dy="0">Payload</tspan>
+</text>
+<rect x="510" y="185" width="302" height="155" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
+<text x="661" y="270.42" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="661" dy="0">Error check</tspan>
+</text>
+<line x1="90" y1="405" x2="815" y2="405" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
+<text x="460" y="455" text-anchor="middle" font-size="24" fill="#24324a">
+<tspan x="460" dy="0">record</tspan>
+</text>
+</g>
+</svg>

@@ -62,7 +62,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5c55989ab83d6f48).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_5c55989ab83d6f48"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532)
 
@@ -91,7 +93,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bb74b73b35094a2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_5bb74b73b35094a2"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355)
 
@@ -116,7 +120,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2bd6e4f6532a56b5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2bd6e4f6532a56b5"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441)
 
@@ -154,7 +160,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bde3e99fb7c38eaa).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_bde3e99fb7c38eaa"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598)
 
@@ -172,7 +180,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eabf091a57387b23).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_eabf091a57387b23"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390)
 
@@ -202,7 +212,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ca643d15856b170c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ca643d15856b170c"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405)
 
@@ -231,7 +243,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a2a01e26d3708aa8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a2a01e26d3708aa8"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397)
 
@@ -258,7 +272,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d025311c594369c3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_d025311c594369c3"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407)
 
@@ -276,7 +292,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c2a93e7f95d112a7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c2a93e7f95d112a7"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610)
 
@@ -311,7 +329,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_30afa1f6ae05543a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_30afa1f6ae05543a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343)
 
@@ -329,7 +349,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1f3cd0042ad3460d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_1f3cd0042ad3460d"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584)
 
@@ -347,7 +369,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c26ff7340a8e52d5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c26ff7340a8e52d5"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362)
 
@@ -374,7 +398,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a1c4b0d22b097ff1).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a1c4b0d22b097ff1"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319)
 
@@ -402,7 +428,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_572f1648d8ca40a0).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_572f1648d8ca40a0"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382)
 
@@ -439,7 +467,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2f15a2a0fee8a0fd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2f15a2a0fee8a0fd"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390)
 
@@ -473,7 +503,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f00fc103fd28b9a5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f00fc103fd28b9a5"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362)
 
@@ -498,7 +530,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f873a67c69bb23c7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f873a67c69bb23c7"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374)
 
@@ -525,7 +559,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d307ed394366d75a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_d307ed394366d75a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692)
 
@@ -550,7 +586,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f7ca4e19496bb2a3).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f7ca4e19496bb2a3"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708)
 
@@ -578,7 +616,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ce9357ef813eeca1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ce9357ef813eeca1"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720)
 
@@ -606,7 +646,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b835b94b91ad8ca).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6b835b94b91ad8ca"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736)
 
@@ -634,7 +676,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d9e629ddcc3bd2c2).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_d9e629ddcc3bd2c2"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557)
 
@@ -652,7 +696,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cc453a7502d3306f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_cc453a7502d3306f"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678)
 
@@ -682,7 +728,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0b514b3eebfc27a8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0b514b3eebfc27a8"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476)
 
@@ -709,7 +757,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e82a6e52f1b029bd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_e82a6e52f1b029bd"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491)
 
@@ -738,7 +788,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a859ef4368d5f671).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a859ef4368d5f671"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424)
 
@@ -758,7 +810,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_97eb7b36643214ec).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_97eb7b36643214ec"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374)
 
@@ -776,7 +830,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2d1f2062c011cdc9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2d1f2062c011cdc9"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546)
 
@@ -804,7 +860,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_5bee38a79ea80d33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_5bee38a79ea80d33"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505)
 
@@ -831,7 +889,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e09ff1a1d859d314).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_e09ff1a1d859d314"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453)
 
@@ -862,7 +922,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e0a60e7e1a88893c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_e0a60e7e1a88893c"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557)
 
@@ -880,7 +942,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_65418e68c6f93782).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_65418e68c6f93782"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569)
 
@@ -898,7 +962,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_41f9e215b852c997).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_41f9e215b852c997"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296)
 
@@ -928,7 +994,9 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a77bb545a0e13832).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a77bb545a0e13832"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 ### URLs and headers
 
@@ -965,7 +1033,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a9bcb9001b826de8).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a9bcb9001b826de8"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577)
 
@@ -983,7 +1053,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8d397bf731d9387).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c8d397bf731d9387"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189)
 
@@ -999,7 +1071,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ba1410d6e7124574).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ba1410d6e7124574"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012)
 
@@ -1031,7 +1105,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_aca1b0c41c18e394).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_aca1b0c41c18e394"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999)
 
@@ -1058,7 +1134,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7c8a493b0c15e0d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_7c8a493b0c15e0d6"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799)
 
@@ -1086,7 +1164,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_e69be39f4123204a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_e69be39f4123204a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953)
 
@@ -1121,7 +1201,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4ab9d71eac35d880).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_4ab9d71eac35d880"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871)
 
@@ -1151,7 +1233,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fb1a937be8260ae5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_fb1a937be8260ae5"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604)
 
@@ -1169,7 +1253,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c29a56ba008f85b1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c29a56ba008f85b1"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524)
 
@@ -1187,7 +1273,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_70426f64163af811).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_70426f64163af811"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530)
 
@@ -1205,7 +1293,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea263fd03fca2bf0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ea263fd03fca2bf0"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575)
 
@@ -1230,7 +1320,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_31fd7fe4a4d98f33).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_31fd7fe4a4d98f33"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649)
 
@@ -1248,7 +1340,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dde82ef222567dd0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_dde82ef222567dd0"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464)
 
@@ -1279,7 +1373,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0bd1651f57b30cb7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0bd1651f57b30cb7"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567)
 
@@ -1304,7 +1400,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d5b4aa672cefdbaa).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_d5b4aa672cefdbaa"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615)
 
@@ -1322,7 +1420,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2945dc244802ed8d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2945dc244802ed8d"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623)
 
@@ -1351,7 +1451,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6dbd4c370c500b40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6dbd4c370c500b40"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629)
 
@@ -1369,7 +1471,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8c22f772b9cd6324).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_8c22f772b9cd6324"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658)
 
@@ -1387,7 +1491,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_584bc9543b27f114).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_584bc9543b27f114"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635)
 
@@ -1405,7 +1511,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b9de77590c65db88).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b9de77590c65db88"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642)
 
@@ -1423,7 +1531,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_275ad9585942f592).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_275ad9585942f592"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648)
 
@@ -1441,7 +1551,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6b7d430b789b8bb9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6b7d430b789b8bb9"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845)
 
@@ -1472,7 +1584,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_11e6c46eaa259ebc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_11e6c46eaa259ebc"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330)
 
@@ -1490,7 +1604,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c3055195b88196ac).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c3055195b88196ac"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974)
 
@@ -1508,7 +1624,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_9194d51498631c40).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_9194d51498631c40"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435)
 
@@ -1560,7 +1678,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_3e8b8c34c2a5ef50).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_3e8b8c34c2a5ef50"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857)
 
@@ -1578,7 +1698,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_95e8edce9deafbc9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_95e8edce9deafbc9"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750)
 
@@ -1596,7 +1718,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c8592880e75d0027).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_c8592880e75d0027"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763)
 
@@ -1614,7 +1738,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_32a14deeb59b959d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_32a14deeb59b959d"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776)
 
@@ -1632,7 +1758,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_63284acaba0f8d5d).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_63284acaba0f8d5d"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829)
 
@@ -1650,7 +1778,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0db2fd4182333b1e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0db2fd4182333b1e"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789)
 
@@ -1668,7 +1798,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_fe2099d9698240ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_fe2099d9698240ab"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802)
 
@@ -1686,7 +1818,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_913eed7aff7d782a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_913eed7aff7d782a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815)
 
@@ -1704,7 +1838,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_55ef37ee5d4da2b6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_55ef37ee5d4da2b6"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353)
 
@@ -1735,7 +1871,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_d3fad805c50bd30e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_d3fad805c50bd30e"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282)
 
@@ -1765,7 +1903,9 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_552fcee1a0970684).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_552fcee1a0970684"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 ### Connection and request objects
 
@@ -1806,7 +1946,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dd8499459c0f7981).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_dd8499459c0f7981"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923)
 
@@ -1827,7 +1969,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_93388c2d02ca7f83).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_93388c2d02ca7f83"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899)
 
@@ -1848,7 +1992,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b1371f0f91385957).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b1371f0f91385957"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449)
 
@@ -1873,7 +2019,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dfc597a067da642c).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_dfc597a067da642c"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455)
 
@@ -1899,7 +2047,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6e39fed00f6fbf29).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6e39fed00f6fbf29"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420)
 
@@ -1921,7 +2071,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_bea85a12ccce48b0).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_bea85a12ccce48b0"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465)
 
@@ -1939,7 +2091,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82018826c2951d6).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b82018826c2951d6"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430)
 
@@ -1957,7 +2111,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_7ee680783acce6ab).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_7ee680783acce6ab"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299)
 
@@ -1975,7 +2131,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_8aad19b3b26eaf43).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_8aad19b3b26eaf43"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440)
 
@@ -1993,7 +2151,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_002082a19f16e198).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_002082a19f16e198"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309)
 
@@ -2026,7 +2186,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_a226a6613f60cb53).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_a226a6613f60cb53"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312)
 
@@ -2051,7 +2213,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_454bed15c66250e1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_454bed15c66250e1"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215)
 
@@ -2069,7 +2233,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_efeeccb38c2a0cf7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_efeeccb38c2a0cf7"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227)
 
@@ -2087,7 +2253,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_895c80bc392058f9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_895c80bc392058f9"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240)
 
@@ -2115,7 +2283,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_b82ff23275d63f4c).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_b82ff23275d63f4c"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277)
 
@@ -2133,7 +2303,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_357fefcb26579f06).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_357fefcb26579f06"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168)
 
@@ -2151,7 +2323,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_35271eff872f1dc9).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_35271eff872f1dc9"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201)
 
@@ -2169,7 +2343,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0399a7df95b2ea8f).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0399a7df95b2ea8f"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179)
 
@@ -2185,7 +2361,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_1d8a18a8801fe72a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_1d8a18a8801fe72a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251)
 
@@ -2203,7 +2381,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0800f58d49cee447).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0800f58d49cee447"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262)
 
@@ -2221,7 +2401,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f92bcee24dbc9359).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f92bcee24dbc9359"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285)
 
@@ -2239,7 +2421,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_dcb9ed19dc55d4f7).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_dcb9ed19dc55d4f7"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330)
 
@@ -2273,7 +2457,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_6955299b877232a1).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_6955299b877232a1"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545)
 
@@ -2291,7 +2477,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01da5910a3d4e38f).
 
-  **Further reading:** [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_01da5910a3d4e38f"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585)
 
@@ -2309,7 +2497,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_43b8199b89b4be7e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_43b8199b89b4be7e"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514)
 
@@ -2335,7 +2525,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01e221f9c5152015).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_01e221f9c5152015"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478)
 
@@ -2353,7 +2545,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_cfb17dc50d213332).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_cfb17dc50d213332"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498)
 
@@ -2371,7 +2565,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4016acbccf745e1a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_4016acbccf745e1a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504)
 
@@ -2389,7 +2585,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_4e94d138804d657e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_4e94d138804d657e"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594)
 
@@ -2405,7 +2603,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_f5b1db26f13cd9cc).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_f5b1db26f13cd9cc"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569)
 
@@ -2421,7 +2621,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_152274f7869665cd).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_152274f7869665cd"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488)
 
@@ -2452,7 +2654,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eb45204751b91773).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_eb45204751b91773"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463)
 
@@ -2477,7 +2681,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_eeac49bf6df4d820).
 
-  **Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_eeac49bf6df4d820"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551)
 
@@ -2503,7 +2709,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_2c53daff04bab4c5).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_2c53daff04bab4c5"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624)
 
@@ -2521,7 +2729,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_0664615b530cd24e).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_0664615b530cd24e"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636)
 
@@ -2549,7 +2759,9 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ec08f0282f0c5a54).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_ec08f0282f0c5a54"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 - [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664)
 
@@ -2577,6 +2789,8 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Full method reference](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_01f61cd6724b1a3a).
 
-  **Further reading:** [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer) · [Wikipedia: HTTP](https://en.wikipedia.org/wiki/HTTP) · [Wikipedia: Event-driven programming](https://en.wikipedia.org/wiki/Event-driven_programming) · [Repository: libevent](https://github.com/libevent/libevent)
+  <a id="reading-method-capi_01f61cd6724b1a3a"></a>
+
+  [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
 [All operator groups](../operators.en.md) · [Network events](net-event.en.md)

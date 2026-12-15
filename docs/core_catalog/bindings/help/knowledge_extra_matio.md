@@ -84,7 +84,7 @@ index = \sum\limits_{k=0}^{RANK-1} [(s_k - 1) \prod\limits_{l=0}^{k} D_l ]
 
 Source: [mat.c:2163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2163) · [matio.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-342) · [LMX adapter: document.lm2:68659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68659) · [matio.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-343) · [LMX adapter: document.lm2:68659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68659)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_1bb3065c6ee5943c"></a>
@@ -133,7 +133,7 @@ index = \sum\limits_{k=0}^{RANK-1} [(s_k - 1) \prod\limits_{l=0}^{k} D_l ]
 
 Source: [mat.c:2211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2211) · [matio.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-344) · [LMX adapter: document.lm2:68690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68690)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_8495062b4e612b53"></a>
@@ -183,7 +183,7 @@ L = index - \sum\limits_{l = k}^{RANK - 1} s_k \prod\limits_{m = 0}^{k} D_m
 
 Source: [mat.c:2253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2253) · [matio.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-346) · [LMX adapter: document.lm2:68674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68674)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_08e99f1257bce819"></a>
@@ -233,7 +233,7 @@ L = index - \sum\limits_{l = k}^{RANK - 1} s_k \prod\limits_{m = 0}^{k} D_m
 
 Source: [mat.c:2295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2295) · [matio.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-347) · [LMX adapter: document.lm2:68707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68707)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_970060d7a2afaa63"></a>
@@ -272,7 +272,7 @@ Closes the given Matlab MAT file and frees any memory with it.
 
 Source: [mat.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-919) · [matio.h:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-276) · [LMX adapter: document.lm2:69263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69263)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_892d5a89fbe4c2b6"></a>
@@ -321,7 +321,7 @@ NULL terminated.
 
 Source: [mat.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-667) · [matio.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-273) · [LMX adapter: document.lm2:68561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68561) · [matio.h:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-275) · [LMX adapter: document.lm2:68561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68561)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_764572380f522dcf"></a>
@@ -350,7 +350,7 @@ EXTERN void Mat_Critical ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 Source: [matio.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-257) · [LMX description: knowledge_extra_matio.lmx:52](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=en#line-52) · [io.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-377)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_92577a2fdaafba24"></a>
@@ -380,7 +380,7 @@ EXTERN int Mat_DebugMessage ( int level , const char * format , ... ) MATIO_FORM
 
 Source: [matio.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-266) · [LMX description: knowledge_extra_matio.lmx:53](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=en#line-53) · [io.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-329) · [io.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-328)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_726c9349a840d28c"></a>
@@ -409,7 +409,7 @@ EXTERN MATIO_NORETURN void Mat_Error ( const char * format , ... ) MATIO_NORETUR
 
 Source: [matio.h:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-258) · [LMX description: knowledge_extra_matio.lmx:54](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=en#line-54) · [io.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-394)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_7aace6b0c4141e69"></a>
@@ -449,7 +449,7 @@ Gets a list of the variables of a MAT file
 
 Source: [mat.c:1037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1037) · [matio.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-282) · [LMX adapter: document.lm2:69066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69066)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_628668d4fc2e7f43"></a>
@@ -488,7 +488,7 @@ Gets the file access mode of the given MAT file
 
 Source: [mat.c:973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-973) · [matio.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-278) · [LMX adapter: document.lm2:69164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69164)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_c40510c58bb2f1c4"></a>
@@ -527,7 +527,7 @@ Gets the filename for the given MAT file
 
 Source: [mat.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-989) · [matio.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-279) · [LMX adapter: document.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69186)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_5e27162d17a3dbe7"></a>
@@ -566,7 +566,7 @@ Gets the header for the given MAT file
 
 Source: [mat.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1005) · [matio.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-280) · [LMX adapter: document.lm2:69186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69186)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_6e2028f0726b0831"></a>
@@ -609,7 +609,7 @@ Gets the version number of the library
 
 Source: [mat.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-649) · [matio.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-251) · [LMX adapter: document.lm2:69250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69250) · [matio.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-252) · [LMX adapter: document.lm2:69250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69250)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_dac68f6e93d5db8a"></a>
@@ -648,7 +648,7 @@ Gets the version of the given MAT file
 
 Source: [mat.c:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1021) · [matio.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-281) · [LMX adapter: document.lm2:69175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69175)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_14a09d69a1866858"></a>
@@ -695,7 +695,7 @@ of strings should have NULL as its last element
 
 Source: [io.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-408) · [matio.h:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-260) · [LMX adapter: document.lm2:68491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68491)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_145845907154d34d"></a>
@@ -725,7 +725,7 @@ document\matrix\matio\Mat_LogClose()
 
 Source: [io.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-428) · [matio.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-262) · [LMX adapter: document.lm2:69144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69144)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_d8c13f6aae912530"></a>
@@ -757,7 +757,7 @@ document\matrix\matio\Mat_LogInit(input_prog_name)
 
 Source: [io.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-443) · [matio.h:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-261) · [LMX adapter: document.lm2:68479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68479)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_ccef6c225b427574"></a>
@@ -790,7 +790,7 @@ document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
 
 Source: [io.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-463) · [matio.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-263) · [LMX adapter: document.lm2:68547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68547)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_34106572540ce0cb"></a>
@@ -819,7 +819,7 @@ EXTERN int Mat_Message ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 Source: [matio.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-265) · [LMX description: knowledge_extra_matio.lmx:65](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=en#line-65) · [io.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-304)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_a87a9710926dc74f"></a>
@@ -860,7 +860,7 @@ Tries to open a Matlab MAT file with the given name
 
 Source: [mat.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-709) · [matio.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-277) · [LMX adapter: document.lm2:68606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68606)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_e4a0fd5db1f648b0"></a>
@@ -899,7 +899,7 @@ Rewinds a Matlab MAT file to the first variable
 
 Source: [mat.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1120) · [matio.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-283) · [LMX adapter: document.lm2:69263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69263)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_455163f1ae540e99"></a>
@@ -939,7 +939,7 @@ program to determine what information should be printed to the screen
 
 Source: [io.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-285) · [matio.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-256) · [LMX adapter: document.lm2:68525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68525)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_a48212b0db5c35bb"></a>
@@ -982,7 +982,7 @@ programs to determine what information should be printed to the screen
 
 Source: [io.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-268) · [matio.h:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-254) · [LMX adapter: document.lm2:68535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68535) · [matio.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-255) · [LMX adapter: document.lm2:68535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68535)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_3ded817195ca9354"></a>
@@ -1029,7 +1029,7 @@ Calling `run` yields a `EXTERN_size_t` value that another method of the same inp
 
 Source: [io.c:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-500) · [matio.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-269) · [LMX adapter: document.lm2:68502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68502)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_27196d4aa267f7d1"></a>
@@ -1068,7 +1068,7 @@ Returns the size (in bytes) of the matlab class class_type
 
 Source: [mat.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1148) · [matio.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-270) · [LMX adapter: document.lm2:68514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68514)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_62bdea1956fd1b3b"></a>
@@ -1112,7 +1112,7 @@ deprecated: Use Mat_VarAddStructField2 instead.
 
 Source: [matvar_struct.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-119) · [matio.h:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-304) · [LMX adapter: document.lm2:69080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69080)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_23f1404b2baccebe"></a>
@@ -1149,7 +1149,7 @@ Allocates memory for a new matvar_t and initializes all the fields
 
 Source: [mat.c:1196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1196) · [matio.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-285) · [LMX adapter: document.lm2:69153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69153) · [matio.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-286) · [LMX adapter: document.lm2:69153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69153)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_0bc89ff60791ba18"></a>
@@ -1234,7 +1234,7 @@ To create a cell array of size 3x2:
 
 Source: [mat.c:1251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1251) · [matio.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-287) · [LMX adapter: document.lm2:68577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68577)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_c3526c350f5e7f2a"></a>
@@ -1270,7 +1270,7 @@ document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input
 
 Source: [matvar_struct.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-80) · [matio.h:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-290) · [LMX adapter: document.lm2:68639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68639)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_73592af256724ed5"></a>
@@ -1305,7 +1305,7 @@ document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims inpu
 
 Source: [matvar_struct.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-97) · [matio.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-293) · [LMX adapter: document.lm2:68621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68621)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_237f5b0c5033445d"></a>
@@ -1338,7 +1338,7 @@ document\matrix\matio\Mat_VarDelete(input_mat input_name)
 
 Source: [mat.c:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1589) · [matio.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-295) · [LMX adapter: document.lm2:68915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68915)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_7208cb418400d258"></a>
@@ -1378,7 +1378,7 @@ Provides a clean function for duplicating a matvar_t structure.
 
 Source: [mat.c:1736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1736) · [matio.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-296) · [LMX adapter: document.lm2:68807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68807)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_d28005bff9ff7151"></a>
@@ -1418,7 +1418,7 @@ MAT variable if it's non-NULL and MAT_F_DONT_COPY_DATA was not used.
 
 Source: [mat.c:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-1976) · [matio.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-297) · [LMX adapter: document.lm2:69300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69300)
 
-**Further reading:** [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_791506cf277c7a8a"></a>
@@ -1459,7 +1459,7 @@ MAT file must be a version 5 matlab file.
 
 Source: [matvar_cell.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-13) · [matio.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-298) · [LMX adapter: document.lm2:68823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68823)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_239ec5a73ac5ce57"></a>
@@ -1507,7 +1507,7 @@ Note that this function is limited to structure arrays with a rank less than
 
 Source: [matvar_cell.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-42) · [matio.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-299) · [LMX adapter: document.lm2:68773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68773)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_cd8ffccbfb291340"></a>
@@ -1553,7 +1553,7 @@ MAT file version must be 5.
 
 Source: [matvar_cell.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-132) · [matio.h:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-301) · [LMX adapter: document.lm2:68849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68849)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_04da0cb78b52aa8b"></a>
@@ -1585,7 +1585,7 @@ document\matrix\matio\Mat_VarGetClassName(input_matvar)
 
 Source: [mat.c:2642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2642) · [matio.h:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-317) · [LMX adapter: document.lm2:69238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69238)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_9c415487db8ccc25"></a>
@@ -1624,7 +1624,7 @@ Returns the number of fields in the given structure.
 
 Source: [matvar_struct.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-184) · [matio.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-303) · [LMX adapter: document.lm2:69216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69216)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_566426dd470ad09a"></a>
@@ -1671,7 +1671,7 @@ Calling `run` yields a `EXTERN_size_t` value that another method of the same inp
 
 Source: [mat.c:2339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2339) · [matio.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-302) · [LMX adapter: document.lm2:69205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69205)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_7a91f8e86d57b5b4"></a>
@@ -1713,7 +1713,7 @@ Returns a pointer to the structure field at the given 0-relative index.
 
 Source: [matvar_struct.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-311) · [matio.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-310) · [LMX adapter: document.lm2:68882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68882)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_1d71c3566bddee65"></a>
@@ -1754,7 +1754,7 @@ Returns a pointer to the structure field at the given 0-relative index.
 
 Source: [matvar_struct.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-225) · [matio.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-306) · [LMX adapter: document.lm2:68900](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68900)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_f2d2e7cebbf0bc28"></a>
@@ -1795,7 +1795,7 @@ Returns a pointer to the structure field at the given 0-relative index.
 
 Source: [matvar_struct.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-265) · [matio.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-308) · [LMX adapter: document.lm2:68757](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68757)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_3f3a7e3d35995321"></a>
@@ -1835,7 +1835,7 @@ internal to the structure and should not be free'd.
 
 Source: [matvar_struct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-205) · [matio.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-305) · [LMX adapter: document.lm2:69227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69227)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_33d85b3493421b06"></a>
@@ -1885,7 +1885,7 @@ Note that this function is limited to structure arrays with a rank less than
 
 Source: [matvar_struct.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-352) · [matio.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-312) · [LMX adapter: document.lm2:68789](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68789)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_177def12c9bebcc3"></a>
@@ -1933,7 +1933,7 @@ MAT file version must be 5.
 
 Source: [matvar_struct.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-482) · [matio.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-314) · [LMX adapter: document.lm2:68865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68865)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_e2d36f969794f612"></a>
@@ -1973,7 +1973,7 @@ Prints to stdout the values of the `matvar_t` structure
 
 Source: [mat.c:2473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2473) · [matio.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-316) · [LMX adapter: document.lm2:68836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68836)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_bf36a80a4343004e"></a>
@@ -2014,7 +2014,7 @@ Reads the next variable in the Matlab MAT file
 
 Source: [mat.c:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2931) · [matio.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-318) · [LMX adapter: document.lm2:68928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68928)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_31f6e2ce10ae92fc"></a>
@@ -2059,7 +2059,7 @@ Mat_VarReadInfo.
 
 Source: [mat.c:2661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2661) · [matio.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-319) · [LMX adapter: document.lm2:69026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69026)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_f90828da1c2361cb"></a>
@@ -2099,7 +2099,7 @@ Allocates memory and reads the data for a given matlab variable.
 
 Source: [mat.c:2718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2718) · [matio.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-321) · [LMX adapter: document.lm2:68976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68976)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_9873043966bb4106"></a>
@@ -2144,7 +2144,7 @@ variable must have been read by Mat_VarReadInfo.
 
 Source: [mat.c:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2739) · [matio.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-322) · [LMX adapter: document.lm2:69046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69046)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_b00ed6a7aa741087"></a>
@@ -2187,7 +2187,7 @@ Matlab MAT file
 
 Source: [mat.c:2863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2863) · [matio.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-324) · [LMX adapter: document.lm2:68928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68928)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_220bffe162dc5319"></a>
@@ -2227,7 +2227,7 @@ Reads the next variable in the Matlab MAT file
 
 Source: [mat.c:2980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2980) · [matio.h:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-325) · [LMX adapter: document.lm2:69281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69281)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_a07a016d3b1b45d7"></a>
@@ -2269,7 +2269,7 @@ file is positioned past the current variable.
 
 Source: [mat.c:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2795) · [matio.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-327) · [LMX adapter: document.lm2:69281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69281)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_ffb737e24610a0ad"></a>
@@ -2315,7 +2315,7 @@ After reading, the MAT file is positioned past the current variable.
 
 Source: [mat.c:2811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2811) · [matio.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-328) · [LMX adapter: document.lm2:68950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68950)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_66feeedd1079788b"></a>
@@ -2359,7 +2359,7 @@ If skipped tries to read next till accepted or EOF.
 
 Source: [mat.c:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-2994) · [matio.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-326) · [LMX adapter: document.lm2:68950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68950)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_0af762344c187dc4"></a>
@@ -2401,7 +2401,7 @@ Sets the element of the cell array at the given 0-relative index to `cell.`
 
 Source: [matvar_cell.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_cell.c&lang=en#line-170) · [matio.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-330) · [LMX adapter: document.lm2:69112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69112)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_2316a516b93fd30b"></a>
@@ -2445,7 +2445,7 @@ field.
 
 Source: [matvar_struct.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-556) · [matio.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-331) · [LMX adapter: document.lm2:69128](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69128)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_910c71733fbca6f6"></a>
@@ -2488,7 +2488,7 @@ field.
 
 Source: [matvar_struct.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=en#line-597) · [matio.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-333) · [LMX adapter: document.lm2:69094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69094)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_a687c0f2eaeb2bc7"></a>
@@ -2530,7 +2530,7 @@ The variable will be written to the end of the file.
 
 Source: [mat.c:3088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3088) · [matio.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-335) · [LMX adapter: document.lm2:68990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68990)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 <a id="scenario-more_data_matio_matrix"></a>
 **Save a matrix in a MAT file**
@@ -2611,7 +2611,7 @@ not yet exist or appended to the existing variable.
 
 Source: [mat.c:3183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3183) · [matio.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-336) · [LMX adapter: document.lm2:69007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69007)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_dc8135c294f75046"></a>
@@ -2659,7 +2659,7 @@ see: Mat_VarWrite/Mat_VarWriteAppend
 
 Source: [mat.c:3062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3062) · [matio.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-339) · [LMX adapter: document.lm2:68737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68737)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_8fe1b55b76e3e58b"></a>
@@ -2703,7 +2703,7 @@ see: Mat_VarWrite/Mat_VarWriteAppend
 
 Source: [mat.c:3041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=en#line-3041) · [matio.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-338) · [LMX adapter: document.lm2:68723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68723)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_48e5e6df4d812756"></a>
@@ -2733,7 +2733,7 @@ EXTERN int Mat_VerbMessage ( int level , const char * format , ... ) MATIO_FORMA
 
 Source: [matio.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-267) · [LMX description: knowledge_extra_matio.lmx:109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=en#line-109) · [io.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-354) · [io.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-353)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
 
 <a id="method-capi_73704d8df1bc3a3e"></a>
@@ -2762,4 +2762,4 @@ EXTERN void Mat_Warning ( const char * format , ... ) MATIO_FORMATATTR_PRINTF1
 
 Source: [matio.h:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatio.h&lang=en#line-268) · [LMX description: knowledge_extra_matio.lmx:110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fknowledge_extra_matio.lmx&lang=en#line-110) · [io.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=en#line-487)
 
-**Further reading:** [DevDocs: File input/output (related C reference)](https://devdocs.io/c/io) · [Wikipedia: MATLAB](https://en.wikipedia.org/wiki/MATLAB) · [Repository: matio](https://github.com/tbeu/matio)
+[Explore: How scientific datasets keep large arrays together with their meaning](../../../../html/read.html?doc=html/reading/scientific-arrays.en.md&lang=en)

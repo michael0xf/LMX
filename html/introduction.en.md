@@ -70,4 +70,5 @@ Unlike traditional languages, where brevity comes at the cost of control, LMX co
 6. [Source code examples](examples.html?lang=en) — calls, binding, arrays, expressions and failure handling.
 7. [Language operators](operators.html?lang=en) — basic operators and a reference organized by group.
 8. [Project repository](https://github.com/michael0xf/LMX)
-9. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)
+9. [Reading for the Curious](read.html?doc=html/reading/index.en.md&lang=en) — concepts and mechanisms, with explanations, diagrams and source passages.
+10. [Author’s page](https://michael0xf.github.io/lastcontact/michael0xf.html)

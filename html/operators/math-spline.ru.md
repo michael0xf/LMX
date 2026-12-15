@@ -73,7 +73,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_a837e2c0527b211c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_a837e2c0527b211c"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_eval`](../../docs/core_catalog/bindings/math.lm2#L37708)
 
@@ -114,7 +116,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_37afc99e7f92c7fc).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_37afc99e7f92c7fc"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
   <a id="scenario-more_science_linear_spline_point"></a>
   **Точка на линейном сплайне**
@@ -174,7 +178,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_a0ea985dde9d99b2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_a0ea985dde9d99b2"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_knot_at`](../../docs/core_catalog/bindings/math.lm2#L37557)
 
@@ -195,7 +201,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_5170e724aa0e6df2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_5170e724aa0e6df2"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_sample`](../../docs/core_catalog/bindings/math.lm2#L37524)
 
@@ -225,7 +233,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_fac91a60d66a3c93).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_fac91a60d66a3c93"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="purpose-derivatives"></a>
 ## Производные
@@ -293,7 +303,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_cc7b674cff9a5f6d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_cc7b674cff9a5f6d"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="purpose-knots"></a>
 ## Узлы и контрольные точки
@@ -340,7 +352,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_af9820033ee8c061).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_af9820033ee8c061"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_set_control_point_at`](../../docs/core_catalog/bindings/math.lm2#L38138)
 
@@ -370,7 +384,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_82a94117953eb0b9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_82a94117953eb0b9"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_control_point_at_ptr`](../../docs/core_catalog/bindings/math.lm2#L37502)
 
@@ -391,7 +407,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_e19fa71767afcd8f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_e19fa71767afcd8f"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_control_points`](../../docs/core_catalog/bindings/math.lm2#L37420)
 
@@ -412,7 +430,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_6f87a8888e8bc9cd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_6f87a8888e8bc9cd"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_control_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38308)
 
@@ -432,7 +452,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_84de9b6415bcccab).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_84de9b6415bcccab"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_equidistant_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37579)
 
@@ -460,7 +482,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_3187c083f3c9565d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_3187c083f3c9565d"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_insert_knot`](../../docs/core_catalog/bindings/math.lm2#L37734)
 
@@ -485,7 +509,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0e97972d6b897f17).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_0e97972d6b897f17"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_knots`](../../docs/core_catalog/bindings/math.lm2#L37436)
 
@@ -506,7 +532,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_522631c370b9ea3e).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_522631c370b9ea3e"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_knots_ptr`](../../docs/core_catalog/bindings/math.lm2#L38317)
 
@@ -526,7 +554,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d4dc7982c5ac9af7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_d4dc7982c5ac9af7"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_len_control_points`](../../docs/core_catalog/bindings/math.lm2#L38343)
 
@@ -546,7 +576,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_e52f4f9af1a708ed).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_e52f4f9af1a708ed"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math.spline\ts_bspline_new_with_control_points`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_24c2519de7526684)
 
@@ -577,7 +609,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_24c2519de7526684).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_24c2519de7526684"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_num_control_points`](../../docs/core_catalog/bindings/math.lm2#L38350)
 
@@ -597,7 +631,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7b197ea5261c1951).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_7b197ea5261c1951"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_num_knots`](../../docs/core_catalog/bindings/math.lm2#L38357)
 
@@ -629,7 +665,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0e7bd610b395c7f5).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_0e7bd610b395c7f5"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_set_control_points`](../../docs/core_catalog/bindings/math.lm2#L38104)
 
@@ -658,7 +696,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_6940683127885d1b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_6940683127885d1b"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_set_knots`](../../docs/core_catalog/bindings/math.lm2#L38120)
 
@@ -689,7 +729,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8c03d25cc10c2567).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_8c03d25cc10c2567"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math.spline\ts_bspline_set_knots_varargs`](../../docs/core_catalog/bindings/help/base_tinyspline.md#method-capi_d76819be90614b1f)
 
@@ -719,7 +761,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d76819be90614b1f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_d76819be90614b1f"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_sof_control_points`](../../docs/core_catalog/bindings/math.lm2#L38372)
 
@@ -739,7 +783,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7a6f044689f7e607).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_7a6f044689f7e607"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_sof_knots`](../../docs/core_catalog/bindings/math.lm2#L38380)
 
@@ -759,7 +805,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0c096a11049bf1f0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_0c096a11049bf1f0"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_split`](../../docs/core_catalog/bindings/math.lm2#L37669)
 
@@ -782,7 +830,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_01f096ef287d5061).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_01f096ef287d5061"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_to_beziers`](../../docs/core_catalog/bindings/math.lm2#L37454)
 
@@ -803,7 +853,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_916c92613fb4dca3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_916c92613fb4dca3"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_uniform_knot_seq`](../../docs/core_catalog/bindings/math.lm2#L37539)
 
@@ -821,7 +873,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7da49a458f204949).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_7da49a458f204949"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="family-numeric-helper"></a>
 ### Числовые вспомогательные операции
@@ -860,7 +914,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ff2f536d6bf71f54).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_ff2f536d6bf71f54"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_chord_lengths_length_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37965)
 
@@ -895,7 +951,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_41cfd8d301e8c6d3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_41cfd8d301e8c6d3"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_chord_lengths_t_to_knot`](../../docs/core_catalog/bindings/math.lm2#L37989)
 
@@ -925,7 +983,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_afc6e9ad862f41c0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_afc6e9ad862f41c0"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_knots_equal`](../../docs/core_catalog/bindings/math.lm2#L38551)
 
@@ -959,7 +1019,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_469ec2746db6e862).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_469ec2746db6e862"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="family-evaluation"></a>
 ### Результат вычисления сплайна
@@ -988,7 +1050,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c8ff36c353804dc7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_c8ff36c353804dc7"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_len_points`](../../docs/core_catalog/bindings/math.lm2#L38431)
 
@@ -1020,7 +1084,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_bd316808e8f29b56).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_bd316808e8f29b56"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_num_insertions`](../../docs/core_catalog/bindings/math.lm2#L38452)
 
@@ -1040,7 +1106,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_9dea3e64d3857fc3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_9dea3e64d3857fc3"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_num_points`](../../docs/core_catalog/bindings/math.lm2#L38459)
 
@@ -1060,7 +1128,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_af70ee10e6bb6d9a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_af70ee10e6bb6d9a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_points`](../../docs/core_catalog/bindings/math.lm2#L37806)
 
@@ -1081,7 +1151,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_21321713ff2d87ff).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_21321713ff2d87ff"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_points_ptr`](../../docs/core_catalog/bindings/math.lm2#L38395)
 
@@ -1101,7 +1173,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_4ca3b621019c8fb2).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_4ca3b621019c8fb2"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_sof_points`](../../docs/core_catalog/bindings/math.lm2#L38474)
 
@@ -1121,7 +1195,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_1fd79a9387494c7a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_1fd79a9387494c7a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="purpose-construction"></a>
 ## Построение и параметры сплайна
@@ -1179,7 +1255,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_22bf8697fa005b0a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_22bf8697fa005b0a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_interpolate_catmull_rom`](../../docs/core_catalog/bindings/math.lm2#L38072)
 
@@ -1213,7 +1291,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_894237e6d03e2d01).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_894237e6d03e2d01"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_elevate_degree`](../../docs/core_catalog/bindings/math.lm2#L37604)
 
@@ -1234,7 +1314,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d523bff22a06794d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_d523bff22a06794d"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_align`](../../docs/core_catalog/bindings/math.lm2#L37287)
 
@@ -1255,7 +1337,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7b6db2ab32a288d0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_7b6db2ab32a288d0"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_chord_lengths`](../../docs/core_catalog/bindings/math.lm2#L37387)
 
@@ -1286,7 +1370,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c5e2a8abe1aefce7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_c5e2a8abe1aefce7"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_compute_rmf`](../../docs/core_catalog/bindings/math.lm2#L37339)
 
@@ -1324,7 +1410,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b32bba86cf117101).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_b32bba86cf117101"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_copy`](../../docs/core_catalog/bindings/math.lm2#L37469)
 
@@ -1352,7 +1440,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0eae1124a01e6d90).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_0eae1124a01e6d90"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_degree`](../../docs/core_catalog/bindings/math.lm2#L38328)
 
@@ -1372,7 +1462,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b9568333041150bd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_b9568333041150bd"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_dimension`](../../docs/core_catalog/bindings/math.lm2#L38336)
 
@@ -1392,7 +1484,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8404a984ba4244d3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_8404a984ba4244d3"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_domain`](../../docs/core_catalog/bindings/math.lm2#L37482)
 
@@ -1410,7 +1504,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_72e6f7af0c67fd49).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_72e6f7af0c67fd49"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_free`](../../docs/core_catalog/bindings/math.lm2#L38503)
 
@@ -1428,7 +1524,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8657027055ba7ff5).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_8657027055ba7ff5"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_init`](../../docs/core_catalog/bindings/math.lm2#L38283)
 
@@ -1448,7 +1546,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_f4652f5971a4ed11).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_f4652f5971a4ed11"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_is_closed`](../../docs/core_catalog/bindings/math.lm2#L37646)
 
@@ -1469,7 +1569,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_a4d026b7b3872551).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_a4d026b7b3872551"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_load`](../../docs/core_catalog/bindings/math.lm2#L37244)
 
@@ -1501,7 +1603,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_d30a210085c3ff5b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_d30a210085c3ff5b"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_morph`](../../docs/core_catalog/bindings/math.lm2#L37313)
 
@@ -1539,7 +1643,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_1c956098b7f6f2cd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_1c956098b7f6f2cd"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_move`](../../docs/core_catalog/bindings/math.lm2#L38515)
 
@@ -1557,7 +1663,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_503dc6452e631239).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_503dc6452e631239"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_new`](../../docs/core_catalog/bindings/math.lm2#L38272)
 
@@ -1584,7 +1692,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_9764fc9f72f28155).
 
-  **По теме:** [DevDocs: Управление памятью в C: по теме](https://devdocs.io/c/memory) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_9764fc9f72f28155"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_order`](../../docs/core_catalog/bindings/math.lm2#L38364)
 
@@ -1616,7 +1726,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_69578d70d1f9f4d1).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_69578d70d1f9f4d1"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_parse_json`](../../docs/core_catalog/bindings/math.lm2#L37224)
 
@@ -1647,7 +1759,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c87a34de1164300d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_c87a34de1164300d"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_save`](../../docs/core_catalog/bindings/math.lm2#L37261)
 
@@ -1670,7 +1784,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_204054b3e0e0b02f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_204054b3e0e0b02f"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_sub_spline`](../../docs/core_catalog/bindings/math.lm2#L37789)
 
@@ -1695,7 +1811,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_cba29c1ba89ed05a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_cba29c1ba89ed05a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_tension`](../../docs/core_catalog/bindings/math.lm2#L37689)
 
@@ -1734,7 +1852,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_7f3c3fef0d0b83dd).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_7f3c3fef0d0b83dd"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_bspline_to_json`](../../docs/core_catalog/bindings/math.lm2#L37403)
 
@@ -1755,7 +1875,9 @@
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b989097404b3469d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_b989097404b3469d"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="example-capi_b9568333041150bd"></a>
 #### Пример на LMX · `ts_bspline_degree`
@@ -1805,7 +1927,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_aefed93ad97c6831).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_aefed93ad97c6831"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_distance`](../../docs/core_catalog/bindings/math.lm2#L37886)
 
@@ -1825,7 +1949,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_11cf973f7a63348a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_11cf973f7a63348a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec2_init`](../../docs/core_catalog/bindings/math.lm2#L38221)
 
@@ -1852,7 +1978,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_923e11b4323d2be7).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_923e11b4323d2be7"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec2_set`](../../docs/core_catalog/bindings/math.lm2#L38174)
 
@@ -1879,7 +2007,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_71da2152710458bf).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_71da2152710458bf"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L37851)
 
@@ -1904,7 +2034,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8519118d6296158d).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_8519118d6296158d"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec3_init`](../../docs/core_catalog/bindings/math.lm2#L38235)
 
@@ -1931,7 +2063,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_f378123879926c64).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_f378123879926c64"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec3_set`](../../docs/core_catalog/bindings/math.lm2#L38184)
 
@@ -1958,7 +2092,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_8a20ae5ad8133ebe).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_8a20ae5ad8133ebe"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec4_init`](../../docs/core_catalog/bindings/math.lm2#L38250)
 
@@ -1985,7 +2121,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_dbe6ab8567f68cdb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_dbe6ab8567f68cdb"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec4_set`](../../docs/core_catalog/bindings/math.lm2#L38194)
 
@@ -2012,7 +2150,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_5b2487291c05da22).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_5b2487291c05da22"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_add`](../../docs/core_catalog/bindings/math.lm2#L37910)
 
@@ -2030,7 +2170,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b3777778aa982c37).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_b3777778aa982c37"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_angle`](../../docs/core_catalog/bindings/math.lm2#L37871)
 
@@ -2060,7 +2202,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_2cf94013f85c7b9c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_2cf94013f85c7b9c"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_dot`](../../docs/core_catalog/bindings/math.lm2#L37895)
 
@@ -2106,7 +2250,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ad6807bb3254aaed).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_ad6807bb3254aaed"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_mag`](../../docs/core_catalog/bindings/math.lm2#L38002)
 
@@ -2133,7 +2279,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_f9d257dbf8abb87c).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_f9d257dbf8abb87c"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_mul`](../../docs/core_catalog/bindings/math.lm2#L38088)
 
@@ -2151,7 +2299,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_4cf8935b54fa8dfb).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_4cf8935b54fa8dfb"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_norm`](../../docs/core_catalog/bindings/math.lm2#L38016)
 
@@ -2178,7 +2328,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_36c6b931971c960a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_36c6b931971c960a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_vec_sub`](../../docs/core_catalog/bindings/math.lm2#L37919)
 
@@ -2196,7 +2348,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_17a52aac4cc7c273).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_17a52aac4cc7c273"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 <a id="family-evaluation-2"></a>
 ### Результат вычисления сплайна
@@ -2233,7 +2387,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_0226c6eb97a130a3).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_0226c6eb97a130a3"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_dimension`](../../docs/core_catalog/bindings/math.lm2#L38417)
 
@@ -2253,7 +2409,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_4c3418ee73e68b5b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_4c3418ee73e68b5b"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_free`](../../docs/core_catalog/bindings/math.lm2#L38525)
 
@@ -2271,7 +2429,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_c122e749cb3877d8).
 
-  **По теме:** [DevDocs: free (связанная операция C)](https://devdocs.io/c/memory/free) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_c122e749cb3877d8"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_index`](../../docs/core_catalog/bindings/math.lm2#L38424)
 
@@ -2291,7 +2451,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_89c6be87f7acbfb0).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_89c6be87f7acbfb0"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_init`](../../docs/core_catalog/bindings/math.lm2#L38293)
 
@@ -2311,7 +2473,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b573617556259361).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_b573617556259361"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_len_result`](../../docs/core_catalog/bindings/math.lm2#L38438)
 
@@ -2343,7 +2507,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_82f91564951781e9).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_82f91564951781e9"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_move`](../../docs/core_catalog/bindings/math.lm2#L38537)
 
@@ -2361,7 +2527,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_b9943cd4b522823b).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_b9943cd4b522823b"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_multiplicity`](../../docs/core_catalog/bindings/math.lm2#L38445)
 
@@ -2381,7 +2549,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_327a15fa40419f0a).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_327a15fa40419f0a"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_num_result`](../../docs/core_catalog/bindings/math.lm2#L38466)
 
@@ -2401,7 +2571,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ae9eb1c9b5d8f34f).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_ae9eb1c9b5d8f34f"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_result`](../../docs/core_catalog/bindings/math.lm2#L37822)
 
@@ -2422,7 +2594,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_12a3d0efd1a73671).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_12a3d0efd1a73671"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_result_ptr`](../../docs/core_catalog/bindings/math.lm2#L38405)
 
@@ -2442,7 +2616,9 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_ee9a252266b30df6).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_ee9a252266b30df6"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 - [`math\spline\ts_deboornet_sof_result`](../../docs/core_catalog/bindings/math.lm2#L38482)
 
@@ -2462,6 +2638,8 @@ SplineOrder:
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_tinyspline.ru.md#method-capi_5b523ea906c4d164).
 
-  **По теме:** [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math) · [Википедия: B-сплайн](https://ru.wikipedia.org/wiki/B-%D1%81%D0%BF%D0%BB%D0%B0%D0%B9%D0%BD) · [Репозиторий: tinyspline](https://github.com/msteinbeck/tinyspline)
+  <a id="reading-method-capi_5b523ea906c4d164"></a>
+
+  [По теме: Как control points задают форму spline](../read.html?doc=html/reading/splines.ru.md&lang=ru)
 
 [Все группы операторов](../operators.ru.md)

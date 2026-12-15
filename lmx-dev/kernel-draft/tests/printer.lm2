@@ -51,19 +51,20 @@ PrinterCheck:
         root :@char
         return: int
         # sys\fromLmx reads in the arena of the current thread: the squares stay Structures [, a declaration is a record
-        # where the translator would admit it, with any word for its name, and else its tree; a refused source gives 0
+        # where the translator would admit it, with any word for its name, and else ONE Structure named by the declared name (the table), whose body is
+        # the cell of the head `:T` and then what was written; a refused source gives 0
         from_lmx:
             read :@KernelLmx sys.fromLmx(PrinterCheck\arena_text\made(arena "A [*] B\nx :int 5\ny :int (x + 1)\nёж$ :int 3\n"))
             if: read = 0 || length(read) != 6U
                 return: 17
             printed :@char GraphDump\arena_structure\print(arena read)
-            if: printed = 0 || Memory\left_right\compare(printed "structure fields=6\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n  frame head=\"int\" body=structure fields=2\n    atom \"x\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=4\n    atom \"y\"\n    atom \"x\"\n    atom \"+\"\n    atom \"1\"\n  frame head=\"int\" body=structure fields=2\n    atom \"ёж$\"\n    atom \"3\"\n") != 0
+            if: printed = 0 || Memory\left_right\compare(printed "structure fields=6\n  atom \"A\"\n  Square structure fields=1\n    atom \"*\"\n  atom \"B\"\n  frame head=\"int\" body=structure fields=2\n    atom \"x\"\n    atom \"5\"\n  frame head=\"y\" body=structure fields=2\n    atom \":int\"\n    structure fields=3\n      atom \"x\"\n      atom \"+\"\n      atom \"1\"\n  frame head=\"int\" body=structure fields=2\n    atom \"ёж$\"\n    atom \"3\"\n") != 0
                 return: 18
             Memory\address\free(printed)
             slots :@@ (cast: (@@) read\storage)
             if: Names\arena_slot\lookup(arena @slots[3]) != Names\arena_bytes_count\intern(arena "x" 1U) || PrinterCheck\arena_slot\holds_structure(arena @slots[3]) != 0
                 return: 19
-            if: Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "int" 3U) || PrinterCheck\arena_slot\holds_structure(arena @slots[4]) = 0
+            if: Names\arena_slot\lookup(arena @slots[4]) != Names\arena_bytes_count\intern(arena "y" 1U) || PrinterCheck\arena_slot\holds_structure(arena @slots[4]) = 0
                 return: 20
             if: Names\arena_slot\lookup(arena @slots[5]) != Names\arena_bytes_count\intern(arena, "ёж$", Memory\text\measure("ёж$")) || PrinterCheck\arena_slot\holds_structure(arena @slots[5]) != 0
                 return: 22
@@ -112,12 +113,11 @@ PrinterCheck:
             explicit :@KernelLmx sys.fromLmx(PrinterCheck\arena_text\made(arena "x :int 5\n"))
             if: explicit = 0 || length(explicit) != 1U
                 return: 36
-            head :@@ Names\arena_structure_name_index\field(arena explicit Names\arena_bytes_count\intern(arena "int" 3U) 0U)
-            if: head = 0 || Printer\arena_place\field(arena head) != Printer\field\frame
+            # a declaration the translator admits is the record itself, under its name: no Frame headed by the TYPE holds it
+            x :@@ (cast: (@@) explicit\storage)
+            if: Names\arena_slot\lookup(arena x) != Names\arena_bytes_count\intern(arena "x" 1U) || PrinterCheck\arena_slot\holds_structure(arena x) != 0
                 return: 37
-            body :@KernelLmx (cast: (@KernelLmx) head@)
-            x :@@ Names\arena_structure_name_index\field(arena body Names\arena_bytes_count\intern(arena "x" 1U) 0U)
-            if: parent(body) != explicit || length(body) != 1U || x = 0 || Records\value\type_of((cast: (@byte) x@)) != Types\arena_to_ref_lmx\integer(arena) || ((cast: (@int) x@))@ != 5
+            if: Records\value\type_of((cast: (@byte) x@)) != Types\arena_to_ref_lmx\integer(arena) || ((cast: (@int) x@))@ != 5
                 return: 38
             printed_assignment :@KernelLmx sys.toLmx(explicit)
             if: printed_assignment = 0 || length(printed_assignment) != 11U || Memory\left_right_count\compare(printed_assignment\storage "int: x := 5" 11U) != 0

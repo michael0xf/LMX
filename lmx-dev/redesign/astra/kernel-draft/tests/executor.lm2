@@ -348,7 +348,8 @@ ExecutorCheck:
                 return: 9
             if: Executor\item_to_int\close(launch) != 1
                 return: 10
-            if: (fields\state)@ != Executor\state\awaiting_release || (fields\watchdog)@ != 0
+            # the retry performed the disarm of the same record: it is no longer armed, and its thread and callback are released
+            if: (fields\state)@ != Executor\state\awaiting_release || (fields\watchdog)@ != 0 || (watch\armed)@ != 0 || (watch\thread)@ != 0 || (watch\callback)@ != 0
                 return: 11
             if: (roots\opened)@ = 0 || live != root || (roots\execution_roots)@ != extra
                 return: 12

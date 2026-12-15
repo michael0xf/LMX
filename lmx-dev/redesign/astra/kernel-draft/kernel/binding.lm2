@@ -1713,12 +1713,12 @@ Binding:
                 if: sign + 1U < length(container) && Printer\arena_place\field(arena slots + sign) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + sign) "::") != 0
                     return: 3
                 # a NAME of a declaration group: an atom that begins an expression of the list of a group
-                if: Binding\walk_container_to_lmx\group_head(walk container) != 0 && Binding\walk_container_at_item_to_int\start(walk container at) != 0
+                if: Binding\walk_container_to_lmx\group_frame(walk container) != 0 && Binding\walk_container_at_item_to_int\start(walk container at) != 0
                     return: 1
                 return: 0
             # an item of a declaration group that a comma ended, a Structure of its own, holds a NAME: like a modifier, its body declares
             if: kind = Printer\field\group
-                if: Binding\walk_container_to_lmx\group_head(walk container) != 0 && Binding\walk_container_at_item_to_int\start(walk container at) != 0
+                if: Binding\walk_container_to_lmx\group_frame(walk container) != 0 && Binding\walk_container_at_item_to_int\start(walk container at) != 0
                     return: 4
                 return: 0
             if: kind != Printer\field\frame
@@ -1871,10 +1871,10 @@ Binding:
         walk :@BindingWalk
         container :@KernelLmx
         return: @KernelLmx
-        # the head of the TYPE of the declaration group that container is the body of: the name of its Frame where that is a TYPE (or names a descriptor variable
-        # of the DATA it stands in), or, for a Structure of its own that begins an expression of such a body (an item that a comma ended), that of the body it
+        # the Frame of the declaration group that container is the body of: the Frame itself where its name is a TYPE (or names a descriptor variable of the
+        # DATA it stands in), or, for a Structure of its own that begins an expression of such a body (an item that a comma ended), the Frame of the body it
         # stands in; 0 where container is neither
-        group_head:
+        group_frame:
             arena :@KernelArena walk\arena
             if: container = 0
                 return: 0
@@ -1895,11 +1895,36 @@ Binding:
                 if: head = 0
                     return: 0
             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
-                return: head
+                return: here
             outer :@KernelLmx here\parent
             if: outer != 0 && Operand\arena_data_name_to_int\computed(arena outer head) != 0
-                return: head
+                return: here
             return: 0
+        # the head of the TYPE of that group: the name of its Frame; 0 where container is no group
+        group_head:
+            arena :@KernelArena walk\arena
+            frame :@KernelLmx group_frame()
+            if: frame = 0
+                return: 0
+            return: Names\arena_address\lookup(arena frame)
+    ---
+    walk_container_to_ref_slot:
+        walk :@BindingWalk
+        container :@KernelLmx
+        return: @@
+        # the slot that holds the Frame container in its parent, where the lookup of the TYPE word that Frame writes starts (named reads the Frame at the slot
+        # and looks the word up back and up from there); 0 where the Frame has no parent
+        frame_slot:
+            up :@KernelLmx container\parent
+            if: up = 0
+                return: 0
+            slots :@@ (cast: (@@) up\storage)
+            i :size_t 0U
+            while: i < length(up) && (cast: (@KernelLmx) slots[i]) != container
+                i := i + 1U
+            if: i >= length(up)
+                return: 0
+            return: slots + i
     ---
     walk_container_from_past_to_int:
         walk :@BindingWalk
@@ -2267,9 +2292,16 @@ Binding:
             if: field != Printer\field\frame && field != Printer\field\declaration && field != Printer\field\atom
                 return: 0
             head :@KernelLmx 0
+            stands :@@ slot
             if: field = Printer\field\atom
-                # the NAME of a declaration group is declared with the TYPE the group is headed by
-                head := Binding\walk_container_to_lmx\group_head(walk walk\container)
+                # the NAME of a declaration group is declared with the TYPE the group is headed by, which its Frame writes: the Frame is where the word is looked up from
+                frame :@KernelLmx Binding\walk_container_to_lmx\group_frame(walk walk\container)
+                if: frame = 0
+                    return: 0
+                head := Names\arena_address\lookup(arena frame)
+                stands := Binding\walk_container_to_ref_slot\frame_slot(walk frame)
+                if: stands = 0
+                    return: 0
             if: field = Printer\field\declaration
                 # the head of the TYPE of a declaration of ONE cell, the colon taken off, by the shared reader
                 declared_name :@KernelLmx 0
@@ -2304,7 +2336,7 @@ Binding:
             walk\pointers := walk\pointers + ats
             if: walk\shape != Binding\shapes\unknown || Builder\arena_word\base(arena base) != 0
                 return: 0
-            return: Binding\walk_slot_base_to_int\named(walk slot base)
+            return: Binding\walk_slot_base_to_int\named(walk stands base)
         # what a TYPE written as a path, @Name\Name: x, is, as shape says: the words that stand before the Frame at slot in walk\container, each followed by a
         # backslash, the first with the @ of the pointer, looked up as every word is, back and up from where it stands, and each next one a Structure that is a member of
         # the one before; the name the Frame starts with is then a member of the last, and where it is a TYPE alias of the program, a name before ::, the shape is

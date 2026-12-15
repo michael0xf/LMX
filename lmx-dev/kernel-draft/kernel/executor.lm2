@@ -270,9 +270,9 @@ Executor:
                     Memory\flag_value\store(thread_fields\running 0)
                     (fields\stops)@ := (fields\stops)@ + 1
                     (fields\progress)@ := (fields\progress)@ + bit\stop
-                # the per-child pass is resumable (R8). Its waits for R0's children are gated by each child's own limit (slot.limit, set
-                # by the child for its parent): a child is joined once that limit has passed since its stop. The join itself has no time
-                # bound of its own. The absolute deadline is the bound of the wait for R0 only, stored at the first arm and never re-armed
+                # the per-child pass is resumable (R8). Its wait for R0's children runs in one_level (settle.lm2), which loops until each
+                # child's lane has ended: that wait has no limit of its own (open defect: one_level has no slot.limit gate yet). The
+                # absolute deadline, stored at the first arm and never re-armed, is its only bound: the watchdog aborts when it passes
                 if: ((fields\progress)@ & bit\levels) = 0
                     if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0
                         return: 1
@@ -338,9 +338,9 @@ Executor:
                 (fields\state)@ := state\awaiting_release
                 ---
             if: (fields\state)@ = state\stopped
-                # the watchdog has joined and no watchdog is armed for the remaining stages. Their waits for R0's children are gated by
-                # each child's own limit (slot.limit), but a child's join has no time bound of its own: a child that never ends holds
-                # this retry without a bound (open defect: settle.lm2 parent_parent_arena_child_now, RunningLane join)
+                # the watchdog has joined and no watchdog is armed for the remaining stages. Their waits for R0's children run in
+                # parent_parent_arena_child_now (settle.lm2): an overdue child whose thread has not run its packet is refused, and a child
+                # is joined only once its thread has run it. The levels stage (one_level) has no such refusal yet
                 if: item_deadline\stages(item (fields\deadline)@) != 0
                     return: 1
                 (fields\state)@ := state\awaiting_release

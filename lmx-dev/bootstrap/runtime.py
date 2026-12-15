@@ -645,6 +645,8 @@ struct LmxCallback {
     LmMark mark;
     int depth;             /* the entries running now; only the thread that runs the packet touches it */
     int entered;
+    int threaded;          /* 1 while the packet has an OS thread: set before the thread is created, cleared if its creation fails */
+    int thread_done;       /* 1 once the OS thread's entry has run the packet; read without a join, set with an atomic store */
 };
 
 static void lm_context_mark(const LmContext *context, LmMark *mark) {
@@ -693,11 +695,43 @@ static void lm_callback_run(LmxCallback *packet) {
     --packet->depth;
 }
 
+/* A carrier is armed before its OS thread is created and disarmed if the creation fails. A packet that is not armed has no OS thread:
+ * it is always done, and its release is never refused for a thread. */
+static void lmx_callback_arm(LmxCallback *packet) {
+    if (!packet) return;
+    packet->thread_done = 0;
+    packet->threaded = 1;
+}
+
+static void lmx_callback_disarm(LmxCallback *packet) {
+    if (packet) packet->threaded = 0;
+}
+
+static void lmx_callback_mark_done(LmxCallback *packet) {
+    if (!packet) return;
+#ifdef _WIN32
+    InterlockedExchange((volatile LONG *)&packet->thread_done, 1);
+#else
+    __atomic_store_n(&packet->thread_done, 1, __ATOMIC_RELEASE);
+#endif
+}
+
+/* 1 when the packet has no OS thread, or its thread has run it: the non-blocking test before a join */
+static int lmx_callback_done(LmxCallback *packet) {
+    if (!packet || !packet->threaded) return 1;
+#ifdef _WIN32
+    return (int)InterlockedCompareExchange((volatile LONG *)&packet->thread_done, 0, 0);
+#else
+    return __atomic_load_n(&packet->thread_done, __ATOMIC_ACQUIRE);
+#endif
+}
+
 static void *lmx_callback_posix(void *argument) {
     LmxCallback *packet = (LmxCallback *)argument;
     void *result;
     lm_callback_run(packet);
     result = packet->result;
+    lmx_callback_mark_done(packet);
     return result;
 }
 
@@ -710,6 +744,7 @@ static int lmx_callback_call(LmxCallback *packet) {
 static DWORD WINAPI lmx_callback_win32(LPVOID argument) {
     LmxCallback *packet = (LmxCallback *)argument;
     lm_callback_run(packet);
+    lmx_callback_mark_done(packet);
     return (DWORD)packet->status;
 }
 #endif
@@ -722,10 +757,12 @@ static void *lmx_callback_result(LmxCallback *packet) {
     return packet->result;
 }
 
-static void lmx_callback_release(LmxCallback *packet) {
-    if (!packet) return;
+static int lmx_callback_release(LmxCallback *packet) {
+    if (!packet) return 0;
+    if (!lmx_callback_done(packet)) return 1;
     lm_context_destroy(&packet->context);
     free(packet);
+    return 0;
 }
 #endif
 

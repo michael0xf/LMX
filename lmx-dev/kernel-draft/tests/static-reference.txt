@@ -5899,7 +5899,7 @@ probe:
         s0
 list code
   s0<[0]int>
-== s8_name_keeps_the_tree 604 25
+== s8_name_keeps_the_tree 604 28
 Rec:
     m :int 1
     wide :long 2L
@@ -5942,7 +5942,7 @@ probe:
     run:
         sk1
 list code
-  sk1<[n0]int>
+  sk1<[a + 1]int>
 == s8_floating_keeps_the_tree 606 17
 Rec:
     m :int 1
@@ -6072,7 +6072,7 @@ probe:
     run:
         sk6
 refused E21 1 21
-== s8_call_keeps_the_tree 610 25
+== s8_call_keeps_the_tree 610 36
 Rec:
     m :int 1
     wide :long 2L
@@ -6115,7 +6115,7 @@ probe:
     run:
         sk7
 list code
-  sk7<[n0]int>
+  sk7<[two \ go(1 2)]int>
 == const_word 602 21
 Rec:
     m :int 1

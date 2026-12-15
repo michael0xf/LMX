@@ -8562,7 +8562,7 @@ probe:
     run:
         two\go(p b)
 refused E16 1 33 2 0
-== extent_of_an_int 594 97
+== extent_of_an_int 594 109
 Rec:
     m :int 1
     wide :long 2L
@@ -8604,12 +8604,12 @@ probe:
     run:
         [a + 1]int: z
 list code
-  [a + 1]int:<[n0]int>
+  [a + 1]int:<[a + 1]int>
 list head
   (+ a<int> 1<int>)<int>
 list frame [a + 1]int
-  z<?>
-== extent_of_a_mixed_word 596 109
+  z<[a + 1]int>
+== extent_of_a_mixed_word 596 125
 Rec:
     m :int 1
     wide :long 2L
@@ -8651,12 +8651,12 @@ probe:
     run:
         [a * 1.5]int: z
 list code
-  [a * 1.5]int:<[n0]int>
+  [a * 1.5]int:<[a * 1.5]int>
 list head
   (* a<int> 1.5<double>)<double>
 list frame [a * 1.5]int
-  z<?>
-== extent_of_a_double_is_the_run's 590 76
+  z<[a * 1.5]int>
+== extent_of_a_double_is_the_run's 590 80
 Rec:
     m :int 1
     wide :long 2L
@@ -8698,12 +8698,12 @@ probe:
     run:
         [r]int: z
 list code
-  [r]int:<[n0]int>
+  [r]int:<[r]int>
 list head
   r<double>
 list frame [r]int
-  z<?>
-== extent_of_a_size 590 76
+  z<[r]int>
+== extent_of_a_size 590 80
 Rec:
     m :int 1
     wide :long 2L
@@ -8745,11 +8745,11 @@ probe:
     run:
         [n]int: z
 list code
-  [n]int:<[n0]int>
+  [n]int:<[n]int>
 list head
   n<size_t>
 list frame [n]int
-  z<?>
+  z<[n]int>
 == refuse_extent_a_pointer 590 19
 Rec:
     m :int 1
@@ -9124,7 +9124,7 @@ list head
   2<int>
 list frame [2]@@@int
   d2<[2]@@@int>
-== counted_rank_marker 592 70
+== counted_rank_marker 592 76
 Rec:
     m :int 1
     wide :long 2L
@@ -9166,11 +9166,11 @@ probe:
     run:
         [](n)int: v
 list code
-  [](n)int:<[](n0)int>
+  [](n)int:<[](n)int>
 list head
 list frame [](n)int
-  v<?>
-== counted_depth_marker 591 57
+  v<[](n)int>
+== counted_depth_marker 591 62
 Rec:
     m :int 1
     wide :long 2L
@@ -9212,10 +9212,10 @@ probe:
     run:
         @(n)int: v
 list code
-  @(n)int:<@(n0)int>
+  @(n)int:<@(n)int>
 list frame @(n)int
-  v<?>
-== counted_rank_depth_marker 596 83
+  v<@(n)int>
+== counted_rank_depth_marker 596 92
 Rec:
     m :int 1
     wide :long 2L
@@ -9257,11 +9257,11 @@ probe:
     run:
         [](n)@(m)int: v
 list code
-  [](n)@(m)int:<[](n0)@(n1)int>
+  [](n)@(m)int:<[](n)@(m)int>
 list head
 list frame [](n)@(m)int
-  v<?>
-== counted_square_depth_marker 594 89
+  v<[](n)@(m)int>
+== counted_square_depth_marker 594 96
 Rec:
     m :int 1
     wide :long 2L
@@ -9303,12 +9303,12 @@ probe:
     run:
         [n]@(a)int: v
 list code
-  [n]@(a)int:<[n0]@(n1)int>
+  [n]@(a)int:<[n]@(a)int>
 list head
   n<size_t>
 list frame [n]@(a)int
-  v<?>
-== counted_depth_rank_marker 596 83
+  v<[n]@(a)int>
+== counted_depth_rank_marker 596 92
 Rec:
     m :int 1
     wide :long 2L
@@ -9350,11 +9350,11 @@ probe:
     run:
         @(a)[](b)int: v
 list code
-  @(a)[](b)int:<@(n0)[](n1)int>
+  @(a)[](b)int:<@(a)[](b)int>
 list head
 list frame @(a)[](b)int
-  v<?>
-== counted_sizes_marker 594 74
+  v<@(a)[](b)int>
+== counted_sizes_marker 594 84
 Rec:
     m :int 1
     wide :long 2L
@@ -9396,11 +9396,11 @@ probe:
     run:
         [](arr)int: v
 list code
-  [](arr)int:<[](n0)int>
+  [](arr)int:<[](arr)int>
 list head
 list frame [](arr)int
-  v<?>
-== counted_mixed_rank_depth_marker 596 82
+  v<[](arr)int>
+== counted_mixed_rank_depth_marker 596 92
 Rec:
     m :int 1
     wide :long 2L
@@ -9442,10 +9442,10 @@ probe:
     run:
         [](2)@(n)int: v
 list code
-  [](2)@(n)int:<[](2)@(n0)int>
+  [](2)@(n)int:<[](2)@(n)int>
 list head
 list frame [](2)@(n)int
-  v<?>
+  v<[](2)@(n)int>
 == word_generic_infix 203 52
 Actions:
     lmx: Kind

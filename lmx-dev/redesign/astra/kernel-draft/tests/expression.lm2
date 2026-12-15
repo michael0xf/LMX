@@ -415,10 +415,13 @@ ExpressionCheck:
         # a TYPE as a head writes it: a @ for each pointer, a [n] for each axis of an Array, then the name of the system TYPE; a bare
         # pointer is @ alone, and a TYPE with no name is ?
         spelled:
-            # a TYPE with expression counters is written by its template name, [n0]int
+            # a TYPE with a template is written by its template name, the head as it was written, by the printer that writes every head: [a + 1]int
             named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena type)
             if: named != 0
-                return: BindingCheck\written_at_lmx\copy(written used named)
+                shown :@KernelLmx Printer\arena_head\text(arena named)
+                if: shown = 0
+                    return: used
+                return: BindingCheck\written_at_lmx\copy(written used shown)
             # the internal name: the counted forms and the shorter absent runs (K51 item 6)
             internal_name :@KernelLmx Types\arena_type_to_ref_lmx\internal_name(arena type)
             if: internal_name != 0

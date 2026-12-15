@@ -669,15 +669,15 @@ Types:
         ---
         # the canonical text of a TYPE without expression counters: every row of equal parts is written in the
         # shorter of the repeated and the counted form, at equality in the one with fewer parts (K51 item 6);
-        # the text is computed from the type and does not depend on the order of the program. A TYPE with a
-        # template returns its raw expression Structure. 0 where memory is short
+        # the text is computed from the type and does not depend on the order of the program. It is text or 0 and never a
+        # Structure of slots: a TYPE with a template has no text name here, its name is template_name, the raw expression
+        # Structure, which the printer writes as a head (Printer arena_head text). 0 where memory is short
         internal_name:
             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0 || type = 0
                 return: 0
-            named :@KernelLmx Types\arena_type_to_ref_lmx\template_name(arena type)
-            if: named != 0
-                return: named
+            if: Types\arena_type_to_ref_lmx\template_name(arena type) != 0
+                return: 0
             # the parts read off the descriptor chain, outermost first: a row of the axes of one Array
             # (each part the axis spelling: its size, or [] for the absent one), a row of k pointers
             parts :@@ (cast: (@@) Memory\count_size\allocate(64U sizeof(@)))

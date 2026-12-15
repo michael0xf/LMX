@@ -750,7 +750,7 @@ Builder:
             if: length(body) = 0U
                 return: 0
             cells :@@ (cast: (@@) body\storage)
-            if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena)
+            if: Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\name(arena) && Records\value\type_of((cast: (@byte) cells[0])) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             written :@KernelLmx Names\arena_slot\lookup(arena @cells[0])
             if: written = 0 || length(written) < 2U

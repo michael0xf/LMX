@@ -123,6 +123,15 @@ class SiblingFrameReportTests(unittest.TestCase):
         self.assertTrue(any(u["reason"] == "door receives callable" and u["site"]["line"] == 34
                             for u in result["unresolved"]))
 
+    def test_callback_packet_through_opaque_local_is_counted(self):
+        source = (Path(__file__).parent / "fixtures/call_frame_callback_lazy.lm2").read_text(encoding="utf-8")
+        source = source.replace("        status :int c.lmx_callback_call(packet)",
+                                "        opaque :@ (cast: (@) packet)\n        status :int c.lmx_callback_call(opaque)")
+        result = report(source)
+        self.assertEqual(result["opaqueDoorCalls"]["count"], 1)
+        self.assertEqual(result["opaqueDoorCalls"]["sites"][0]["site"]["line"], 35)
+        self.assertFalse(any(u["site"]["line"] == 35 for u in result["unresolved"]))
+
 
 if __name__ == "__main__":
     unittest.main()

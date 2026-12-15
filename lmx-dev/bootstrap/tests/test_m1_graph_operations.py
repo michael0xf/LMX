@@ -387,11 +387,12 @@ class M1GraphOperations(unittest.TestCase):
                     with self.assertRaisesRegex(BootstrapError, "assignment source graph is not supported"):
                         export_graph([("m1-graph.lm2", source)], program=program, phase="static")
 
-    def test_unavailable_vertical_frame_is_a_diagnostic_not_keyerror(self):
+    def test_vertical_group_name_is_read_from_the_owner_frame(self):
+        # K3-BOOT-DATA-TYPE-GROUP: the group's names are owner fields, so the frame is available; the refusal is gone.
         source = "P:\n    int:\n        first := 1\n    return: int\n    run:\n        return: first\n"
         program = analyze([("m1-graph.lm2", source)], abi=ABI, target_os="linux", entry="P\\run")
-        with self.assertRaisesRegex(BootstrapError, "lexical TYPE-head frame binding is not supported"):
-            Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
+        text = Backend(program, ABI).compile(resolve(program.roots[0], "P\\run", program), [])
+        self.assertIn("first", text)
 
     def test_known_data_write_is_not_silently_dropped_by_translation(self):
         source = "P:\n    int: x := 1\n    int: x := 2, fresh := x\n"

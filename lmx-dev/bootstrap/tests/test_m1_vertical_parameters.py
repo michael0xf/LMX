@@ -66,12 +66,10 @@ class VerticalParameters(unittest.TestCase):
         owner = package(model)
         self.assertEqual([field.name for field in method_parameters(owner.children['run'])], ['a', 'b'])
 
-    @unittest.expectedFailure
     def test_vertical_parameters_use_the_same_written_order(self):
         owner = package(program(scope_with_fields(vertical=True)))
         self.assertEqual([field.name for field in method_parameters(owner.children['run'])], ['a', 'b'])
 
-    @unittest.expectedFailure
     def test_inline_and_vertical_signature_requirements_agree(self):
         model = program('P:\n    Inline:\n        int: a b\n        return: int\n'
                         '        run:\n            return: 0\n'

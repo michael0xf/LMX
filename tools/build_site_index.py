@@ -1232,13 +1232,12 @@ def stage_site(target, docs, search_inputs):
     # Native third_party bodies stay on the full GitHub/GitLab/bb project trees;
     # sync verify rejects non-site top-level paths under public lmx/.
     site_roots = {"docs", "html"}
-    # Adapter plan/catalog and native bodies are huge. Even when operator pages
-    # link a few paths under bindings/source|native, keep them off the public
-    # site — the prior bulk skip alone still left ~14MB of linked source in the
-    # artifact and pushed staged size near the deploy budget (~406MB).
+    # Adapter plan/catalog and native bodies are huge. Bulk-copy still skips
+    # bindings/source|native, but linked_documents() must keep the few paths
+    # operator pages open in the reader — omitting them made those fetches 404.
     bindings_bulk_skip = {"source", "native"}
 
-    def bindings_skipped(name: Path) -> bool:
+    def bindings_bulk_skipped(name: Path) -> bool:
         return (len(name.parts) >= 4 and name.parts[0] == "docs"
                 and name.parts[1] == "core_catalog" and name.parts[2] == "bindings"
                 and name.parts[3] in bindings_bulk_skip)
@@ -1250,7 +1249,7 @@ def stage_site(target, docs, search_inputs):
     filters = jekyll_filters()
     published = set()
     for name in linked_documents(seeds, base, filters):
-        if name.parts[0] not in site_roots or bindings_skipped(name):
+        if name.parts[0] not in site_roots:
             continue
         published.add(name)
         dest = target / name
@@ -1262,7 +1261,7 @@ def stage_site(target, docs, search_inputs):
             if not path.is_file() or path.suffix.lower() not in BINDING_SUFFIXES:
                 continue
             name = path.relative_to(ROOT)
-            if bindings_skipped(name):
+            if bindings_bulk_skipped(name):
                 continue
             if name in published or jekyll_blocked_at(name, filters) is not None:
                 continue
@@ -1281,7 +1280,7 @@ def stage_site(target, docs, search_inputs):
         name = Path(value)
         if name.parts[0] not in site_roots or name.parts[0] == "html" or name in published:
             continue
-        if bindings_skipped(name):
+        if bindings_bulk_skipped(name):
             continue
         dest = target / name
         dest.parent.mkdir(parents=True, exist_ok=True)

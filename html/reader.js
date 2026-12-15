@@ -2,7 +2,16 @@
 /* LMX document reader: Markdown documents and literal text/source files. */
 (() => {
   "use strict";
-  const htmlDir = new URL(document.body.dataset.htmlDir, location.href);
+  // Treat /LMX (no trailing slash) as a directory. Otherwise `new URL("html/", …)`
+  // resolves to github.io/html/ and every module/document fetch becomes a NetworkError.
+  function pageDirectoryUrl(href = location.href) {
+    const url = new URL(href);
+    const leaf = url.pathname.split("/").pop() || "";
+    if (!url.pathname.endsWith("/") && !/\.[a-z0-9]{1,12}$/i.test(leaf)) url.pathname += "/";
+    return url;
+  }
+  const htmlDir = new URL(document.body.dataset.htmlDir || "./", pageDirectoryUrl());
+  if (!htmlDir.pathname.endsWith("/")) htmlDir.pathname += "/";
   const site = new URL("../", htmlDir);
   const patternsDir = new URL("docs/spec/patterns/", site);
   const methodHelpDir = new URL("docs/core_catalog/bindings/help/", site);
@@ -55,7 +64,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v51</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v52</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -151,7 +160,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=50-short-context", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=52", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -522,15 +531,28 @@
 
   let sourceLinks, sourceLinksRequest;
   function loadSourceLinks() {
-    if (!sourceLinksRequest) sourceLinksRequest = import(new URL("source-links.mjs", htmlDir).href)
-      .then(module => (sourceLinks = module));
+    if (!sourceLinksRequest) {
+      sourceLinksRequest = import(new URL("source-links.mjs?v=52", htmlDir).href)
+        .then(module => (sourceLinks = module))
+        .catch(error => {
+          console.warn("Source links could not be loaded", error);
+          sourceLinks = null;
+          return null;
+        });
+    }
     return sourceLinksRequest;
   }
 
   let markdownDetailsRequest;
   function loadMarkdownDetails() {
-    if (!markdownDetailsRequest) markdownDetailsRequest = import(new URL("markdown-details.mjs?v=50", htmlDir).href)
-      .then(module => module.installDetailsBlocks(md));
+    if (!markdownDetailsRequest) {
+      markdownDetailsRequest = import(new URL("markdown-details.mjs?v=52", htmlDir).href)
+        .then(module => module.installDetailsBlocks(md))
+        .catch(error => {
+          console.warn("Markdown details could not be loaded", error);
+          return null;
+        });
+    }
     return markdownDetailsRequest;
   }
 
@@ -895,9 +917,9 @@
       : documentUrl(requested);
     const links = await loadSourceLinks();
     const pinned = address.searchParams.get("ref");
-    const reference = !known && links.parseRepositorySource(source, { siteUrl: site, revision: pinned });
+    const reference = !known && links?.parseRepositorySource?.(source, { siteUrl: site, revision: pinned });
     if (pinned && !reference) throw new Error("Invalid repository source or revision");
-    if (reference && (pinned || reference.origin === "github" || !/\.md$/i.test(reference.path))) {
+    if (links && reference && (pinned || reference.origin === "github" || !/\.md$/i.test(reference.path))) {
       const loaded = await links.loadRepositorySource({ ...reference, hash: address.hash || reference.hash }, { siteUrl: site });
       document.title = reference.path.split("/").pop() + " · LMX";
       if (loaded.reference.hash && loaded.reference.hash !== address.hash) {
@@ -912,7 +934,7 @@
     }
     if (key === "patterns" || (/\.md$/i.test(source.pathname) && source.href.startsWith(patternsDir.href))) {
       const manifest = await fetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
-      if (!manifest.ok) throw new Error("HTTP " + manifest.status);
+      if (!manifest.ok) throw new Error("HTTP " + manifest.status + " " + manifest.url);
       patternDocuments = new Set(await manifest.json());
     }
     const pattern = patternPath(source);
@@ -932,8 +954,14 @@
     const methodHelp = methodHelpPath(source);
     if (methodHelp) source = methodHelpSource(methodHelp, lang);
     if (!known && !projectText(source)) throw new Error("Document outside the published project or unsupported file type");
-    const response = await fetch(source, {cache: "no-cache"});
-    if (!response.ok) throw new Error("HTTP " + response.status);
+    let response;
+    try {
+      response = await fetch(source, {cache: "no-cache"});
+    } catch (error) {
+      error.message = (error.message || "NetworkError") + " · " + source.href;
+      throw error;
+    }
+    if (!response.ok) throw new Error("HTTP " + response.status + " · " + source.href);
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";
     await show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern, operator);
   }

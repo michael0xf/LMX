@@ -1934,3 +1934,40 @@ declaration q -> variable input 0 1 0
 name p -> variable input 0 0 0
 declaration n: -> variable local 0 3 0
 name q -> variable input 0 1 0
+== head_square_one_cell_word 80 12 0
+probe:
+    a :int 3
+    @int: p
+    return: int
+    run:
+        z :[][a]@int p
+PLACEHOLDER
+== head_square_one_cell_own 67 12 0
+probe:
+    @int: p
+    return: int
+    run:
+        z :[][z]@int p
+PLACEHOLDER
+== head_square_one_cell_unknown 72 12 0
+probe:
+    @int: p
+    return: int
+    run:
+        z :[][nosuch]@int p
+PLACEHOLDER
+== head_square_one_cell_outer 80 12 0
+probe:
+    z :int 3
+    @int: p
+    return: int
+    run:
+        z :[][z]@int p
+PLACEHOLDER
+== head_square_group_own 67 12 0
+probe:
+    @int: p
+    return: int
+    run:
+        [][z]@int: z p
+PLACEHOLDER

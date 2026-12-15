@@ -455,8 +455,8 @@
     {
       "target": "lmx-dev/kernel-draft/kernel/running_work.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/running_work.lm2",
-      "previousActiveSha256": "9951e148f96a91f51d61d7dab0cd7b38199465b3d7c91720fa3baecd2d30b236",
-      "sha256": "b9dfe60aaa290055027f7f2022dd6541927c87e17148a8bdf4ccb5edf60bd018"
+      "previousActiveSha256": "b9dfe60aaa290055027f7f2022dd6541927c87e17148a8bdf4ccb5edf60bd018",
+      "sha256": "2c7cdc0ca6a9be005f459d47217205bd71d819e45cae831e8b7a7c3c93ef9e58"
     },
     {
       "target": "lmx-dev/kernel-draft/kernel/runtime_records.lm2",
@@ -701,8 +701,8 @@
     {
       "target": "lmx-dev/kernel-draft/tests/callback.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/callback.lm2",
-      "previousActiveSha256": "0163898320de9cca908b003e0daad4c9dcddabfec4a75433da71b01446e5f69f",
-      "sha256": "80030babc4bd2900f26d7c3c2a1894f1c16db83854b03ad976530ccbe0216d18"
+      "previousActiveSha256": "80030babc4bd2900f26d7c3c2a1894f1c16db83854b03ad976530ccbe0216d18",
+      "sha256": "2fabea9e4e0b2bd94766c4837a3bb7647168414a6383378c501a070669e1a844"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/child.lm2",
@@ -1738,8 +1738,8 @@
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/running_work.lm2",
       "activeSource": "lmx-dev/kernel-3/kernel/running_work.lm2",
-      "previousActiveSha256": "9951e148f96a91f51d61d7dab0cd7b38199465b3d7c91720fa3baecd2d30b236",
-      "sha256": "b9dfe60aaa290055027f7f2022dd6541927c87e17148a8bdf4ccb5edf60bd018"
+      "previousActiveSha256": "b9dfe60aaa290055027f7f2022dd6541927c87e17148a8bdf4ccb5edf60bd018",
+      "sha256": "2c7cdc0ca6a9be005f459d47217205bd71d819e45cae831e8b7a7c3c93ef9e58"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/kernel/runtime_records.lm2",
@@ -1984,8 +1984,8 @@
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/callback.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/callback.lm2",
-      "previousActiveSha256": "0163898320de9cca908b003e0daad4c9dcddabfec4a75433da71b01446e5f69f",
-      "sha256": "80030babc4bd2900f26d7c3c2a1894f1c16db83854b03ad976530ccbe0216d18"
+      "previousActiveSha256": "80030babc4bd2900f26d7c3c2a1894f1c16db83854b03ad976530ccbe0216d18",
+      "sha256": "2fabea9e4e0b2bd94766c4837a3bb7647168414a6383378c501a070669e1a844"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/child.lm2",

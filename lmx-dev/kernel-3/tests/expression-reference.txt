@@ -3454,7 +3454,7 @@ probe:
     run:
         []int: z
 list code
-  []int: z
+  z :[]int
 == head_extent_unwritten 624 56
 probe:
     int: a 1

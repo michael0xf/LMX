@@ -523,7 +523,10 @@ layout:
         path_first :size_t
         ended :int, operating :int, rowed :int
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
-    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. A step written with an
+    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot. The NAME of a declaration group
+    # carries the head of the TYPE its group is written with, the name of the Frame of the group (head), and, where it is given a value
+    # with :=, the slot of the first field of that value (source), which the consumers of the row read instead of looking in the
+    # group; 0 for every other row. A step written with an
     # occurrence, S\[N]f, carries how it was selected (Binding selections), the member word it names, and the number of the
     # same-named members of the owner with the number this one is; the selection of an expression is the run-time one, which no
     # consumer reads as a statically selected member (K50)
@@ -534,6 +537,8 @@ layout:
         count :size_t, occurrence :size_t
         target :@@
         container :@KernelLmx
+        head :@KernelLmx
+        source :@@
     # a receiver the language reads by its word, and how (Binding receivers)
     BindingContract:
         name :@KernelLmx
@@ -617,6 +622,9 @@ layout:
         selection :int
         member_word :@KernelLmx
         member_count :size_t, member_occurrence :size_t
+        # the head of the TYPE of the NAME of a declaration group that the row being made is for; taken into the row at the binding and cleared there
+        declared_head :@KernelLmx
+        declared_source :@@
     # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
     # or logical TYPE it is a value of
     StaticValue:

@@ -1518,6 +1518,27 @@ Binding:
         index:
             return: (cast: (size_t) (slot - (cast: (@@) list\storage)))
     ---
+    arena_body_to_int:
+        arena :@KernelArena
+        body :@KernelLmx
+        return: int
+        # whether the body of a Frame headed by a TYPE begins with a NAME, or with an item that a comma ended and that begins with one: 1 where it does, a declaration
+        # group read by its items; 0 where it begins with none (a Frame, a literal, a sign, nothing): the Frame is no declaration, it is a Structure of the program that
+        # bears the word, Clock\ulong
+        named:
+            first :size_t Binding\arena_list_at_to_size_t\after(arena body 0U)
+            if: first >= length(body)
+                return: 0
+            at :@@ ((cast: (@@) body\storage) + first)
+            inner :@KernelLmx body
+            while: Printer\arena_place\field(arena at) = Printer\field\group
+                inner := (cast: (@KernelLmx) at@)
+                next :size_t Binding\arena_list_at_to_size_t\after(arena inner 0U)
+                if: next >= length(inner)
+                    return: 0
+                at := (cast: (@@) inner\storage) + next
+            return: (cast: (int) (Printer\arena_place\field(arena at) = Printer\field\atom && Printer\arena_place\operator(arena at) = 0))
+    ---
     arena_list_at_to_size_t:
         arena :@KernelArena
         list :@KernelLmx
@@ -1684,6 +1705,10 @@ Binding:
             walk\member_occurrence := 0U
             made\target := walk\slot
             made\container := walk\container
+            made\head := walk\declared_head
+            walk\declared_head := 0
+            made\source := walk\declared_source
+            walk\declared_source := 0
             walk\result_count := walk\result_count + 1U
             # a Structure that is called is a method of the call tree
             if: walk\kind = Binding\denotes\method && walk\typing = 0
@@ -1804,9 +1829,30 @@ Binding:
                 walk\place := Binding\stands\local
             walk\slot := first
             walk\container := container
+            # the NAME of a declaration group is a fact with the head of the TYPE its group is written with and the slot of the value it is given
+            if: Printer\arena_place\field(arena first) = Printer\field\atom
+                walk\declared_head := Binding\walk_container_to_lmx\group_head(walk container)
+                walk\declared_source := Binding\walk_container_at_to_ref_slot\value(walk container at)
             if: Binding\walk_slot_int_to_int\bound(walk first Binding\nouns\declaration) = 0
                 return: -1
             return: 0
+    ---
+    walk_container_at_to_ref_slot:
+        walk :@BindingWalk
+        container :@KernelLmx
+        at :size_t
+        return: @@
+        # the slot of the first field of the value that the NAME at at of container is given with := (the field after the sign); 0 where it is given none
+        value:
+            arena :@KernelArena walk\arena
+            slots :@@ (cast: (@@) container\storage)
+            sign :size_t Binding\arena_list_at_to_size_t\after(arena container at + 1U)
+            if: sign >= length(container) || Printer\arena_place\field(arena slots + sign) != Printer\field\atom || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + sign) ":=") = 0
+                return: 0
+            first :size_t Binding\arena_list_at_to_size_t\after(arena container sign + 1U)
+            if: first >= length(container)
+                return: 0
+            return: slots + first
     ---
     walk_container_at_to_lmx:
         walk :@BindingWalk
@@ -1834,7 +1880,8 @@ Binding:
         container :@KernelLmx
         at :size_t
         return: int
-        # whether the Frame at at of container is a declaration group: its head is a TYPE, or it names a descriptor variable of the DATA it stands in
+        # whether the Frame at at of container is a declaration group: its head is a TYPE, or it names a descriptor variable of the DATA it stands in, and its body begins
+        # with a NAME (Binding\arena_body_to_int named): a Frame whose body begins with none is a Structure that bears the word. Every group is read by its items, one NAME or more
         grouping:
             arena :@KernelArena walk\arena
             place :@@ ((cast: (@@) container\storage) + at)
@@ -1843,11 +1890,9 @@ Binding:
             head :@KernelLmx Names\arena_slot\lookup(arena place)
             if: head = 0
                 return: 0
-            if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
-                return: 1
-            if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
-                return: 1
-            return: 0
+            if: Binding\walk_name_to_int\receiver(walk head) != Binding\receivers\declaring && (at = 0U || Operand\arena_data_name_to_int\computed(arena container head) = 0)
+                return: 0
+            return: Binding\arena_body_to_int\named(arena (cast: (@KernelLmx) place@))
         # whether the field at at of container begins an expression of it. This is the general grouping of the expressions (Expression), not a rule of declarations:
         # a stream of atoms is cut into expressions, an operation takes its immediate neighbours only (the author: «"+" съедает только непосредственных
         # соседей»), so `a b c + e f g h` is a b (c + e) f g h; a value after a value begins the next expression and a sign leaves the field after it to the
@@ -1894,6 +1939,8 @@ Binding:
                 head := Names\arena_address\lookup(arena here)
                 if: head = 0
                     return: 0
+            if: Binding\arena_body_to_int\named(arena here) = 0
+                return: 0
             if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
                 return: here
             outer :@KernelLmx here\parent
@@ -3208,6 +3255,30 @@ Binding:
                 if: walk\results[i]\key = key
                     return: walk\results + i
             return: 0
+    ---
+    walk_slot_to_ref_lmx:
+        walk :@BindingWalk
+        key :@@
+        return: @KernelLmx
+        # the head of the TYPE of the NAME of a declaration group that was bound at the slot, as the row says it (the name of the Frame of the group); 0 where the
+        # slot was bound to anything else. The one reading of a NAME place's TYPE for those that come after the walk
+        head:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk key)
+            if: result = 0
+                return: 0
+            return: result\head
+    ---
+    walk_slot_to_ref_slot:
+        walk :@BindingWalk
+        key :@@
+        return: @@
+        # the slot of the first field of the value the NAME of a declaration group that was bound at the slot is given with :=, as its row says it; 0 where it is given none or the
+        # slot was bound to anything else
+        source:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk key)
+            if: result = 0
+                return: 0
+            return: result\source
     ---
     walk_registry:
         walk :@BindingWalk

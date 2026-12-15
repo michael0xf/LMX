@@ -57,3 +57,23 @@ The `fields` line is removed (it read the first slot of every part as a counter 
 
 Size M (the mode 0/4/5 writer of about 60 lines, the reread helper of about 40, the reference regenerated for 13 cases, 3 new cases). Depends on the printer slice (C3) being run: the name lines come from Printer arena_head text.
 No dependency on D1 or on the registry. Runs: s3a_machine only (one entry, one translation).
+
+## 6. State at 15 December 2026, evening, and the open lines
+
+State. The plan above is accepted and published (main 82f630e35); the three points of section 4 were answered by Opus (second walk: no; frozen texts: reviewed line by line, said in the commit; Typing.same is not mine).
+The code is WRITTEN, not run: tree `C:/Nyasha_Planet/worktrees/k3-c4`, commit `1bdd9d820` = the printer slice (`0321fc1ef`) + the C4 commit, on main 8cb50ef43 (before the rebase `183eafe33` on `a4fce4a78`). One batch (typing,
+static, s3a_machine, printer, expression) validates both commits; they are published as two commits, printer first. In the reference every changed text is MY PREDICTION; after the run each actual line is
+reviewed against the three rules (address, head identity and compatibility kept apart; the same graph gives the same recipe and not equal results; no n0, no fields, no slot bytes as a string) and only then frozen.
+What the code does: modes 0, 4 and 5 print `name`, `head same`, `bound N`, `reread`; mode 2 adds `same recipe` where both descriptors have a head; two cases are added, m12 `[a + 1]int` and p4 (one spelling
+twice in one run: different types, same recipe).
+
+Open line 1: the same spelling under two owners. Two Structures, each with its own `run` that declares `[n]int: v`, must give two descriptors (different addresses) with one recipe (the same canonical text), and
+`different types` must not follow from the spelling. The harness of this test collects the frames of ONE run (`body`, the first and the second frame), so it cannot show it; p4 shows only two frames of one run.
+Needed: a harness mode that binds two methods of two owners in one walk (two groups, two codes) and classifies the first head of each; then `different types` and `same recipe 1`, and the owners printed.
+Not started; needs a design of the mode (two sources in one entry, or one source with two probe groups).
+
+Open line 2: repeated execution. Two classifications of ONE head give two descriptors (each makes a fresh marker and its own holder: `Builder arena_head_status_template_to_ref_lmx classify`), the same recipe, and the
+comparison after the evaluation is by `satisfies`, which Typing does not have yet (`Typing.same` is boolean and is not changed here; Terra's known_relation lives beside it). The case waits for `satisfies`; until then
+no test can say that the second execution is the same type as the first, and none says the opposite.
+
+Both lines stay open until the harness mode exists and `satisfies` exists; neither blocks the batch of the printer and C4.

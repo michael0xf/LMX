@@ -21,6 +21,14 @@ CallbackCheck:
                 return: 8
             return: 23
         ---
+        # the inner entry of a nested packet: it runs as its owner, and the owner's row is its own entry
+        inner:
+            owner :@KernelLmx (cast: (@KernelLmx) argument)
+            target :@Callback\Entry @(probe\inner)
+            if: Thread\ref_lmx\current() != owner || CallbackCheck\owner\bridge(owner) != (cast: (@) target)
+                return: 1
+            return: 8
+        ---
     exercise:
         arena :@KernelArena
         @KernelLmx: owner other

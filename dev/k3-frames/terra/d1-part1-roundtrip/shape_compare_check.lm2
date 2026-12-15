@@ -1,0 +1,200 @@
+# Structural check only: these are real TYPE records, not Binder evidence for
+# source declarations. The owner plan owns the fact vectors and releases them.
+ShapeCompareCheck:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        result :int 0
+        if: Types\arena_to_int\start(arena) != 0
+            result := 2
+        else:
+            result := ShapeCompareCheck\arena_to_int\check(arena)
+        Arena\arena\release(arena)
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            unit :@LowerUnit LowerPlan\to_ref_unit\new(0 0)
+            nodes :@ExpressionNode (cast: (@ExpressionNode) Memory\count_size\allocate(2U sizeof(ExpressionNode)))
+            result :int 0
+            if: unit = 0 || nodes = 0
+                result := 3
+            else:
+                unit\owners := (cast: (@LowerOwner) Memory\count_size\allocate(3U sizeof(LowerOwner)))
+                if: unit\owners = 0
+                    result := 4
+                else:
+                    unit\owner_count := 3U
+                    @LowerOwner: first := unit\owners, second := unit\owners + 1U, third := unit\owners + 2U
+                    first\count := 1U
+                    second\count := 1U
+                    first\shape_facts := (cast: (@LowerShapeFact) Memory\count_size\allocate(2U sizeof(LowerShapeFact)))
+                    second\shape_facts := (cast: (@LowerShapeFact) Memory\count_size\allocate(2U sizeof(LowerShapeFact)))
+                    third\shape_facts := (cast: (@LowerShapeFact) Memory\count_size\allocate(2U sizeof(LowerShapeFact)))
+                    if: first\shape_facts = 0 || second\shape_facts = 0 || third\shape_facts = 0
+                        result := 5
+                    else:
+                        integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+                        character :@KernelLmx Types\arena_to_ref_lmx\character(arena)
+                        owner :@KernelLmx Types\arena_to_ref_lmx\structure(arena)
+                        if: integer = 0 || character = 0 || owner = 0 || integer = character
+                            result := 6
+                        else:
+                            first\shape_known := 1
+                            second\shape_known := 1
+                            first\shape_has_result := 1
+                            second\shape_has_result := 1
+                            first\shape_facts[0]\type := integer
+                            first\shape_facts[1]\type := integer
+                            second\shape_facts[0]\type := integer
+                            second\shape_facts[1]\type := integer
+                            if: LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 0
+                                result := 7
+                            first\shape_representative := 0U
+                            second\shape_representative := 1U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 1U nodes) != 0 || first\shape_representative != 0U || second\shape_representative != 0U)
+                                result := 15
+                            second\shape_facts[1]\type := character
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 1
+                                result := 8
+                            second\shape_representative := 1U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 1U nodes) != 0 || first\shape_representative != 0U || second\shape_representative != 1U)
+                                result := 16
+                            second\shape_facts[1]\type := integer
+                            second\shape_facts[0]\type := 0
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 3
+                                result := 9
+                            second\shape_facts[0]\type := integer
+                            second\shape_known := 0
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 3
+                                result := 10
+                            if: result = 0 && LowerRef\unit_index_nodes_to_int\representative(arena unit 0U nodes) != 0
+                                result := 17
+                            second\shape_known := 1
+                            first\shape_facts[0]\type := 0
+                            second\shape_facts[0]\type := 0
+                            first\shape_facts[0]\owner := owner
+                            second\shape_facts[0]\owner := owner
+                            first\shape_facts[0]\kind := Binding\kinds\model
+                            second\shape_facts[0]\kind := Binding\kinds\model
+                            first\shape_facts[0]\levels := 1U
+                            second\shape_facts[0]\levels := 1U
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 0
+                                result := 11
+                            second\shape_facts[0]\kind := Binding\kinds\record
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 1
+                                result := 33
+                            second\shape_facts[0]\kind := Binding\kinds\signature
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 3
+                                result := 34
+                            second\shape_facts[0]\kind := Binding\kinds\model
+                            second\shape_facts[0]\levels := 2U
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 1
+                                result := 12
+                            first\shape_facts[0]\type := integer
+                            first\shape_facts[0]\owner := 0
+                            first\shape_facts[0]\levels := 0U
+                            second\shape_facts[0]\levels := 1U
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 3
+                                result := 18
+                            first\shape_representative := 0U
+                            second\shape_representative := 1U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 1U nodes) != 0 || first\shape_representative != 0U || second\shape_representative != 1U)
+                                result := 19
+                            third\count := 1U
+                            third\shape_known := 1
+                            third\shape_has_result := 1
+                            third\shape_representative := 2U
+                            third\shape_facts[0]\type := integer
+                            third\shape_facts[1]\type := integer
+                            # An unrelated unknown comparison must not erase a
+                            # proven equal representative found earlier.
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 2U nodes) != 0 || third\shape_representative != 0U)
+                                result := 20
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 2U nodes) != 0 || third\shape_representative != 0U)
+                                result := 21
+                            second\shape_known := 0
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 2U nodes) != 0 || third\shape_representative != 0U)
+                                result := 22
+                            second\shape_known := 1
+                            # A mixed earlier class must not hide a later
+                            # representative that is proven equal.
+                            first\shape_facts[0]\type := 0
+                            first\shape_facts[0]\owner := owner
+                            first\shape_facts[0]\levels := 1U
+                            second\shape_facts[0]\type := integer
+                            second\shape_facts[0]\owner := 0
+                            second\shape_facts[0]\levels := 0U
+                            first\shape_representative := 0U
+                            second\shape_representative := 1U
+                            third\shape_representative := 2U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 2U nodes) != 0 || third\shape_representative != 1U)
+                                result := 23
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 2U nodes) != 0 || third\shape_representative != 1U)
+                                result := 24
+                            # Owner 1 was captured before owner 0. A later
+                            # capture of 0 joins 1 and leaves its name fixed.
+                            first\shape_known := 0
+                            second\shape_representative := 1U
+                            third\shape_representative := 2U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 2U nodes) != 0 || third\shape_representative != 1U)
+                                result := 25
+                            if: result = 0 && (LowerPlan\unit_index_to_ref_owner\representative(unit 0U) != 0 || LowerPlan\unit_index_to_ref_owner\representative(unit 2U) != second)
+                                result := 27
+                            first\shape_facts[0]\type := integer
+                            first\shape_facts[0]\owner := 0
+                            first\shape_facts[0]\levels := 0U
+                            first\shape_known := 1
+                            first\shape_representative := 0U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\representative(arena unit 0U nodes) != 0 || first\shape_representative != 1U || second\shape_representative != 1U || third\shape_representative != 1U)
+                                result := 26
+                            if: result = 0 && (LowerPlan\unit_index_to_ref_owner\representative(unit 0U) != second || LowerPlan\unit_index_to_ref_owner\representative(unit 3U) != 0)
+                                result := 28
+                            saved :@LowerShapeFact second\shape_facts
+                            second\shape_facts := 0
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second nodes) != 3
+                                result := 13
+                            second\shape_facts := saved
+                            first\count := 0U
+                            second\count := 0U
+                            first\shape_has_result := 0
+                            second\shape_has_result := 0
+                            if: result = 0 && LowerRef\owners_nodes_to_int\same_shape(arena first second 0) != 0
+                                result := 14
+                            # Per-TYPE F identity is independent of the whole
+                            # shape and follows capture rather than plan order.
+                            first\shape_known := 0
+                            second\shape_known := 1
+                            second\count := 1U
+                            second\shape_facts[0]\type := integer
+                            second\shape_facts[0]\owner := 0
+                            second\shape_facts[0]\levels := 0U
+                            third\shape_known := 0
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\cell_types(arena unit 1U nodes) != 0 || second\shape_facts[0]\cell_owner != 1U || second\shape_facts[0]\cell_index != 0U)
+                                result := 29
+                            first\shape_known := 1
+                            first\count := 2U
+                            first\shape_has_result := 0
+                            first\shape_facts[0]\type := integer
+                            first\shape_facts[0]\owner := 0
+                            first\shape_facts[0]\levels := 0U
+                            first\shape_facts[1]\type := integer
+                            first\shape_facts[1]\owner := 0
+                            first\shape_facts[1]\levels := 0U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\cell_types(arena unit 0U nodes) != 0 || first\shape_facts[0]\cell_owner != 1U || first\shape_facts[1]\cell_owner != 1U || first\shape_facts[1]\cell_index != 0U)
+                                result := 30
+                            third\shape_known := 1
+                            third\count := 1U
+                            third\shape_facts[0]\type := 0
+                            third\shape_facts[0]\owner := owner
+                            third\shape_facts[0]\kind := Binding\kinds\model
+                            third\shape_facts[0]\levels := 1U
+                            if: result = 0 && (LowerRef\unit_index_nodes_to_int\cell_types(arena unit 2U nodes) != 0 || third\shape_facts[0]\cell_owner != 2U || third\shape_facts[0]\cell_index != 0U)
+                                result := 31
+            Memory\address\free(nodes)
+            LowerPlan\unit_to_int\release(unit)
+            return: result

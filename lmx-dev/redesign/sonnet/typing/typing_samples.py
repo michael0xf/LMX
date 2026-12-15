@@ -1,3 +1,6 @@
+# RETIRED 15 Dec 2026: the references are maintained directly; expected texts come from a native run; do not regenerate.
+# The cases below stay as the record of how the first references were written: the references of kernel-3 have been edited since the kernel-3
+# migration and no longer equal what this script writes, so running it would put old expectations over the checked ones.
 r"""The expected results of tests/typing.lm2 (stage 3, phase P4d): the TYPE of every node of the expressions of a method.
 
 usage: python -I -B typing_samples.py OUT_FILE
@@ -13,6 +16,9 @@ of design/stage-3-translator/P4-EXPRESSIONS.md 7.1 (the usual arithmetic convers
 and lp64: no case mixes types whose result the target tells apart), never taken from a run. OUT_FILE is tests/typing-reference.txt:
 for each case a line `== name source-bytes expected-bytes`, then the source and the expectation.
 """
+import sys
+sys.exit("RETIRED 15 Dec 2026: the references are maintained directly; expected texts come from a native run; do not regenerate.")
+
 import pathlib
 import sys
 

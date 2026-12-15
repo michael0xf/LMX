@@ -1,3 +1,6 @@
+# RETIRED 15 Dec 2026: the references are maintained directly; expected texts come from a native run; do not regenerate.
+# The cases below stay as the record of how the first references were written: the references of kernel-3 have been edited since the kernel-3
+# migration and no longer equal what this script writes, so running it would put old expectations over the checked ones.
 r"""The expected results of tests/binding.lm2 (stage 3, phase P3): the words of a method bound to what they denote.
 
 usage: python -I -B binding_samples.py OUT_FILE
@@ -12,6 +15,9 @@ binds a declaration. The expectations are written by hand from the rules of desi
 from a run. OUT_FILE is tests/binding-reference.txt: for each case a line `== name source-bytes expected-bytes target-bytes`, then
 the source, the expectation and the target.
 """
+import sys
+sys.exit("RETIRED 15 Dec 2026: the references are maintained directly; expected texts come from a native run; do not regenerate.")
+
 import pathlib
 import sys
 

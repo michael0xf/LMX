@@ -1,3 +1,6 @@
+# RETIRED 15 Dec 2026: the references are maintained directly; expected texts come from a native run; do not regenerate.
+# The cases below stay as the record of how the first references were written: the references of kernel-3 have been edited since the kernel-3
+# migration and no longer equal what this script writes, so running it would put old expectations over the checked ones.
 r"""The expected results of tests/expression.lm2 (stage 3, phase P4): the fields of the lists of a method grouped into expressions.
 
 usage: python -I -B expression_samples.py OUT_FILE
@@ -13,6 +16,9 @@ the fields from the root of the source to the field it starts at. The expectatio
 design/stage-3-translator/P4-EXPRESSIONS.md and EXPRESSION_ALGORITHM, never taken from a run. OUT_FILE is
 tests/expression-reference.txt: for each case a line `== name source-bytes expected-bytes`, then the source and the expectation.
 """
+import sys
+sys.exit("RETIRED 15 Dec 2026: the references are maintained directly; expected texts come from a native run; do not regenerate.")
+
 import pathlib
 import sys
 

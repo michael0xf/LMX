@@ -9,7 +9,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 import hashlib
 import json
+import os
+from pathlib import Path
 import re
+import tempfile
 
 from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, _member, analyze, declaration,
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
@@ -97,6 +100,7 @@ class Receiver:
     pending: str | None = None    # the call's own variable of the place, once an assignment writes it
     flag: str | None = None       # whether that variable holds the place's value
     own: str | None = None        # for an Array, whether the variable holds a copy of the call's own
+    owners: tuple[Scope, ...] = ()  # owners admitted by the typed descriptor's existing shape
 
 
 @dataclass
@@ -107,6 +111,8 @@ class Value:
     field: Field | None = None
     scope: Scope | None = None
     ready: str | None = None   # the ready mark of a place in a DATA frame
+    address_origin: Field | None = None  # enclosing by-value native record place
+    address_owners: tuple[Scope, ...] = ()  # typed receiving place's possible owners
 
 
 class Backend:
@@ -134,6 +140,10 @@ class Backend:
         # a typed reference has the shape of its signature: parameter TYPEs and result
         self.shapes: list[tuple] = list(dict.fromkeys(self.shape_of(signature) for signature in self.signature_groups))
         self.entries = [method for method in program.methods if self.method_shape(method) in self.shapes]
+        shape_owners = {shape: {} for shape in self.shapes}
+        for method in self.entries:
+            shape_owners[self.method_shape(method)][method.parent] = None
+        self.shape_owners = {shape: tuple(owners) for shape, owners in shape_owners.items()}
         self.entry_capacity = 8
         while self.entry_capacity < 4 * len(self.entries):
             self.entry_capacity *= 2
@@ -163,7 +173,8 @@ class Backend:
         self.method_facts: dict[Scope, tuple[set[Field], set[Scope], set[Scope]]] = {}
         self.initializer_facts: dict[Field, tuple[set[Field], set[Scope], set[Scope]]] = {}
         self.escaping_scopes: set[Scope] = set()
-        self.unknown_escape = False
+        self.escape_reasons: dict[Scope, list[dict]] = {}
+        self.addressed_code_locals: dict[int, dict] = {}
         self.frame_proof = False
         for method in program.methods:
             result = self.method_result(method)
@@ -605,7 +616,25 @@ class Backend:
         return ", ".join(parts)
 
     def stack_safe(self, scope: Scope) -> bool:
-        return self.frame_proof and not self.unknown_escape and scope not in self.escaping_scopes
+        return self.frame_proof and scope not in self.escaping_scopes
+
+    def mark_escape(self, scope: Scope, token: Token | None, reason: str) -> None:
+        self.escaping_scopes.add(scope)
+        item = {"reason": reason, "source": token.source if token else None,
+                "line": token.line if token else None, "column": token.column if token else None}
+        reasons = self.escape_reasons.setdefault(scope, [])
+        if item not in reasons:
+            reasons.append(item)
+
+    def frame_storage_report(self) -> dict:
+        stack = ["\\".join(scope.path) for scope in self.groups if self.stack_safe(scope)]
+        arena = [{"owner": "\\".join(scope.path),
+                  "reasons": self.escape_reasons.get(scope, []) if self.frame_proof
+                  else [{"reason": "entry flow proof unavailable"}]}
+                 for scope in self.groups if not self.stack_safe(scope)]
+        return {"stack_count": len(stack), "arena_count": len(arena), "stack": stack, "arena": arena,
+                "addressed_code_locals": len(self.addressed_code_locals),
+                "code_local_places": list(self.addressed_code_locals.values())}
 
     def initialize_frame(self, emitter, scope: Scope, pointer: str):
         self.initialized_frames.add(scope)
@@ -1476,6 +1505,26 @@ class Backend:
         generated[1] = cells + ("#define LMX_CALLBACKS 1\n" if self.uses_callbacks else "") + core_prelude(graph_emitter.uses_structural_names)
         result = "\n\n".join(generated) + "\n"
         self.graph_result = graph_emitter.graph_result
+        # Optional diagnostics are compile-time only and do not alter generated C.
+        report_directory = os.environ.get("LMX_BOOTSTRAP_FRAME_REPORT_DIR")
+        if report_directory:
+            report = self.frame_storage_report()
+            report.update(entry="\\".join(entry.path), data_model=self.abi.name, target_os=self.program.target_os,
+                          output_sha256=hashlib.sha256(result.encode("utf-8")).hexdigest())
+            directory = Path(report_directory)
+            directory.mkdir(parents=True, exist_ok=True)
+            name = hashlib.sha256(report["entry"].encode("utf-8")).hexdigest() + ".json"
+            temporary = None
+            try:
+                with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=directory,
+                                                 prefix="." + name + ".", delete=False) as output:
+                    temporary = Path(output.name)
+                    json.dump(report, output, ensure_ascii=False, indent=2)
+                    output.write("\n")
+                os.replace(temporary, directory / name)
+            finally:
+                if temporary is not None:
+                    temporary.unlink(missing_ok=True)
         return result
 
     def empty_call(self, method: Scope) -> str:
@@ -1774,7 +1823,7 @@ class Body:
         declarations = {}
         replacements = {}
         for field, name, typ, initializer, marker, token in self.local_declarations:
-            if id(field) in self.addressed_locals:
+            if not self.b.frame_proof or id(field) in self.addressed_locals:
                 pointer = name + "_place"
                 declaration = (f"{typ} *{pointer} = ({typ} *)lm_backing(e, "
                                f"sizeof({typ}), LM_ALIGN({typ}), NULL);")
@@ -1918,14 +1967,38 @@ class Body:
             if expr.value == "@":
                 if value.scope is not None:
                     return Value(value.code, Type("pointer", "", value.type), scope=value.scope)
-                if value.field is not None:
-                    self.b.escaping_scopes.add(value.field.scope)
-                    if value.field.scope.is_method:
-                        self.addressed_locals.add(id(value.field))
-                else:
-                    self.b.unknown_escape = True
                 if value.type.kind in ("record", "array"):
                     return Value(value.code, Type("pointer", "", value.type))
+                origin = value.field or value.address_origin
+                place = bare(expr.args[0])
+                if origin is not None:
+                    self.b.mark_escape(origin.scope, expr.token, "address of " + origin.name)
+                    if origin.scope.is_method:
+                        self.addressed_locals.add(id(origin))
+                        self.b.addressed_code_locals[id(origin)] = {"owner": "\\".join(origin.scope.path),
+                                                                   "name": origin.name,
+                                                                   "source": expr.token.source if expr.token else None,
+                                                                   "line": expr.token.line if expr.token else None}
+                elif value.address_owners:
+                    for owner in value.address_owners:
+                        self.b.mark_escape(owner, expr.token, "address of typed receiving place")
+                elif (place.kind == "index" or place.kind == "postfix" and place.value == "@"
+                      or place.kind == "unary" and place.value == "\\"
+                      or place.kind == "name" and place.value.startswith("c.")
+                      or place.kind == "path" and self.analysed(place.args[0]).type.kind in ("pointer", "record", "array")):
+                    # The place is in an existing record, array, pointer target, or native object.
+                    pass
+                else:
+                    scope = self.scope.parent if self.scope.is_method else self.scope
+                    for owner in self.b.chain(scope):
+                        self.b.mark_escape(owner, expr.token, "unproved place in lexical chain")
+                    for local in self.locals.values():
+                        if local.field is not None and local.field.scope.is_method:
+                            self.addressed_locals.add(id(local.field))
+                            self.b.addressed_code_locals[id(local.field)] = {"owner": "\\".join(local.field.scope.path),
+                                                                            "name": local.field.name,
+                                                                            "source": expr.token.source if expr.token else None,
+                                                                            "line": expr.token.line if expr.token else None}
                 # A lazy own initializer must establish the selected place first.
                 if value.ready is not None and value.field.init is not None:
                     self.line(f"(void)({value.code});")
@@ -1959,7 +2032,9 @@ class Body:
                         access = f"({base.code})->{field.name}"
                         return Value(access, field.type, f"&({access})")
                     access = f"({base.code}).{field.name}"
-                    return Value(access, field.type, f"&({access})" if base.place else None)
+                    return Value(access, field.type, f"&({access})" if base.place else None,
+                                 address_origin=base.field or base.address_origin,
+                                 address_owners=base.address_owners)
             if base.scope is not None:
                 target = _member(base.scope, expr.value)
                 if isinstance(target, Scope):
@@ -2263,7 +2338,8 @@ class Body:
             self.line("LmActivation *saved = call_state->saved;")
             self.line("LmActivation *local = call_state->frame;")
             receivers = {field.name: Receiver(field.type, call=call,
-                                              frame="local", position=position, count=len(fields), at=at)
+                                              frame="local", position=position, count=len(fields), at=at,
+                                              owners=self.b.shape_owners[self.b.shapes[shape]])
                          for position, field in enumerate(fields)}
         for index, value_expr, token in analysis.actuals:
             # an assignment inside the actual writes the receiving places
@@ -2358,10 +2434,10 @@ class Body:
         if receiver.frame is not None and receiver.field is not None:
             name = self.b.field_name(receiver.field)
             place = f"&{receiver.frame}->{name}"
-            return Value(f"{receiver.frame}->{name}", receiver.type, place)
+            return Value(f"{receiver.frame}->{name}", receiver.type, place, address_origin=receiver.field)
         if receiver.frame is not None and receiver.call is not None:
             place = f"{receiver.call}->place_{receiver.position}(e, {receiver.frame}, {self.outer_frames()}, 0)"
-            return Value(f"(*{place})", receiver.type, place)
+            return Value(f"(*{place})", receiver.type, place, address_owners=receiver.owners)
         return Value(receiver.pending, receiver.type, f"&{receiver.pending}")
 
     def publish_received(self, receiver: Receiver):

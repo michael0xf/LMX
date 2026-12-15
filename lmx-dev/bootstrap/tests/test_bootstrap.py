@@ -229,6 +229,9 @@ class BootstrapTests(unittest.TestCase):
     def test_returned_code_local_address_keeps_its_original_place(self):
         self.native([FIXTURES / "call_frame_returned_code_local.lm2"], {}, exit_code=8)
 
+    def test_indirect_array_address_keeps_unrelated_frame_on_stack(self):
+        self.native([FIXTURES / "call_frame_indirect_address.lm2"], {}, exit_code=11)
+
     def test_local_and_addressed_frames_use_distinct_storage(self):
         counts = {}
         for name in ("call_frame_allocation_scale", "call_frame_allocation_escape"):

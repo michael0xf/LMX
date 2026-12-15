@@ -1576,36 +1576,98 @@ probe:
         z :Nope 1 + 1
         return: 0
 refused B1 0 1 0 0
-== open_pointer_base_unknown_o 73 39 0
+== open_pointer_base_unknown_o 73 17 0
 probe:
     return: int
     run:
         z :@Nope 1 + 1
         return: 0
-declaration z: -> variable local 0 1 0
-== open_pointer_base_unknown_t 76 83 0
+refused B1 0 1 0
+== open_pointer_base_unknown_t 76 17 0
 probe:
     return: int
     run:
         @Nope: z := 1 + 1
         return: 0
-declaration @Nope: -> variable local 0 1 0
-declaration z -> variable local 0 1 0 0
-== open_prefix_base_unknown_o 75 39 0
+refused B1 0 1 0
+== open_prefix_base_unknown_o 75 17 0
 probe:
     return: int
     run:
         q :[2]Nope 1 + 1
         return: 0
-declaration q: -> variable local 0 1 0
-== open_prefix_base_unknown_t 78 85 0
+refused B1 0 1 0
+== open_prefix_base_unknown_t 78 17 0
 probe:
     return: int
     run:
         [2]Nope: q := 1 + 1
         return: 0
-declaration [2]Nope: -> variable local 0 1 0
-declaration q -> variable local 0 1 0 0
+refused B1 0 1 0
+== unknown_base_one_cell 69 17 0
+probe:
+    return: int
+    run:
+        p :@Nope 0
+        return: 0
+refused B1 0 1 0
+== unknown_base_group 72 17 0
+probe:
+    return: int
+    run:
+        @Nope: p := 0
+        return: 0
+refused B1 0 1 0
+== unknown_base_array 71 17 0
+probe:
+    return: int
+    run:
+        q :[2]Nope 1
+        return: 0
+refused B1 0 1 0
+== known_base_accepted 68 46 0
+probe:
+    return: int
+    run:
+        p :@int 0
+        return: 0
+declaration p :@int 0 -> variable local 0 1 0
+== forward_base_accepted 92 101 0
+probe:
+    return: int
+    run:
+        p :@Later 0
+        return: p\x
+Later:
+    int: x 1
+declaration p: -> variable local 0 1 0
+name p -> variable local 0 1 0
+name x -> variable field 1 0 0
+== cycle_base_accepted 83 141 0
+A:
+    @A: next 0
+probe:
+    @A: a
+    return: int
+    run:
+        return: a\next
+declaration @A: -> variable input 1 0
+declaration a -> variable input 1 0 0
+name a -> variable input 1 0 0
+name next -> variable field 0 0 0
+== path_two_step_read 131 92 0
+layout:
+    Calls:
+        Host:
+            int: n
+probe:
+    @Calls\Host: entry
+    return: int
+    run:
+        return: entry\n
+name @Calls -> type 0 0
+name entry -> variable input 1 2
+name n -> variable field 0 0 0 0 0
 == cell_structure_type 118 68 0
 probe:
     Point:

@@ -17,8 +17,9 @@ Lowered:
             roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
             element :@KernelLmx roots\pointer
             if: offset != length(roots\types)
-                slots :@@ (cast: (@@) roots\types\storage)
-                element := (cast: (@KernelLmx) slots[offset])
+                element := Types\system_types_offset\description(roots\types offset)
+                if: element = 0
+                    return: 0
             depth :size_t 0U
             while: depth < levels
                 element := Types\arena_item\pointer(arena element)

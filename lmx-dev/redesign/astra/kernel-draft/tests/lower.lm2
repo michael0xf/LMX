@@ -51,10 +51,9 @@ LowerCheck:
         offsets:
             canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
             roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
-            types :@@ (cast: (@@) roots\types\storage)
             integer :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
             offset :size_t 0U
-            while: offset < length(roots\types) && types[offset] != integer
+            while: offset < length(roots\types) && Types\system_types_offset\description(roots\types offset) != integer
                 offset += 1U
             if: offset = length(roots\types)
                 return: 80

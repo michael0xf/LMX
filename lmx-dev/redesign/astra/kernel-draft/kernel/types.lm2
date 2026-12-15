@@ -300,14 +300,16 @@ Types:
             roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
             if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                 return: 1
-            roots\types := Graph\arena_parent_count\create(arena arena\root 33U)
+            roots\types := RuntimeRecords\arena_parent_count\create_shape(arena arena\root 33U)
             if: roots\types = 0
                 return: 1
             slots :@@ (cast: (@@) roots\types\storage)
             i :size_t 0U
             while: i < 33U
                 spelled :@char spelling_at\of(i)
-                if: Names\arena_slot_bytes_count\bind(arena @slots[i] spelled Memory\text\measure(spelled)) != 0
+                # The namespace keeps one named reference value per spelling. Aliases share the descriptor.
+                slots[i] := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+                if: slots[i] = 0 || Names\arena_slot_bytes_count\bind(arena @slots[i] spelled Memory\text\measure(spelled)) != 0
                     return: 1
                 i := i + 1U
             spelled_bytes_alignment\own("void" 0U 1U)
@@ -346,7 +348,8 @@ Types:
             # every name of the set holds its description
             i := 0U
             while: i < 33U
-                if: Records\value\type_of((cast: (@byte) slots[i])) != roots\meta
+                description :@KernelLmx Types\system_types_offset\description(roots\types i)
+                if: Records\value\type_of((cast: (@byte) description)) != roots\meta
                     return: 1
                 i := i + 1U
             # the numeric class of the TYPEs that hold numbers; plain char and wchar_t keep the target's signedness
@@ -398,8 +401,7 @@ Types:
             if: ConversionTable\build\authored(arena) != 0
                 return: 1
             return: Literal\arena_to_int\descriptors(arena)
-        # the spellings of the closed set of system TYPEs, by their index in the set (the names are bound to their slots, and checked,
-        # by index): the start of the TYPEs uses no language Array
+        # The spellings of the closed set of system TYPEs, in canonical offset order.
         spelling_at:
             index :size_t
             return: @char
@@ -564,7 +566,7 @@ Types:
             (roots\type_rows)@ := row
             return: 0
         ---
-    # the slot of the system TYPE namespace named by the bytes of spelled, in the canonical arena
+    # The named reference in the system TYPE namespace. Its address is the name key.
     arena_spelled:
         arena :@KernelArena
         spelled :@char
@@ -572,7 +574,23 @@ Types:
         slot:
             spelling :@KernelLmx Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled))
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            return: Names\arena_structure_name_index\field(arena roots\types spelling 0U)
+            entry :@@ Names\arena_structure_name_index\field(arena roots\types spelling 0U)
+            if: entry = 0
+                return: 0
+            return: (cast: (@@) entry@)
+        ---
+    system_types_offset:
+        types :@KernelLmx
+        offset :size_t
+        return: @KernelLmx
+        description:
+            if: types = 0 || offset >= length(types)
+                return: 0
+            slots :@@ (cast: (@@) types\storage)
+            entry :@@ (cast: (@@) slots[offset])
+            if: entry = 0
+                return: 0
+            return: (cast: (@KernelLmx) entry@)
         ---
     # the system TYPE the canonical string spelling names, or 0 where it names none
     arena_spelled_description:
@@ -606,24 +624,19 @@ Types:
             while: i < length(types)
                 name :@KernelLmx Names\arena_slot\lookup(canonical @slots[i])
                 if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) spelled count) = 0
-                    return: (cast: (@KernelLmx) slots[i])
+                    return: Types\system_types_offset\description(types i)
                 i := i + 1U
             return: 0
         ---
-    # the system TYPE the canonical string spelling names; 0 where it names none
+    # A text name from any arena using the canonical type namespace.
     arena_spelling:
         arena :@KernelArena
         spelling :@KernelLmx
         return: @KernelLmx
         system:
-            canonical :@KernelArena Types\arena_to_ref_KernelArena\canonical(arena)
-            if: canonical = 0 || spelling = 0
+            if: arena = 0 || arena\root = 0 || spelling = 0 || Records\value\type_of((cast: (@byte) spelling)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
-            roots :@KernelRootFields (cast: (@KernelRootFields) canonical\root\storage)
-            slot :@@ Names\arena_structure_name_index\field(canonical roots\types spelling 0U)
-            if: slot = 0
-                return: 0
-            return: (cast: (@KernelLmx) slot@)
+            return: Types\arena_bytes_description\get(arena (cast: (@char) spelling\storage) length(spelling))
         ---
     arena_type_to_ref_lmx:
         arena :@KernelArena
@@ -638,7 +651,7 @@ Types:
             slots :@@ (cast: (@@) roots\types\storage)
             i :size_t 0U
             while: i < length(roots\types)
-                if: (cast: (@KernelLmx) slots[i]) = type
+                if: Types\system_types_offset\description(roots\types i) = type
                     return: Names\arena_slot\lookup(canonical @slots[i])
                 i := i + 1U
             return: 0

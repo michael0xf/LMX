@@ -259,8 +259,7 @@ LowerSynth:
                     break
                 base := (cast: (@KernelLmx) (info\target)@)
                 levels += 1U
-            types :@@ (cast: (@@) roots\types\storage)
-            while: offset < length(roots\types) && (cast: (@KernelLmx) types[offset]) != base
+            while: offset < length(roots\types) && Types\system_types_offset\description(roots\types offset) != base
                 offset += 1U
             if: offset = length(roots\types) && base != roots\pointer
                 LowerOut\text_to_int\release(element_text)

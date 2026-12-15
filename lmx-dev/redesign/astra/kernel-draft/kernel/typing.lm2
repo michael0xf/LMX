@@ -744,6 +744,33 @@ Typing:
                 return: (cast: (int) (made\owner = other\owner && made\levels = other\levels))
             return: 0
     ---
+    # The shape relation is separate from the Boolean same operation. Two
+    # different descriptor addresses prove conflict only when both are shared.
+    arena_made_other_to_int:
+        arena :@KernelArena
+        @ExpressionNode: made other
+        return: int
+        known_relation:
+            if: made = 0 || other = 0
+                return: 2
+            if: made\type != 0 && made\owner = 0 && other\type != 0 && other\owner = 0
+                if: made\type = other\type
+                    return: 0
+                if: Types\arena_type_to_int\shared(arena made\type) != 0 && Types\arena_type_to_int\shared(arena other\type) != 0
+                    return: 1
+                return: 2
+            if: made\owner != 0 && made\type = 0 && other\owner != 0 && other\type = 0
+                # Signature identity also needs its alias, not yet carried
+                # by Binding. Never merge signatures by template alone.
+                if: made\kind = Binding\kinds\signature || other\kind = Binding\kinds\signature
+                    return: 2
+                if: (made\kind != Binding\kinds\record && made\kind != Binding\kinds\model && made\kind != Binding\kinds\typed) || (other\kind != Binding\kinds\record && other\kind != Binding\kinds\model && other\kind != Binding\kinds\typed)
+                    return: 2
+                if: made\kind != other\kind
+                    return: 1
+                return: (cast: (int) (made\owner != other\owner || made\levels != other\levels))
+            return: 2
+    ---
     arena_made_to_int:
         arena :@KernelArena
         made :@ExpressionNode

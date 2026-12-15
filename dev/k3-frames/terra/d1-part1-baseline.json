@@ -1,0 +1,66 @@
+{
+  "main": "886b99ea1338345209dc5ad2df144b2599fab2a7",
+  "kernelBaseline": "4c9790f7413f63a7e080515416c01372965cb351",
+  "evidence": [
+    "20261215-193726-53672aad135e",
+    "20261215-191822-12cdf1778d3d"
+  ],
+  "cases": {
+    "binding": {
+      "exit": 3,
+      "failures": [
+        "operator_binary",
+        "operator_prefix",
+        "operator_path"
+      ]
+    },
+    "typing": {
+      "exit": 3,
+      "failures": [
+        "word_generic_infix",
+        "word_generic_prefix",
+        "word_generic_suffix",
+        "word_explicit_result"
+      ]
+    },
+    "static": {
+      "exit": 3,
+      "failures": [
+        "refuse_priority_of_no_sign"
+      ]
+    },
+    "lower": {
+      "exit": 3,
+      "failures": [
+        "failed to lower the selected call tree"
+      ]
+    },
+    "lower_run": {
+      "exit": 18,
+      "failures": [
+        "or_stops_at_a_true_left",
+        "or_goes_on_at_a_false_left",
+        "and_stops_at_a_false_left",
+        "and_goes_on_at_a_true_left",
+        "lexical_place_with_the_frame",
+        "sum_literals",
+        "sum_nested_actual",
+        "sum_through_doubled",
+        "fill_shares_the_frame",
+        "recursion_with_a_copy",
+        "recursion_on_the_shared_place",
+        "ref_default_in_the_entry",
+        "ref_default_address",
+        "ref_bare_method",
+        "named_actual_effect_order",
+        "ref_call_through_a_reference",
+        "ref_assignment_and_actual",
+        "lexical_place_without_a_frame"
+      ]
+    },
+    "lower_case": {
+      "exit": 0,
+      "failures": []
+    }
+  }
+}

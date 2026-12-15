@@ -1,0 +1,136 @@
+# Test only proved TYPE identity; absent or mixed evidence is not a guess.
+TypingKnownRelationCheck:
+    return: int
+    run:
+        arena :@KernelArena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        result :int 0
+        if: Types\arena_to_int\start(arena) != 0
+            result := 2
+        else:
+            result := TypingKnownRelationCheck\arena_to_int\check(arena)
+            if: result = 0
+                result := TypingKnownRelationCheck\arena_to_int\compounds(arena)
+        Arena\arena\release(arena)
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            nodes :@ExpressionNode (cast: (@ExpressionNode) Memory\count_size\allocate(2U sizeof(ExpressionNode)))
+            if: nodes = 0
+                return: 3
+            @ExpressionNode: a := nodes, b := nodes + 1U
+            result :int 0
+            if: Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                result := 4
+            a\type := Types\arena_to_ref_lmx\integer(arena)
+            b\type := a\type
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 0
+                result := 5
+            b\type := Types\arena_to_ref_lmx\real(arena)
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 1
+                result := 6
+            @KernelLmx: first := Graph\arena_parent_count\create(arena 0 0U), second := Graph\arena_parent_count\create(arena 0 0U)
+            if: first = 0 || second = 0 || first = second
+                result := 7
+            a\type := 0
+            b\type := 0
+            a\owner := first
+            b\owner := first
+            a\kind := Binding\kinds\model
+            b\kind := Binding\kinds\model
+            a\levels := 1U
+            b\levels := 1U
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 0
+                result := 8
+            b\levels := 2U
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 1
+                result := 9
+            b\owner := second
+            b\levels := 1U
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 1
+                result := 10
+            b\owner := first
+            b\kind := Binding\kinds\record
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 1
+                result := 33
+            b\kind := Binding\kinds\signature
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                result := 34
+            a\kind := Binding\kinds\signature
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                result := 35
+            a\kind := Binding\kinds\none
+            b\kind := Binding\kinds\none
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                result := 36
+            b\owner := 0
+            b\type := Types\arena_to_ref_lmx\integer(arena)
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                result := 11
+            b\owner := first
+            if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                result := 12
+            Memory\address\free(nodes)
+            return: result
+        # Static compounds are shared by key. A recipe or a fresh execution
+        # descriptor is not proven different merely by another address.
+        compounds:
+            element :@KernelLmx Types\arena_to_ref_lmx\integer(arena)
+            shape :@KernelLmx ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 2U 1 3U)
+            same_shape :@KernelLmx ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 2U 1 3U)
+            other_shape :@KernelLmx ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 3U 1 2U)
+            if: element = 0 || shape = 0 || same_shape = 0 || other_shape = 0
+                return: 20
+            shared :@KernelLmx Types\arena_element_axes\intern(arena element shape)
+            same :@KernelLmx Types\arena_element_axes\intern(arena element same_shape)
+            different :@KernelLmx Types\arena_element_axes\intern(arena element other_shape)
+            if: shared = 0 || same != shared || different = 0 || different = shared
+                return: 21
+            if: Types\arena_type_to_int\shared(arena shared) != 1 || Types\arena_type_to_int\shared(arena different) != 1
+                return: 22
+            local :@KernelArena Arena\chunk_size\create(4096U)
+            if: local = 0
+                return: 23
+            if: Types\arena_canonical\start(local arena) != 0
+                Arena\arena\release(local)
+                return: 24
+            first :@KernelLmx FrameTypes\frame_arena_element_axes\create(local element shape)
+            second :@KernelLmx FrameTypes\frame_arena_element_axes\create(local element shape)
+            template :@@ (cast: (@@) shape\storage)
+            recipe :@KernelLmx Types\arena_family_bytes_alignment_target_shape_requirements_template_rank\intern(local Types\arena_to_ref_lmx\characters(local) sizeof(KernelLmx) sys.alignof(KernelLmx) element shape 0 template 0)
+            nodes :@ExpressionNode (cast: (@ExpressionNode) Memory\count_size\allocate(2U sizeof(ExpressionNode)))
+            result :int 0
+            if: first = 0 || second = 0 || first = second || recipe = 0 || nodes = 0
+                result := 25
+            else:
+                if: Types\arena_type_to_int\shared(arena first) != 0 || Types\arena_type_to_int\shared(arena second) != 0 || Types\arena_type_to_int\shared(arena recipe) != 0
+                    result := 26
+                @ExpressionNode: a := nodes, b := nodes + 1U
+                a\type := shared
+                b\type := different
+                if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 1
+                    result := 27
+                b\type := first
+                if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                    result := 28
+                a\type := first
+                b\type := second
+                if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                    result := 29
+                b\type := first
+                if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 0
+                    result := 30
+                a\type := recipe
+                b\type := shared
+                if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 2
+                    result := 31
+                b\type := recipe
+                if: result = 0 && Typing\arena_made_other_to_int\known_relation(arena a b) != 0
+                    result := 32
+            Memory\address\free(nodes)
+            Arena\arena\release(local)
+            return: result

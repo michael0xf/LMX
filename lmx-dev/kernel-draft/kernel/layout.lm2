@@ -795,11 +795,33 @@ layout:
     # declaration (their positions in the DATA) and how many they are, the number of its frame (1 and up in the order the groups were
     # met, 0 where it has no place and so no frame), and where three texts stand in the bodies text of the unit: the header of its group
     # (the parameters and the result), the fields of its frame record, and the lines that give its places their defaults
+    # One proven TYPE identity stored inside an existing LowerOwner plan.
+    # type is a persistent translator TYPE descriptor; owner is a persistent
+    # graph Structure. Neither is a temporary node or a BindingWalk field.
+    LowerShapeFact:
+        @KernelLmx: type owner head
+        # Binding kind directs spelling and distinguishes owner-form
+        # categories when comparing proven TYPE identity.
+        kind :int
+        levels :size_t
+        # For a captured formal, the first captured equal TYPE's owner and
+        # formal index. The result fact has no cell-type representative.
+        cell_owner :size_t, cell_index :size_t
     LowerOwner:
         data :@KernelLmx
         places :@size_t
         count :size_t, number :size_t, header_start :size_t, header_bytes :size_t, fields_start :size_t, fields_bytes :size_t, init_start :size_t, init_bytes :size_t
         bridged :int, context_init :int
+        # Fact count is count + shape_has_result: DATA-order formals, then
+        # the result if present. shape_known = 0 is unknown, not empty.
+        # The representative is the index of the first captured equal shape;
+        # it stays fixed and is meaningful only when shape_known = 1.
+        shape_facts :@LowerShapeFact
+        shape_known :int, shape_has_result :int
+        # On a representative: 0 not checked, 1 spellable, 2 unavailable,
+        # 3 allocation failed. No separate table of spelling facts exists.
+        shape_spelling :int
+        shape_representative :size_t
     # a method lowered into the unit: its Structure, and where its text (the line of its name, then its lines) stands in the bodies text
     LowerMethod:
         code :@KernelLmx

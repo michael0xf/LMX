@@ -522,17 +522,28 @@ layout:
         member :int
         path_first :size_t
         ended :int, operating :int, rowed :int
+    # what the one classification of the head of a TYPE tells besides its shape (Binding walk_slot_to_int classified), taken in the scope of the list that holds the place and before the walk is
+    # put back: the kind (Binding kinds), the levels of pointers written over what the head names, and the owner, the record of a layout or the Structure of the program that the head
+    # names (lmx, whose record is that of the layout, among them) or, for a named signature, the Structure or the group of declarations it describes; none for an Array, for a head that tells
+    # none and for a system TYPE that is no record. The walk holds one, which its callers copy from at once
+    BindingHead:
+        kind :int
+        levels :size_t
+        owner :@KernelLmx
     # a place of the DATA of a method as the contract of the DATA tells it: its number among the places, in the order of their declaration, its slot, the name it
     # declares, the head of its TYPE as written (the head of the group of a NAME, of a one-cell declaration or of a Frame; 0 for a record), the TYPE of a record (its
     # description, the wrapper of the absence taken off; 0 for the others) and the slot of the first field of the value it is given (the record itself where it
     # writes one; 0 where it is given none); and the kind of that head (Binding kinds): the record of a layout, a model, a signature, an Array or a system TYPE, classified in the
-    # scope of the DATA that declares the place, by the one reading of the shapes, which a consumer takes as it is where it spells the place (none for a head that tells none)
+    # scope of the DATA that declares the place, by the one reading of the shapes, which a consumer takes as it is where it spells the place (none for a head that tells none), with the owner
+    # the head names and the levels of pointers over it (BindingHead), taken from the same classification: no second walk resolves them in another scope
     BindingFormal:
         index :size_t
         slot :@@
         name :@KernelLmx
         head :@KernelLmx
         kind :int
+        owner :@KernelLmx
+        levels :size_t
         type :@KernelLmx
         source :@@
     # the contract of the DATA of a method: whether its places were told (known 0 where a scan failed or an os receiver with no target tells nothing), the places, and the
@@ -565,6 +576,8 @@ layout:
         # what the head of the TYPE a declaration declares is (Binding kinds), classified where the row was made, in the scope of the list that holds the place, by the one reading of
         # the shapes: every declaration row carries it (a record, a one-cell declaration, the NAME of a group and the Frame of the group alike), none for any other row
         head_kind :int
+        head_owner :@KernelLmx
+        head_levels :size_t
         # the contract of the DATA of what a call is bound to, made when it is first asked for (Binding\walk_result_to_ref_data target); freed with the walk
         data :@BindingData
     # a receiver the language reads by its word, and how (Binding receivers)
@@ -663,6 +676,8 @@ layout:
         declared_source :@@
         # the contract of the DATA of the method this walk binds, made when it is first asked for (Binding\walk_to_ref_data own); freed with the walk
         own :@BindingData
+        # what the last classification of a head told (Binding walk_slot_to_int classified), for the caller that makes a row or a place from it; freed with the walk
+        head :@BindingHead
     # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
     # or logical TYPE it is a value of
     StaticValue:

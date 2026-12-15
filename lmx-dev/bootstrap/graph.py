@@ -1063,12 +1063,7 @@ class GraphEmitter:
         self.terminal_catalogue_value = None
         self.terminal_catalogue_error = None
         if typ.kind == 'array':
-            ready = self.array_terminal(field)
-            if ready and field.init is not None and bare(field.init).kind not in ('number', 'char', 'string'):
-                self.terminal_catalogue_error = BootstrapError('catalogue terminal value projection is not supported', field.init.token)
-            elif ready and field.init is not None:
-                self.terminal_catalogue_value = bare(field.init).value
-            return ready
+            return self.array_terminal(field)
         if not self.backend.terminal(field):
             return False
         descriptor = self.backend.type_ref(typ)
@@ -1129,6 +1124,7 @@ class GraphEmitter:
                 except BootstrapError:
                     return False     # a count the written extents do not admit is a tree: the translator refuses it
                 self.array(self.backend.type_ref(typ), native, field.init.value, count, flexible)
+                self.terminal_catalogue_value = field.init.value
                 self.name(field.name)
                 return True
             if field.init.kind not in ('array', 'group'):
@@ -1147,6 +1143,12 @@ class GraphEmitter:
         if values:
             initializer = f'{{{", ".join(values)}}}'
         self.array(self.backend.type_ref(typ), native, initializer, count, flexible)
+        if self.capture_graph and field.init is not None:
+            # The leaf carries the admitted elements in storage order. Its TYPE
+            # retains the axes. Preserve the spelling of a single grouped literal.
+            literal = bare(field.init)
+            self.terminal_catalogue_value = (literal.value if literal.kind in ('number', 'char', 'string')
+                                             else '[' + ' '.join(values) + ']')
         self.name(field.name)
         return True
 

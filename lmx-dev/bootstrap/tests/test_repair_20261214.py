@@ -5,8 +5,10 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from catalogue import export_graph
 from compiler import Backend
 from flow import validate_entry
 from model import analyze, resolve, _path_parts, _reject_receiver
@@ -135,6 +137,44 @@ class RepairSyntax(unittest.TestCase):
         self.assertIs(place.owner, entry)
         self.assertEqual((node.head, node.kind, node.runtime_parent, node.runtime_slot),
                          ("encoded", "record", place.head_node, 0))
+
+    def test_array_catalogue_uses_the_emitted_literals_once(self):
+        source = ('Demo:\n    return: int\n    run:\n'
+                  '        n :[]int [1 2]\n'
+                  '        spellings :[]@char ["+" "*" "/" "%"]\n'
+                  '        empty :[]int []\n'
+                  '        slot :[3]int\n'
+                  '        text :[]char "Hi"\n'
+                  '        matrix :[2][2]int [[1 2] [3 4]]\n'
+                  '        x :int 1\n'
+                  '        pending :[]int [1 x]\n'
+                  '        return: 4\n')
+        sources = [("array-values.lm2", source)]
+        program = analyze(sources, abi=NumericABI.for_model("lp64"), entry=r"Demo\run", target_os="linux")
+        entry = resolve(program.roots[0], r"Demo\run", program)
+        validate_entry(program, entry)
+        backend = Backend(program, program.abi)
+        code = backend.compile(entry, [], capture_graph=True)
+        self.assertEqual(code, Backend(program, program.abi).compile(entry, [], capture_graph=False))
+        expected = {
+            "n": ("[]scalar:int", "[1 2]"),
+            "spellings": ("[]@scalar:char", '["+" "*" "/" "%"]'),
+            "empty": ("[]scalar:int", "[]"),
+            "slot": ("[3]scalar:int", None),
+            "text": ("[]scalar:char", '"Hi"'),
+            "matrix": ("[2][2]scalar:int", "[1 2 3 4]"),
+        }
+        with patch("graph.initializer_elements", side_effect=AssertionError("array parsed again")), \
+             patch("catalogue.GraphEmitter", side_effect=AssertionError("second graph")):
+            for phase in ("static", "translate"):
+                rows = export_graph(sources, program, backend, phase=phase)["files"][0]["nodes"]
+                arrays = [n for n in rows if n["head"] in expected]
+                self.assertEqual([(n["idx"], n["kind"], n["head"], n["type"], n["value"]) for n in arrays],
+                                 [(i, "leaf", name, typ, value) for i, (name, (typ, value)) in enumerate(expected.items())])
+                self.assertEqual([(n["line"], n["col"], n["endCol"]) for n in arrays],
+                                 [(i, 9, len(source.splitlines()[i - 1]) + 1) for i in range(4, 10)])
+                pending = next(n for n in rows if n["head"] == "pending")
+                self.assertEqual((pending["kind"], pending["value"]), ("structure", None))
 
 
 @unittest.skipUnless(shutil.which("cc") and sys.platform.startswith("linux"), "requires native Linux C99 compiler")

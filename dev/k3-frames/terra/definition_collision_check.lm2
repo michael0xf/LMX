@@ -32,16 +32,16 @@ DefinitionCollisionCheck:
         arena :@KernelArena
         return: int
         check:
-            generated :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nLmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\n" "duplicate C name 'l_LmPrepare_l_T_f_6cd5dc19e1f7c6b1_run_328d54a145eb289e' for paths 'LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' and 'LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' (P2-C-BODIES section 7n)")
+            generated :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "LmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\nLmPrepare_l_T_f_6cd5dc19e1f7c6b1:\n    run:\n        return\n" "duplicate C name 'l_LmPrepare_l_T_f_6cd5dc19e1f7c6b1_run_328d54a145eb289e' for paths 'LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' and 'LmPrepare_l_T_f_6cd5dc19e1f7c6b1\\run' (P2-C-BODIES section 7n)" 0)
             if: generated != 0
                 return: generated
-            plain :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Plain:\n    run:\n        return\nPlain:\n    run:\n        return\n" "duplicate C name 'l_Plain_run_8db7e2e8404d060e' for paths 'Plain\\run' and 'Plain\\run' (P2-C-BODIES section 7n)")
+            plain :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Plain:\n    run:\n        return\nPlain:\n    run:\n        return\n" "duplicate C name 'l_Plain_run_8db7e2e8404d060e' for paths 'Plain\\run' and 'Plain\\run' (P2-C-BODIES section 7n)" 0)
             if: plain != 0
                 return: plain + 20
-            exported :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "external:\n    same:\n        return\nexternal:\n    same:\n        return\n" "duplicate C name 'same' for paths 'external\\same' and 'external\\same' (P2-C-BODIES section 7n)")
+            exported :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "external:\n    same:\n        return\nexternal:\n    same:\n        return\n" "duplicate C name 'same' for paths 'external\\same' and 'external\\same' (P2-C-BODIES section 7n)" 0)
             if: exported != 0
                 return: exported + 40
-            mixed :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Plain:\n    run:\n        return\nexternal:\n    l_Plain_run_8db7e2e8404d060e:\n        return\n" "duplicate C name 'l_Plain_run_8db7e2e8404d060e' for paths 'Plain\\run' and 'external\\l_Plain_run_8db7e2e8404d060e' (P2-C-BODIES section 7n)")
+            mixed :int DefinitionCollisionCheck\arena_source_expected_to_int\check(arena "Plain:\n    run:\n        return\nexternal:\n    l_Plain_run_8db7e2e8404d060e:\n        return\n" "duplicate C name 'l_Plain_run_8db7e2e8404d060e' for paths 'Plain\\run' and 'external\\l_Plain_run_8db7e2e8404d060e' (P2-C-BODIES section 7n)" 1)
             if: mixed != 0
                 return: mixed + 60
             return: 0
@@ -49,6 +49,7 @@ DefinitionCollisionCheck:
     arena_source_expected_to_int:
         arena :@KernelArena
         @char: source expected
+        prototype_collision :int
         return: int
         check:
             parsed :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
@@ -93,10 +94,16 @@ DefinitionCollisionCheck:
             if: result = 0
                 prototypes :@char L1EmitFn\unit_text(arena := arena, unit_body := body, prototypes := 1, work := work, refused_rule := @detail, refused_node := @culprit)
                 if: prototypes = 0
-                    result := 8
+                    if: prototype_collision = 0 || detail = 0 || culprit = 0
+                        result := 8
+                    else:
+                        if: Memory\left_right\compare(detail expected) != 0
+                            result := 11
                 else:
                     Memory\address\free(prototypes)
-            if: result = 0
+                    if: prototype_collision != 0
+                        result := 8
+            if: result = 0 && prototype_collision = 0
                 emitted :@char L1EmitFn\unit_text(arena := arena, unit_body := body, work := work, refused_rule := @detail, refused_node := @culprit)
                 if: emitted != 0
                     Memory\address\free(emitted)

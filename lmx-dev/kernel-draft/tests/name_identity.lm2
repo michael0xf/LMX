@@ -20,6 +20,7 @@ NameIdentityCheck:
             return: arena
         ---
     check_independent:
+        return: int
         canonical :@KernelArena
         body:
             child_a :@KernelArena arena_plain\plain(canonical)
@@ -38,6 +39,7 @@ NameIdentityCheck:
                 return: 15
             return: 0
     check_attached_fields:
+        return: int
         canonical :@KernelArena
         body:
             parent :@KernelArena arena_plain\plain(canonical)
@@ -71,6 +73,7 @@ NameIdentityCheck:
                 return: 30
             return: 0
     check_attached_dense:
+        return: int
         canonical :@KernelArena
         body:
             parent :@KernelArena arena_plain\plain(canonical)
@@ -104,6 +107,7 @@ NameIdentityCheck:
                 return: 50
             return: 0
     check_collected:
+        return: int
         canonical :@KernelArena
         body:
             parent :@KernelArena arena_plain\plain(canonical)

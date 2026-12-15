@@ -13,7 +13,7 @@
   "explicitly_removed_sources": 2162,
   "removed_sources_manifest": "removed_sources.json",
   "unverified_p0_representation": "index.tsv p0='-' and class='не проверен'; note and receipt explicitly say NOT_RUN",
-  "input_snapshot_sha256": "f513984e269ce21b3506b18417026d93b15d15bba9b430c3d624685eea458cbb",
+  "input_snapshot_sha256": "26d90ee852f84fe7d73b8514ad4b15371ab9a296658f4a5d1a63ff6222e7807b",
   "input_hashes": {
     "docs/spec/ARROW_EXAMPLES.md": "2f6c3fdc894dd61eb7a25c9a677904fa4c031d4de388660692f39b05409dab70",
     "docs/spec/comparision/GUIDE_SUPPLEMENTARY.md": "448f7befdd37d00813386b94c2e27b1a907747f254765e4b95a13d5608f477f7",
@@ -491,8 +491,8 @@
     "docs/spec/patterns/03_domain_and_persistence/extended_comparisons/source/lmx/096_money_value_equality_implementation_generalized.lm3": "b84aa754b125a074b5df4e135b9ced63b2d6713f42a0f336b15f771b403e13c3",
     "docs/spec/patterns/03_factory_method_node_prototype_comparison.en.md": "bf054742ff03f20abf0eeb6911d7f81184c98b689c819f8487e2831e39d85d4d",
     "docs/spec/patterns/03_factory_method_node_prototype_comparison.md": "9f3e14a53115a358eaf5b28544c2df17dbb0d10a6d91fbe57eefaa8d96805251",
-    "docs/spec/patterns/04_adapter_comparison.en.md": "8e8ec21b4d8a5339d40236258aa7e305ec536592d6a2c8bdd4eb92964ff02eee",
-    "docs/spec/patterns/04_adapter_comparison.md": "cc9212664d6cad783bf50a9fd55551d780408ad7874e39e4744f0191a7d3bf61",
+    "docs/spec/patterns/04_adapter_comparison.en.md": "da1d4a070a2be4204730765bf88ca50b96b7fae7205b4e7452c59645d10e2ad7",
+    "docs/spec/patterns/04_adapter_comparison.md": "3eafcb28bfe5502b169706e681b9766d39aea7a53fbfbb5a898067b05ae6e503",
     "docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.en.md": "c0987e9b7f75b3cb881b2dacf384c202ae044bd4a4f74f24ee649a3c2f4fd4c4",
     "docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.md": "0f6757a5f45efed0c8803d2cc049712a70e104a21e624990ec608a11b3bb472a",
     "docs/spec/patterns/04_events_and_consistency/012_event_sourcing_comparision.en.md": "7e7f146ea48b1d3d0059e837256a9623ae0555fd62b05ff8930e5979db4aa46f",
@@ -569,7 +569,7 @@
     "docs/spec/patterns/05_cloud_and_resilience/extended_comparisons/source/lmx/045_ambassador_async.lm3": "3b203adc93c9e5db19944cc7644031402079ecd68fd52adfbd939d6d58a863c1",
     "docs/spec/patterns/05_cloud_and_resilience/extended_comparisons/source/lmx/097_retry_library_implementation_generalized.lm3": "3de22de978999388b00b40e6e1f1703f48844dd13fbec96bf8dff484c4df2545",
     "docs/spec/patterns/05_observer_comparison.en.md": "447b16d559e630a88b3567e3c51d245e0973e4623d8f5ce1ddbe79cf6a6c17d1",
-    "docs/spec/patterns/05_observer_comparison.md": "1f90d44a3529f13593e1fdfa736474822840a62e74f7e75f8b6032be88967073",
+    "docs/spec/patterns/05_observer_comparison.md": "400437c5cfd8048f6d780b8fe0e4c2ab1f82125961cb6e5427e936ee31304e3c",
     "docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.en.md": "343f66affe395848202bbeb127cf3b511bdfdb83f784fab6795a723b1e0685be",
     "docs/spec/patterns/06_async_and_messages/058_thread_pool_comparision.md": "0a5c84e169d6a3be914d4aa04b15c05ae22ceb0cd5a00c376d61a1f905224b6d",
     "docs/spec/patterns/06_async_and_messages/059_producer_consumer_comparision.en.md": "e83e697d5eace0133628f42687402a94de4c188bee16474caa8e68c5636b5350",
@@ -775,8 +775,8 @@
     "docs/spec/patterns/22_mediator_comparison.md": "bc34060864616e0054284a14abefc81cd904ff0925fa04957892335ee2965b16",
     "docs/spec/patterns/23_interpreter_comparison.en.md": "582cd4ebef3c8ca633e17a2e4b7fb508ac3ef5bf7803bd41139846b2683cb317",
     "docs/spec/patterns/23_interpreter_comparison.md": "7deeb732dd69b38c1db9d3b4cc0c68a02ca815e0b8d2c5142069272777a19dd3",
-    "docs/spec/patterns/LMX_Design_Patterns.en.md": "7c236027b27e7265cec9745ba3a2def4ae3fdc4586d6dad912883df747cc5ade",
-    "docs/spec/patterns/LMX_Design_Patterns.ru.md": "cba68f5199e3d1587f3ccb81f01ece270db61ca857fcb176ef8a7a3161ec7e06",
+    "docs/spec/patterns/LMX_Design_Patterns.en.md": "b1f8475576d7dc3b19229aa9be0b3328aca2c38bf46ec2671ef66944e9121a2d",
+    "docs/spec/patterns/LMX_Design_Patterns.ru.md": "f540e88650caa8ff4f12c57e2d0279e808b9afbc12d5bcc68f22ba1329e7d593",
     "docs/spec/patterns/LMX_Design_Patterns10-18.en.md": "d805939791e6a5394a0d7b5986c5a60abb40f6ba8943161ef58edc383888d5a2",
     "docs/spec/patterns/LMX_Design_Patterns10-18.ru.md": "4d75ec88068194828a8cacae2addfe516315c6281b0f30405c5b36907c1ae4d9",
     "docs/spec/patterns/LMX_Design_Patterns19-23.en.md": "09944e3dd9489e6953f40a632c2e0e23329abd3ae3d52aa8e6276dbb706c29f5",
@@ -136452,7 +136452,7 @@
       "doc": "docs/spec/patterns/04_adapter_comparison.en.md",
       "kind": "block",
       "block": "1",
-      "line": "14",
+      "line": "16",
       "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
       "heading_path": [
         "04",
@@ -136461,13 +136461,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "04_adapter_comparison.en.b02",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/04_adapter_comparison.md",
       "kind": "block",
       "block": "1",
-      "line": "14",
+      "line": "16",
       "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
       "heading_path": [
         "04",
@@ -136476,7 +136476,7 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "04_adapter_comparison.en.b02",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/04_events_and_consistency/011_cqrs_comparision.en.md",
@@ -141251,7 +141251,7 @@
       "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
       "kind": "block",
       "block": "4",
-      "line": "166",
+      "line": "168",
       "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
       "heading_path": [
         "Design Patterns in Lingvamyxa",
@@ -141260,13 +141260,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "04_adapter_comparison.en.b02",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
       "kind": "block",
       "block": "5",
-      "line": "208",
+      "line": "210",
       "sha256": "ea7e68a24d42fcb2372777fcfd4a3b5b10007d372e7b30473a61b0dbd48bfe68",
       "heading_path": [
         "Design Patterns in Lingvamyxa",
@@ -141275,13 +141275,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "05_observer_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
       "kind": "block",
       "block": "6",
-      "line": "246",
+      "line": "248",
       "sha256": "558e6e4dc190880b19d6cf14b644fe61cecfbff9b699d6cd0a5ba0f5113a1acb",
       "heading_path": [
         "Design Patterns in Lingvamyxa",
@@ -141290,13 +141290,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "06_decorator_comparison.en.b01",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
       "kind": "block",
       "block": "7",
-      "line": "282",
+      "line": "284",
       "sha256": "c6b283c2180e0248ed469b0d7e3a1f64c94fa4d3374d3d8272903087138a264f",
       "heading_path": [
         "Design Patterns in Lingvamyxa",
@@ -141305,13 +141305,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "07_command_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
       "kind": "block",
       "block": "8",
-      "line": "316",
+      "line": "318",
       "sha256": "38cec8205bc3bd34d65c5ddfea4e59a41b9d00601977313792af8162ee6bdda8",
       "heading_path": [
         "Design Patterns in Lingvamyxa",
@@ -141320,13 +141320,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "08_template_method_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
       "kind": "block",
       "block": "9",
-      "line": "361",
+      "line": "363",
       "sha256": "c1fdb0eb9c56058a85065dc0ed0dc99c582ca0e8fe5b556954ba050da41f85fe",
       "heading_path": [
         "Design Patterns in Lingvamyxa",
@@ -141335,7 +141335,7 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "09_visitor_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
@@ -141386,7 +141386,7 @@
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
       "kind": "block",
       "block": "4",
-      "line": "174",
+      "line": "176",
       "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
       "heading_path": [
         "Шаблоны проектирования на Lingvamyxa",
@@ -141395,13 +141395,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "04_adapter_comparison.en.b02",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
       "kind": "block",
       "block": "5",
-      "line": "216",
+      "line": "218",
       "sha256": "ea7e68a24d42fcb2372777fcfd4a3b5b10007d372e7b30473a61b0dbd48bfe68",
       "heading_path": [
         "Шаблоны проектирования на Lingvamyxa",
@@ -141410,13 +141410,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "05_observer_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
       "kind": "block",
       "block": "6",
-      "line": "256",
+      "line": "258",
       "sha256": "558e6e4dc190880b19d6cf14b644fe61cecfbff9b699d6cd0a5ba0f5113a1acb",
       "heading_path": [
         "Шаблоны проектирования на Lingvamyxa",
@@ -141425,13 +141425,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "06_decorator_comparison.en.b01",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
       "kind": "block",
       "block": "7",
-      "line": "292",
+      "line": "294",
       "sha256": "c6b283c2180e0248ed469b0d7e3a1f64c94fa4d3374d3d8272903087138a264f",
       "heading_path": [
         "Шаблоны проектирования на Lingvamyxa",
@@ -141440,13 +141440,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "07_command_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
       "kind": "block",
       "block": "8",
-      "line": "328",
+      "line": "330",
       "sha256": "38cec8205bc3bd34d65c5ddfea4e59a41b9d00601977313792af8162ee6bdda8",
       "heading_path": [
         "Шаблоны проектирования на Lingvamyxa",
@@ -141455,13 +141455,13 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "08_template_method_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
       "kind": "block",
       "block": "9",
-      "line": "373",
+      "line": "375",
       "sha256": "c1fdb0eb9c56058a85065dc0ed0dc99c582ca0e8fe5b556954ba050da41f85fe",
       "heading_path": [
         "Шаблоны проектирования на Lingvamyxa",
@@ -141470,7 +141470,7 @@
       "section_ordinal": 1,
       "section_count": 1,
       "id": "09_visitor_comparison.en.b03",
-      "revision": "2026-12-14:f513984e269ce21b"
+      "revision": "locations:26d90ee852f84fe7"
     },
     {
       "doc": "docs/spec/patterns/LMX_Design_Patterns10-18.en.md",
@@ -145704,6 +145704,216 @@
       "section_count": 1,
       "id": "about_languages_comparision.en.b01",
       "revision": "baseline:154b56bcc3c165ff"
+    },
+    {
+      "doc": "docs/spec/patterns/04_adapter_comparison.en.md",
+      "kind": "block",
+      "block": "1",
+      "line": "14",
+      "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
+      "heading_path": [
+        "04",
+        "1. LMX"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "04_adapter_comparison.en.b02",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/04_adapter_comparison.md",
+      "kind": "block",
+      "block": "1",
+      "line": "14",
+      "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
+      "heading_path": [
+        "04",
+        "1. LMX"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "04_adapter_comparison.en.b02",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
+      "kind": "block",
+      "block": "4",
+      "line": "166",
+      "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
+      "heading_path": [
+        "Design Patterns in Lingvamyxa",
+        "4. Adapter — reconciling argument order"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "04_adapter_comparison.en.b02",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
+      "kind": "block",
+      "block": "5",
+      "line": "208",
+      "sha256": "ea7e68a24d42fcb2372777fcfd4a3b5b10007d372e7b30473a61b0dbd48bfe68",
+      "heading_path": [
+        "Design Patterns in Lingvamyxa",
+        "5. Observer — two subscribers and shared state"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "05_observer_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
+      "kind": "block",
+      "block": "6",
+      "line": "246",
+      "sha256": "558e6e4dc190880b19d6cf14b644fe61cecfbff9b699d6cd0a5ba0f5113a1acb",
+      "heading_path": [
+        "Design Patterns in Lingvamyxa",
+        "6. Decorator — wrappers with shared DATA"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "06_decorator_comparison.en.b01",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
+      "kind": "block",
+      "block": "7",
+      "line": "282",
+      "sha256": "c6b283c2180e0248ed469b0d7e3a1f64c94fa4d3374d3d8272903087138a264f",
+      "heading_path": [
+        "Design Patterns in Lingvamyxa",
+        "7. Command — actions on explicitly supplied state"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "07_command_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
+      "kind": "block",
+      "block": "8",
+      "line": "316",
+      "sha256": "38cec8205bc3bd34d65c5ddfea4e59a41b9d00601977313792af8162ee6bdda8",
+      "heading_path": [
+        "Design Patterns in Lingvamyxa",
+        "8. Template Method — a fixed sequence of chosen steps"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "08_template_method_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.en.md",
+      "kind": "block",
+      "block": "9",
+      "line": "361",
+      "sha256": "c1fdb0eb9c56058a85065dc0ed0dc99c582ca0e8fe5b556954ba050da41f85fe",
+      "heading_path": [
+        "Design Patterns in Lingvamyxa",
+        "9. Visitor — actions supplied by the caller context"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "09_visitor_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
+      "kind": "block",
+      "block": "4",
+      "line": "174",
+      "sha256": "c5b8e658d2505264e5835985e3c9ce0f220a1b398abf40318c2b024a79732d5d",
+      "heading_path": [
+        "Шаблоны проектирования на Lingvamyxa",
+        "4. Adapter — согласование порядка аргументов"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "04_adapter_comparison.en.b02",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
+      "kind": "block",
+      "block": "5",
+      "line": "216",
+      "sha256": "ea7e68a24d42fcb2372777fcfd4a3b5b10007d372e7b30473a61b0dbd48bfe68",
+      "heading_path": [
+        "Шаблоны проектирования на Lingvamyxa",
+        "5. Observer — два подписчика события"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "05_observer_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
+      "kind": "block",
+      "block": "6",
+      "line": "256",
+      "sha256": "558e6e4dc190880b19d6cf14b644fe61cecfbff9b699d6cd0a5ba0f5113a1acb",
+      "heading_path": [
+        "Шаблоны проектирования на Lingvamyxa",
+        "6. Decorator — цепочка обёрток"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "06_decorator_comparison.en.b01",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
+      "kind": "block",
+      "block": "7",
+      "line": "292",
+      "sha256": "c6b283c2180e0248ed469b0d7e3a1f64c94fa4d3374d3d8272903087138a264f",
+      "heading_path": [
+        "Шаблоны проектирования на Lingvamyxa",
+        "7. Command — действия над локальным состоянием"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "07_command_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
+      "kind": "block",
+      "block": "8",
+      "line": "328",
+      "sha256": "38cec8205bc3bd34d65c5ddfea4e59a41b9d00601977313792af8162ee6bdda8",
+      "heading_path": [
+        "Шаблоны проектирования на Lingvamyxa",
+        "8. Template Method — постоянный порядок заменяемых шагов"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "08_template_method_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
+    },
+    {
+      "doc": "docs/spec/patterns/LMX_Design_Patterns.ru.md",
+      "kind": "block",
+      "block": "9",
+      "line": "373",
+      "sha256": "c1fdb0eb9c56058a85065dc0ed0dc99c582ca0e8fe5b556954ba050da41f85fe",
+      "heading_path": [
+        "Шаблоны проектирования на Lingvamyxa",
+        "9. Visitor — действия для разных видов узлов"
+      ],
+      "section_ordinal": 1,
+      "section_count": 1,
+      "id": "09_visitor_comparison.en.b03",
+      "revision": "2026-12-14:f513984e269ce21b"
     }
   ],
   "retired_place_anchors": [

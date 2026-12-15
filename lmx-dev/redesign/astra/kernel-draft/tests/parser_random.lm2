@@ -162,7 +162,7 @@ ParserRandomCheck:
             case_index := 0U
             failures := 0U
             while: case_index < 64U
-                one_source()
+                source_generation\one_source()
                 check\run()
                 case_index := case_index + 1U
             Memory\address\free(st_mode)
@@ -911,364 +911,368 @@ ParserRandomCheck:
                 if: sign = 13U
                     text_str\add("~")
         ---
-        one_source:
-            text_used := 0U
-            dump_used := 0U
-            st_top := 0U
-            current_family := 1U + case_index % 13U
-            expect_refused := 0U
-            after_group := 0U
-            wrapped := 0U
-            block_body := 0U
-            wrap_blocks := 0U
-            marker_first := 0U
-            anon_first := 0U
-            path_left := 0U
-            path_forced := 0U
-            closed_by := 0U
-            depth_next := 0U
-            prev_word := 0U
-            fam_clear :size_t 0U
-            while: fam_clear < 14U
-                family_used[fam_clear] := 0U
-                fam_clear := fam_clear + 1U
-            popped := 0U
-            # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
-            # in indented notation each deeper indentation opens one level, whatever its width
-            dotted := 0U
-            if: current_family = 1U
-                dotted := pick\value(2U)
-            rec_used := 0U
-            after_block := 0U
-            # families 9 and 10 are written from their rules as source forms and boundaries (chapters 1, 2 and 7)
-            if: current_family = 11U
-                vertical_lines\run(pick\value(5U))
-                return: text_used
-            if: current_family = 12U
-                segment_forms\run(pick\value(14U))
-                return: text_used
-            if: current_family = 13U
-                trailer_forms\run(pick\value(13U))
-                return: text_used
-            if: current_family = 9U
-                source_form\run(pick\value(6U))
-                return: text_used
-            if: current_family = 10U && pick\value(2U) = 0U
-                boundary\run(pick\value(4U))
-                return: text_used
-            roots :size_t (1U + pick\value(6U))
-            dump_str\add("structure fields=")
-            dump_num\add(roots)
-            dump_str\add("\n")
-            push\add(0U, 1U, roots, 1U, 0U, 1U, 0U)
-            while: st_top != 0U
-                top :size_t (st_top - 1U)
-                if: st_left[top] = 0U
-                    after_group := 0U
-                    sign_next := 0U
-                    sign_again := 0U
-                    if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
+        # Rule 01 section 11: no fields here; helpers write the active sequence frame.
+        source_generation:
+            return: size_t
+            one_source:
+                text_used := 0U
+                dump_used := 0U
+                st_top := 0U
+                current_family := 1U + case_index % 13U
+                expect_refused := 0U
+                after_group := 0U
+                wrapped := 0U
+                block_body := 0U
+                wrap_blocks := 0U
+                marker_first := 0U
+                anon_first := 0U
+                path_left := 0U
+                path_forced := 0U
+                closed_by := 0U
+                depth_next := 0U
+                prev_word := 0U
+                fam_clear :size_t 0U
+                while: fam_clear < 14U
+                    family_used[fam_clear] := 0U
+                    fam_clear := fam_clear + 1U
+                popped := 0U
+                # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
+                # in indented notation each deeper indentation opens one level, whatever its width
+                dotted := 0U
+                if: current_family = 1U
+                    dotted := pick\value(2U)
+                rec_used := 0U
+                after_block := 0U
+                # families 9 and 10 are written from their rules as source forms and boundaries (chapters 1, 2 and 7)
+                if: current_family = 11U
+                    vertical_lines\run(pick\value(5U))
+                    return: text_used
+                if: current_family = 12U
+                    segment_forms\run(pick\value(14U))
+                    return: text_used
+                if: current_family = 13U
+                    trailer_forms\run(pick\value(13U))
+                    return: text_used
+                if: current_family = 9U
+                    source_form\run(pick\value(6U))
+                    return: text_used
+                if: current_family = 10U && pick\value(2U) = 0U
+                    boundary\run(pick\value(4U))
+                    return: text_used
+                roots :size_t (1U + pick\value(6U))
+                dump_str\add("structure fields=")
+                dump_num\add(roots)
+                dump_str\add("\n")
+                push\add(0U, 1U, roots, 1U, 0U, 1U, 0U)
+                while: st_top != 0U
+                    top :size_t (st_top - 1U)
+                    if: st_left[top] = 0U
+                        after_group := 0U
+                        sign_next := 0U
+                        sign_again := 0U
+                        if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
+                            family_mark\add(6U)
+                            text_str\add(",")
+                        if: st_closer[top] = 1U
+                            text_str\add(")")
+                        if: st_closer[top] = 2U
+                            text_str\add("]")
+                        if: st_root[top] = 1U
+                            text_str\add("\n")
+                        if: current_family = 8U && st_root[top] = 1U
+                            family8_text\add(pick\value(23U))
+                        if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
+                            # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
+                            repeat_byte\run(81U, 45U)
+                            text_str\add("\n")
+                            expect_refused := 1U
+                        if: st_mode[top] = 1U
+                            popped := 1U
+                        closed_by := st_closer[top]
+                        prev_word := 0U
+                        st_top := top
+                        continue
+                    # 2.3: a leading separator can skip the first position: the body starts with a comma, and the skipped position comes first
+                    if: st_skip[top] = 1U && st_first[top] = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 0U && pick\value(2U) = 0U
                         family_mark\add(6U)
                         text_str\add(",")
-                    if: st_closer[top] = 1U
-                        text_str\add(")")
-                    if: st_closer[top] = 2U
-                        text_str\add("]")
-                    if: st_root[top] = 1U
-                        text_str\add("\n")
-                    if: current_family = 8U && st_root[top] = 1U
-                        family8_text\add(pick\value(23U))
-                    if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
-                        # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
-                        repeat_byte\run(81U, 45U)
-                        text_str\add("\n")
-                        expect_refused := 1U
-                    if: st_mode[top] = 1U
-                        popped := 1U
-                    closed_by := st_closer[top]
-                    prev_word := 0U
-                    st_top := top
-                    continue
-                # 2.3: a leading separator can skip the first position: the body starts with a comma, and the skipped position comes first
-                if: st_skip[top] = 1U && st_first[top] = 0U && st_mode[top] = 0U && st_left[top] >= 2U && st_nocomma[top] = 0U && pick\value(2U) = 0U
-                    family_mark\add(6U)
-                    text_str\add(",")
-                    dump_indent\add(st_depth[top])
-                    dump_str\add("PositionalSkip atom \"\"\n")
-                    st_skip[top] := 0U
-                    st_left[top] := st_left[top] - 1U
-                    continue
-                # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
-                if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U && st_nocomma[top] = 0U
-                    family_mark\add(6U)
-                    text_str\add(",,")
-                    dump_indent\add(st_depth[top])
-                    dump_str\add("PositionalSkip atom \"\"\n")
-                    st_skip[top] := 0U
-                    st_first[top] := 0U
-                    st_left[top] := st_left[top] - 1U
-                    continue
-                size_t: depth := st_depth[top], last := 0U
-                if: st_left[top] = 1U
-                    last := 1U
-                kind :size_t pick\value(15U)
-                dot_lead := 0U
-                dot_glue := 0U
-                sign_forced := 0U
-                if: depth >= 6U || st_top >= 60U
-                    kind := pick\value(6U)
-                if: st_mode[top] = 0U && kind >= 11U
-                    kind := 0U
-                # 2.3 and 2.6: a short Frame inline is closed by a semicolon when a field follows it; as the last field of the tail
-                # of another short Frame it is refused here, so that the semicolon closes the form it follows
-                if: st_mode[top] = 0U && kind = 10U && last = 1U && st_closer[top] = 0U
-                    kind := 0U
-                # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
-                if: kind = 13U && st_prev[top] = 0U
-                    kind := 0U
-                # 1.4.3: a block text has no level of its own: it is read one level below the innermost open head. Where no head
-                # is open it is a root field; after a short frame of its body it is an anonymous Structure beside the frame's tail
-                # (wrap_blocks, announced by the frame). Its fences start at column zero.
-                if: kind = 14U && current_family != 3U
-                    kind := 0U
-                if: kind = 14U && st_short[top] = 1U
-                    kind := 0U
-                if: kind = 14U && st_short[top] = 0U && popped = 1U
-                    kind := 0U
-                if: kind = 14U && st_short[top] = 0U && st_root[top] = 0U
-                    kind := 0U
-                # the innermost open head takes the blocks that follow it: a short frame directly in its planned tail is not one
-                if: kind = 10U && wrap_blocks > 0U && top = wrap_body
-                    kind := 0U
-                # once the tail of the planned head is closed, the next field of its mode-1 body is a block, as many as announced
-                if: wrap_blocks > 0U && st_top <= wrap_body && st_mode[top] = 1U
-                    kind := 14U
-                    wrapped := 1U
-                # 1.4.3: the first field of the body of a vertical head in family 3 is its block text
-                if: block_body = 1U && top = block_body_at
-                    kind := 14U
-                    block_body := 0U
-                # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, so the first line of an anonymous
-                # Structure written after a scalar is never a marker there: the marker form of that field is written instead
-                if: kind = 12U && anon_first = 1U && top = anon_first_at
-                    kind := 0U
-                if: marker_first = 1U && top = marker_first_at
-                    kind := 12U
-                    marker_first := 0U
-                # 6.1: a path in an inline body: the backslash, a sign and an atom of its own, then the name after it
-                path_forced := 0U
-                if: path_left = 1U && top = path_at
-                    kind := 0U
-                    path_left := 0U
-                    path_forced := 1U
-                if: path_left = 2U && top = path_at
-                    kind := 15U
-                    path_left := 1U
-                    path_forced := 1U
-                # 5.6: a depth modifier is a field of its own; in family 7 it is written in an inline body, glued or spaced
-                depth_next := 0U
-                if: kind = 6U && current_family = 7U && st_mode[top] = 0U && pick\value(3U) = 0U
-                    depth_next := 1U
-                    glue_depth := pick\value(2U)
-                # one family per source: a construct of family f is written only in a source of family f, else its base form
-                if: kind = 5U && current_family != 5U
-                    kind := 0U
-                if: kind = 11U && current_family != 1U && current_family != 3U
-                    kind := 10U
-                if: kind = 11U && current_family = 3U && pick\value(3U) != 0U
-                    kind := 10U
-                if: kind = 13U && current_family != 1U
-                    kind := 0U
-                if: kind = 12U && current_family != 1U && current_family != 10U
-                    kind := 0U
-                # 2.3 and 6.1: in family 7 a plain field of an inline body may be a segment that starts with a sign after a comma;
-                # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
-                if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && st_short[top] = 0U && st_nocomma[top] = 0U && pick\value(3U) = 0U
-                    kind := 16U
-                # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
-                # before it and to the field after it
-                # 2.3: a sign is a comma segment of its own only in a list that holds a comma: a body with commas gets the comma on both
-                # sides of the sign (the separator and after_group below), so that body needs another field; family 6 writes skipped positions
-                sign_ok :size_t 0U
-                if: st_nocomma[top] = 1U
-                    sign_ok := 1U
-                if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_first[top] = 1U
-                    sign_ok := 1U
-                if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
-                    sign_ok := 1U
-                # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
-                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
-                    kind := 17U
-                # 1.2 and family 5: == is two atoms = glued together; after a = that asks for it, the glued next field is a =
-                if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U
-                    kind := 17U
-                    sign_forced := 1U
-                    sign_again := 0U
-                if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
-                    kind := 0U
-                    if: current_family = 5U && pick\value(2U) = 0U
+                        dump_indent\add(st_depth[top])
+                        dump_str\add("PositionalSkip atom \"\"\n")
+                        st_skip[top] := 0U
+                        st_left[top] := st_left[top] - 1U
+                        continue
+                    # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
+                    if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U && st_nocomma[top] = 0U
+                        family_mark\add(6U)
+                        text_str\add(",,")
+                        dump_indent\add(st_depth[top])
+                        dump_str\add("PositionalSkip atom \"\"\n")
+                        st_skip[top] := 0U
+                        st_first[top] := 0U
+                        st_left[top] := st_left[top] - 1U
+                        continue
+                    size_t: depth := st_depth[top], last := 0U
+                    if: st_left[top] = 1U
+                        last := 1U
+                    kind :size_t pick\value(15U)
+                    dot_lead := 0U
+                    dot_glue := 0U
+                    sign_forced := 0U
+                    if: depth >= 6U || st_top >= 60U
+                        kind := pick\value(6U)
+                    if: st_mode[top] = 0U && kind >= 11U
+                        kind := 0U
+                    # 2.3 and 2.6: a short Frame inline is closed by a semicolon when a field follows it; as the last field of the tail
+                    # of another short Frame it is refused here, so that the semicolon closes the form it follows
+                    if: st_mode[top] = 0U && kind = 10U && last = 1U && st_closer[top] = 0U
+                        kind := 0U
+                    # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
+                    if: kind = 13U && st_prev[top] = 0U
+                        kind := 0U
+                    # 1.4.3: a block text has no level of its own: it is read one level below the innermost open head. Where no head
+                    # is open it is a root field; after a short frame of its body it is an anonymous Structure beside the frame's tail
+                    # (wrap_blocks, announced by the frame). Its fences start at column zero.
+                    if: kind = 14U && current_family != 3U
+                        kind := 0U
+                    if: kind = 14U && st_short[top] = 1U
+                        kind := 0U
+                    if: kind = 14U && st_short[top] = 0U && popped = 1U
+                        kind := 0U
+                    if: kind = 14U && st_short[top] = 0U && st_root[top] = 0U
+                        kind := 0U
+                    # the innermost open head takes the blocks that follow it: a short frame directly in its planned tail is not one
+                    if: kind = 10U && wrap_blocks > 0U && top = wrap_body
+                        kind := 0U
+                    # once the tail of the planned head is closed, the next field of its mode-1 body is a block, as many as announced
+                    if: wrap_blocks > 0U && st_top <= wrap_body && st_mode[top] = 1U
+                        kind := 14U
+                        wrapped := 1U
+                    # 1.4.3: the first field of the body of a vertical head in family 3 is its block text
+                    if: block_body = 1U && top = block_body_at
+                        kind := 14U
+                        block_body := 0U
+                    # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, so the first line of an anonymous
+                    # Structure written after a scalar is never a marker there: the marker form of that field is written instead
+                    if: kind = 12U && anon_first = 1U && top = anon_first_at
+                        kind := 0U
+                    if: marker_first = 1U && top = marker_first_at
+                        kind := 12U
+                        marker_first := 0U
+                    # 6.1: a path in an inline body: the backslash, a sign and an atom of its own, then the name after it
+                    path_forced := 0U
+                    if: path_left = 1U && top = path_at
+                        kind := 0U
+                        path_left := 0U
+                        path_forced := 1U
+                    if: path_left = 2U && top = path_at
+                        kind := 15U
+                        path_left := 1U
+                        path_forced := 1U
+                    # 5.6: a depth modifier is a field of its own; in family 7 it is written in an inline body, glued or spaced
+                    depth_next := 0U
+                    if: kind = 6U && current_family = 7U && st_mode[top] = 0U && pick\value(3U) = 0U
+                        depth_next := 1U
+                        glue_depth := pick\value(2U)
+                    # one family per source: a construct of family f is written only in a source of family f, else its base form
+                    if: kind = 5U && current_family != 5U
+                        kind := 0U
+                    if: kind = 11U && current_family != 1U && current_family != 3U
+                        kind := 10U
+                    if: kind = 11U && current_family = 3U && pick\value(3U) != 0U
+                        kind := 10U
+                    if: kind = 13U && current_family != 1U
+                        kind := 0U
+                    if: kind = 12U && current_family != 1U && current_family != 10U
+                        kind := 0U
+                    # 2.3 and 6.1: in family 7 a plain field of an inline body may be a segment that starts with a sign after a comma;
+                    # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
+                    if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && st_short[top] = 0U && st_nocomma[top] = 0U && pick\value(3U) = 0U
+                        kind := 16U
+                    # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
+                    # before it and to the field after it
+                    # 2.3: a sign is a comma segment of its own only in a list that holds a comma: a body with commas gets the comma on both
+                    # sides of the sign (the separator and after_group below), so that body needs another field; family 6 writes skipped positions
+                    sign_ok :size_t 0U
+                    if: st_nocomma[top] = 1U
+                        sign_ok := 1U
+                    if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_first[top] = 1U
+                        sign_ok := 1U
+                    if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
+                        sign_ok := 1U
+                    # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
+                    if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
+                        kind := 17U
+                    # 1.2 and family 5: == is two atoms = glued together; after a = that asks for it, the glued next field is a =
+                    if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U
+                        kind := 17U
+                        sign_forced := 1U
+                        sign_again := 0U
+                    if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
+                        kind := 0U
+                        if: current_family = 5U && pick\value(2U) = 0U
+                            kind := 5U
+                    # 1.3 and 2.4 (NS-46): a point directly before a digit starts a number wherever it stands. In family 5 a number
+                    # may begin a line, after indentation too (.5, .25, .5e3). In family 1 a number after the level dots is glued to the last
+                    # of them (..5) or follows them with a space (. 5)
+                    if: kind = 0U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 5U && pick\value(3U) = 0U
                         kind := 5U
-                # 1.3 and 2.4 (NS-46): a point directly before a digit starts a number wherever it stands. In family 5 a number
-                # may begin a line, after indentation too (.5, .25, .5e3). In family 1 a number after the level dots is glued to the last
-                # of them (..5) or follows them with a space (. 5)
-                if: kind = 0U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 5U && pick\value(3U) = 0U
-                    kind := 5U
-                    dot_lead := 1U
-                    family_mark\add(5U)
-                if: kind < 4U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 1U && dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
-                    kind := 5U
-                    dot_lead := pick\value(2U)
-                    dot_glue := dot_lead
-                    family_mark\add(1U)
-                if: kind = 13U
-                    family_mark\add(1U)
-                    st_left[top] := st_left[top] - 1U
-                    st_first[top] := 1U
-                    # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, with no second Structure around
-                    # it. That field is the marker's own: its body holds the marker alone, and the marker writes the header at the
-                    # depth of the scalar. Otherwise the field has its own header, and its first line is not a marker
-                    anon_marker :size_t pick\value(3U)
-                    if: anon_marker = 0U
-                        push\add(0U, 1U, 1U, depth, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
-                        marker_first_at := st_top - 1U
-                        marker_first := 1U
-                    if: anon_marker != 0U
-                        dump_indent\add(depth)
-                        dump_str\add("structure fields=")
-                        anon_fields :size_t (1U + pick\value(3U))
-                        dump_num\add(anon_fields)
-                        dump_str\add("\n")
-                        push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
-                        anon_first_at := st_top - 1U
-                        anon_first := 1U
-                    st_prev[top] := 0U
-                    st_short[top] := 0U
-                    continue
-                if: st_mode[top] = 1U
-                    # 2.6: a fence at the level that stays open completes the open tail; no field
-                    if: popped = 1U && current_family = 1U && pick\value(3U) = 0U
-                        text_str\add("\n")
-                        prefix\add(top)
-                        text_str\add("---")
+                        dot_lead := 1U
+                        family_mark\add(5U)
+                    if: kind < 4U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 1U && dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
+                        kind := 5U
+                        dot_lead := pick\value(2U)
+                        dot_glue := dot_lead
                         family_mark\add(1U)
-                    if: st_first[top] = 1U || st_root[top] = 0U
-                        # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
-                        if: st_first[top] = 1U && after_block = 0U && current_family = 2U && pick\value(5U) = 0U
-                            family_mark\add(2U)
-                            text_str\add(" # ")
-                            body_at :size_t text_used
-                            word\run(0U)
-                            rec_put\add(text + body_at, text_used - body_at)
-                        if: st_first[top] = 1U && dotted = 0U && current_family = 2U && pick\value(6U) = 0U
-                            family_mark\add(2U)
+                    if: kind = 13U
+                        family_mark\add(1U)
+                        st_left[top] := st_left[top] - 1U
+                        st_first[top] := 1U
+                        # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, with no second Structure around
+                        # it. That field is the marker's own: its body holds the marker alone, and the marker writes the header at the
+                        # depth of the scalar. Otherwise the field has its own header, and its first line is not a marker
+                        anon_marker :size_t pick\value(3U)
+                        if: anon_marker = 0U
+                            push\add(0U, 1U, 1U, depth, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                            marker_first_at := st_top - 1U
+                            marker_first := 1U
+                        if: anon_marker != 0U
+                            dump_indent\add(depth)
+                            dump_str\add("structure fields=")
+                            anon_fields :size_t (1U + pick\value(3U))
+                            dump_num\add(anon_fields)
+                            dump_str\add("\n")
+                            push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                            anon_first_at := st_top - 1U
+                            anon_first := 1U
+                        st_prev[top] := 0U
+                        st_short[top] := 0U
+                        continue
+                    if: st_mode[top] = 1U
+                        # 2.6: a fence at the level that stays open completes the open tail; no field
+                        if: popped = 1U && current_family = 1U && pick\value(3U) = 0U
                             text_str\add("\n")
                             prefix\add(top)
-                            text_str\add("# ")
-                            body_at :size_t text_used
-                            word\run(0U)
-                            rec_put\add(text + body_at, text_used - body_at)
-                        if: pick\value(4U) = 0U
-                            text_str\add("  ")
-                        text_str\add("\n")
-                        # 2.6.1: a line of level dots alone, optionally followed by a comment (2.6.1.1), marks its own level; no
-                        # children follow it at the next level, so it separates the section and adds no field (2.6.1.3)
-                        # the dots line is not put before a block text, a fence or a marker: those begin their own lines
-                        if: current_family = 1U && dotted != 0U && st_level[top] != 0U && kind < 12U && pick\value(4U) = 0U
+                            text_str\add("---")
                             family_mark\add(1U)
-                            dots\add(st_level[top])
-                            if: pick\value(2U) = 0U
+                        if: st_first[top] = 1U || st_root[top] = 0U
+                            # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
+                            if: st_first[top] = 1U && after_block = 0U && current_family = 2U && pick\value(5U) = 0U
+                                family_mark\add(2U)
                                 text_str\add(" # ")
-                                dot_comment :size_t text_used
+                                body_at :size_t text_used
                                 word\run(0U)
-                                rec_put\add(text + dot_comment, text_used - dot_comment)
+                                rec_put\add(text + body_at, text_used - body_at)
+                            if: st_first[top] = 1U && dotted = 0U && current_family = 2U && pick\value(6U) = 0U
+                                family_mark\add(2U)
+                                text_str\add("\n")
+                                prefix\add(top)
+                                text_str\add("# ")
+                                body_at :size_t text_used
+                                word\run(0U)
+                                rec_put\add(text + body_at, text_used - body_at)
+                            if: pick\value(4U) = 0U
+                                text_str\add("  ")
                             text_str\add("\n")
-                        if: kind != 14U
-                            prefix\add(top)
-                # 2.5: a square after a closing bracket is a free [ with or without a space; 6.1: a glued path has no separator
-                glued :size_t 0U
-                # 2.3: a semicolon closes an open short Frame at this depth (2.6: ; with an open short form completes that form)
-                if: st_short[top] = 1U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
-                    semi_pick :size_t pick\value(3U)
-                    if: semi_pick = 0U
-                        text_str\add(";")
-                    if: semi_pick = 1U
-                        text_str\add("; ")
-                    if: semi_pick = 2U
-                        text_str\add(" ;")
-                    glued := 1U
-                # 1.2 and 1.3: a sign has no separator from a word or a number that ends the number (glue_ok), and the field after a sign has none
-                if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && st_nocomma[top] = 1U && pick\value(2U) = 0U
-                    glued := 1U
-                if: sign_next = 1U && st_mode[top] = 0U && st_first[top] = 1U
-                    glued := 1U
-                    sign_next := 0U
-                if: closed_by != 0U && kind = 8U && current_family = 7U
-                    glued := 1U
-                if: path_forced = 1U && path_glue = 0U
-                    glued := 1U
-                # 5.6: a depth modifier after a word or after a closing bracket may be glued to it (1.3, 7.3)
-                if: depth_next = 1U && glue_depth = 0U && closed_by != 0U
-                    glued := 1U
-                if: depth_next = 1U && glue_depth = 0U && prev_word = 1U
-                    glued := 1U
-                # 2.3: a part that starts with a sign after a comma runs to the next comma or semicolon, so the field after it
-                # is preceded by a comma: a new part. The comma is written here and the ordinary separator is left out
-                if: after_group = 1U && kind != 16U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
-                    after_group := 0U
-                    group_end :size_t pick\value(3U)
-                    if: group_end = 0U
-                        text_str\add(",")
-                    if: group_end = 1U
-                        text_str\add(", ")
-                    if: group_end = 2U
-                        text_str\add(" , ")
-                    glued := 1U
-                if: kind = 16U
-                    glued := 1U
-                # 6.1: inside a path the separator is a space: a comma before the sign would make the sign a segment (kind 16)
-                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 1U
-                    path_space :size_t pick\value(3U)
-                    if: path_space = 0U
-                        text_str\add(" ")
-                    if: path_space = 1U
-                        text_str\add("  ")
-                    if: path_space = 2U
-                        text_str\add("\t")
-                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 1U
-                    space_sep\run()
-                # 2.3: the sign of a body with commas is a comma segment of its own: the comma before it is written here
-                if: kind = 17U && st_nocomma[top] = 0U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U
-                    sign_comma :size_t pick\value(3U)
-                    if: sign_comma = 0U
-                        text_str\add(",")
-                    if: sign_comma = 1U
-                        text_str\add(", ")
-                    if: sign_comma = 2U
-                        text_str\add(" , ")
-                    glued := 1U
-                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 0U
-                    separator\run()
-                popped := 0U
-                st_first[top] := 1U
-                st_left[top] := st_left[top] - 1U
-                after_block := 0U
-                field\run(kind, depth, top)
-                closed_by := 0U
-                prev_word := 0U
-                if: kind < 4U
-                    prev_word := 1U
-                glue_ok := 0U
-                if: kind < 4U || (kind = 5U && num_end <= 1U)
-                    glue_ok := 1U
-                depth_next := 0U
-                if: anon_first = 1U && top = anon_first_at
-                    anon_first := 0U
-                if: kind != 10U && kind != 14U
-                    st_short[top] := 0U
-                st_prev[top] := 0U
-                if: kind < 6U
-                    st_prev[top] := 1U
-            return: text_used
+                            # 2.6.1: a line of level dots alone, optionally followed by a comment (2.6.1.1), marks its own level; no
+                            # children follow it at the next level, so it separates the section and adds no field (2.6.1.3)
+                            # the dots line is not put before a block text, a fence or a marker: those begin their own lines
+                            if: current_family = 1U && dotted != 0U && st_level[top] != 0U && kind < 12U && pick\value(4U) = 0U
+                                family_mark\add(1U)
+                                dots\add(st_level[top])
+                                if: pick\value(2U) = 0U
+                                    text_str\add(" # ")
+                                    dot_comment :size_t text_used
+                                    word\run(0U)
+                                    rec_put\add(text + dot_comment, text_used - dot_comment)
+                                text_str\add("\n")
+                            if: kind != 14U
+                                prefix\add(top)
+                    # 2.5: a square after a closing bracket is a free [ with or without a space; 6.1: a glued path has no separator
+                    glued :size_t 0U
+                    # 2.3: a semicolon closes an open short Frame at this depth (2.6: ; with an open short form completes that form)
+                    if: st_short[top] = 1U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                        semi_pick :size_t pick\value(3U)
+                        if: semi_pick = 0U
+                            text_str\add(";")
+                        if: semi_pick = 1U
+                            text_str\add("; ")
+                        if: semi_pick = 2U
+                            text_str\add(" ;")
+                        glued := 1U
+                    # 1.2 and 1.3: a sign has no separator from a word or a number that ends the number (glue_ok), and the field after a sign has none
+                    if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && st_nocomma[top] = 1U && pick\value(2U) = 0U
+                        glued := 1U
+                    if: sign_next = 1U && st_mode[top] = 0U && st_first[top] = 1U
+                        glued := 1U
+                        sign_next := 0U
+                    if: closed_by != 0U && kind = 8U && current_family = 7U
+                        glued := 1U
+                    if: path_forced = 1U && path_glue = 0U
+                        glued := 1U
+                    # 5.6: a depth modifier after a word or after a closing bracket may be glued to it (1.3, 7.3)
+                    if: depth_next = 1U && glue_depth = 0U && closed_by != 0U
+                        glued := 1U
+                    if: depth_next = 1U && glue_depth = 0U && prev_word = 1U
+                        glued := 1U
+                    # 2.3: a part that starts with a sign after a comma runs to the next comma or semicolon, so the field after it
+                    # is preceded by a comma: a new part. The comma is written here and the ordinary separator is left out
+                    if: after_group = 1U && kind != 16U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                        after_group := 0U
+                        group_end :size_t pick\value(3U)
+                        if: group_end = 0U
+                            text_str\add(",")
+                        if: group_end = 1U
+                            text_str\add(", ")
+                        if: group_end = 2U
+                            text_str\add(" , ")
+                        glued := 1U
+                    if: kind = 16U
+                        glued := 1U
+                    # 6.1: inside a path the separator is a space: a comma before the sign would make the sign a segment (kind 16)
+                    if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 1U
+                        path_space :size_t pick\value(3U)
+                        if: path_space = 0U
+                            text_str\add(" ")
+                        if: path_space = 1U
+                            text_str\add("  ")
+                        if: path_space = 2U
+                            text_str\add("\t")
+                    if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 1U
+                        space_sep\run()
+                    # 2.3: the sign of a body with commas is a comma segment of its own: the comma before it is written here
+                    if: kind = 17U && st_nocomma[top] = 0U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U
+                        sign_comma :size_t pick\value(3U)
+                        if: sign_comma = 0U
+                            text_str\add(",")
+                        if: sign_comma = 1U
+                            text_str\add(", ")
+                        if: sign_comma = 2U
+                            text_str\add(" , ")
+                        glued := 1U
+                    if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 0U
+                        separator\run()
+                    popped := 0U
+                    st_first[top] := 1U
+                    st_left[top] := st_left[top] - 1U
+                    after_block := 0U
+                    field\run(kind, depth, top)
+                    closed_by := 0U
+                    prev_word := 0U
+                    if: kind < 4U
+                        prev_word := 1U
+                    glue_ok := 0U
+                    if: kind < 4U || (kind = 5U && num_end <= 1U)
+                        glue_ok := 1U
+                    depth_next := 0U
+                    if: anon_first = 1U && top = anon_first_at
+                        anon_first := 0U
+                    if: kind != 10U && kind != 14U
+                        st_short[top] := 0U
+                    st_prev[top] := 0U
+                    if: kind < 6U
+                        st_prev[top] := 1U
+                return: text_used
+        ---
         # one field of the body on top: its text goes to the source, its dump lines to the expected dump
         field:
             size_t: kind depth top

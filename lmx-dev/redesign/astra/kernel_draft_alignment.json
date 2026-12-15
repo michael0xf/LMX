@@ -1067,7 +1067,7 @@
       "target": "lmx-dev/kernel-draft/tests/parser_random.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/parser_random.lm2",
       "previousActiveSha256": "ddddb6a5e05264e06ede058fa9e549dc6de617bcadcef0741e09c6055102530d",
-      "sha256": "7e0551f7bfa34883edef921c265c98c1e022d4ffb7dc5124e6617c6e9401232f"
+      "sha256": "caab2d2ea0eb9306611d80c5eb24f81acd0257742bb8a7d046bd9f565c56fd69"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/parser_service.lm2",
@@ -2350,7 +2350,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser_random.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/parser_random.lm2",
       "previousActiveSha256": "a40162748f3451a58af2b03020ac985dff67ac233f25a2341efc82c5eb1b37d0",
-      "sha256": "7e0551f7bfa34883edef921c265c98c1e022d4ffb7dc5124e6617c6e9401232f"
+      "sha256": "caab2d2ea0eb9306611d80c5eb24f81acd0257742bb8a7d046bd9f565c56fd69"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/parser_service.lm2",

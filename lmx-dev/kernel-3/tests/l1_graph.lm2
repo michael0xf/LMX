@@ -99,51 +99,54 @@ L1GraphCheck:
                 return: 37
             return: 0
     ---
-    # the L2 -> L1 boundary: a single declaration the Builder keeps as the pair [name] [Frame ":T" ...] is handed over as the Frame headed by its TYPE, whose
-    # body is the declared name and what it is given; a typed record of a system TYPE stays a record; a pair inside a Structure becomes one cell of it
+    # the reading of an L1 text hands over the clean graph as the Builder made it: a single declaration the Builder keeps as ONE cell (a TYPE that is no record
+    # of a system TYPE, or a value that is an expression) stays that cell, named by the variable, whose first cell is the head of its TYPE and then what it is
+    # given; a typed record of a system TYPE stays a record; a cell inside a Structure is one cell of it
     pair_root:
         arena :@KernelArena
         return: int
         boundary:
-            text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nm :[2]Point\nwide :ulong (total_count + 1U)\nstruct: Line\n    Point: a 0\n    c :@Point 0\nk :int 5\n")
+            text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nm :[2]Point\nwide :ulong (total_count + 1U)\nstruct: Line\n    a :Point 0\n    c :@Point 0\nk :int 5\n")
             if: text = 0
                 return: 40
             root :@KernelLmx L1Graph\read\source(text)
             if: root = 0
                 return: 41
-            # one cell for each declaration: four Frames, the struct, and the record k
+            # one cell for each declaration: three single declarations, the struct, and the record k
             if: L1Graph\slots\count(root) != 5U
                 return: 42
             @@: first := L1Graph\slot_at\address(root 0U), second := L1Graph\slot_at\address(root 1U), third := L1Graph\slot_at\address(root 2U), fourth := L1Graph\slot_at\address(root 3U), fifth := L1Graph\slot_at\address(root 4U)
-            if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena first) "@Point") = 0
+            if: L1Graph\declaration_cell\is(arena first) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena first) "@Point") = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena first) "b") = 0
                 return: 43
+            # the cell of `b :@Point 0` holds the head and the value
             body :@KernelLmx first@
-            if: L1Graph\slots\count(body) != 2U || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(body 0U)) "b") = 0
+            if: L1Graph\slots\count(body) != 2U
                 return: 44
-            # a TYPE written with a square keeps its parts as the name of the Frame
-            composite :@KernelLmx L1Graph\cell_name\lookup(arena second)
+            # a TYPE written with a square keeps its parts: its head is no text
+            composite :@KernelLmx L1Graph\declaration_head\of(arena second)
             if: composite = 0 || Records\value\type_of((cast: (@byte) composite)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 45
             declared :@KernelLmx second@
-            if: L1Graph\slots\count(declared) != 1U || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(declared 0U)) "m") = 0
+            if: L1Graph\declaration_cell\is(arena second) = 0 || L1Graph\slots\count(declared) != 1U || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena second) "m") = 0
                 return: 46
-            # a value that is an expression is the rest of the body; a group that is the whole value is transparent, its cells are the rest
-            if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena third) "ulong") = 0
+            # a value that is an expression is the rest of the cell; a group that is the whole value is the one cell after the head, without a name
+            if: L1Graph\declaration_cell\is(arena third) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena third) "ulong") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena third) "wide") = 0
                 return: 47
             wide :@KernelLmx third@
-            if: L1Graph\slots\count(wide) != 4U || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(wide 0U)) "wide") = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(wide 2U)) "+") = 0
+            @@: group_cell := L1Graph\slot_at\address(wide 1U)
+            if: L1Graph\slots\count(wide) != 2U || L1Graph\cell_name\lookup(arena group_cell) != 0 || L1Graph\slots\count(group_cell@) != 3U
                 return: 48
-            # the fields of a struct: one cell each, the pair among them
+            # the fields of a struct: one cell each, the declarations among them
             line :@KernelLmx fourth@
             if: L1Graph\slots\count(line) != 2U
                 return: 49
             fields :@KernelLmx (L1Graph\slot_at\address(line 1U))@
             if: L1Graph\slots\count(fields) != 2U
                 return: 50
-            if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(fields 1U)) "@Point") = 0
+            @@: field_a := L1Graph\slot_at\address(fields 0U), field_c := L1Graph\slot_at\address(fields 1U)
+            if: L1Graph\declaration_cell\is(arena field_a) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena field_a) "Point") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena field_a) "a") = 0
                 return: 51
-            c_body :@KernelLmx (L1Graph\slot_at\address(fields 1U))@
-            if: L1Graph\slots\count(c_body) != 2U || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(c_body 0U)) "c") = 0
+            if: L1Graph\declaration_cell\is(arena field_c) = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_head\of(arena field_c) "@Point") = 0 || L1Graph\head_equals\same(arena L1Graph\declaration_name\lookup(arena field_c) "c") = 0
                 return: 52
             # a system TYPE with a value is the record it was
             if: L1Graph\declaration_type\record(arena fifth) = 0 || L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena fifth) "k") = 0
@@ -157,7 +160,7 @@ L1GraphCheck:
         arena :@KernelArena
         return: int
         shapes:
-            text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nwide :ulong (total_count + 1U)\nk :int 5\nPoint: a 0\n")
+            text :@KernelLmx PrinterCheck\arena_text\made(arena "b :@Point 0\nwide :ulong (total_count + 1U)\nk :int 5\nPoint: a\n")
             if: text = 0
                 return: 60
             root :@KernelLmx sys.fromLmx(text)

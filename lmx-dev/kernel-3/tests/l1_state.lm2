@@ -106,7 +106,7 @@ L1StateCheck:
                 return: 78
             # the fields and their dependencies: a field of a registered struct type by value waits for its emission; a
             # pointer to it is no dependency; the structure is ready when its by-value dependencies are emitted
-            line :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Line\n    Point: a 0\n    b :@Point 0\n"))
+            line :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Line\n    a :Point 0\n    b :@Point 0\n"))
             if: line = 0
                 return: 90
             @KernelLmx:
@@ -161,7 +161,7 @@ L1StateCheck:
             if: L1Headers\loaded\add\run(arena walk_state "b.h.lm1" 7U header_b) != 0
                 return: 131
             @KernelLmx:
-                main_a := L1Graph\read\source(PrinterCheck\arena_text\made(arena "predef: \"b.h.lm1\"\npredef: \"b.h.lm1\"\nstruct: Outer\n    Inner: i 0\n"))
+                main_a := L1Graph\read\source(PrinterCheck\arena_text\made(arena "predef: \"b.h.lm1\"\npredef: \"b.h.lm1\"\nstruct: Outer\n    i :Inner 0\n"))
                 main_a_name := Names\arena_bytes_count\intern(arena "a.h.lm1" 7U)
             if: main_a = 0
                 return: 132
@@ -199,7 +199,7 @@ L1StateCheck:
             # the cycle: a struct that waits for a struct not yet emitted is reported with both names
             @KernelLmx:
                 cyc_state := L1State\job\create(arena)
-                cyc_unit := L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: A\n    B: b 0\nstruct: B\n    n :int 0\n"))
+                cyc_unit := L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: A\n    b :B 0\nstruct: B\n    n :int 0\n"))
             if: cyc_state = 0 || cyc_unit = 0
                 return: 150
             cyc_name :@KernelLmx Names\arena_bytes_count\intern(arena "c.h.lm1" 7U)

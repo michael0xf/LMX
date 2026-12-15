@@ -34,7 +34,7 @@ L1EmitDeclCheck:
         arena :@KernelArena
         return: int
         checks:
-            node_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmP0Node\n    LmP0NodeKind: kind 0\n    flags :unsigned 0\n    span :@LmP0Span 0\n    as :@LmP0NodeAs 0\n"))
+            node_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmP0Node\n    kind :LmP0NodeKind 0\n    flags :unsigned 0\n    span :@LmP0Span 0\n    as :@LmP0NodeAs 0\n"))
             if: node_unit = 0
                 return: 10
             node_cell :@@ L1Headers\cells\nth(arena node_unit 0U)
@@ -48,7 +48,7 @@ L1EmitDeclCheck:
             forward_text :@char L1EmitDecl\struct_forward_text(arena := arena, body := node_value)
             if: L1EmitDeclCheck\same\run(forward_text "typedef struct LmP0Node LmP0Node;\n") != 0
                 return: 13
-            stack_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmOwnPtrStack\n    items :@@void 0\n    count :size_t 0\n    capacity :size_t 0\n    LmOwnDelete: delete_item 0\n"))
+            stack_unit :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmOwnPtrStack\n    items :@@void 0\n    count :size_t 0\n    capacity :size_t 0\n    delete_item :LmOwnDelete 0\n"))
             if: stack_unit = 0
                 return: 14
             stack_cell :@@ L1Headers\cells\nth(arena stack_unit 0U)

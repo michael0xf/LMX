@@ -2788,6 +2788,13 @@ Binding:
         walk :@BindingWalk
         slot :@@
         return: @@
+        # the slot of the first field of the value the NAME of a declaration group that was bound at slot is given with :=, as its row says it; 0 where it is given none or the
+        # slot was bound to anything else
+        source:
+            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk slot)
+            if: result = 0
+                return: 0
+            return: result\source
         # the slot where a refusal at slot is told: a square of a head is no field of any list, so the refusal stands at the field of the
         # Frame whose head holds the square, the outermost where a head stands in a square; the slot itself where it is in none
         anchored:
@@ -3267,18 +3274,6 @@ Binding:
             if: result = 0
                 return: 0
             return: result\head
-    ---
-    walk_slot_to_ref_slot:
-        walk :@BindingWalk
-        key :@@
-        return: @@
-        # the slot of the first field of the value the NAME of a declaration group that was bound at the slot is given with :=, as its row says it; 0 where it is given none or the
-        # slot was bound to anything else
-        source:
-            result :@BindingResult Binding\walk_slot_to_ref_result\result(walk key)
-            if: result = 0
-                return: 0
-            return: result\source
     ---
     walk_registry:
         walk :@BindingWalk

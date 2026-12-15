@@ -217,7 +217,38 @@ L1Graph:
                 return: 0
             return: type
     ---
-    # System-typed records are named on their slot; other declarations name their first child.
+    # the head of the TYPE of the declaration in a cell, as the writers spell it: the name of the Structure where the cell is a Frame headed by its TYPE
+    # (Point: a 0, a bare field), and, where the cell is a single declaration of ONE cell of the clean graph (the Structure named by the variable, whose first
+    # cell is `:T`), the head the shared reader gives, the colon taken off. For any other cell it is the name of the cell, as cell_name gives it; 0 where
+    # the cell has none. A head of parts is not a text: the writers refuse it as they refuse a Frame named by an array
+    declaration_head:
+        arena :@KernelArena
+        cell :@@
+        return: @KernelLmx
+        of:
+            if: cell = 0 || cell@ = 0
+                return: 0
+            declared :@KernelLmx 0
+            head :@KernelLmx Builder\arena_place_declared_to_ref_lmx\head(arena cell @declared)
+            if: head != 0
+                return: head
+            return: L1Graph\cell_name\lookup(arena cell)
+    ---
+    # 1 where the cell is a single declaration of ONE cell of the clean graph: the Structure named by the variable it declares, whose first cell is the
+    # head of its TYPE, `:T`, and the cells after it what it is given (the shared reader of the Builder says so); 0 for any other cell
+    declaration_cell:
+        arena :@KernelArena
+        cell :@@
+        return: int
+        is:
+            if: cell = 0 || cell@ = 0
+                return: 0
+            if: Builder\arena_place_declared_to_ref_lmx\head(arena cell 0) != 0
+                return: 1
+            return: 0
+    ---
+    # System-typed records are named on their slot, and so is a single declaration of one cell (its Structure is named by the variable); other
+    # declarations name their first child.
     declaration_name:
         arena :@KernelArena
         cell :@@
@@ -226,6 +257,8 @@ L1Graph:
             if: cell = 0
                 return: 0
             if: L1Graph\declaration_type\record(arena cell) != 0
+                return: L1Graph\cell_name\lookup(arena cell)
+            if: cell@ != 0 && Builder\arena_place_declared_to_ref_lmx\head(arena cell 0) != 0
                 return: L1Graph\cell_name\lookup(arena cell)
             value :@KernelLmx cell@
             if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)

@@ -84,7 +84,7 @@ L1EmitDecl:
                 return: name
             if: cell = 0
                 return: 0
-            head :@KernelLmx L1Graph\cell_name\lookup(arena cell)
+            head :@KernelLmx L1Graph\declaration_head\of(arena cell)
             if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\characters(arena)
                 return: head
             value :@KernelLmx cell@
@@ -237,7 +237,7 @@ L1EmitDecl:
                     return: refusal\refuse(rule\declaration(), owner\of(arena current name))
                 current := L1Graph\slot_at\address(holder at)
                 wrapper := modifier\kind(arena current)
-            head :@KernelLmx L1Graph\cell_name\lookup(arena current)
+            head :@KernelLmx L1Graph\declaration_head\of(arena current)
             if: head = 0
                 return: refusal\refuse(rule\name(), owner\of(arena current name))
             # a head that is no word is a language Array ([]: or []T, [N]T; L1_spec section 20): a header has no form for it
@@ -577,6 +577,9 @@ L1EmitDecl:
             if: cell = 0 || value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             if: modifier\kind(arena cell) != 0
+                return: 0
+            # a single declaration of one cell is a parameter or a field, named by the variable: no method
+            if: L1Graph\declaration_cell\is(arena cell) != 0
                 return: 0
             name :@KernelLmx L1Graph\cell_name\lookup(arena cell)
             if: name = 0 || length(name) = 0U

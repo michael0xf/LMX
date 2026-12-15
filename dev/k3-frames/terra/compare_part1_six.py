@@ -30,9 +30,21 @@ def failures(case: str, text: str) -> list[str]:
     return [name.strip() for name in re.findall(r"(?m)^failed case:[ \t]*\r?\n([^\r\n]+)", text)]
 
 
-def compare(report: dict, baseline: dict) -> dict:
+def compare(report: dict, baseline: dict, expected_head: str) -> dict:
+    if not re.fullmatch(r"[0-9a-fA-F]{40}", expected_head):
+        raise ValueError("expected head must be a full 40-digit commit SHA")
+    for phase in ("gitBefore", "gitAfter"):
+        state = report.get(phase) or {}
+        head = state.get("head") or {}
+        changes = state.get("changes") or {}
+        if head.get("exitCode") != 0 or head.get("stdout", "").lower() != expected_head.lower():
+            raise ValueError(f"{phase}: head does not match the requested pin")
+        if changes.get("exitCode") != 0 or changes.get("stdout", "").strip():
+            raise ValueError(f"{phase}: tracked files were changed or could not be checked")
     if report.get("stale") is not False:
         raise ValueError("report is stale or has no completed staleness check")
+    if report.get("cancelled") is not False:
+        raise ValueError("report was cancelled or has no completed cancellation check")
     cases = report.get("cases")
     if not isinstance(cases, list):
         raise ValueError("report has no case list")
@@ -65,18 +77,20 @@ def compare(report: dict, baseline: dict) -> dict:
                         "added": extra, "disappeared": missing, "log": execution["log"],
                         "logSha256": digest,
                         "same": code == want["exit"] and not extra and not missing}
-    return {"baselineMain": baseline["main"], "runId": report.get("runId"), "cases": result,
+    return {"baselineMain": baseline["main"], "candidateHead": expected_head.lower(),
+            "runId": report.get("runId"), "cases": result,
             "same": all(case["same"] for case in result.values())}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--expected-head", required=True, help="Full SHA of the candidate that ran")
     parser.add_argument("--baseline", type=Path, default=Path(__file__).with_name("d1-part1-baseline.json"))
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding="utf-8-sig"))
     baseline = json.loads(args.baseline.read_text(encoding="utf-8-sig"))
-    result = compare(report, baseline)
+    result = compare(report, baseline, args.expected_head)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0 if result["same"] else 1
 

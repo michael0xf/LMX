@@ -654,7 +654,7 @@
       "target": "lmx-dev/kernel-draft/tests/binding-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
       "previousActiveSha256": "8ff3a4075f75867f7b7c4f950e14bb3c9ea0573e1af394abb26cd1ff9ec3ed5a",
-      "sha256": "be6513cc20d9a7070d710655b22469f4d297d110f73bc1a4641f7e9ec72e5a28"
+      "sha256": "063255d2e5724df6fa520a6730b21e7d85ce4b83bea21e318fbcce083d9ae7d2"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/binding.lm2",
@@ -1937,7 +1937,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding-reference.txt",
       "activeSource": "lmx-dev/kernel-3/tests/binding-reference.txt",
       "previousActiveSha256": "cf95304ddac3a8ed61c69c57b688481ef9c6a359505a9d85be21c89c66bed46b",
-      "sha256": "be6513cc20d9a7070d710655b22469f4d297d110f73bc1a4641f7e9ec72e5a28"
+      "sha256": "063255d2e5724df6fa520a6730b21e7d85ce4b83bea21e318fbcce083d9ae7d2"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/binding.lm2",

@@ -336,7 +336,8 @@ class M1Declarations(unittest.TestCase):
         owner = resolve(program.roots[0], "P\\source", program)
         bound = resolve(owner, "source", program)
         self.assertEqual(bound.name, "source")
-        self.assertIs(bound.scope, owner.children["int"])
+        # A variable group's names are fields of the owner's frame (K3-BOOT-DATA-TYPE-GROUP): the Field's scope is the owner.
+        self.assertIs(bound.scope, owner)
 
     def test_bare_declaration_shadows_outer_place_but_initialized_is_write(self):
         program = read("P:\n    int: x := 3\n    Inner:\n        int: x\n")

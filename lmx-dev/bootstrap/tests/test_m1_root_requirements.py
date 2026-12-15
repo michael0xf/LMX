@@ -94,7 +94,6 @@ class M1RootRequirements(unittest.TestCase):
                 if not vertical:
                     self.assertEqual(parameter_names(code), ["a", "b"])
 
-    @unittest.expectedFailure
     def test_vertical_int_fields_are_inputs_of_sibling_code(self):
         # Gap: method_parameters currently reads DATA.fields but not its
         # lexically bound fields under a vertical primitive TYPE receiver.

@@ -89,6 +89,8 @@ class Scope:
     statements: list[Statement] = field(default_factory=list)
     signatures: dict[str, Signature] = field(default_factory=dict)
     program: Program | None = field(default=None, repr=False)
+    # A variable group (variable_group): its fields are the owner's frame fields; the group keeps the same Field objects for paths.
+    variable: bool = False
 
 
 @dataclass(eq=False)
@@ -781,6 +783,15 @@ def code_type_group(stmt: Statement, in_code: bool) -> bool:
     return in_code and _structure_name(stmt) in SCALARS
 
 
+def variable_group(stmt: Statement) -> bool:
+    """One predicate for a block whose head names a system TYPE (01 section 4): a variable group when its children are all
+    simple declarations (no child heads, no colon), a method group otherwise. A variable group's names are variables of the
+    OWNER's frame; the group keeps them for paths (`S\\size_t\\first`). A group holding methods is a method group, as before."""
+    if _structure_name(stmt) not in SCALARS or not stmt.children:
+        return False
+    return all(_structure_name(child) is None and head_colon(child.tokens) is None for child in stmt.children)
+
+
 def _structure_name(stmt: Statement) -> str | None:
     if len(stmt.tokens) == 2 and stmt.tokens[0].kind == "name" and stmt.tokens[1].text == ":":
         if stmt.tokens[0].text not in CONTROL:
@@ -882,7 +893,7 @@ def grouped_declarations(stmt: Statement, scope: Scope, program: Program, index:
     return result
 
 
-def vertical_declaration(stmt: Statement, scope: Scope, program: Program) -> Field | None:
+def vertical_declaration(stmt: Statement, scope: Scope, program: Program, owner: Scope | None = None) -> Field | None:
     """Bind one simple written field under the current DATA Structure.
 
     The Structure's head supplies its TYPE through the same type resolver as
@@ -931,7 +942,28 @@ def vertical_declaration(stmt: Statement, scope: Scope, program: Program) -> Fie
         raise
     except BootstrapError:
         return None
-    return Field(name, type_, init, scope, stmt, occurrence.ordinal, occurrence)
+    return Field(name, type_, init, owner or scope, stmt, occurrence.ordinal, occurrence)
+
+
+def _bind_variable_group(group: Scope, owner: Scope, program: Program) -> None:
+    """Bind the names of a variable group as fields of its owner, in the written order of the group (variable_group)."""
+    for child in group.statements:
+        writes = len(program.data_head_writes)
+        item = vertical_declaration(child, group, program, owner=owner)
+        if item is None:
+            if len(program.data_head_writes) > writes:
+                # An initialized child naming a place the owner already has is a write to it, not a new field.
+                continue
+            raise BootstrapError("a variable TYPE group takes simple declarations of its names", child.tokens[0])
+        if item.name in owner.fields:
+            raise BootstrapError(f"duplicate declaration {item.name!r}", child.tokens[0])
+        owner.fields[item.name] = item
+        # The group's names stay visible in the owner's namespace as before (lexical_fields); the group keeps the same
+        # Field for paths (S\size_t\first); the Field's scope is the owner's frame.
+        owner.lexical_fields[item.name] = item
+        group.fields[item.name] = item
+        program.fields_by_node[id(child)] = item
+        program.record_field_occurrence(item)
 
 
 def inline_data_group(stmt: Statement, scope: Scope, program: Program, index: int) -> bool:
@@ -1620,12 +1652,22 @@ def analyze(sources: list[tuple[str, str]], *, abi: NumericABI, entry: str | Non
     prepare_roles(program, entry)
 
     for scope in program.scopes:
+        if scope.parent is not None and not scope.parent.is_method and not scope.is_method and variable_group(scope.node):
+            scope.variable = True
+
+    for scope in program.scopes:
         _declared_name(scope.node.tokens[0])
 
     for scope in program.scopes:
-        if scope in program.c_registry_scopes or scope.is_method:
+        if scope in program.c_registry_scopes or scope.is_method or scope.variable:
             continue
         for index, stmt in enumerate(scope.statements):
+            # A variable group's names join the owner's fields where the group is written, so they keep their written order
+            # among the owner's formals (method_parameters).
+            child = program.by_node.get(id(stmt))
+            if child is not None and child.variable and child.parent is scope:
+                _bind_variable_group(child, scope, program)
+                continue
             if (id(stmt) in program.by_node or id(stmt) in program.semantic_closers
                     or id(stmt) in program.data_forms or id(stmt) in program.code_calls
                     or _top_index(stmt.tokens, "::") is not None):

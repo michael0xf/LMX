@@ -762,12 +762,27 @@ probe:
     run:
         context: int: q := 1
 refused B9 0 1 0
-== outside_name 53 19 0
+== outside_name 55 19 0
 probe:
     return: int
     run:
-        return: node
+        return: import
 refused B9 0 1 0 0
+== node_declared_binds 69 78 0
+probe:
+    node :int 3
+    return: int
+    run:
+        return: node
+declaration node :int 3 -> variable input 0 0
+name node -> variable input 0 0
+== node_type_undeclared_b1 69 17 0
+probe:
+    return: int
+    run:
+        q :@node 0
+        return: 0
+refused B1 0 1 0
 == os_named 150 105 3
 probe:
     return: int

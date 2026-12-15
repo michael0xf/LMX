@@ -3212,7 +3212,7 @@ Binding:
                 return: 1
             if: Printer\arena_name_word\equals(arena name "immutable") != 0 || Printer\arena_name_word\equals(arena name "independent") != 0
                 return: 1
-            if: Printer\arena_name_word\equals(arena name "uninit") != 0 || Printer\arena_name_word\equals(arena name "node") != 0
+            if: Printer\arena_name_word\equals(arena name "uninit") != 0
                 return: 1
             if: Printer\arena_name_word\equals(arena name "import") != 0 || Printer\arena_name_word\equals(arena name "catch") != 0
                 return: 1

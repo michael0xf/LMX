@@ -745,7 +745,17 @@ Binding:
             mode :int 4
             if: steps != 0
                 mode := 0
-            outcome :int Binding\walk_slot_word_to_int\resolve(walk top\list slot name mode Binding\nouns\name)
+            outcome :int 0
+            # the dotted namespace sys.c, which a \ joins to the words of c, is the system word that sys is, bound as such (dotted)
+            if: steps != 0 && Binding\arena_name_to_int\system_namespace(arena name) != 0
+                walk\place := 0
+                walk\kind := Binding\denotes\system
+                walk\container := 0
+                walk\slot := slot
+                if: Binding\walk_slot_int_to_int\bound(walk slot Binding\nouns\name) = 0
+                    return: -1
+            else:
+                outcome := Binding\walk_slot_word_to_int\resolve(walk top\list slot name mode Binding\nouns\name)
             if: outcome != 0
                 return: outcome
             top\prev := Operand\class\value
@@ -1116,6 +1126,9 @@ Binding:
             # a Frame headed by a sign in a free square names an operation with arguments
             if: top\squared = 1 && Binding\arena_name_to_int\operation_sign(arena head) != 0
                 return: operating()
+            # a dotted system word called in CODE, sys.NAME(...), is the step sys\NAME of the language, read as that step is (dotted)
+            if: top\members = 0 && Binding\arena_name_to_int\system_tail(arena head) != 0
+                return: dotted()
             receiver :int Binding\walk_name_to_int\receiver(walk head)
             if: top\members != 0 && Printer\arena_name_word\equals(arena head "required") != 0
                 return: absent()
@@ -1174,6 +1187,32 @@ Binding:
             walk\push_member := 1
             if: outcome = 0
                 walk\push_yields := Binding\walk_to_int\yields(walk)
+            return: 0
+        # the call of a dotted system word, sys.NAME(...), is the step sys\NAME of the language, read as that step is: the tail is a
+        # member sys_step tells under sys (B2 where it tells none), the word is bound as the call of the system word it starts with,
+        # and the first argument is a TYPE where the table of the receivers says the operator takes one (alignof)
+        dotted:
+            arena :@KernelArena walk\arena
+            head :@KernelLmx Names\arena_slot\lookup(arena slot)
+            tail :@KernelLmx Names\arena_bytes_count\intern(arena (cast: (@char) head\storage) + 4U, length(head) - 4U)
+            if: tail = 0
+                return: -1
+            if: Binding\arena_name_to_int\system_member(arena tail) = 0
+                walk\refusal\rule := "B2"
+                walk\refusal\slot := slot
+                return: 1
+            walk\place := 0
+            walk\kind := Binding\denotes\system
+            walk\container := 0
+            walk\slot := slot
+            if: Binding\walk_slot_int_to_int\bound(walk slot Binding\nouns\call) = 0
+                return: -1
+            class :int Binding\classes\actuals
+            if: Binding\arena_name_text_to_int\listed(arena tail "alignof") != 0
+                class := Binding\classes\typed
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            Binding\walk_top_list_to_int\push(walk top body class 0 Binding\openings\frame)
+            walk\push_member := 1
             return: 0
         # a TYPE: its first argument is the NAME it declares, and the rest is the initializer; the declaration is bound where the NAME
         # is read, at the Frame. A TYPE with no argument names nothing: B6
@@ -1407,14 +1446,17 @@ Binding:
             distance :size_t (at - back)
             if: distance != 2U && distance != 4U
                 return: -1
+            word :@KernelLmx Names\arena_slot\lookup(arena items + at)
+            # the dotted namespace sys.c heads its path: sys.c\zero is the member zero of c (dotted)
+            if: distance = 2U && Binding\arena_name_to_int\system_namespace(arena Names\arena_slot\lookup(arena items + back)) != 0
+                return: Binding\arena_name_to_int\c_member(arena word)
             if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena items + back) "sys") = 0
                 return: -1
-            word :@KernelLmx Names\arena_slot\lookup(arena items + at)
             if: distance = 2U
-                return: Binding\arena_name_text_to_int\listed(arena word "alignof offsetof priority name typeof descriptor storage native capacity reserve resize indexof changeParent bindNatives assert eval toLmx fromLmx check checkL3 translate compile endturn installTensorParent c")
+                return: Binding\arena_name_to_int\system_member(arena word)
             middle :@KernelLmx Names\arena_slot\lookup(arena items + (back + 2U))
             if: Printer\arena_name_word\equals(arena middle "c") != 0
-                return: Binding\arena_name_text_to_int\listed(arena word "zero callback layout tls include")
+                return: Binding\arena_name_to_int\c_member(arena word)
             if: Printer\arena_name_word\equals(arena middle "resize") != 0 || Printer\arena_name_word\equals(arena middle "reserve") != 0
                 return: Binding\arena_name_text_to_int\listed(arena word "throws")
             return: 0
@@ -2805,6 +2847,25 @@ Binding:
             if: Printer\arena_name_word\equals(arena name "sizeof") != 0 || Printer\arena_name_word\equals(arena name "length") != 0
                 return: 1
             return: Printer\arena_name_word\equals(arena name "parent")
+        # a dotted word of the system names, sys.NAME, whose tail is at least one name character: 4, the length of its sys. prefix, else 0
+        system_tail:
+            if: name = 0 || length(name) < 5U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            text :@char (cast: (@char) name\storage)
+            if: text[0] != 's' || text[1] != 'y' || text[2] != 's' || text[3] != '.'
+                return: 0
+            return: 4
+        # the dotted namespace sys.c, which the path sys\c stands for where a \ joins the words of c
+        system_namespace:
+            if: name = 0 || length(name) != 5U
+                return: 0
+            return: Printer\arena_name_word\equals(arena name "sys.c")
+        # the words the language tells under sys, one step below it: the operators of the book, the loader and the namespace c
+        system_member:
+            return: Binding\arena_name_text_to_int\listed(arena name "alignof offsetof priority name typeof descriptor storage native capacity reserve resize indexof changeParent bindNatives assert eval toLmx fromLmx check checkL3 translate compile endturn installTensorParent c")
+        # the words the language tells under the namespace c, as sys\c\NAME and as sys.c\NAME
+        c_member:
+            return: Binding\arena_name_text_to_int\listed(arena name "zero callback layout tls include")
         # a modifier, which holds declarations
         modifier:
             if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "context") != 0

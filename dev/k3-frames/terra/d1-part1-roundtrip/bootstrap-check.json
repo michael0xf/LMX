@@ -1,0 +1,13 @@
+{
+  "format": "lmx-bootstrap-check-1",
+  "inputs": [
+    "../../../../lmx-dev/kernel-3/kernel",
+    "../../../../lmx-dev/kernel-3/tests",
+    "typing_known_relation_check.lm2",
+    "shape_compare_check.lm2",
+    "shape_l1_roundtrip.lm2"
+  ],
+  "entry": "ShapeL1Roundtrip\\run",
+  "data_model": "llp64",
+  "targetOs": "win"
+}

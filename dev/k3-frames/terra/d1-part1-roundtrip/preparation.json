@@ -1,0 +1,13 @@
+{
+  "sourceBase": "886b99ea1338345209dc5ad2df144b2599fab2a7",
+  "purpose": "candidate gate inputs; no checks run; commit pins these files",
+  "files": {
+    "bootstrap-check.json": "42c5b5c2f558247b1270ece6f282a2e65417649549ccb3ba52aebd0a72f1ce45",
+    "native_gate.py": "e454f98c7ad8f58ed81a67f29e89f353e225a479b7a2fb106e97571c007e2cc9",
+    "run_phase.ps1": "acbd02870d8e15e75517b6319a675927748f1a328aedadb39b415a30868a0d21",
+    "shape_compare_check.lm2": "d000b04dfd93951e7b8ac2510a155a9827ce55aef7934c1862c2ae204efd5bd6",
+    "shape_l1_roundtrip.lm2": "c9f148ef297e9561269509cde742e9007e05224049dc295e04d6604608f1eb93",
+    "typing_known_relation_check.lm2": "9381ed2393fe1eff887d674537b60c9e723934908240354b3b98e3a68818d0ea"
+  },
+  "sourceHead": "1b5753e2124fd1ef6aac297d49d2a69bf9842d98"
+}

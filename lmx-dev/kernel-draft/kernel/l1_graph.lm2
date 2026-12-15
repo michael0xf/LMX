@@ -9,8 +9,103 @@ L1Graph:
     read:
         text :@KernelLmx
         return: @KernelLmx
+        # THE L2 -> L1 BOUNDARY. The clean graph keeps a single declaration of a TYPE that is no record of a system TYPE (a user TYPE, or a value that is an
+        # expression) as ONE cell: the Structure named by the declared name (the table, by its address) whose body is the cell of the head `:T` and then the
+        # tail: `b :@Point 0` is `b{ :@Point 0 }`. The Builder reads that cell by ONE reader (Builder\arena_structure_index_declared_to_ref_lmx\head). The L1 text
+        # is written for readers of the other shape, in which a single declaration is the Frame headed by its TYPE: `@Point{ b 0 }`, its body the declared name
+        # and what it is given. This is not a second reading of the clean graph: the cell is read once, by the shared reader, here, and handed over in the L1
+        # shape; the L1 readers below never see the cell of the clean graph.
         source:
-            return: sys.fromLmx(text)
+            graph :@KernelLmx sys.fromLmx(text)
+            if: graph = 0
+                return: 0
+            item :@KernelLmx Thread\ref_lmx\current()
+            if: item = 0
+                return: 0
+            arena :@KernelArena Thread\item_to_ref_KernelArena\arena(item)
+            if: arena = 0 || L1Graph\arena_root_to_int\declarations(arena graph) != 0
+                return: 0
+            return: graph
+    ---
+    arena_root_to_int:
+        arena :@KernelArena
+        root :@KernelLmx
+        return: int
+        # every Structure of the graph, on a stack of its own so that no depth of the graph overflows: the single declarations of its cells become Frames headed
+        # by their TYPE, then its Structures are walked; 0 when done, 1 where memory is short
+        declarations:
+            capacity :size_t 64U
+            stack :@@ (cast: (@@) Memory\count_size\allocate(capacity sizeof(@KernelLmx)))
+            if: stack = 0
+                return: 1
+            stack[0] := root
+            count :size_t 1U
+            failed :int 0
+            while: count != 0U && failed = 0
+                count := count - 1U
+                at :@KernelLmx (cast: (@KernelLmx) stack[count])
+                index :size_t 0U
+                while: index < length(at) && failed = 0
+                    if: L1Graph\arena_structure_index_to_int\declaration(arena at index) = 2
+                        failed := 1
+                    index := index + 1U
+                cells :@@ (cast: (@@) at\storage)
+                index := 0U
+                while: index < length(at) && failed = 0
+                    if: Records\value\type_of((cast: (@byte) cells[index])) = Types\arena_to_ref_lmx\structure(arena)
+                        if: count = capacity
+                            grown :@@ (cast: (@@) Memory\count_size\allocate(2U * capacity, sizeof(@KernelLmx)))
+                            if: grown = 0
+                                failed := 1
+                                continue
+                            Memory\destination_source_count\copy(grown, stack, count * sizeof(@KernelLmx))
+                            Memory\address\free(stack)
+                            stack := grown
+                            capacity := 2U * capacity
+                        stack[count] := cells[index]
+                        count := count + 1U
+                    index := index + 1U
+            Memory\address\free(stack)
+            return: failed
+    ---
+    arena_structure_index_to_int:
+        arena :@KernelArena
+        structure :@KernelLmx
+        index :size_t
+        return: int
+        # the cell at index, when it is a single declaration of the clean graph (the shared reader says so), becomes the Frame headed by the TYPE, whose body
+        # is the declared name (an atom named in the table) and the cells after the head `:T`; where what was written is ONE group, `wide :ulong (a + 1U)`, the
+        # group is transparent as it is for the value of a literal, so its cells are the rest of the body and no parentheses are written around them. 0 where
+        # it is no such cell, 1 where it became that Frame, 2 where memory is short
+        declaration:
+            declared :@KernelLmx 0
+            head :@KernelLmx Builder\arena_structure_index_declared_to_ref_lmx\head(arena structure index @declared)
+            if: head = 0
+                return: 0
+            slots :@@ (cast: (@@) structure\storage)
+            cell :@KernelLmx (cast: (@KernelLmx) slots[index])
+            held :@@ (cast: (@@) cell\storage)
+            cells_made :size_t length(cell)
+            skipped :size_t 1U
+            if: cells_made = 2U && Records\value\type_of((cast: (@byte) held[1])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena @held[1]) = 0
+                inside :@KernelLmx (cast: (@KernelLmx) held[1])
+                held := (cast: (@@) inside\storage)
+                cells_made := length(inside) + 1U
+                skipped := 0U
+            made :@KernelLmx Graph\arena_parent_count\create(arena structure cells_made)
+            name :@byte Records\arena_description\fresh(arena Types\arena_to_ref_lmx\name(arena))
+            if: made = 0 || name = 0 || Names\arena_address_record\bind(arena name declared) != 0 || Names\arena_address_record\bind(arena made head) != 0
+                return: 2
+            fields :@@ (cast: (@@) made\storage)
+            fields[0] := name
+            at :size_t 1U
+            while: at < cells_made
+                fields[at] := held[at - 1U + skipped]
+                if: Records\value\type_of((cast: (@byte) fields[at])) = Types\arena_to_ref_lmx\structure(arena)
+                    sys.changeParent((cast: (@KernelLmx) fields[at]) made)
+                at := at + 1U
+            slots[index] := made
+            return: 1
     ---
     cell_name:
         arena :@KernelArena

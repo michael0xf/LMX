@@ -1223,14 +1223,14 @@ def _expr_path(expr: Expr) -> str | None:
         base = _expr_path(expr.args[0])
         return base + "\\" + str(expr.value) if base is not None else None
     if expr.kind == "unary" and expr.value == "@" and expr.args:
-        return _expr_path(expr.args[0])
+        return _expr_path(bare(expr.args[0]))     # the parentheses of `@(p\field)` only delimit the operand
     return None
 
 
 def _formed_references(expr: Expr, scope: Scope, program: Program) -> None:
     """Record every Scope whose reference an expression forms with `@` (H16)."""
     if expr.kind == "unary" and expr.value == "@" and expr.args:
-        path = _expr_path(expr.args[0])
+        path = _expr_path(bare(expr.args[0]))
         if path is not None:
             try:
                 target = resolve(scope, path)

@@ -555,7 +555,9 @@ class Backend:
         while expression.kind == "group" and len(expression.args) == 1:
             expression = expression.args[0]
         if expression.kind == "unary" and expression.value == "@":
-            expression = expression.args[0]
+            # the parentheses of `@(p\field)` only delimit the operand of the prefix @ (01-LMX-rules section 7: the address of the
+            # result of the whole path), so the operand is read as the path inside them
+            expression = bare(expression.args[0])
         elif pointer_signature(field.type) is None:
             return None
         path = expr_path(expression)

@@ -162,7 +162,7 @@ def prepare_roles(program, entry: str | None) -> None:
         """Mark what the expression forms; inside an actual, `places` holds the receiving call's places by name."""
         _mark_call_node(expr, scope)
         if expr.kind == "unary" and expr.value == "@" and expr.args:
-            path = _expr_path(expr.args[0])
+            path = _expr_path(bare(expr.args[0]))
             if path is not None:
                 try:
                     target = resolve(scope, path)

@@ -8961,8 +8961,8 @@ probe:
         [](2)int: a
         [][]int: a2
 list code
-  [][]int: a<[][]int>
-  [][]int: a2<[][]int>
+  a :[][]int<[][]int>
+  a2 :[][]int<[][]int>
 == counted_depth_equals_repeated 609 47
 Rec:
     int: m 1
@@ -9006,8 +9006,8 @@ probe:
         @(2)int: b
         @@int: b2
 list code
-  @@int: b<@@int>
-  @@int: b2<@@int>
+  b :@@int<@@int>
+  b2 :@@int<@@int>
 == counted_rank_depth_baseless_equals_repeated 613 55
 Rec:
     int: m 1
@@ -9051,8 +9051,8 @@ probe:
         [](2)@(3): c
         [][]@@@: c2
 list code
-  [][]@@@: c<[][]@@@>
-  [][]@@@: c2<[][]@@@>
+  c :[][]@@@<[][]@@@>
+  c2 :[][]@@@<[][]@@@>
 == counted_square_depth_equals_repeated 616 63
 Rec:
     int: m 1
@@ -9096,8 +9096,8 @@ probe:
         [2]@(3)int: d
         [2]@@@int: d2
 list code
-  [2]@@@int: d<[2]@@@int>
-  [2]@@@int: d2<[2]@@@int>
+  d :[2]@@@int<[2]@@@int>
+  d2 :[2]@@@int<[2]@@@int>
 == counted_rank_marker 592 70
 Rec:
     int: m 1

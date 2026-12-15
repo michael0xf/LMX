@@ -4,17 +4,17 @@
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `crypto`.
 
 MAC — проверяемый код подлинности сообщения, вычисленный с секретным ключом. Одна сторона получает код, другая проверяет его для тех же данных. Для большого сообщения используют последовательность init, update и final; verify выполняет проверку готового кода.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L25605) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L25605) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-mac"></a>
 ## Проверка подлинности сообщений
@@ -42,7 +42,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
-  Источник: [crypto_auth.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
+  Источник: [crypto_auth.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c0ba52ce84984f2c).
 
@@ -60,7 +60,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [crypto_auth.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-6)
 
-  Источник: [crypto_auth.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth.h:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_26e022e0ce201d66).
 
@@ -78,7 +78,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [crypto_auth.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-12)
 
-  Источник: [crypto_auth.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f957b926af37c02a).
 
@@ -96,7 +96,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [crypto_auth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-38)
 
-  Источник: [crypto_auth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:8429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8429) · [crypto_auth.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-37)
+  Источник: [crypto_auth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:8429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8429) · [crypto_auth.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-37)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e85cab647dfbc680).
 
@@ -114,7 +114,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [crypto_auth.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-18)
 
-  Источник: [crypto_auth.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_auth.h:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4bb59685766adba9).
 
@@ -132,7 +132,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 
-  Источник: [crypto_auth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
+  Источник: [crypto_auth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f6a07b9818f271c).
 
@@ -161,7 +161,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-387)
 
-  Источник: [cmac.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-384) · [cmac.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-203) · [Адаптер LMX: crypto.lm2:10605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10605)
+  Источник: [cmac.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-384) · [cmac.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-203) · [LMX adapter: crypto.lm2:10605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8ac0e16b86dc86be).
 
@@ -200,7 +200,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cipher.c:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1665)
 
-  Источник: [cipher.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1662) · [cipher.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-1190) · [Адаптер LMX: crypto.lm2:14659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14659)
+  Источник: [cipher.c:1662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1662) · [cipher.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-1190) · [LMX adapter: crypto.lm2:14659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14659)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b2f92cea7a075354).
 
@@ -236,7 +236,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cipher.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1614)
 
-  Источник: [cipher.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1611) · [cipher.h:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-1139) · [Адаптер LMX: crypto.lm2:14659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14659)
+  Источник: [cipher.c:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcipher.c&lang=ru#line-1611) · [cipher.h:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcipher.h&lang=ru#line-1139) · [LMX adapter: crypto.lm2:14659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14659)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2568bde1fa3abe31).
 
@@ -270,7 +270,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-347)
 
-  Источник: [cmac.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-170) · [Адаптер LMX: crypto.lm2:12231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12231) · [cmac.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-197) · [Адаптер LMX: crypto.lm2:12231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12231)
+  Источник: [cmac.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-170) · [LMX adapter: crypto.lm2:12231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12231) · [cmac.h:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-197) · [LMX adapter: crypto.lm2:12231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12231)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d2e7a726cbf5b01).
 
@@ -300,7 +300,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-268)
 
-  Источник: [cmac.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-133) · [Адаптер LMX: crypto.lm2:14841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14841) · [cmac.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-149) · [Адаптер LMX: crypto.lm2:14841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14841)
+  Источник: [cmac.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-133) · [LMX adapter: crypto.lm2:14841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14841) · [cmac.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-149) · [LMX adapter: crypto.lm2:14841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14841)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c189ed6174dc8454).
 
@@ -331,7 +331,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-327)
 
-  Источник: [cmac.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-152) · [Адаптер LMX: crypto.lm2:21859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21859) · [cmac.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-168) · [Адаптер LMX: crypto.lm2:21859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21859)
+  Источник: [cmac.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-152) · [LMX adapter: crypto.lm2:21859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21859) · [cmac.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-168) · [LMX adapter: crypto.lm2:21859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21859)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f06f5bab4ac9b320).
 
@@ -365,7 +365,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-156)
 
-  Источник: [cmac.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14623) · [cmac.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-105) · [Адаптер LMX: crypto.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14623)
+  Источник: [cmac.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14623) · [cmac.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-105) · [LMX adapter: crypto.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9eb517507d8b4c2a).
 
@@ -398,7 +398,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-198)
 
-  Источник: [cmac.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:14590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14590) · [cmac.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:14590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14590)
+  Источник: [cmac.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:14590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14590) · [cmac.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-130) · [LMX adapter: crypto.lm2:14590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-14590)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_527e85bc2a9c7fe6).
 
@@ -443,7 +443,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [cmac.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fcmac.c&lang=ru#line-915)
 
-  Источник: [cmac.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-226) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [cmac.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-239) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
+  Источник: [cmac.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-226) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [cmac.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fcmac.h&lang=ru#line-239) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf99d7e45cabf378).
 
@@ -501,7 +501,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [psa_crypto.c:2626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2626)
 
-  Источник: [crypto.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1561) · [Адаптер LMX: crypto.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22642) · [crypto.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1586) · [Адаптер LMX: crypto.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22642)
+  Источник: [crypto.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1561) · [LMX adapter: crypto.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22642) · [crypto.h:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1586) · [LMX adapter: crypto.lm2:22642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f82cf22b2ca924a1).
 
@@ -546,7 +546,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [psa_crypto.c:2958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2958)
 
-  Источник: [crypto.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1184) · [Адаптер LMX: crypto.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11363) · [crypto.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1226) · [Адаптер LMX: crypto.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11363)
+  Источник: [crypto.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1184) · [LMX adapter: crypto.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11363) · [crypto.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1226) · [LMX adapter: crypto.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d47e92e105ed2d4).
 
@@ -564,9 +564,9 @@ MAC — проверяемый код подлинности сообщения,
   crypto\mbedtls\psa_mac_operation_init()
   ```
 
-  **Реализация в заголовке:** [crypto_struct.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
+  **Реализация в заголовке:** [crypto_struct.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-153) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
 
-  Источник: [crypto.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1311) · [Адаптер LMX: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826) · [crypto.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1313) · [Адаптер LMX: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
+  Источник: [crypto.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1311) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826) · [crypto.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1313) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_36314240f19bb551).
 
@@ -624,7 +624,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [psa_crypto.c:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2771)
 
-  Источник: [crypto.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1439) · [Адаптер LMX: crypto.lm2:19512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19512) · [crypto.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1465) · [Адаптер LMX: crypto.lm2:19512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19512)
+  Источник: [crypto.h:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1439) · [LMX adapter: crypto.lm2:19512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19512) · [crypto.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1465) · [LMX adapter: crypto.lm2:19512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19512)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1593997f40b2bd65).
 
@@ -665,7 +665,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [psa_crypto.c:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2985)
 
-  Источник: [crypto.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1234) · [Адаптер LMX: crypto.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11267) · [crypto.h:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1267) · [Адаптер LMX: crypto.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11267)
+  Источник: [crypto.h:1234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1234) · [LMX adapter: crypto.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11267) · [crypto.h:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1267) · [LMX adapter: crypto.lm2:11267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11267)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c03a37f58005a0d3).
 
@@ -708,7 +708,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [psa_crypto.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2864)
 
-  Источник: [crypto.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1519) · [Адаптер LMX: crypto.lm2:19531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19531) · [crypto.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1557) · [Адаптер LMX: crypto.lm2:19531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19531)
+  Источник: [crypto.h:1519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1519) · [LMX adapter: crypto.lm2:19531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19531) · [crypto.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1557) · [LMX adapter: crypto.lm2:19531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19531)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_20e39c52d33234c2).
 
@@ -763,7 +763,7 @@ MAC — проверяемый код подлинности сообщения,
 
   **Реализация C:** [psa_crypto.c:2764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-2764)
 
-  Источник: [crypto.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1377) · [Адаптер LMX: crypto.lm2:19553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19553) · [crypto.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1435) · [Адаптер LMX: crypto.lm2:19553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19553)
+  Источник: [crypto.h:1377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1377) · [LMX adapter: crypto.lm2:19553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19553) · [crypto.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-1435) · [LMX adapter: crypto.lm2:19553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b0252a0d38180575).
 
@@ -794,7 +794,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
 
-  Источник: [crypto_auth_hmacsha256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
+  Источник: [crypto_auth_hmacsha256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_15608a5ff450979b).
 
@@ -812,7 +812,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-14)
 
-  Источник: [crypto_auth_hmacsha256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bb479689fe7f751f).
 
@@ -830,7 +830,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
 
-  Источник: [crypto_auth_hmacsha256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:2636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2636) · [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
+  Источник: [crypto_auth_hmacsha256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:2636](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2636) · [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eefc3d4e6e8e138).
 
@@ -848,7 +848,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
 
-  Источник: [crypto_auth_hmacsha256.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:2606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2606) · [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
+  Источник: [crypto_auth_hmacsha256.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:2606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2606) · [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5c57e05a076ff78e).
 
@@ -866,7 +866,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-20)
 
-  Источник: [crypto_auth_hmacsha256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0e083b2c7e1c12b4).
 
@@ -884,7 +884,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-32)
 
-  Источник: [crypto_auth_hmacsha256.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:8439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8439) · [auth_hmacsha256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-31)
+  Источник: [crypto_auth_hmacsha256.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:8439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8439) · [auth_hmacsha256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af1b42114e9ab769).
 
@@ -902,7 +902,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-26)
 
-  Источник: [crypto_auth_hmacsha256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96b912fbd8710d7d).
 
@@ -920,7 +920,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
 
-  Источник: [crypto_auth_hmacsha256.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2621) · [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
+  Источник: [crypto_auth_hmacsha256.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:2621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2621) · [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_af8d29ede30e8ba5).
 
@@ -938,7 +938,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
 
-  Источник: [crypto_auth_hmacsha256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
+  Источник: [crypto_auth_hmacsha256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d46596dc5f5c23c9).
 
@@ -956,7 +956,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
 
-  Источник: [crypto_auth_hmacsha512.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
+  Источник: [crypto_auth_hmacsha512.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_194eab06bed6c0fb).
 
@@ -974,7 +974,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
 
-  Источник: [crypto_auth_hmacsha512256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
+  Источник: [crypto_auth_hmacsha512256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_154adb4b3bae77f3).
 
@@ -992,7 +992,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-14)
 
-  Источник: [crypto_auth_hmacsha512256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha512256.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_91dbbb81c5de9ef4).
 
@@ -1010,7 +1010,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
 
-  Источник: [crypto_auth_hmacsha512256.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:2679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2679) · [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
+  Источник: [crypto_auth_hmacsha512256.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:2679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2679) · [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d4274a469239859c).
 
@@ -1028,7 +1028,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
 
-  Источник: [crypto_auth_hmacsha512256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2649) · [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
+  Источник: [crypto_auth_hmacsha512256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:2649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2649) · [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8eaaff07c0867f23).
 
@@ -1046,7 +1046,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-20)
 
-  Источник: [crypto_auth_hmacsha512256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha512256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_035a9201a5bde98b).
 
@@ -1064,7 +1064,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-32)
 
-  Источник: [crypto_auth_hmacsha512256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8449) · [auth_hmacsha512256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-31)
+  Источник: [crypto_auth_hmacsha512256.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:8449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8449) · [auth_hmacsha512256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b8db7c5fdf895ec).
 
@@ -1082,7 +1082,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-26)
 
-  Источник: [crypto_auth_hmacsha512256.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha512256.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_24b60472dcd94627).
 
@@ -1100,7 +1100,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
 
-  Источник: [crypto_auth_hmacsha512256.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2664) · [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
+  Источник: [crypto_auth_hmacsha512256.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:2664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2664) · [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6d401919d355cdf1).
 
@@ -1118,7 +1118,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
 
-  Источник: [crypto_auth_hmacsha512256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
+  Источник: [crypto_auth_hmacsha512256.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ec45865cab411620).
 
@@ -1136,7 +1136,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-14)
 
-  Источник: [crypto_auth_hmacsha512.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha512.h:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a8f4657e08dbc7f9).
 
@@ -1154,7 +1154,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
 
-  Источник: [crypto_auth_hmacsha512.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:2723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2723) · [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
+  Источник: [crypto_auth_hmacsha512.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:2723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2723) · [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a896eb390c4b60af).
 
@@ -1172,7 +1172,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
 
-  Источник: [crypto_auth_hmacsha512.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2693) · [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
+  Источник: [crypto_auth_hmacsha512.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:2693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2693) · [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f4e15ae7dbe53b0c).
 
@@ -1190,7 +1190,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-20)
 
-  Источник: [crypto_auth_hmacsha512.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha512.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_710cae41e80c3892).
 
@@ -1208,7 +1208,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-32)
 
-  Источник: [crypto_auth_hmacsha512.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:8459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8459) · [auth_hmacsha512.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-31)
+  Источник: [crypto_auth_hmacsha512.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:8459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8459) · [auth_hmacsha512.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0cf75ed2c27946a2).
 
@@ -1226,7 +1226,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-26)
 
-  Источник: [crypto_auth_hmacsha512.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_auth_hmacsha512.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f57a9f719c7bf6bb).
 
@@ -1244,7 +1244,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
 
-  Источник: [crypto_auth_hmacsha512.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2708) · [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
+  Источник: [crypto_auth_hmacsha512.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:2708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2708) · [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ccfb3e0fc234ed0f).
 
@@ -1262,7 +1262,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
 
-  Источник: [crypto_auth_hmacsha512.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
+  Источник: [crypto_auth_hmacsha512.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5854a33ab64cf428).
 
@@ -1282,7 +1282,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-408)
 
-  Источник: [hmac_drbg.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-380) · [Адаптер LMX: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22150) · [hmac_drbg.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-386) · [Адаптер LMX: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22150)
+  Источник: [hmac_drbg.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-380) · [LMX adapter: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22150) · [hmac_drbg.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-386) · [LMX adapter: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_642521a4a248e004).
 
@@ -1314,7 +1314,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-33)
 
-  Источник: [hmac_drbg.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-30) · [hmac_drbg.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22150)
+  Источник: [hmac_drbg.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-30) · [hmac_drbg.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:22150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22150)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9acee963d3abc690).
 
@@ -1345,7 +1345,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-382)
 
-  Источник: [hmac_drbg.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-379) · [hmac_drbg.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-365) · [Адаптер LMX: crypto.lm2:11827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11827)
+  Источник: [hmac_drbg.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-379) · [hmac_drbg.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-365) · [LMX adapter: crypto.lm2:11827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11827)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_11ee9e8f76f7bb68).
 
@@ -1385,7 +1385,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-306)
 
-  Источник: [hmac_drbg.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-302) · [hmac_drbg.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-315) · [Адаптер LMX: crypto.lm2:11878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11878)
+  Источник: [hmac_drbg.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-302) · [hmac_drbg.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-315) · [LMX adapter: crypto.lm2:11878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-11878)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_7b10f9e2222587a8).
 
@@ -1417,7 +1417,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-210)
 
-  Источник: [hmac_drbg.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-207) · [hmac_drbg.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-288) · [Адаптер LMX: crypto.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16533)
+  Источник: [hmac_drbg.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-207) · [hmac_drbg.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-288) · [LMX adapter: crypto.lm2:16533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6672c5538fe5ed9a).
 
@@ -1451,7 +1451,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-222)
 
-  Источник: [hmac_drbg.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-216) · [hmac_drbg.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-159) · [Адаптер LMX: crypto.lm2:16595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16595)
+  Источник: [hmac_drbg.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-216) · [hmac_drbg.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-159) · [LMX adapter: crypto.lm2:16595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_52d7173a2eee6814).
 
@@ -1475,7 +1475,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-97)
 
-  Источник: [hmac_drbg.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-94) · [hmac_drbg.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-208) · [Адаптер LMX: crypto.lm2:16576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16576)
+  Источник: [hmac_drbg.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-94) · [hmac_drbg.h:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-208) · [LMX adapter: crypto.lm2:16576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16576)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_622c34d0b93c5147).
 
@@ -1512,7 +1512,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C — варианты исходников:** [hmac_drbg.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-503) · [hmac_drbg.c:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-568)
 
-  Источник: [hmac_drbg.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-421) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [hmac_drbg.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-427) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
+  Источник: [hmac_drbg.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-421) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [hmac_drbg.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-427) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3d7c399fec9194fc).
 
@@ -1541,7 +1541,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-289)
 
-  Источник: [hmac_drbg.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-286) · [hmac_drbg.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-241) · [Адаптер LMX: crypto.lm2:16623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16623)
+  Источник: [hmac_drbg.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-286) · [hmac_drbg.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-241) · [LMX adapter: crypto.lm2:16623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02abfda5a54db2d6).
 
@@ -1571,7 +1571,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-280)
 
-  Источник: [hmac_drbg.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-277) · [hmac_drbg.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-225) · [Адаптер LMX: crypto.lm2:16564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16564)
+  Источник: [hmac_drbg.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-277) · [hmac_drbg.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-225) · [LMX adapter: crypto.lm2:16564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16564)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cf65ad5013bf240c).
 
@@ -1602,7 +1602,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-297)
 
-  Источник: [hmac_drbg.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-294) · [hmac_drbg.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-253) · [Адаптер LMX: crypto.lm2:16553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16553)
+  Источник: [hmac_drbg.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-294) · [hmac_drbg.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-253) · [LMX adapter: crypto.lm2:16553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16553)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c89cea180accd91d).
 
@@ -1633,7 +1633,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-43)
 
-  Источник: [hmac_drbg.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-40) · [hmac_drbg.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-268) · [Адаптер LMX: crypto.lm2:16517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16517)
+  Источник: [hmac_drbg.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-40) · [hmac_drbg.h:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-268) · [LMX adapter: crypto.lm2:16517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a3bc0eac37987444).
 
@@ -1658,7 +1658,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-457)
 
-  Источник: [hmac_drbg.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-402) · [Адаптер LMX: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492) · [hmac_drbg.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-416) · [Адаптер LMX: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492)
+  Источник: [hmac_drbg.h:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-402) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492) · [hmac_drbg.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-416) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_85b8bc38cef8c5fa).
 
@@ -1682,7 +1682,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [hmac_drbg.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-426)
 
-  Источник: [hmac_drbg.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-389) · [Адаптер LMX: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492) · [hmac_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-400) · [Адаптер LMX: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492)
+  Источник: [hmac_drbg.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-389) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492) · [hmac_drbg.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhmac_drbg.h&lang=ru#line-400) · [LMX adapter: crypto.lm2:16492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16492)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8f65459252632033).
 
@@ -1714,7 +1714,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [md.c:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1072)
 
-  Источник: [md.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-495) · [Адаптер LMX: crypto.lm2:12629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12629) · [md.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-518) · [Адаптер LMX: crypto.lm2:12629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12629)
+  Источник: [md.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-495) · [LMX adapter: crypto.lm2:12629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12629) · [md.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-518) · [LMX adapter: crypto.lm2:12629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e22a7d0ca1d07b0).
 
@@ -1764,7 +1764,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [md.c:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1026)
 
-  Источник: [md.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-456) · [Адаптер LMX: crypto.lm2:16874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16874) · [md.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-475) · [Адаптер LMX: crypto.lm2:16874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16874)
+  Источник: [md.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-456) · [LMX adapter: crypto.lm2:16874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16874) · [md.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-475) · [LMX adapter: crypto.lm2:16874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16874)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9ee75deb1aa92996).
 
@@ -1815,7 +1815,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [md.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1055)
 
-  Источник: [md.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-477) · [Адаптер LMX: crypto.lm2:22225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22225) · [md.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-493) · [Адаптер LMX: crypto.lm2:22225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22225)
+  Источник: [md.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-477) · [LMX adapter: crypto.lm2:22225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22225) · [md.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-493) · [LMX adapter: crypto.lm2:22225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22225)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1dd67acf25fc10d3).
 
@@ -1865,7 +1865,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [md.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-969)
 
-  Источник: [md.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-411) · [Адаптер LMX: crypto.lm2:16798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16798) · [md.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-430) · [Адаптер LMX: crypto.lm2:16798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16798)
+  Источник: [md.h:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-411) · [LMX adapter: crypto.lm2:16798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16798) · [md.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-430) · [LMX adapter: crypto.lm2:16798](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16798)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_f11d89508e881d6d).
 
@@ -1917,7 +1917,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [md.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=ru#line-1017)
 
-  Источник: [md.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-433) · [Адаптер LMX: crypto.lm2:16774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16774) · [md.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-453) · [Адаптер LMX: crypto.lm2:16774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16774)
+  Источник: [md.h:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-433) · [LMX adapter: crypto.lm2:16774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16774) · [md.h:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fmd.h&lang=ru#line-453) · [LMX adapter: crypto.lm2:16774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16774)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_38720656d901e7d3).
 
@@ -1939,7 +1939,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация через макрос:** [oid.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-879) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
 
-  Источник: [oid.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-643) · [Адаптер LMX: crypto.lm2:12155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12155) · [oid.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-651) · [Адаптер LMX: crypto.lm2:12155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12155)
+  Источник: [oid.h:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-643) · [LMX adapter: crypto.lm2:12155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12155) · [oid.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-651) · [LMX adapter: crypto.lm2:12155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c070e91e68a2af3b).
 
@@ -1968,7 +1968,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
 
-  Источник: [crypto_onetimeauth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
+  Источник: [crypto_onetimeauth.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3e0a08d902c238b9).
 
@@ -1986,7 +1986,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-12)
 
-  Источник: [crypto_onetimeauth.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_onetimeauth.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0a742400fb68cc48).
 
@@ -2004,7 +2004,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
 
-  Источник: [crypto_onetimeauth.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3111) · [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
+  Источник: [crypto_onetimeauth.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:3111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3111) · [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_32d7ceed00ce6a7d).
 
@@ -2022,7 +2022,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
 
-  Источник: [crypto_onetimeauth.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3083) · [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
+  Источник: [crypto_onetimeauth.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:3083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3083) · [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d6461aa8bc98b8aa).
 
@@ -2040,7 +2040,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-18)
 
-  Источник: [crypto_onetimeauth.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_onetimeauth.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_31b504a35716f19b).
 
@@ -2058,7 +2058,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
 
-  Источник: [crypto_onetimeauth.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8552) · [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
+  Источник: [crypto_onetimeauth.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:8552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8552) · [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_70e827b411095391).
 
@@ -2076,7 +2076,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
 
-  Источник: [crypto_onetimeauth_poly1305.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
+  Источник: [crypto_onetimeauth_poly1305.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:4071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6fba656353272e5c).
 
@@ -2094,7 +2094,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-56)
 
-  Источник: [crypto_onetimeauth_poly1305.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_onetimeauth_poly1305.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ac714b5a1391fe1).
 
@@ -2112,7 +2112,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
 
-  Источник: [crypto_onetimeauth_poly1305.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:3069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3069) · [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
+  Источник: [crypto_onetimeauth_poly1305.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:3069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3069) · [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5a32bbdb92e5f34a).
 
@@ -2130,7 +2130,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
 
-  Источник: [crypto_onetimeauth_poly1305.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:3040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3040) · [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
+  Источник: [crypto_onetimeauth_poly1305.h:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:3040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3040) · [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_33704822936188a7).
 
@@ -2148,7 +2148,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-62)
 
-  Источник: [crypto_onetimeauth_poly1305.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_onetimeauth_poly1305.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_46921b4e2afd74a5).
 
@@ -2166,7 +2166,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-74)
 
-  Источник: [crypto_onetimeauth_poly1305.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:8562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8562) · [onetimeauth_poly1305.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-73)
+  Источник: [crypto_onetimeauth_poly1305.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-65) · [LMX adapter: crypto.lm2:8562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8562) · [onetimeauth_poly1305.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-73)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_25cf44e617415305).
 
@@ -2184,7 +2184,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-68)
 
-  Источник: [crypto_onetimeauth_poly1305.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_onetimeauth_poly1305.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a10a8278da76c41).
 
@@ -2202,7 +2202,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
 
-  Источник: [crypto_onetimeauth_poly1305.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3054) · [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
+  Источник: [crypto_onetimeauth_poly1305.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:3054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3054) · [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a68eb2f1f134d535).
 
@@ -2220,7 +2220,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
 
-  Источник: [crypto_onetimeauth_poly1305.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
+  Источник: [crypto_onetimeauth_poly1305.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_55b5aa61e2facc05).
 
@@ -2238,7 +2238,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-63)
 
-  Источник: [crypto_onetimeauth.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_onetimeauth.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_96d99ddd863829df).
 
@@ -2256,7 +2256,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-6)
 
-  Источник: [crypto_onetimeauth.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_onetimeauth.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7552414123145dd1).
 
@@ -2274,7 +2274,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
 
-  Источник: [crypto_onetimeauth.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:3097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3097) · [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
+  Источник: [crypto_onetimeauth.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:3097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3097) · [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_19ad26f4909f76bb).
 
@@ -2292,7 +2292,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
 
-  Источник: [crypto_onetimeauth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
+  Источник: [crypto_onetimeauth.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0d7a4634071b7538).
 
@@ -2323,7 +2323,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [monocypher.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-443)
 
-  Источник: [monocypher.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-276) · [Адаптер LMX: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161) · [monocypher.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-284) · [Адаптер LMX: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161)
+  Источник: [monocypher.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-276) · [LMX adapter: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161) · [monocypher.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-284) · [LMX adapter: crypto.lm2:26161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26161)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_e42d998e7a39d1a6).
 
@@ -2341,7 +2341,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [monocypher.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-414)
 
-  Источник: [monocypher.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-302) · [Адаптер LMX: crypto.lm2:25865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25865)
+  Источник: [monocypher.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-302) · [LMX adapter: crypto.lm2:25865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_3d051ae3f26dc6ff).
 
@@ -2359,7 +2359,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [monocypher.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-367)
 
-  Источник: [monocypher.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-299) · [Адаптер LMX: crypto.lm2:25838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25838)
+  Источник: [monocypher.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-299) · [LMX adapter: crypto.lm2:25838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25838)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_b62de33bdd3f09f5).
 
@@ -2377,7 +2377,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [monocypher.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-378)
 
-  Источник: [monocypher.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-300) · [Адаптер LMX: crypto.lm2:25850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25850)
+  Источник: [monocypher.h:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-300) · [LMX adapter: crypto.lm2:25850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25850)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_1d5b01688ef6eb2c).
 
@@ -2400,7 +2400,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-326)
 
-  Источник: [poly1305.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:17864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17864) · [poly1305.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:17864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17864)
+  Источник: [poly1305.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-116) · [LMX adapter: crypto.lm2:17864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17864) · [poly1305.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:17864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17864)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_eef6f051b9d161c1).
 
@@ -2420,7 +2420,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-233)
 
-  Источник: [poly1305.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394) · [poly1305.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394)
+  Источник: [poly1305.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394) · [poly1305.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0c40006b117257cf).
 
@@ -2449,7 +2449,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-228)
 
-  Источник: [poly1305.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394) · [poly1305.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394)
+  Источник: [poly1305.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394) · [poly1305.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:22394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22394)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_16f372a2e768825b).
 
@@ -2479,7 +2479,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-349)
 
-  Источник: [poly1305.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-131) · [Адаптер LMX: crypto.lm2:10586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10586) · [poly1305.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-149) · [Адаптер LMX: crypto.lm2:10586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10586)
+  Источник: [poly1305.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-131) · [LMX adapter: crypto.lm2:10586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10586) · [poly1305.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-149) · [LMX adapter: crypto.lm2:10586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10586)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d2b29457685d772b).
 
@@ -2516,7 +2516,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-459)
 
-  Источник: [poly1305.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-155) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [poly1305.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-161) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
+  Источник: [poly1305.h:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-155) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [poly1305.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-161) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_0595337b25e050f6).
 
@@ -2546,7 +2546,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-242)
 
-  Источник: [poly1305.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:17832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17832) · [poly1305.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:17832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17832)
+  Источник: [poly1305.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-78) · [LMX adapter: crypto.lm2:17832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17832) · [poly1305.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:17832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17832)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ebfd5a517c50cc22).
 
@@ -2577,7 +2577,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   **Реализация C:** [poly1305.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-270)
 
-  Источник: [poly1305.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:17847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17847) · [poly1305.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-112) · [Адаптер LMX: crypto.lm2:17847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17847)
+  Источник: [poly1305.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-94) · [LMX adapter: crypto.lm2:17847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17847) · [poly1305.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpoly1305.h&lang=ru#line-112) · [LMX adapter: crypto.lm2:17847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-17847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_90682d3302d605bb).
 

@@ -24,11 +24,11 @@ _IMAGE = re.compile(r"!\[(?:\\.|[^\]\\])*\]\(([^\s()]+\.svg)\)")
 
 def _navigation_regions(markdown):
     positions = [markdown.index(marker) for marker in (
-        routes.TOP_ANCHOR, routes.CONTENT_ANCHOR, routes.SOURCES_ANCHOR, routes.BOTTOM_ANCHOR)]
+        routes.TOP_ANCHOR, routes.CONTENT_ANCHOR, routes.BOTTOM_ANCHOR, routes.SOURCES_ANCHOR)]
     if positions != sorted(positions):
         raise ValueError("Reading content, notices and navigation are out of order")
     return (markdown[positions[1] + len(routes.CONTENT_ANCHOR):positions[2]],
-            markdown[positions[2] + len(routes.SOURCES_ANCHOR):positions[3]])
+            markdown[positions[3] + len(routes.SOURCES_ANCHOR):])
 
 
 def validate_quote_paragraphs(markdown, topic, language):
@@ -54,7 +54,7 @@ def validate_quote_paragraphs(markdown, topic, language):
             while offset < len(remaining) and not remaining[offset].strip():
                 offset += 1
             line = remaining[offset] if offset < len(remaining) else ""
-            if not (line.startswith("[Источник: " if language == "ru" else "[Source: ") and
+            if not (line.startswith("перевод [" if language == "ru" else "[") and
                     line.endswith("](" + build.source_url(quote) + ").")):
                 raise ValueError("Quotation paragraph lacks its immediate source link: " + str(number))
             offset += 1
@@ -65,15 +65,22 @@ def validate_quote_paragraphs(markdown, topic, language):
 def validate_source_footer(markdown, context, language):
     """Every displayed source URL and all its labels remain in the footer."""
     body, footer = _navigation_regions(markdown)
-    if build.LICENSE in body or "Wikipedia contributors;" in body:
+    if build.LICENSE in body or "Wikipedia contributors:" in body:
         raise ValueError("Licensing notices escaped the source footer")
     if build.LICENSE not in footer:
         raise ValueError("Reading page lacks its reuse notice in the footer")
     footer_lines = set(footer.splitlines())
     for source in context["sources"][language]:
-        label = build.md_text(" / ".join(source["labels"]))
+        label = build.md_text(build.related_material_label(source))
         if "- [" + label + "](" + source["url"] + ")" not in footer_lines:
             raise ValueError("Retained source URL or label is missing from the footer: " + source["url"])
+    related=build.related_materials(context,language)
+    if not markdown.startswith(related) or markdown.count(related)!=2:
+        raise ValueError("Related materials must appear in full at both ends")
+    if footer.index(build.LICENSE) < footer.rindex('</details>'):
+        raise ValueError("Rights notices must follow all related-material links")
+    if markdown.count(build.page_notice(language))!=1 or not markdown.rstrip().endswith(build.page_notice(language)):
+        raise ValueError("The single page notice must follow the complete source list")
     return len(context["sources"][language])
 
 
@@ -238,9 +245,10 @@ def validate_reading_pages(project_root, *, expected_topics=70, expected_origins
                                                    from_document=document, language=language)
             targets += parents + reader_targets(markdown, document)
             checked["leaf_pages"] += 1
-            checked["complete_navigation_copies"] += result["copies"]
-            checked["documentation_backlinks"] += result["documentation_parents"] * result["copies"]
-            checked["reading_backlinks"] += result["reading_parents"] * result["copies"]
+            checked["reading_navigation_copies"] += result["reading_copies"]
+            checked["documentation_navigation_copies"] += result["documentation_copies"]
+            checked["documentation_backlinks"] += result["documentation_parents"] * result["documentation_copies"]
+            checked["reading_backlinks"] += result["reading_parents"] * result["reading_copies"]
             checked["retained_source_urls"] += validate_source_footer(markdown, leaf_context, language)
             checked["quote_paragraphs_with_immediate_sources"] += validate_quote_paragraphs(markdown, content[ident], language)
             images = _svg(project, document, content[ident])

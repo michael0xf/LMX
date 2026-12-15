@@ -4,16 +4,16 @@
 
 [Все группы операторов](../operators.ru.md) · [Пользовательский интерфейс](ui.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `ui`.
 
 Размещение делит доступную область на строки, столбцы и вложенные контейнеры. Перед добавлением элементов задают размеры и правила строки; clip ограничивает видимую часть, а прокрутка смещает содержимое внутри области.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
-| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/ui.lm2#L900) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
+| microui | [Справка](../../docs/core_catalog/bindings/graphics_microui.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L9) | Построение списков UI-команд с явным контекстом и состоянием прямоугольников. |
+| Nuklear | [Справка](../../docs/core_catalog/bindings/graphics_nuklear.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/ui.lm2#L900) | Построение immediate-mode интерфейсов с явными контекстами, состоянием ввода и командами рисования. |
 
 <a id="purpose-layout"></a>
 ## Размещение и размеры
@@ -43,7 +43,7 @@
 
   **Реализация C:** [microui.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1191)
 
-  Источник: [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [Адаптер LMX: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-123) · [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [Адаптер LMX: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-123)
+  Источник: [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [LMX adapter: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-123) · [microui.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-293) · [LMX adapter: ui.lm2:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-123)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_ec41f61be4d8bbee).
 
@@ -61,7 +61,7 @@
 
   **Реализация C:** [microui.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1205)
 
-  Источник: [microui.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-294) · [Адаптер LMX: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+  Источник: [microui.h:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-294) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_534a833699627fa8).
 
@@ -79,7 +79,7 @@
 
   **Реализация C:** [microui.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-530)
 
-  Источник: [microui.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-258) · [Адаптер LMX: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+  Источник: [microui.h:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-258) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d64874a26056620f).
 
@@ -97,7 +97,7 @@
 
   **Реализация C:** [microui.c:535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-535)
 
-  Источник: [microui.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-259) · [Адаптер LMX: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
+  Источник: [microui.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-259) · [LMX adapter: ui.lm2:637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-637)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_69e944b2876d0f5c).
 
@@ -115,7 +115,7 @@
 
   **Реализация C:** [microui.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-566)
 
-  Источник: [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [Адаптер LMX: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-223) · [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [Адаптер LMX: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-223)
+  Источник: [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [LMX adapter: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-223) · [microui.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-257) · [LMX adapter: ui.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-223)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_fa663b6afbd37dc8).
 
@@ -133,7 +133,7 @@
 
   **Реализация C:** [microui.c:578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-578)
 
-  Источник: [microui.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-261) · [Адаптер LMX: ui.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-614)
+  Источник: [microui.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-261) · [LMX adapter: ui.lm2:614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-614)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_9de6aa3e7a91dd8d).
 
@@ -151,7 +151,7 @@
 
   **Реализация C:** [microui.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-548)
 
-  Источник: [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [Адаптер LMX: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-260) · [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [Адаптер LMX: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-260)
+  Источник: [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [LMX adapter: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-260) · [microui.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-255) · [LMX adapter: ui.lm2:260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_d0157644497f8dfb).
 
@@ -169,7 +169,7 @@
 
   **Реализация C:** [microui.c:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-571)
 
-  Источник: [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [Адаптер LMX: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-446) · [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [Адаптер LMX: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-446)
+  Источник: [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [LMX adapter: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-446) · [microui.h:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-260) · [LMX adapter: ui.lm2:446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-446)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_dcddca99f811ef86).
 
@@ -187,7 +187,7 @@
 
   **Реализация C:** [microui.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-561)
 
-  Источник: [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [Адаптер LMX: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-249) · [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [Адаптер LMX: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-249)
+  Источник: [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [LMX adapter: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-249) · [microui.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-256) · [LMX adapter: ui.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-249)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_bbe8a353d1a86430).
 
@@ -216,9 +216,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22385) · [Адаптер LMX: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
+  **Реализация в заголовке:** [nuklear.h:22385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22385) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
 
-  Источник: [nuklear.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2490) · [Адаптер LMX: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668) · [nuklear.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2503) · [Адаптер LMX: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
+  Источник: [nuklear.h:2490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2490) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668) · [nuklear.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2503) · [LMX adapter: ui.lm2:1668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c93a3845fd63d1c1).
 
@@ -236,9 +236,9 @@
   ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:22274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22274) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  **Реализация в заголовке:** [nuklear.h:22274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22274) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
-  Источник: [nuklear.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2466) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2474) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  Источник: [nuklear.h:2466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2466) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2474) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_0dc5b9531e1e6563).
 
@@ -285,9 +285,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477) · [Адаптер LMX: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
+  **Реализация в заголовке:** [nuklear.h:22477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
 
-  Источник: [nuklear.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2578) · [Адаптер LMX: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [nuklear.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2591) · [Адаптер LMX: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
+  Источник: [nuklear.h:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2578) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [nuklear.h:2591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2591) · [LMX adapter: ui.lm2:4623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_8c322fbaed76900a).
 
@@ -334,9 +334,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22405) · [Адаптер LMX: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
+  **Реализация в заголовке:** [nuklear.h:22405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22405) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
 
-  Источник: [nuklear.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2538) · [Адаптер LMX: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606) · [nuklear.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2551) · [Адаптер LMX: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
+  Источник: [nuklear.h:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2538) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606) · [nuklear.h:2551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2551) · [LMX adapter: ui.lm2:4606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_64c50adda544caa5).
 
@@ -383,9 +383,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22395) · [Адаптер LMX: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
+  **Реализация в заголовке:** [nuklear.h:22395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22395) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
 
-  Источник: [nuklear.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2505) · [Адаптер LMX: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205) · [nuklear.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2519) · [Адаптер LMX: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
+  Источник: [nuklear.h:2505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2505) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205) · [nuklear.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2519) · [LMX adapter: ui.lm2:5205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9ab58dae79083606).
 
@@ -432,9 +432,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22457) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  **Реализация в заголовке:** [nuklear.h:22457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22457) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
-  Источник: [nuklear.h:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2566) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2576) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  Источник: [nuklear.h:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2566) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2576) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_483b2ca832fbd497).
 
@@ -481,9 +481,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22431) · [Адаптер LMX: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
+  **Реализация в заголовке:** [nuklear.h:22431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22431) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
 
-  Источник: [nuklear.h:2553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2553) · [Адаптер LMX: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119) · [nuklear.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2564) · [Адаптер LMX: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
+  Источник: [nuklear.h:2553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2553) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119) · [nuklear.h:2564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2564) · [LMX adapter: ui.lm2:5119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e924f453a39a8dcf).
 
@@ -530,9 +530,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22400) · [Адаптер LMX: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
+  **Реализация в заголовке:** [nuklear.h:22400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22400) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
 
-  Источник: [nuklear.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2521) · [Адаптер LMX: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221) · [nuklear.h:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2536) · [Адаптер LMX: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
+  Источник: [nuklear.h:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2521) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221) · [nuklear.h:2536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2536) · [LMX adapter: ui.lm2:5221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_d61d31e1c212e3d2).
 
@@ -578,9 +578,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22516) · [Адаптер LMX: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
+  **Реализация в заголовке:** [nuklear.h:22516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22516) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
 
-  Источник: [nuklear.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2593) · [Адаптер LMX: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106) · [nuklear.h:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2605) · [Адаптер LMX: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
+  Источник: [nuklear.h:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2593) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106) · [nuklear.h:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2605) · [LMX adapter: ui.lm2:5106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_aedf8f97e4515b68).
 
@@ -626,9 +626,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22603) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  **Реализация в заголовке:** [nuklear.h:22603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22603) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
-  Источник: [nuklear.h:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2649) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2660) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  Источник: [nuklear.h:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2649) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2660) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f38025e5bebf887d).
 
@@ -674,9 +674,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22543) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  **Реализация в заголовке:** [nuklear.h:22543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22543) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
-  Источник: [nuklear.h:2607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2607) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2619) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  Источник: [nuklear.h:2607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2607) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2619) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_96d583d0b18f9b8a).
 
@@ -722,9 +722,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22583) · [Адаптер LMX: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
+  **Реализация в заголовке:** [nuklear.h:22583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22583) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
 
-  Источник: [nuklear.h:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2635) · [Адаптер LMX: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144) · [nuklear.h:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2647) · [Адаптер LMX: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
+  Источник: [nuklear.h:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2635) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144) · [nuklear.h:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2647) · [LMX adapter: ui.lm2:5144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5e47731525dc6e69).
 
@@ -770,9 +770,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22563) · [Адаптер LMX: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
+  **Реализация в заголовке:** [nuklear.h:22563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22563) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
 
-  Источник: [nuklear.h:2621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2621) · [Адаптер LMX: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093) · [nuklear.h:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2633) · [Адаптер LMX: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
+  Источник: [nuklear.h:2621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2621) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093) · [nuklear.h:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2633) · [LMX adapter: ui.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_4a052d8a50d0914a).
 
@@ -801,9 +801,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22258) · [Адаптер LMX: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
+  **Реализация в заголовке:** [nuklear.h:22258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22258) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
 
-  Источник: [nuklear.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2452) · [Адаптер LMX: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081) · [nuklear.h:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2464) · [Адаптер LMX: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
+  Источник: [nuklear.h:2452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2452) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081) · [nuklear.h:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2464) · [LMX adapter: ui.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_2b39f40fca9905e4).
 
@@ -849,9 +849,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654) · [Адаптер LMX: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
+  **Реализация в заголовке:** [nuklear.h:22654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
 
-  Источник: [nuklear.h:2662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2662) · [Адаптер LMX: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [nuklear.h:2676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2676) · [Адаптер LMX: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
+  Источник: [nuklear.h:2662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2662) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [nuklear.h:2676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2676) · [LMX adapter: ui.lm2:4588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f3ec732a44bcf670).
 
@@ -899,9 +899,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22714) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+  **Реализация в заголовке:** [nuklear.h:22714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22714) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
-  Источник: [nuklear.h:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2705) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2718) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+  Источник: [nuklear.h:2705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2705) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:2718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2718) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e36226d25a3be3ff).
 
@@ -947,9 +947,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22679) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  **Реализация в заголовке:** [nuklear.h:22679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22679) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
-  Источник: [nuklear.h:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2692) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2703) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  Источник: [nuklear.h:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2692) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2703) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_9371993d4c5c4296).
 
@@ -995,9 +995,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22698) · [Адаптер LMX: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
+  **Реализация в заголовке:** [nuklear.h:22698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22698) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
 
-  Источник: [nuklear.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2678) · [Адаптер LMX: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477) · [nuklear.h:2690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2690) · [Адаптер LMX: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
+  Источник: [nuklear.h:2678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2678) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477) · [nuklear.h:2690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2690) · [LMX adapter: ui.lm2:6477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a9695fa654c36aa6).
 
@@ -1025,9 +1025,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22768) · [Адаптер LMX: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
+  **Реализация в заголовке:** [nuklear.h:22768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22768) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
-  Источник: [nuklear.h:2736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2736) · [Адаптер LMX: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [nuklear.h:2750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2750) · [Адаптер LMX: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
+  Источник: [nuklear.h:2736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2736) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [nuklear.h:2750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2750) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_337d25efc26bb5b1).
 
@@ -1075,9 +1075,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22752) · [Адаптер LMX: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
+  **Реализация в заголовке:** [nuklear.h:22752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22752) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
-  Источник: [nuklear.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2720) · [Адаптер LMX: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [nuklear.h:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2734) · [Адаптер LMX: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
+  Источник: [nuklear.h:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2720) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [nuklear.h:2734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2734) · [LMX adapter: ui.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c5538d4193524ca5).
 
@@ -1106,9 +1106,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:22733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22733) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+  **Реализация в заголовке:** [nuklear.h:22733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22733) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
-  Источник: [nuklear.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2476) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2488) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+  Источник: [nuklear.h:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2476) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:2488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2488) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b92f234577a874cc).
 
@@ -1124,9 +1124,9 @@
   ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:9362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9362) · [Адаптер LMX: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
+  **Реализация в заголовке:** [nuklear.h:9362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9362) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
 
-  Источник: [nuklear.h:4918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4918) · [Адаптер LMX: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619) · [nuklear.h:4888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [Адаптер LMX: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
+  Источник: [nuklear.h:4918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4918) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619) · [nuklear.h:4888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f052dc2bc48cc29e).
 
@@ -1152,9 +1152,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:23012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23012) · [Адаптер LMX: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
+  **Реализация в заголовке:** [nuklear.h:23012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23012) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
-  Источник: [nuklear.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2784) · [Адаптер LMX: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [nuklear.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2796) · [Адаптер LMX: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
+  Источник: [nuklear.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2784) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [nuklear.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2796) · [LMX adapter: ui.lm2:8151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ef408c5dbef63637).
 
@@ -1190,9 +1190,9 @@
   ui\nuklear\nk_spacing(input_arg1 input_cols)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:23896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23896) · [Адаптер LMX: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278)
+  **Реализация в заголовке:** [nuklear.h:23896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23896) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278)
 
-  Источник: [nuklear.h:3335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3335) · [Адаптер LMX: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278) · [overview.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-607)
+  Источник: [nuklear.h:3335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3335) · [LMX adapter: ui.lm2:5278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278) · [overview.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_fe7314f11e816f4e).
 
@@ -1228,9 +1228,9 @@
   ui\nuklear\nk_widget_bounds(input_arg1)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:23718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23718) · [Адаптер LMX: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611)
+  **Реализация в заголовке:** [nuklear.h:23718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23718) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611)
 
-  Источник: [nuklear.h:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3327) · [Адаптер LMX: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611) · [overview.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-810)
+  Источник: [nuklear.h:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3327) · [LMX adapter: ui.lm2:7611](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611) · [overview.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f82a5e7873553b85).
 
@@ -1246,9 +1246,9 @@
   ui\nuklear\nk_widget_position(input_arg1)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:23729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23729) · [Адаптер LMX: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
+  **Реализация в заголовке:** [nuklear.h:23729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23729) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
-  Источник: [nuklear.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3328) · [Адаптер LMX: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [Адаптер LMX: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
+  Источник: [nuklear.h:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3328) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_38b1d80646c68ca9).
 
@@ -1264,9 +1264,9 @@
   ui\nuklear\nk_widget_size(input_arg1)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:23741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23741) · [Адаптер LMX: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
+  **Реализация в заголовке:** [nuklear.h:23741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23741) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
-  Источник: [nuklear.h:3329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3329) · [Адаптер LMX: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [Адаптер LMX: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
+  Источник: [nuklear.h:3329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3329) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_5c324c5388a17c3c).
 
@@ -1322,9 +1322,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21092) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+  **Реализация в заголовке:** [nuklear.h:21092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21092) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
-  Источник: [nuklear.h:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1618) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1635) · [Адаптер LMX: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+  Источник: [nuklear.h:1618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1618) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:1635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1635) · [LMX adapter: ui.lm2:7718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_e626cb3cee8535f9).
 
@@ -1360,9 +1360,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21159) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+  **Реализация в заголовке:** [nuklear.h:21159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21159) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
-  Источник: [nuklear.h:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1796) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1814) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+  Источник: [nuklear.h:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1796) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1814) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_cf18c435182968e4).
 
@@ -1420,9 +1420,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21177) · [Адаптер LMX: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706)
+  **Реализация в заголовке:** [nuklear.h:21177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21177) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706)
 
-  Источник: [nuklear.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1712) · [Адаптер LMX: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706) · [nuklear.h:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1731) · [Адаптер LMX: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706)
+  Источник: [nuklear.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1712) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706) · [nuklear.h:1731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1731) · [LMX adapter: ui.lm2:7706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_c526e77ab4497639).
 
@@ -1458,9 +1458,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21100) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+  **Реализация в заголовке:** [nuklear.h:21100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21100) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
-  Источник: [nuklear.h:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1637) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1654) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+  Источник: [nuklear.h:1637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1637) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1654) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_7b960735a66dcc12).
 
@@ -1511,9 +1511,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21108) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+  **Реализация в заголовке:** [nuklear.h:21108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21108) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
-  Источник: [nuklear.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1656) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1673) · [Адаптер LMX: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+  Источник: [nuklear.h:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1656) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1673) · [LMX adapter: ui.lm2:7756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_101be88a5c4fdcf0).
 
@@ -1539,9 +1539,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21339) · [Адаптер LMX: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
+  **Реализация в заголовке:** [nuklear.h:21339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21339) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
 
-  Источник: [nuklear.h:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1990) · [Адаптер LMX: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264) · [nuklear.h:2004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2004) · [Адаптер LMX: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
+  Источник: [nuklear.h:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1990) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264) · [nuklear.h:2004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2004) · [LMX adapter: ui.lm2:4264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a3e72a3af5d11adc).
 
@@ -1567,9 +1567,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21350) · [Адаптер LMX: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
+  **Реализация в заголовке:** [nuklear.h:21350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21350) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
 
-  Источник: [nuklear.h:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2006) · [Адаптер LMX: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350) · [nuklear.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2020) · [Адаптер LMX: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
+  Источник: [nuklear.h:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2006) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350) · [nuklear.h:2020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2020) · [LMX adapter: ui.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_ea9cbae9607ba08c).
 
@@ -1595,9 +1595,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21359) · [Адаптер LMX: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
+  **Реализация в заголовке:** [nuklear.h:21359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21359) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
 
-  Источник: [nuklear.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2022) · [Адаптер LMX: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364) · [nuklear.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2036) · [Адаптер LMX: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
+  Источник: [nuklear.h:2022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2022) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364) · [nuklear.h:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2036) · [LMX adapter: ui.lm2:4364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_01ccb98dda8c1abc).
 
@@ -1627,7 +1627,7 @@
 
   **Реализация C:** [microui.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-266)
 
-  Источник: [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [Адаптер LMX: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-407) · [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [Адаптер LMX: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-407)
+  Источник: [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [LMX adapter: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-407) · [microui.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-230) · [LMX adapter: ui.lm2:407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_05763b940ffc14fe).
 
@@ -1645,7 +1645,7 @@
 
   **Реализация C:** [microui.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-398)
 
-  Источник: [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [Адаптер LMX: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289) · [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [Адаптер LMX: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289)
+  Источник: [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [LMX adapter: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289) · [microui.h:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-242) · [LMX adapter: ui.lm2:289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-289)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_02fc9a66167c1c0b).
 
@@ -1663,7 +1663,7 @@
 
   **Реализация C:** [microui.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-459)
 
-  Источник: [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [Адаптер LMX: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429) · [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [Адаптер LMX: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429)
+  Источник: [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [LMX adapter: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429) · [microui.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.h&lang=ru#line-249) · [LMX adapter: ui.lm2:429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-429)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_microui.ru.md#method-capi_237fcdcb8275707e).
 
@@ -1689,9 +1689,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:23545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23545) · [Адаптер LMX: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
+  **Реализация в заголовке:** [nuklear.h:23545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23545) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
 
-  Источник: [nuklear.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2985) · [Адаптер LMX: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139) · [nuklear.h:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2999) · [Адаптер LMX: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
+  Источник: [nuklear.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2985) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139) · [nuklear.h:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2999) · [LMX adapter: ui.lm2:4139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_eefeb4575f6b0fd7).
 
@@ -1719,9 +1719,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:23490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490) · [Адаптер LMX: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
+  **Реализация в заголовке:** [nuklear.h:23490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
 
-  Источник: [nuklear.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2953) · [Адаптер LMX: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087) · [nuklear.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2970) · [Адаптер LMX: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
+  Источник: [nuklear.h:2953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2953) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087) · [nuklear.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2970) · [LMX adapter: ui.lm2:6087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_81bce14f63f5e337).
 
@@ -1747,9 +1747,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:23428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23428) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  **Реализация в заголовке:** [nuklear.h:23428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23428) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
-  Источник: [nuklear.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2972) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2983) · [Адаптер LMX: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+  Источник: [nuklear.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2972) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2983) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_45c6dd959d26dcf9).
 
@@ -1777,9 +1777,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:23379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23379) · [Адаптер LMX: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
+  **Реализация в заголовке:** [nuklear.h:23379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23379) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
 
-  Источник: [nuklear.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2933) · [Адаптер LMX: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965) · [nuklear.h:2951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2951) · [Адаптер LMX: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
+  Источник: [nuklear.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2933) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965) · [nuklear.h:2951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2951) · [LMX adapter: ui.lm2:5965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_f4373d9ab0a3625d).
 
@@ -1805,9 +1805,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:23585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23585) · [Адаптер LMX: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
+  **Реализация в заголовке:** [nuklear.h:23585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23585) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
 
-  Источник: [nuklear.h:3001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3001) · [Адаптер LMX: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053) · [nuklear.h:3015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3015) · [Адаптер LMX: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
+  Источник: [nuklear.h:3001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3001) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053) · [nuklear.h:3015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3015) · [LMX adapter: ui.lm2:4053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_441e904cfc04e35a).
 
@@ -1849,9 +1849,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:18379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18379) · [Адаптер LMX: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
+  **Реализация в заголовке:** [nuklear.h:18379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18379) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
 
-  Источник: [nuklear.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-892) · [Адаптер LMX: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491) · [nuklear.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-906) · [Адаптер LMX: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
+  Источник: [nuklear.h:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-892) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491) · [nuklear.h:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-906) · [LMX adapter: ui.lm2:6491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_a5ea3929d14bdd72).
 
@@ -1867,9 +1867,9 @@
   ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:21692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21692) · [Адаптер LMX: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
+  **Реализация в заголовке:** [nuklear.h:21692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21692) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
 
-  Источник: [nuklear.h:3783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3783) · [Адаптер LMX: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [Адаптер LMX: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
+  Источник: [nuklear.h:3783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3783) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:1712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_b7b46ecc70909937).
 
@@ -1885,9 +1885,9 @@
   ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
   ```
 
-  **Реализация в заголовке:** [nuklear.h:21709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21709) · [Адаптер LMX: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
+  **Реализация в заголовке:** [nuklear.h:21709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21709) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
 
-  Источник: [nuklear.h:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3784) · [Адаптер LMX: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [Адаптер LMX: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
+  Источник: [nuklear.h:3784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3784) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_3a89a06565b455d3).
 
@@ -1919,9 +1919,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21185) · [Адаптер LMX: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
+  **Реализация в заголовке:** [nuklear.h:21185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21185) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
 
-  Источник: [nuklear.h:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1835) · [Адаптер LMX: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724) · [nuklear.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1851) · [Адаптер LMX: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
+  Источник: [nuklear.h:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1835) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724) · [nuklear.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1851) · [LMX adapter: ui.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_bca3f8c9d8469224).
 
@@ -1953,9 +1953,9 @@
 
   </details>
 
-  **Реализация в заголовке:** [nuklear.h:21368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21368) · [Адаптер LMX: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
+  **Реализация в заголовке:** [nuklear.h:21368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21368) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
 
-  Источник: [nuklear.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2053) · [Адаптер LMX: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577) · [nuklear.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2069) · [Адаптер LMX: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
+  Источник: [nuklear.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2053) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577) · [nuklear.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2069) · [LMX adapter: ui.lm2:5577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/graphics_nuklear.ru.md#method-capi_493d51c4b21bc0a8).
 

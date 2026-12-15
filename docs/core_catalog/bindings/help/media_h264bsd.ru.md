@@ -59,7 +59,7 @@ i32 abs ( i32 a )
 video\h264bsd\abs(input_a)
 ```
 
-Источник: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [Адаптер LMX: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-12)
+Источник: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [LMX adapter: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-12)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -89,7 +89,7 @@ i32 clip ( i32 x , i32 y , i32 z )
 video\h264bsd\clip(input_x input_y input_z)
 ```
 
-Источник: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [Адаптер LMX: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-21)
+Источник: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [LMX adapter: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-21)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -144,7 +144,7 @@ isIdr           , указывающий, является ли изображе
 
 **Реализация C:** [h264bsd_storage.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-297)
 
-Источник: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-164) · [Адаптер LMX: video.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-667)
+Источник: [h264bsd_storage.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-265) · [h264bsd_storage.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-164) · [LMX adapter: video.lm2:667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-667)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -212,7 +212,7 @@ function выделения memory для изображения. Эта functio
 
 **Реализация C:** [h264bsd_dpb.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-878)
 
-Источник: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-120) · [Адаптер LMX: video.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1444)
+Источник: [h264bsd_dpb.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-863) · [h264bsd_dpb.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-120) · [LMX adapter: video.lm2:1444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1444)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -275,7 +275,7 @@ accessUnitBoundaryFlag здесь сохраняется результат, TRU
 
 **Реализация C:** [h264bsd_storage.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-626)
 
-Источник: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-168) · [Адаптер LMX: video.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-756)
+Источник: [h264bsd_storage.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-591) · [h264bsd_storage.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-168) · [LMX adapter: video.lm2:756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-756)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -332,7 +332,7 @@ nalUnitType             type текущего модуля NAL picOrderPresentFl
 
 **Реализация C:** [h264bsd_slice_header.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1158)
 
-Источник: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-166) · [Адаптер LMX: video.lm2:843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-843)
+Источник: [h264bsd_slice_header.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1132) · [h264bsd_slice_header.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-166) · [LMX adapter: video.lm2:843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-843)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -387,7 +387,7 @@ nalUnitType      текущего модуля NAL.
 
 **Реализация C:** [h264bsd_slice_header.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1051)
 
-Источник: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-160) · [Адаптер LMX: video.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-805)
+Источник: [h264bsd_slice_header.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1027) · [h264bsd_slice_header.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-160) · [LMX adapter: video.lm2:805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-805)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -439,7 +439,7 @@ pStrmData pointer на structure данных stream maxFrameNum
 
 **Реализация C:** [h264bsd_slice_header.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-791)
 
-Источник: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-143) · [Адаптер LMX: video.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1067)
+Источник: [h264bsd_slice_header.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-768) · [h264bsd_slice_header.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-143) · [LMX adapter: video.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1067)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -492,7 +492,7 @@ dpb 'buffer', возможно, изменен путем вставки нес�
 
 **Реализация C:** [h264bsd_dpb.c:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1245)
 
-Источник: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-140) · [Адаптер LMX: video.lm2:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-121)
+Источник: [h264bsd_dpb.c:1216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1216) · [h264bsd_dpb.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-140) · [LMX adapter: video.lm2:121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-121)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -546,7 +546,7 @@ nalUnitType     type текущего модуля NAL
 
 **Реализация C:** [h264bsd_slice_header.c:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-866)
 
-Источник: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-148) · [Адаптер LMX: video.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1048)
+Источник: [h264bsd_slice_header.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-842) · [h264bsd_slice_header.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-148) · [LMX adapter: video.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1048)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -600,7 +600,7 @@ nalUnitType      текущего модуля NAL.
 
 **Реализация C:** [h264bsd_slice_header.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-951)
 
-Источник: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-154) · [Адаптер LMX: video.lm2:824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-824)
+Источник: [h264bsd_slice_header.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-927) · [h264bsd_slice_header.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-154) · [LMX adapter: video.lm2:824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-824)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -651,7 +651,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_slice_header.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-731)
 
-Источник: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-141) · [Адаптер LMX: video.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-945)
+Источник: [h264bsd_slice_header.c:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-709) · [h264bsd_slice_header.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-141) · [LMX adapter: video.lm2:945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-945)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -687,7 +687,7 @@ video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStr
 
 **Реализация C:** [h264bsd_slice_header.c:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1400)
 
-Источник: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-180) · [Адаптер LMX: video.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1084)
+Источник: [h264bsd_slice_header.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1399) · [h264bsd_slice_header.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-180) · [LMX adapter: video.lm2:1084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1084)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -744,7 +744,7 @@ redundantPicCnt — сюда записывается значение.
 
 **Реализация C:** [h264bsd_slice_header.c:1262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1262)
 
-Источник: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-173) · [Адаптер LMX: video.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-865)
+Источник: [h264bsd_slice_header.c:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1237) · [h264bsd_slice_header.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-173) · [LMX adapter: video.lm2:865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-865)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -791,7 +791,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-864)
 
-Источник: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-82) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-847) · [h264bsd_decoder.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-82) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -820,7 +820,7 @@ u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 ```
 
-Источник: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [Адаптер LMX: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-276)
+Источник: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [LMX adapter: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-276)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -871,7 +871,7 @@ pSps1 pointer на набор parameter последовательности pSp
 
 **Реализация C:** [h264bsd_seq_param_set.c:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-509)
 
-Источник: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-84) · [Адаптер LMX: video.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1493)
+Источник: [h264bsd_seq_param_set.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-492) · [h264bsd_seq_param_set.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-84) · [LMX adapter: video.lm2:1493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1493)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -920,7 +920,7 @@ pStorage pointer на structure хранения sliceGroupChangeCycle
 
 **Реализация C:** [h264bsd_storage.c:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-576)
 
-Источник: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-165) · [Адаптер LMX: video.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-654)
+Источник: [h264bsd_storage.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-556) · [h264bsd_storage.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-165) · [LMX adapter: video.lm2:654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-654)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -991,7 +991,7 @@ pStorage pointer на structure хранения currImage pointer на теку
 
 **Реализация C:** [h264bsd_conceal.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-124)
 
-Источник: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=ru#line-52) · [Адаптер LMX: video.lm2:476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-476)
+Источник: [h264bsd_conceal.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.c&lang=ru#line-61) · [h264bsd_conceal.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_conceal.h&lang=ru#line-52) · [LMX adapter: video.lm2:476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-476)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1047,7 +1047,7 @@ pOutput pointer на buffer, куда будут записаны данные B
 
 **Реализация C:** [h264bsd_decoder.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1244)
 
-Источник: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-92) · [Адаптер LMX: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
+Источник: [h264bsd_decoder.c:1219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1219) · [h264bsd_decoder.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-92) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1103,7 +1103,7 @@ pOutput pointer на buffer, куда будут записаны данные R
 
 **Реализация C:** [h264bsd_decoder.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1163)
 
-Источник: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-91) · [Адаптер LMX: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
+Источник: [h264bsd_decoder.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1138) · [h264bsd_decoder.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-91) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1158,7 +1158,7 @@ pOutput pointer на buffer, куда будут записаны данные Y
 
 **Реализация C:** [h264bsd_decoder.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1324)
 
-Источник: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-93) · [Адаптер LMX: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
+Источник: [h264bsd_decoder.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1300) · [h264bsd_decoder.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-93) · [LMX adapter: video.lm2:1396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1396)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1209,7 +1209,7 @@ video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 
 **Реализация C:** [h264bsd_util.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-81)
 
-Источник: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-166) · [Адаптер LMX: video.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1714)
+Источник: [h264bsd_util.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-61) · [h264bsd_util.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-166) · [LMX adapter: video.lm2:1714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1714)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1262,7 +1262,7 @@ croppingFlag flag, указывающий, присутствуют ли зде�
 
 **Реализация C:** [h264bsd_decoder.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-970)
 
-Источник: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-78) · [Адаптер LMX: video.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-590)
+Источник: [h264bsd_decoder.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-947) · [h264bsd_decoder.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-78) · [LMX adapter: video.lm2:590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-590)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1318,7 +1318,7 @@ readBytes Здесь хранится количество byte, прочита�
 
 **Реализация C:** [h264bsd_decoder.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-152)
 
-Источник: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-65) · [Адаптер LMX: video.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-607)
+Источник: [h264bsd_decoder.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-115) · [h264bsd_decoder.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-65) · [LMX adapter: video.lm2:607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-607)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1370,7 +1370,7 @@ pStrmData pointer на structure данных stream. isIntra flag, указыв
 
 **Реализация C:** [h264bsd_vlc.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-302)
 
-Источник: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-57) · [Адаптер LMX: video.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-991)
+Источник: [h264bsd_vlc.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-278) · [h264bsd_vlc.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-57) · [LMX adapter: video.lm2:991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-991)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1425,7 +1425,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_vlc.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-232)
 
-Источник: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-55) · [Адаптер LMX: video.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-685)
+Источник: [h264bsd_vlc.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-203) · [h264bsd_vlc.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-55) · [LMX adapter: video.lm2:685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-685)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1483,7 +1483,7 @@ Outputs:
 
 **Реализация C:** [h264bsd_vlc.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-365)
 
-Источник: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-60) · [Адаптер LMX: video.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-974)
+Источник: [h264bsd_vlc.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-333) · [h264bsd_vlc.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-60) · [LMX adapter: video.lm2:974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-974)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1541,7 +1541,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_vlc.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-105)
 
-Источник: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-53) · [Адаптер LMX: video.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-959)
+Источник: [h264bsd_vlc.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.c&lang=ru#line-71) · [h264bsd_vlc.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vlc.h&lang=ru#line-53) · [LMX adapter: video.lm2:959](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-959)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1637,7 +1637,7 @@ structure pMb обновляется текущим макроблоком. Де
 
 **Реализация C:** [h264bsd_macroblock_layer.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-965)
 
-Источник: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-200) · [Адаптер LMX: video.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-327)
+Источник: [h264bsd_macroblock_layer.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-938) · [h264bsd_macroblock_layer.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-200) · [LMX adapter: video.lm2:327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-327)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1691,7 +1691,7 @@ pMbLayer хранит данные макроблока, проанализир�
 
 **Реализация C:** [h264bsd_macroblock_layer.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-134)
 
-Источник: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-191) · [Адаптер LMX: video.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-720)
+Источник: [h264bsd_macroblock_layer.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-112) · [h264bsd_macroblock_layer.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-191) · [LMX adapter: video.lm2:720](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-720)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1742,7 +1742,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_nal_unit.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-69)
 
-Источник: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=ru#line-74) · [Адаптер LMX: video.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-741)
+Источник: [h264bsd_nal_unit.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.c&lang=ru#line-50) · [h264bsd_nal_unit.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_nal_unit.h&lang=ru#line-74) · [LMX adapter: video.lm2:741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-741)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1797,7 +1797,7 @@ pointer poc на предыдущие результаты pointer sps на на
 
 **Реализация C:** [h264bsd_pic_order_cnt.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-80)
 
-Источник: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=ru#line-65) · [Адаптер LMX: video.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-458)
+Источник: [h264bsd_pic_order_cnt.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.c&lang=ru#line-50) · [h264bsd_pic_order_cnt.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_order_cnt.h&lang=ru#line-65) · [LMX adapter: video.lm2:458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-458)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1855,7 +1855,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_pic_param_set.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-90)
 
-Источник: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=ru#line-74) · [Адаптер LMX: video.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-775)
+Источник: [h264bsd_pic_param_set.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.c&lang=ru#line-59) · [h264bsd_pic_param_set.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_pic_param_set.h&lang=ru#line-74) · [LMX adapter: video.lm2:775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-775)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1909,7 +1909,7 @@ coeffLevel хранит уровни декодированных коэффиц
 
 **Реализация C:** [h264bsd_cavlc.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-749)
 
-Источник: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=ru#line-52) · [Адаптер LMX: video.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-700)
+Источник: [h264bsd_cavlc.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.c&lang=ru#line-724) · [h264bsd_cavlc.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_cavlc.h&lang=ru#line-52) · [LMX adapter: video.lm2:700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-700)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -1960,7 +1960,7 @@ function: h264bsdDecodeSeiMessage
 
 **Реализация C:** [h264bsd_sei.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-179)
 
-Источник: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=ru#line-246) · [Адаптер LMX: video.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-886)
+Источник: [h264bsd_sei.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.c&lang=ru#line-166) · [h264bsd_sei.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_sei.h&lang=ru#line-246) · [LMX adapter: video.lm2:886](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-886)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2013,7 +2013,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_seq_param_set.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-84)
 
-Источник: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-81) · [Адаптер LMX: video.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-790)
+Источник: [h264bsd_seq_param_set.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.c&lang=ru#line-60) · [h264bsd_seq_param_set.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_seq_param_set.h&lang=ru#line-81) · [LMX adapter: video.lm2:790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-790)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2068,7 +2068,7 @@ currImage Обработанные макроблоки записываются
 
 **Реализация C:** [h264bsd_slice_data.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-86)
 
-Источник: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-54) · [Адаптер LMX: video.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-925)
+Источник: [h264bsd_slice_data.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-56) · [h264bsd_slice_data.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-54) · [LMX adapter: video.lm2:925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-925)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2121,7 +2121,7 @@ picWidth                 ширина изображения в макробло
 
 **Реализация C:** [h264bsd_slice_group_map.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-504)
 
-Источник: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=ru#line-53) · [Адаптер LMX: video.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1104)
+Источник: [h264bsd_slice_group_map.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.c&lang=ru#line-480) · [h264bsd_slice_group_map.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_group_map.h&lang=ru#line-53) · [LMX adapter: video.lm2:1104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1104)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2175,7 +2175,7 @@ pStrmData pointer на structure данных stream pSeqParamSet pointer на �
 
 **Реализация C:** [h264bsd_slice_header.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-96)
 
-Источник: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-135) · [Адаптер LMX: video.lm2:904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-904)
+Источник: [h264bsd_slice_header.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-74) · [h264bsd_slice_header.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.h&lang=ru#line-135) · [LMX adapter: video.lm2:904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-904)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2226,7 +2226,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_vui.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-82)
 
-Источник: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=ru#line-127) · [Адаптер LMX: video.lm2:1008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1008)
+Источник: [h264bsd_vui.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.c&lang=ru#line-63) · [h264bsd_vui.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_vui.h&lang=ru#line-127) · [LMX adapter: video.lm2:1008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1008)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2270,7 +2270,7 @@ function получения изображения следующего поря
 
 **Реализация C:** [h264bsd_dpb.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1473)
 
-Источник: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-143) · [Адаптер LMX: video.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1432)
+Источник: [h264bsd_dpb.c:1460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1460) · [h264bsd_dpb.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-143) · [LMX adapter: video.lm2:1432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1432)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2325,7 +2325,7 @@ pByteStream pointer на buffer stream byte. Длина buffer stream (в byte).
 
 **Реализация C:** [h264bsd_byte_stream.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-81)
 
-Источник: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=ru#line-51) · [Адаптер LMX: video.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1377)
+Источник: [h264bsd_byte_stream.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.c&lang=ru#line-52) · [h264bsd_byte_stream.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_byte_stream.h&lang=ru#line-51) · [LMX adapter: video.lm2:1377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1377)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2379,7 +2379,7 @@ ref pointer на опорный frame x0 координата x для блок�
 
 **Реализация C:** [h264bsd_reconstruct.c:2244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2244)
 
-Источник: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-72) · [Адаптер LMX: video.lm2:1256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1256)
+Источник: [h264bsd_reconstruct.c:2222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2222) · [h264bsd_reconstruct.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-72) · [LMX adapter: video.lm2:1256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1256)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2429,7 +2429,7 @@ pointer заполнения, где хранятся образцы
 
 **Реализация C:** [h264bsd_reconstruct.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2192)
 
-Источник: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-203) · [Адаптер LMX: video.lm2:1158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1158)
+Источник: [h264bsd_reconstruct.c:2174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-2174) · [h264bsd_reconstruct.h:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-203) · [LMX adapter: video.lm2:1158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1158)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2458,7 +2458,7 @@ video\h264bsd\h264bsdFilterPicture(input_image input_mb)
 
 **Реализация C — варианты исходников:** [h264bsd_deblocking.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-575) · [h264bsd_deblocking.c:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-1775)
 
-Источник: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=ru#line-52) · [Адаптер LMX: video.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-207)
+Источник: [h264bsd_deblocking.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.h&lang=ru#line-52) · [LMX adapter: video.lm2:207](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-207)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2509,7 +2509,7 @@ pStrmData pointer на structure данных stream numBits количеств�
 
 **Реализация C:** [h264bsd_stream.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-189)
 
-Источник: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-63) · [Адаптер LMX: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
+Источник: [h264bsd_stream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-169) · [h264bsd_stream.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-63) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2554,7 +2554,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-834)
 
-Источник: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-84) · [Адаптер LMX: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_decoder.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-822) · [h264bsd_decoder.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-84) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2596,7 +2596,7 @@ function для очистки DPB. function помещает все изобр�
 
 **Реализация C:** [h264bsd_dpb.c:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1501)
 
-Источник: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-145) · [Адаптер LMX: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
+Источник: [h264bsd_dpb.c:1489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1489) · [h264bsd_dpb.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-145) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2644,7 +2644,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1133)
 
-Источник: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-89) · [Адаптер LMX: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_decoder.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1115) · [h264bsd_decoder.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-89) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2686,7 +2686,7 @@ function освобождения памяти, зарезервированно
 
 **Реализация C:** [h264bsd_dpb.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1524)
 
-Источник: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-147) · [Адаптер LMX: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
+Источник: [h264bsd_dpb.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1515) · [h264bsd_dpb.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-147) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2737,7 +2737,7 @@ pStrmData pointer на structure потоковых данных numBits кол�
 
 **Реализация C:** [h264bsd_stream.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-73)
 
-Источник: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-59) · [Адаптер LMX: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
+Источник: [h264bsd_stream.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-53) · [h264bsd_stream.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-59) · [LMX adapter: video.lm2:1024](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1024)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2788,7 +2788,7 @@ pMb pointer на structure макроблока макроблока, сосед
 
 **Реализация C:** [h264bsd_neighbour.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-199)
 
-Источник: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-69) · [Адаптер LMX: video.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-288)
+Источник: [h264bsd_neighbour.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-178) · [h264bsd_neighbour.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-69) · [LMX adapter: video.lm2:288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-288)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2833,7 +2833,7 @@ function: h264bsdGetNeighbourPels
 
 **Реализация C:** [h264bsd_intra_prediction.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-545)
 
-Источник: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-64) · [Адаптер LMX: video.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-231)
+Источник: [h264bsd_intra_prediction.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-535) · [h264bsd_intra_prediction.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-64) · [LMX adapter: video.lm2:231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-231)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2878,7 +2878,7 @@ function для получения данных опорного изображ�
 
 **Реализация C:** [h264bsd_dpb.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-847)
 
-Источник: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-122) · [Адаптер LMX: video.lm2:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-106)
+Источник: [h264bsd_dpb.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-833) · [h264bsd_dpb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-122) · [LMX adapter: video.lm2:106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-106)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2929,7 +2929,7 @@ pStorage pointer на инициализированную structure хране�
 
 **Реализация C:** [h264bsd_decoder.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-90)
 
-Источник: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-64) · [Адаптер LMX: video.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-641)
+Источник: [h264bsd_decoder.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-71) · [h264bsd_decoder.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-64) · [LMX adapter: video.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-641)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -2986,7 +2986,7 @@ pointer dpb на storage данных dpb
 
 **Реализация C:** [h264bsd_dpb.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-981)
 
-Источник: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-102) · [Адаптер LMX: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
+Источник: [h264bsd_dpb.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-951) · [h264bsd_dpb.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-102) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3037,7 +3037,7 @@ picWidth ширина картинки в макроблоках picSizeInMbs у
 
 **Реализация C:** [h264bsd_neighbour.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-128)
 
-Источник: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-66) · [Адаптер LMX: video.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-444)
+Источник: [h264bsd_neighbour.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-104) · [h264bsd_neighbour.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-66) · [LMX adapter: video.lm2:444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-444)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3086,7 +3086,7 @@ field dpb 'list' инициализировано
 
 **Реализация C:** [h264bsd_dpb.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1105)
 
-Источник: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-118) · [Адаптер LMX: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
+Источник: [h264bsd_dpb.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1084) · [h264bsd_dpb.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-118) · [LMX adapter: video.lm2:1456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1456)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3133,7 +3133,7 @@ video\h264bsd\h264bsdInitStorage(input_pStorage)
 
 **Реализация C:** [h264bsd_storage.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-87)
 
-Источник: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-158) · [Адаптер LMX: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_storage.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-68) · [h264bsd_storage.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-158) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3189,7 +3189,7 @@ structure pMb обновляется текущим макроблоком. curr
 
 **Реализация C — варианты исходников:** [h264bsd_inter_prediction.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-198) · [h264bsd_inter_prediction.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-361)
 
-Источник: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=ru#line-53) · [Адаптер LMX: video.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-303)
+Источник: [h264bsd_inter_prediction.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.c&lang=ru#line-171) · [h264bsd_inter_prediction.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_inter_prediction.h&lang=ru#line-53) · [LMX adapter: video.lm2:303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-303)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3244,7 +3244,7 @@ predPartChroma pointer, куда записывается предсказанн
 
 **Реализация C:** [h264bsd_reconstruct.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-109)
 
-Источник: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-83) · [Адаптер LMX: video.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1218)
+Источник: [h264bsd_reconstruct.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-86) · [h264bsd_reconstruct.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-83) · [LMX adapter: video.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1218)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3295,7 +3295,7 @@ function: h264bsdInterpolateChromaHorVer
 
 **Реализация C:** [h264bsd_reconstruct.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-301)
 
-Источник: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-105) · [Адаптер LMX: video.lm2:1356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1356)
+Источник: [h264bsd_reconstruct.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-289) · [h264bsd_reconstruct.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-105) · [LMX adapter: video.lm2:1356](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1356)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3346,7 +3346,7 @@ function: h264bsdInterpolateChromaVer
 
 **Реализация C:** [h264bsd_reconstruct.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-205)
 
-Источник: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-94) · [Адаптер LMX: video.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1237)
+Источник: [h264bsd_reconstruct.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-193) · [h264bsd_reconstruct.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-94) · [LMX adapter: video.lm2:1237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1237)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3395,7 +3395,7 @@ function для выполнения горизонтальной интерпо
 
 **Реализация C:** [h264bsd_reconstruct.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-742)
 
-Источник: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-138) · [Адаптер LMX: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
+Источник: [h264bsd_reconstruct.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-730) · [h264bsd_reconstruct.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-138) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3431,7 +3431,7 @@ video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 
 
 **Реализация C:** [h264bsd_reconstruct.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-865)
 
-Источник: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-148) · [Адаптер LMX: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
+Источник: [h264bsd_reconstruct.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-148) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3467,7 +3467,7 @@ video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_
 
 **Реализация C:** [h264bsd_reconstruct.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1003)
 
-Источник: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-159) · [Адаптер LMX: video.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1306)
+Источник: [h264bsd_reconstruct.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-159) · [LMX adapter: video.lm2:1306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1306)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3517,7 +3517,7 @@ function для выполнения горизонтальной и верти�
 
 **Реализация C:** [h264bsd_reconstruct.c:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1209)
 
-Источник: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-170) · [Адаптер LMX: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
+Источник: [h264bsd_reconstruct.c:1197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1197) · [h264bsd_reconstruct.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-170) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3553,7 +3553,7 @@ video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_
 
 **Реализация C:** [h264bsd_reconstruct.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1599)
 
-Источник: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-191) · [Адаптер LMX: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
+Источник: [h264bsd_reconstruct.h:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-191) · [LMX adapter: video.lm2:1275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1275)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3589,7 +3589,7 @@ video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_
 
 **Реализация C:** [h264bsd_reconstruct.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1395)
 
-Источник: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-180) · [Адаптер LMX: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
+Источник: [h264bsd_reconstruct.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-180) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3638,7 +3638,7 @@ function для выполнения вертикальной интерполя
 
 **Реализация C:** [h264bsd_reconstruct.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-490)
 
-Источник: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-117) · [Адаптер LMX: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
+Источник: [h264bsd_reconstruct.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-478) · [h264bsd_reconstruct.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-117) · [LMX adapter: video.lm2:1173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1173)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3674,7 +3674,7 @@ video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 
 
 **Реализация C:** [h264bsd_reconstruct.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-608)
 
-Источник: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-127) · [Адаптер LMX: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
+Источник: [h264bsd_reconstruct.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-127) · [LMX adapter: video.lm2:1324](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1324)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3723,7 +3723,7 @@ function: Intra16x16Prediction
 
 **Реализация C:** [h264bsd_intra_prediction.c:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-627)
 
-Источник: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-58) · [Адаптер LMX: video.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-379)
+Источник: [h264bsd_intra_prediction.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-616) · [h264bsd_intra_prediction.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-58) · [LMX adapter: video.lm2:379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-379)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3772,7 +3772,7 @@ function: Intra4x4Prediction
 
 **Реализация C:** [h264bsd_intra_prediction.c:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-701)
 
-Источник: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-55) · [Адаптер LMX: video.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-422)
+Источник: [h264bsd_intra_prediction.c:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-689) · [h264bsd_intra_prediction.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-55) · [LMX adapter: video.lm2:422](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-422)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3822,7 +3822,7 @@ function: IntraChromaPrediction
 
 **Реализация C:** [h264bsd_intra_prediction.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-845)
 
-Источник: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-61) · [Адаптер LMX: video.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-400)
+Источник: [h264bsd_intra_prediction.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-835) · [h264bsd_intra_prediction.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-61) · [LMX adapter: video.lm2:400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-400)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3877,7 +3877,7 @@ structure pMb обновляется с использованием текущ�
 
 **Реализация C:** [h264bsd_intra_prediction.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-478)
 
-Источник: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-52) · [Адаптер LMX: video.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-355)
+Источник: [h264bsd_intra_prediction.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.c&lang=ru#line-450) · [h264bsd_intra_prediction.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_intra_prediction.h&lang=ru#line-52) · [LMX adapter: video.lm2:355](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-355)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3927,7 +3927,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
-Источник: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-65) · [Адаптер LMX: video.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1613) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
+Источник: [h264bsd_stream.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-211) · [h264bsd_stream.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-65) · [LMX adapter: video.lm2:1613](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1613) · [h264bsd_stream.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-230)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -3979,7 +3979,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_storage.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-528)
 
-Источник: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-161) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_storage.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-501) · [h264bsd_storage.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-161) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4030,7 +4030,7 @@ pMb pointer на текущий макроблок pNeighbour pointer на со�
 
 **Реализация C:** [h264bsd_neighbour.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-370)
 
-Источник: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-71) · [Адаптер LMX: video.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1479)
+Источник: [h264bsd_neighbour.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-348) · [h264bsd_neighbour.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-71) · [LMX adapter: video.lm2:1479](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1479)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4080,7 +4080,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_storage.c:486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-486)
 
-Источник: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-160) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_storage.c:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-463) · [h264bsd_storage.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-160) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4137,7 +4137,7 @@ dpb 'buffer' изменен, возможные выходные frame поме�
 
 **Реализация C:** [h264bsd_dpb.c:629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-629)
 
-Источник: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-130) · [Адаптер LMX: video.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-60)
+Источник: [h264bsd_dpb.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-596) · [h264bsd_dpb.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-130) · [LMX adapter: video.lm2:60](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-60)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4186,7 +4186,7 @@ pStorage        mbStorage  для поврежденных макроблоко�
 
 **Реализация C:** [h264bsd_slice_data.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-298)
 
-Источник: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-57) · [Адаптер LMX: video.lm2:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-629)
+Источник: [h264bsd_slice_data.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.c&lang=ru#line-275) · [h264bsd_slice_data.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_data.h&lang=ru#line-57) · [LMX adapter: video.lm2:629](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-629)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4236,7 +4236,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-928)
 
-Источник: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-77) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-912) · [h264bsd_decoder.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-77) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4280,7 +4280,7 @@ function: h264bsdMbPartPredMode
 
 **Реализация C:** [h264bsd_macroblock_layer.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-254)
 
-Источник: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-206) · [Адаптер LMX: video.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-33)
+Источник: [h264bsd_macroblock_layer.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-245) · [h264bsd_macroblock_layer.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-206) · [LMX adapter: video.lm2:33](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-33)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4332,7 +4332,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_util.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-172)
 
-Источник: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-172) · [Адаптер LMX: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
+Источник: [h264bsd_util.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-150) · [h264bsd_util.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-172) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4381,7 +4381,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-242)
 
-Источник: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-73) · [Адаптер LMX: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-224) · [h264bsd_neighbour.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-73) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4430,7 +4430,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-273)
 
-Источник: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-74) · [Адаптер LMX: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-255) · [h264bsd_neighbour.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-74) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4479,7 +4479,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-304)
 
-Источник: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-75) · [Адаптер LMX: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-286) · [h264bsd_neighbour.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-75) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4528,7 +4528,7 @@ blockIndex указывает блок, соседи которого нужны
 
 **Реализация C:** [h264bsd_neighbour.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-335)
 
-Источник: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-76) · [Адаптер LMX: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
+Источник: [h264bsd_neighbour.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.c&lang=ru#line-317) · [h264bsd_neighbour.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_neighbour.h&lang=ru#line-76) · [LMX adapter: video.lm2:1678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1678)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4580,7 +4580,7 @@ pSliceGroupMap Группа слайсов для каждого макробл�
 
 **Реализация C:** [h264bsd_util.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-219)
 
-Источник: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-174) · [Адаптер LMX: video.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1121)
+Источник: [h264bsd_util.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-197) · [h264bsd_util.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-174) · [LMX adapter: video.lm2:1121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1121)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4633,7 +4633,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-599)
 
-Источник: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-69) · [Адаптер LMX: video.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-573)
+Источник: [h264bsd_decoder.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-577) · [h264bsd_decoder.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-69) · [LMX adapter: video.lm2:573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-573)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4687,7 +4687,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-690)
 
-Источник: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-71) · [Адаптер LMX: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
+Источник: [h264bsd_decoder.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-668) · [h264bsd_decoder.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-71) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4741,7 +4741,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-648)
 
-Источник: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-70) · [Адаптер LMX: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
+Источник: [h264bsd_decoder.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-626) · [h264bsd_decoder.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-70) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4795,7 +4795,7 @@ picId Здесь будет храниться идентификатор изо
 
 **Реализация C:** [h264bsd_decoder.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-732)
 
-Источник: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-72) · [Адаптер LMX: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
+Источник: [h264bsd_decoder.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-710) · [h264bsd_decoder.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-72) · [LMX adapter: video.lm2:535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-535)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4854,7 +4854,7 @@ function: h264bsdNumMbPart
 
 **Реализация C:** [h264bsd_macroblock_layer.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-282)
 
-Источник: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-195) · [Адаптер LMX: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
+Источник: [h264bsd_macroblock_layer.c:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-273) · [h264bsd_macroblock_layer.h:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-195) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4898,7 +4898,7 @@ function: h264bsdNumSubMbPart
 
 **Реализация C:** [h264bsd_macroblock_layer.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-318)
 
-Источник: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-196) · [Адаптер LMX: video.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1667)
+Источник: [h264bsd_macroblock_layer.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-309) · [h264bsd_macroblock_layer.h:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-196) · [LMX adapter: video.lm2:1667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1667)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -4948,7 +4948,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-806)
 
-Источник: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-75) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-787) · [h264bsd_decoder.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-75) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5013,7 +5013,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-771)
 
-Источник: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-74) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-752) · [h264bsd_decoder.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-74) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5057,7 +5057,7 @@ function: h264bsdPredModeIntra16x16
 
 **Реализация C:** [h264bsd_macroblock_layer.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-919)
 
-Источник: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-204) · [Адаптер LMX: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
+Источник: [h264bsd_macroblock_layer.c:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-910) · [h264bsd_macroblock_layer.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-204) · [LMX adapter: video.lm2:43](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-43)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5112,7 +5112,7 @@ array макроблоков данных (16x16+8x8+8x8), где прогноз
 
 **Реализация C:** [h264bsd_reconstruct.c:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1818)
 
-Источник: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-52) · [Адаптер LMX: video.lm2:1137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1137)
+Источник: [h264bsd_reconstruct.c:1793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1793) · [h264bsd_reconstruct.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.h&lang=ru#line-52) · [LMX adapter: video.lm2:1137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1137)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5165,7 +5165,7 @@ pointer данных на данные, подлежащие обработке.
 
 **Реализация C:** [h264bsd_transform.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-97)
 
-Источник: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-50) · [Адаптер LMX: video.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-190)
+Источник: [h264bsd_transform.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-73) · [h264bsd_transform.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-50) · [LMX adapter: video.lm2:190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-190)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5214,7 +5214,7 @@ pointer данных на данные, подлежащие обработке,
 
 **Реализация C:** [h264bsd_transform.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-359)
 
-Источник: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-52) · [Адаптер LMX: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
+Источник: [h264bsd_transform.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-340) · [h264bsd_transform.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-52) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5263,7 +5263,7 @@ pointer данных на данные, подлежащие обработке,
 
 **Реализация C:** [h264bsd_transform.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-255)
 
-Источник: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-51) · [Адаптер LMX: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
+Источник: [h264bsd_transform.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.c&lang=ru#line-236) · [h264bsd_transform.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_transform.h&lang=ru#line-51) · [LMX adapter: video.lm2:169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-169)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5313,7 +5313,7 @@ profile — текущий profile
 
 **Реализация C:** [h264bsd_decoder.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1084)
 
-Источник: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-86) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1070) · [h264bsd_decoder.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-86) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5364,7 +5364,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_util.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-124)
 
-Источник: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-170) · [Адаптер LMX: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
+Источник: [h264bsd_util.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-102) · [h264bsd_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-170) · [LMX adapter: video.lm2:1636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1636)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5417,7 +5417,7 @@ dpb 'list' field structure переупорядочено
 
 **Реализация C:** [h264bsd_dpb.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-225)
 
-Источник: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-124) · [Адаптер LMX: video.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-87)
+Источник: [h264bsd_dpb.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-199) · [h264bsd_dpb.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-124) · [LMX adapter: video.lm2:87](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-87)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5467,7 +5467,7 @@ function вызывает h264bsdFreeDpb для освобождения ста�
 
 **Реализация C:** [h264bsd_dpb.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1061)
 
-Источник: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-110) · [Адаптер LMX: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
+Источник: [h264bsd_dpb.c:1048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.c&lang=ru#line-1048) · [h264bsd_dpb.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_dpb.h&lang=ru#line-110) · [LMX adapter: video.lm2:139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-139)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5515,7 +5515,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_storage.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-441)
 
-Источник: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-159) · [Адаптер LMX: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_storage.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-421) · [h264bsd_storage.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-159) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5565,7 +5565,7 @@ sarWidth образец соотношения сторон, высота sarHei
 
 **Реализация C:** [h264bsd_decoder.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1019)
 
-Источник: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-80) · [Адаптер LMX: video.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-522)
+Источник: [h264bsd_decoder.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-1003) · [h264bsd_decoder.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-80) · [LMX adapter: video.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-522)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5613,7 +5613,7 @@ video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 
 **Реализация C:** [h264bsd_util.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-265)
 
-Источник: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-176) · [Адаптер LMX: video.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-246)
+Источник: [h264bsd_util.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.c&lang=ru#line-248) · [h264bsd_util.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-176) · [LMX adapter: video.lm2:246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-246)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5664,7 +5664,7 @@ pStrmData pointer на structure данных stream
 
 **Реализация C:** [h264bsd_stream.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-116)
 
-Источник: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-61) · [Адаптер LMX: video.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1625)
+Источник: [h264bsd_stream.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.c&lang=ru#line-94) · [h264bsd_stream.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_stream.h&lang=ru#line-61) · [LMX adapter: video.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1625)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5709,7 +5709,7 @@ pStorage pointer на structure данных storage
 
 **Реализация C:** [h264bsd_decoder.c:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-534)
 
-Источник: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-67) · [Адаптер LMX: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
+Источник: [h264bsd_decoder.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-517) · [h264bsd_decoder.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-67) · [LMX adapter: video.lm2:1575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1575)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5760,7 +5760,7 @@ pStorage pointer на structure хранения pPicParamSet pointer на на�
 
 **Реализация C:** [h264bsd_storage.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-210)
 
-Источник: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-163) · [Адаптер LMX: video.lm2:492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-492)
+Источник: [h264bsd_storage.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-188) · [h264bsd_storage.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-163) · [LMX adapter: video.lm2:492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-492)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5811,7 +5811,7 @@ pStorage pointer на structure хранения pSeqParamSet pointer на на�
 
 **Реализация C:** [h264bsd_storage.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-127)
 
-Источник: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-162) · [Адаптер LMX: video.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-507)
+Источник: [h264bsd_storage.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-104) · [h264bsd_storage.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-162) · [LMX adapter: video.lm2:507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-507)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5855,7 +5855,7 @@ function: h264bsdSubMbPartMode
 
 **Реализация C:** [h264bsd_macroblock_layer.c:1433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1433)
 
-Источник: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-198) · [Адаптер LMX: video.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1657)
+Источник: [h264bsd_macroblock_layer.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.c&lang=ru#line-1424) · [h264bsd_macroblock_layer.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-198) · [LMX adapter: video.lm2:1657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1657)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5906,7 +5906,7 @@ HANTRO_OK есть хотя бы одна допустимая комбинац�
 
 **Реализация C:** [h264bsd_storage.c:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-863)
 
-Источник: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-174) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_storage.c:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.c&lang=ru#line-843) · [h264bsd_storage.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_storage.h&lang=ru#line-174) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -5954,7 +5954,7 @@ pStorage pointer на structure хранения
 
 **Реализация C:** [h264bsd_decoder.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-893)
 
-Источник: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-76) · [Адаптер LMX: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
+Источник: [h264bsd_decoder.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.c&lang=ru#line-877) · [h264bsd_decoder.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_decoder.h&lang=ru#line-76) · [LMX adapter: video.lm2:1505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-1505)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -6003,7 +6003,7 @@ pointer изображения на изображение, куда будет 
 
 **Реализация C:** [h264bsd_image.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-81)
 
-Источник: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-61) · [Адаптер LMX: video.lm2:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-218)
+Источник: [h264bsd_image.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-61) · [h264bsd_image.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-61) · [LMX adapter: video.lm2:218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-218)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
@@ -6054,6 +6054,6 @@ pointer изображения на изображение, куда будут 
 
 **Реализация C:** [h264bsd_image.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-172)
 
-Источник: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-64) · [Адаптер LMX: video.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-259)
+Источник: [h264bsd_image.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.c&lang=ru#line-147) · [h264bsd_image.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_image.h&lang=ru#line-64) · [LMX adapter: video.lm2:259](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-259)
 
 [По теме: Как codecs и containers хранят звук и видео](../../../../html/read.html?doc=html/reading/audio-formats.ru.md&lang=ru)

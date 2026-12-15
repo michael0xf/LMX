@@ -64,7 +64,7 @@ net\cute_net\cn_client_connect(input_client input_connect_token)
 
 **Реализация в заголовке:** [cute_net.h:8988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8988) · [Адаптер LMX: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722)
 
-Источник: [cute_net.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-350) · [Адаптер LMX: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722) · [cute_net.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-357) · [Адаптер LMX: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722)
+Источник: [cute_net.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-350) · [LMX adapter: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722) · [cute_net.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-357) · [LMX adapter: net.lm2:3722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3722)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -97,7 +97,7 @@ net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 inp
 
 **Реализация в заголовке:** [cute_net.h:8957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8957) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003)
 
-Источник: [cute_net.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-340) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-342) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-344) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-346) · [Адаптер LMX: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003)
+Источник: [cute_net.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-340) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-342) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-341) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-344) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003) · [cute_net.h:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-346) · [LMX adapter: net.lm2:4003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4003)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -125,7 +125,7 @@ net\cute_net\cn_client_destroy(input_client)
 
 **Реализация в заголовке:** [cute_net.h:8979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8979) · [Адаптер LMX: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
 
-Источник: [cute_net.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-348) · [Адаптер LMX: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
+Источник: [cute_net.h:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-348) · [LMX adapter: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -153,7 +153,7 @@ net\cute_net\cn_client_disconnect(input_client)
 
 **Реализация в заголовке:** [cute_net.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8993) · [Адаптер LMX: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
 
-Источник: [cute_net.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-358) · [Адаптер LMX: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
+Источник: [cute_net.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-358) · [LMX adapter: net.lm2:4106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4106)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -185,7 +185,7 @@ net\cute_net\cn_client_enable_network_simulator(input_client input_latency input
 
 **Реализация в заголовке:** [cute_net.h:9069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9069) · [Адаптер LMX: net.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3760)
 
-Источник: [cute_net.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-415) · [Адаптер LMX: net.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3760)
+Источник: [cute_net.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-415) · [LMX adapter: net.lm2:3760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3760)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -214,7 +214,7 @@ net\cute_net\cn_client_free_packet(input_client input_packet)
 
 **Реализация в заголовке:** [cute_net.h:9030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9030) · [Адаптер LMX: net.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3792)
 
-Источник: [cute_net.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-370) · [Адаптер LMX: net.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3792)
+Источник: [cute_net.h:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-370) · [LMX adapter: net.lm2:3792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3792)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -244,7 +244,7 @@ net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
 
 **Реализация в заголовке:** [cute_net.h:9084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9084) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-Источник: [cute_net.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-418) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
+Источник: [cute_net.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-418) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -274,7 +274,7 @@ net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
 
 **Реализация в заголовке:** [cute_net.h:9089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9089) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-Источник: [cute_net.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-419) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
+Источник: [cute_net.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-419) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -304,7 +304,7 @@ net\cute_net\cn_client_get_packet_loss_estimate(input_client)
 
 **Реализация в заголовке:** [cute_net.h:9074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9074) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-Источник: [cute_net.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-416) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
+Источник: [cute_net.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-416) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -334,7 +334,7 @@ net\cute_net\cn_client_get_rtt_estimate(input_client)
 
 **Реализация в заголовке:** [cute_net.h:9079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9079) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
-Источник: [cute_net.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-417) · [Адаптер LMX: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
+Источник: [cute_net.h:417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-417) · [LMX adapter: net.lm2:4078](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4078)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -369,7 +369,7 @@ net\cute_net\cn_client_pop_packet(input_client input_packet input_size input_was
 
 **Реализация в заголовке:** [cute_net.h:9015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9015) · [Адаптер LMX: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804)
 
-Источник: [cute_net.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-365) · [Адаптер LMX: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804) · [cute_net.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-369) · [Адаптер LMX: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804)
+Источник: [cute_net.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-365) · [LMX adapter: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804) · [cute_net.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-369) · [LMX adapter: net.lm2:3804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3804)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -417,7 +417,7 @@ net\cute_net\cn_client_send(input_client input_packet input_size input_send_reli
 
 **Реализация в заголовке:** [cute_net.h:9035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9035) · [Адаптер LMX: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740)
 
-Источник: [cute_net.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-372) · [Адаптер LMX: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740) · [cute_net.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-397) · [Адаптер LMX: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740)
+Источник: [cute_net.h:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-372) · [LMX adapter: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740) · [cute_net.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-397) · [LMX adapter: net.lm2:3740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3740)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -447,7 +447,7 @@ net\cute_net\cn_client_state_get(input_client)
 
 **Реализация в заголовке:** [cute_net.h:9046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9046) · [Адаптер LMX: net.lm2:4136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4136)
 
-Источник: [cute_net.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-413) · [Адаптер LMX: net.lm2:4136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4136)
+Источник: [cute_net.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-413) · [LMX adapter: net.lm2:4136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4136)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -477,7 +477,7 @@ net\cute_net\cn_client_state_string(input_state)
 
 **Реализация в заголовке:** [cute_net.h:9051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9051) · [Адаптер LMX: net.lm2:3645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3645)
 
-Источник: [cute_net.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-414) · [Адаптер LMX: net.lm2:3645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3645)
+Источник: [cute_net.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-414) · [LMX adapter: net.lm2:3645](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3645)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -509,7 +509,7 @@ net\cute_net\cn_client_update(input_client input_dt input_current_time)
 
 **Реализация в заголовке:** [cute_net.h:8998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-8998) · [Адаптер LMX: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776)
 
-Источник: [cute_net.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776) · [cute_net.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-363) · [Адаптер LMX: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776)
+Источник: [cute_net.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-360) · [LMX adapter: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776) · [cute_net.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-363) · [LMX adapter: net.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3776)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -579,7 +579,7 @@ if: hasItem
 
 **Реализация в заголовке:** [cute_net.h:5396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5396) · [Адаптер LMX: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710)
 
-Источник: [cute_net.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-292) · [Адаптер LMX: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710) · [cute_net.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-295) · [Адаптер LMX: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710)
+Источник: [cute_net.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-292) · [LMX adapter: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710) · [cute_net.h:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-295) · [LMX adapter: net.lm2:3710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3710)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -610,7 +610,7 @@ net\cute_net\cn_crypto_sign_keygen(input_public_key input_secret_key)
 
 **Реализация в заголовке:** [cute_net.h:5402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5402) · [Адаптер LMX: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823)
 
-Источник: [cute_net.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-297) · [Адаптер LMX: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823) · [cute_net.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-300) · [Адаптер LMX: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823)
+Источник: [cute_net.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-297) · [LMX adapter: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823) · [cute_net.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-300) · [LMX adapter: net.lm2:3823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3823)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -641,7 +641,7 @@ net\cute_net\cn_endpoint_equals(input_a input_b)
 
 **Реализация в заголовке:** [cute_net.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4898) · [Адаптер LMX: net.lm2:3655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3655)
 
-Источник: [cute_net.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-279) · [Адаптер LMX: net.lm2:3655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3655)
+Источник: [cute_net.h:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-279) · [LMX adapter: net.lm2:3655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3655)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -672,7 +672,7 @@ net\cute_net\cn_endpoint_init(input_endpoint input_address_and_port_string)
 
 **Реализация в заголовке:** [cute_net.h:4817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4817) · [Адаптер LMX: net.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3836)
 
-Источник: [cute_net.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-277) · [Адаптер LMX: net.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3836)
+Источник: [cute_net.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-277) · [LMX adapter: net.lm2:3836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3836)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -730,7 +730,7 @@ net\cute_net\cn_endpoint_to_string(input_endpoint input_buffer input_buffer_size
 
 **Реализация в заголовке:** [cute_net.h:4858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-4858) · [Адаптер LMX: net.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3697)
 
-Источник: [cute_net.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3697)
+Источник: [cute_net.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-278) · [LMX adapter: net.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3697)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -760,7 +760,7 @@ net\cute_net\cn_error_failure(input_details)
 
 **Реализация в заголовке:** [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576) · [Адаптер LMX: net.lm2:3687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3687)
 
-Источник: [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576) · [Адаптер LMX: net.lm2:3687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3687)
+Источник: [cute_net.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-576) · [LMX adapter: net.lm2:3687](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3687)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -788,7 +788,7 @@ net\cute_net\cn_error_success()
 
 **Реализация в заголовке:** [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577) · [Адаптер LMX: net.lm2:4060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4060)
 
-Источник: [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577) · [Адаптер LMX: net.lm2:4060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4060)
+Источник: [cute_net.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-577) · [LMX adapter: net.lm2:4060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4060)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -840,7 +840,7 @@ token подключения защищен примитивом AEAD (https://e
 
 **Реализация в заголовке:** [cute_net.h:5570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-5570) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021)
 
-Источник: [cute_net.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-318) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-329) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-330) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-319) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-331) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-322) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-326) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-327) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-333) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-332) · [Адаптер LMX: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021)
+Источник: [cute_net.h:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-302) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-318) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-329) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-330) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-319) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-331) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-322) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-321) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-326) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-327) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-324) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-333) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-334) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021) · [cute_net.h:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-332) · [LMX adapter: net.lm2:4021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4021)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -870,7 +870,7 @@ net\cute_net\cn_is_error(input_result)
 
 **Реализация в заголовке:** [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575) · [Адаптер LMX: net.lm2:3666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3666)
 
-Источник: [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575) · [Адаптер LMX: net.lm2:3666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3666)
+Источник: [cute_net.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-575) · [LMX adapter: net.lm2:3666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3666)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -898,7 +898,7 @@ net\cute_net\cn_server_config_defaults()
 
 **Реализация в заголовке:** [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446) · [Адаптер LMX: net.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4068)
 
-Источник: [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446) · [Адаптер LMX: net.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4068)
+Источник: [cute_net.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-446) · [LMX adapter: net.lm2:4068](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4068)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -928,7 +928,7 @@ net\cute_net\cn_server_create(input_config)
 
 **Реализация в заголовке:** [cute_net.h:9118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9118) · [Адаптер LMX: net.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3676)
 
-Источник: [cute_net.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-457) · [Адаптер LMX: net.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3676)
+Источник: [cute_net.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-457) · [LMX adapter: net.lm2:3676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3676)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -956,7 +956,7 @@ net\cute_net\cn_server_destroy(input_server)
 
 **Реализация в заголовке:** [cute_net.h:9133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9133) · [Адаптер LMX: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
 
-Источник: [cute_net.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-458) · [Адаптер LMX: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
+Источник: [cute_net.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-458) · [LMX adapter: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -986,7 +986,7 @@ net\cute_net\cn_server_disconnect_client(input_server input_client_index input_n
 
 **Реализация в заголовке:** [cute_net.h:9283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9283) · [Адаптер LMX: net.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3962)
 
-Источник: [cute_net.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-510) · [Адаптер LMX: net.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3962)
+Источник: [cute_net.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-510) · [LMX adapter: net.lm2:3962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3962)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1018,7 +1018,7 @@ net\cute_net\cn_server_enable_network_simulator(input_server input_latency input
 
 **Реализация в заголовке:** [cute_net.h:9311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9311) · [Адаптер LMX: net.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3892)
 
-Источник: [cute_net.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-557) · [Адаптер LMX: net.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3892)
+Источник: [cute_net.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-557) · [LMX adapter: net.lm2:3892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3892)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1048,7 +1048,7 @@ net\cute_net\cn_server_free_packet(input_server input_client_index input_data)
 
 **Реализация в заголовке:** [cute_net.h:9276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9276) · [Адаптер LMX: net.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3975)
 
-Источник: [cute_net.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-507) · [Адаптер LMX: net.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3975)
+Источник: [cute_net.h:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-507) · [LMX adapter: net.lm2:3975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3975)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1079,7 +1079,7 @@ net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_inde
 
 **Реализация в заголовке:** [cute_net.h:9328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9328) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-Источник: [cute_net.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-560) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
+Источник: [cute_net.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-560) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1110,7 +1110,7 @@ net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_inde
 
 **Реализация в заголовке:** [cute_net.h:9334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9334) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-Источник: [cute_net.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-561) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
+Источник: [cute_net.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-561) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1141,7 +1141,7 @@ net\cute_net\cn_server_get_packet_loss_estimate(input_server input_client_index)
 
 **Реализация в заголовке:** [cute_net.h:9316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9316) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-Источник: [cute_net.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-558) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
+Источник: [cute_net.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-558) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1172,7 +1172,7 @@ net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
 
 **Реализация в заголовке:** [cute_net.h:9322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9322) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
-Источник: [cute_net.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-559) · [Адаптер LMX: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
+Источник: [cute_net.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-559) · [LMX adapter: net.lm2:3921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3921)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1217,7 +1217,7 @@ if: flag
 
 **Реализация в заголовке:** [cute_net.h:9300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9300) · [Адаптер LMX: net.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3950)
 
-Источник: [cute_net.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3950)
+Источник: [cute_net.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-538) · [LMX adapter: net.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3950)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1264,7 +1264,7 @@ if: flag
 
 **Реализация в заголовке:** [cute_net.h:9271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9271) · [Адаптер LMX: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988)
 
-Источник: [cute_net.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-502) · [Адаптер LMX: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988) · [cute_net.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-506) · [Адаптер LMX: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988)
+Источник: [cute_net.h:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-502) · [LMX adapter: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988) · [cute_net.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-506) · [LMX adapter: net.lm2:3988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3988)
 
 [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../../../../html/read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
@@ -1313,7 +1313,7 @@ net\cute_net\cn_server_send(input_server input_packet input_size input_client_in
 
 **Реализация в заголовке:** [cute_net.h:9290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9290) · [Адаптер LMX: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872)
 
-Источник: [cute_net.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-512) · [Адаптер LMX: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872) · [cute_net.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-537) · [Адаптер LMX: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872)
+Источник: [cute_net.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-512) · [LMX adapter: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872) · [cute_net.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-537) · [LMX adapter: net.lm2:3872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3872)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1355,7 +1355,7 @@ net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
 
 **Реализация в заголовке:** [cute_net.h:9305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9305) · [Адаптер LMX: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860)
 
-Источник: [cute_net.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-540) · [Адаптер LMX: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860) · [cute_net.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-555) · [Адаптер LMX: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860)
+Источник: [cute_net.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-540) · [LMX adapter: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860) · [cute_net.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-555) · [LMX adapter: net.lm2:3860](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3860)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1395,7 +1395,7 @@ net\cute_net\cn_server_start(input_server input_address_and_port)
 
 **Реализация в заголовке:** [cute_net.h:9143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9143) · [Адаптер LMX: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848)
 
-Источник: [cute_net.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-460) · [Адаптер LMX: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848) · [cute_net.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-466) · [Адаптер LMX: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848)
+Источник: [cute_net.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-460) · [LMX adapter: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848) · [cute_net.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-466) · [LMX adapter: net.lm2:3848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3848)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1423,7 +1423,7 @@ net\cute_net\cn_server_stop(input_server)
 
 **Реализация в заголовке:** [cute_net.h:9160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9160) · [Адаптер LMX: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
 
-Источник: [cute_net.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-467) · [Адаптер LMX: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
+Источник: [cute_net.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-467) · [LMX adapter: net.lm2:4122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-4122)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
@@ -1453,6 +1453,6 @@ net\cute_net\cn_server_update(input_server input_dt input_current_time)
 
 **Реализация в заголовке:** [cute_net.h:9188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-9188) · [Адаптер LMX: net.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3907)
 
-Источник: [cute_net.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-509) · [Адаптер LMX: net.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3907)
+Источник: [cute_net.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=ru#line-509) · [LMX adapter: net.lm2:3907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-3907)
 
 [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../../../../html/read.html?doc=html/reading/sockets.ru.md&lang=ru)

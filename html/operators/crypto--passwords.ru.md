@@ -4,18 +4,18 @@
 
 [Все группы операторов](../operators.ru.md) · [Криптография](crypto.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `crypto`.
 
 Пароль обрабатывают функцией получения ключа с солью и явно выбранными затратами памяти и времени. Сохранённое представление хеша проверяют соответствующей функцией verify. KDF от готового ключа решает отдельную задачу: получает ключи для разных контекстов.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Аутентифицированное шифрование, хеширование и защищённая память. |
-| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
-| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
-| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/crypto.lm2#L25605) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
+| libsodium | [Справка](../../docs/core_catalog/bindings/base_libsodium.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L2129) | Аутентифицированное шифрование, хеширование и защищённая память. |
+| Mbed TLS | [Справка](../../docs/core_catalog/bindings/base_mbedtls.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L9884) | TLS, X.509 и криптографические операции с явным временем жизни контекстов и выбором возможностей при сборке. |
+| Apache APR-util | [Справка](../../docs/core_catalog/bindings/platform_extra_apr_util.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L7) | Дополнительные службы APR: кодирование, контейнеры, XML и доступ к данным. |
+| Monocypher | [Справка](../../docs/core_catalog/bindings/systems_monocypher.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/crypto.lm2#L25605) | Шифрование, хеширование, обмен ключами и цифровые подписи. |
 
 <a id="purpose-passwords"></a>
 ## Пароли и получение ключей
@@ -55,7 +55,7 @@
 
   **Реализация C:** [apr_crypto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=ru#line-477)
 
-  Источник: [apr_crypto.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-316) · [Адаптер LMX: crypto.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219) · [apr_crypto.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-345) · [Адаптер LMX: crypto.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219)
+  Источник: [apr_crypto.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-316) · [LMX adapter: crypto.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219) · [apr_crypto.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_crypto.h&lang=ru#line-345) · [LMX adapter: crypto.lm2:219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/platform_extra_apr_util.ru.md#method-capi_67da53c606587b9c).
 
@@ -75,7 +75,7 @@
 
   **Реализация C:** [crypto_pwhash.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-129)
 
-  Источник: [crypto_pwhash.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808) · [crypto_pwhash.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
+  Источник: [crypto_pwhash.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808) · [crypto_pwhash.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3e0d22a24ca60e8b).
 
@@ -93,7 +93,7 @@
 
   **Реализация C:** [crypto_pwhash.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-21)
 
-  Источник: [crypto_pwhash.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+  Источник: [crypto_pwhash.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_462ebf0d292edb79).
 
@@ -111,7 +111,7 @@
 
   **Реализация C:** [crypto_pwhash.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-33)
 
-  Источник: [crypto_pwhash.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_641ab7449bbc48b6).
 
@@ -129,7 +129,7 @@
 
   **Реализация C:** [crypto_pwhash.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-27)
 
-  Источник: [crypto_pwhash.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e47bc0e0fd235559).
 
@@ -147,7 +147,7 @@
 
   **Реализация C:** [crypto_pwhash.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-99)
 
-  Источник: [crypto_pwhash.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-79) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b47549ead5916342).
 
@@ -165,7 +165,7 @@
 
   **Реализация C:** [crypto_pwhash.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-87)
 
-  Источник: [crypto_pwhash.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-71) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3edc9818b711d4cb).
 
@@ -183,7 +183,7 @@
 
   **Реализация C:** [crypto_pwhash.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-81)
 
-  Источник: [crypto_pwhash.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6b3683bb6ef66d78).
 
@@ -201,7 +201,7 @@
 
   **Реализация C:** [crypto_pwhash.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-111)
 
-  Источник: [crypto_pwhash.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_01ab61afd90aaba5).
 
@@ -219,7 +219,7 @@
 
   **Реализация C:** [crypto_pwhash.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-123)
 
-  Источник: [crypto_pwhash.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-95) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-95) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b8aa12e6db681b50).
 
@@ -237,7 +237,7 @@
 
   **Реализация C:** [crypto_pwhash.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-93)
 
-  Источник: [crypto_pwhash.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_488a42e56b223b3c).
 
@@ -255,7 +255,7 @@
 
   **Реализация C:** [crypto_pwhash.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-75)
 
-  Источник: [crypto_pwhash.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7fdbd2235227aa1c).
 
@@ -273,7 +273,7 @@
 
   **Реализация C:** [crypto_pwhash.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-69)
 
-  Источник: [crypto_pwhash.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_54aad7121a08a62f).
 
@@ -291,7 +291,7 @@
 
   **Реализация C:** [crypto_pwhash.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-105)
 
-  Источник: [crypto_pwhash.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-83) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-83) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_48238ae2fec5fc08).
 
@@ -309,7 +309,7 @@
 
   **Реализация C:** [crypto_pwhash.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-117)
 
-  Источник: [crypto_pwhash.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a71ed2656325badf).
 
@@ -327,7 +327,7 @@
 
   **Реализация C:** [crypto_pwhash.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-45)
 
-  Источник: [crypto_pwhash.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0b7f91844ec94b70).
 
@@ -345,7 +345,7 @@
 
   **Реализация C:** [crypto_pwhash.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-39)
 
-  Источник: [crypto_pwhash.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ed350b5cba3a1a2a).
 
@@ -363,7 +363,7 @@
 
   **Реализация C:** [crypto_pwhash.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-210)
 
-  Источник: [crypto_pwhash.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_pwhash.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-140) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_71608ed385645ed9).
 
@@ -381,7 +381,7 @@
 
   **Реализация C:** [crypto_pwhash.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-51)
 
-  Источник: [crypto_pwhash.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3b0f4f2b473dc68f).
 
@@ -401,7 +401,7 @@
 
   **Реализация C:** [crypto_pwhash.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-148)
 
-  Источник: [crypto_pwhash.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-110) · [Адаптер LMX: crypto.lm2:2219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219) · [crypto_pwhash.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:2219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219)
+  Источник: [crypto_pwhash.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-110) · [LMX adapter: crypto.lm2:2219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219) · [crypto_pwhash.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-116) · [LMX adapter: crypto.lm2:2219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_fa4a2d7eb34af807).
 
@@ -419,7 +419,7 @@
 
   **Реализация C:** [crypto_pwhash.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-157)
 
-  Источник: [crypto_pwhash.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-122) · [Адаптер LMX: crypto.lm2:2199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2199)
+  Источник: [crypto_pwhash.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-122) · [LMX adapter: crypto.lm2:2199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c3d97821a6b58b39).
 
@@ -437,7 +437,7 @@
 
   **Реализация C:** [crypto_pwhash.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-193)
 
-  Источник: [crypto_pwhash.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-134) · [Адаптер LMX: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+  Источник: [crypto_pwhash.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-134) · [LMX adapter: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5450c06c674d3172).
 
@@ -455,7 +455,7 @@
 
   **Реализация C:** [crypto_pwhash.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-175)
 
-  Источник: [crypto_pwhash.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+  Источник: [crypto_pwhash.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_6ecd6e766b26d4b4).
 
@@ -485,7 +485,7 @@
 
   **Реализация C:** [crypto_pwhash.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-57)
 
-  Источник: [crypto_pwhash.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_efefb980a5ccbc1a).
 
@@ -503,7 +503,7 @@
 
   **Реализация C:** [crypto_pwhash.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-63)
 
-  Источник: [crypto_pwhash.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_pwhash.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dafc0c6063816ab1).
 
@@ -532,7 +532,7 @@
 
   **Реализация C:** [monocypher.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-749)
 
-  Источник: [monocypher.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-181) · [Адаптер LMX: crypto.lm2:26119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26119)
+  Источник: [monocypher.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=ru#line-181) · [LMX adapter: crypto.lm2:26119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26119)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_008a874a61beec3d).
 
@@ -550,7 +550,7 @@
 
   **Реализация C:** [crypto_pwhash.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-9)
 
-  Источник: [crypto_pwhash.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+  Источник: [crypto_pwhash.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dcc24781dac94f5d).
 
@@ -568,7 +568,7 @@
 
   **Реализация C:** [crypto_pwhash.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-15)
 
-  Источник: [crypto_pwhash.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+  Источник: [crypto_pwhash.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c60a76e3863a31bc).
 
@@ -586,7 +586,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-140)
 
-  Источник: [crypto_pwhash_argon2i.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
+  Источник: [crypto_pwhash_argon2i.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1b3b04342955c580).
 
@@ -604,7 +604,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-22)
 
-  Источник: [crypto_pwhash_argon2i.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+  Источник: [crypto_pwhash_argon2i.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_395acf7fa0fb036a).
 
@@ -622,7 +622,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-35)
 
-  Источник: [crypto_pwhash_argon2i.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8598a375b1ee9722).
 
@@ -640,7 +640,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-28)
 
-  Источник: [crypto_pwhash_argon2i.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7227bc505a5cf7ad).
 
@@ -658,7 +658,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-110)
 
-  Источник: [crypto_pwhash_argon2i.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_583a4c9aae5d55e5).
 
@@ -676,7 +676,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-97)
 
-  Источник: [crypto_pwhash_argon2i.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_07be4f3a23c0f9c4).
 
@@ -694,7 +694,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-90)
 
-  Источник: [crypto_pwhash_argon2i.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4a746d5b651c5a43).
 
@@ -712,7 +712,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-122)
 
-  Источник: [crypto_pwhash_argon2i.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f155883aac27aa83).
 
@@ -730,7 +730,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-134)
 
-  Источник: [crypto_pwhash_argon2i.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_911838eb5a2a225c).
 
@@ -748,7 +748,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-104)
 
-  Источник: [crypto_pwhash_argon2i.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3ad31b8bd742c2dd).
 
@@ -766,7 +766,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-83)
 
-  Источник: [crypto_pwhash_argon2i.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_697526603beb562f).
 
@@ -784,7 +784,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-76)
 
-  Источник: [crypto_pwhash_argon2i.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3150234ac34f0b9e).
 
@@ -802,7 +802,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-116)
 
-  Источник: [crypto_pwhash_argon2i.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8745c2ce5ff3be4c).
 
@@ -820,7 +820,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-128)
 
-  Источник: [crypto_pwhash_argon2i.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_da3e16fdd06cc600).
 
@@ -838,7 +838,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-49)
 
-  Источник: [crypto_pwhash_argon2i.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_3253e273c3409d40).
 
@@ -856,7 +856,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-42)
 
-  Источник: [crypto_pwhash_argon2i.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9defaa42f57fe75b).
 
@@ -874,7 +874,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-56)
 
-  Источник: [crypto_pwhash_argon2i.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_21ea4b56c1dff81d).
 
@@ -892,7 +892,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-186)
 
-  Источник: [crypto_pwhash_argon2i.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:2239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2239)
+  Источник: [crypto_pwhash_argon2i.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-101) · [LMX adapter: crypto.lm2:2239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e45c94511910ca69).
 
@@ -910,7 +910,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-283)
 
-  Источник: [crypto_pwhash_argon2i.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+  Источник: [crypto_pwhash_argon2i.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-114) · [LMX adapter: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_554bb3b02d59ee3e).
 
@@ -928,7 +928,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-217)
 
-  Источник: [crypto_pwhash_argon2i.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+  Источник: [crypto_pwhash_argon2i.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_da1133c3298e42ef).
 
@@ -958,7 +958,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-64)
 
-  Источник: [crypto_pwhash_argon2i.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2i.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_df799ca12c52ef72).
 
@@ -976,7 +976,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-70)
 
-  Источник: [crypto_pwhash_argon2i.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_pwhash_argon2i.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9767667f50beb2e5).
 
@@ -994,7 +994,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-136)
 
-  Источник: [crypto_pwhash_argon2id.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
+  Источник: [crypto_pwhash_argon2id.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:5808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5fee9e0711941ec0).
 
@@ -1012,7 +1012,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-18)
 
-  Источник: [crypto_pwhash_argon2id.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+  Источник: [crypto_pwhash_argon2id.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0c22c1891d171433).
 
@@ -1030,7 +1030,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-31)
 
-  Источник: [crypto_pwhash_argon2id.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_13bb9553631dec1c).
 
@@ -1048,7 +1048,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-24)
 
-  Источник: [crypto_pwhash_argon2id.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_16c40e0591b4c8f0).
 
@@ -1066,7 +1066,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-106)
 
-  Источник: [crypto_pwhash_argon2id.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8fead4cac59e58d0).
 
@@ -1084,7 +1084,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-93)
 
-  Источник: [crypto_pwhash_argon2id.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d4704c7f96beb590).
 
@@ -1102,7 +1102,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-86)
 
-  Источник: [crypto_pwhash_argon2id.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d973cb2baad79e98).
 
@@ -1120,7 +1120,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-118)
 
-  Источник: [crypto_pwhash_argon2id.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ae8031a172111465).
 
@@ -1138,7 +1138,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-130)
 
-  Источник: [crypto_pwhash_argon2id.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_8de48d923bf20e18).
 
@@ -1156,7 +1156,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-100)
 
-  Источник: [crypto_pwhash_argon2id.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2f87dd5bab364025).
 
@@ -1174,7 +1174,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-79)
 
-  Источник: [crypto_pwhash_argon2id.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_0e338a175c96c300).
 
@@ -1192,7 +1192,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-72)
 
-  Источник: [crypto_pwhash_argon2id.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d57359cd2e9417ec).
 
@@ -1210,7 +1210,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-112)
 
-  Источник: [crypto_pwhash_argon2id.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_803061d855ed43a2).
 
@@ -1228,7 +1228,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-124)
 
-  Источник: [crypto_pwhash_argon2id.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5152039162c9f07d).
 
@@ -1246,7 +1246,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-45)
 
-  Источник: [crypto_pwhash_argon2id.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dce9e92f2fa3e92a).
 
@@ -1264,7 +1264,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-38)
 
-  Источник: [crypto_pwhash_argon2id.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_dc958171ca833fb1).
 
@@ -1282,7 +1282,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-52)
 
-  Источник: [crypto_pwhash_argon2id.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_01e7a85deb6823f6).
 
@@ -1300,7 +1300,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-182)
 
-  Источник: [crypto_pwhash_argon2id.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2257)
+  Источник: [crypto_pwhash_argon2id.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-101) · [LMX adapter: crypto.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2257)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_092e8b9e2219a0a2).
 
@@ -1318,7 +1318,7 @@
 
   **Реализация C:** [pwhash_argon2i.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-290)
 
-  Источник: [crypto_pwhash_argon2id.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+  Источник: [crypto_pwhash_argon2id.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-114) · [LMX adapter: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_823c81712694244a).
 
@@ -1336,7 +1336,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-213)
 
-  Источник: [crypto_pwhash_argon2id.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+  Источник: [crypto_pwhash_argon2id.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e429f4ff4397af81).
 
@@ -1354,7 +1354,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-60)
 
-  Источник: [crypto_pwhash_argon2id.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_argon2id.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_38876971f833cb8a).
 
@@ -1372,7 +1372,7 @@
 
   **Реализация C:** [pwhash_argon2id.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-66)
 
-  Источник: [crypto_pwhash_argon2id.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_pwhash_argon2id.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_230ffc520549a12a).
 
@@ -1402,7 +1402,7 @@
 
   **Реализация C:** [kdf_blake2b.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-14)
 
-  Источник: [crypto_kdf_blake2b.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_blake2b.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1619d7b83e6d8931).
 
@@ -1420,7 +1420,7 @@
 
   **Реализация C:** [kdf_blake2b.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-8)
 
-  Источник: [crypto_kdf_blake2b.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_blake2b.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d3fd4687f2599436).
 
@@ -1438,7 +1438,7 @@
 
   **Реализация C:** [kdf_blake2b.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-20)
 
-  Источник: [crypto_kdf_blake2b.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_blake2b.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_2c071fd297575f50).
 
@@ -1456,7 +1456,7 @@
 
   **Реализация C:** [kdf_blake2b.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-31)
 
-  Источник: [crypto_kdf_blake2b.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:5619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5619)
+  Источник: [crypto_kdf_blake2b.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:5619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5619)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d7718089b83fb59d).
 
@@ -1474,7 +1474,7 @@
 
   **Реализация C:** [kdf_blake2b.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-26)
 
-  Источник: [crypto_kdf_blake2b.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_blake2b.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c029dd1a84038832).
 
@@ -1492,7 +1492,7 @@
 
   **Реализация C:** [crypto_kdf.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-18)
 
-  Источник: [crypto_kdf.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c9e7d3cc37df892f).
 
@@ -1510,7 +1510,7 @@
 
   **Реализация C:** [crypto_kdf.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-12)
 
-  Источник: [crypto_kdf.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b1025be23f553c8a).
 
@@ -1528,7 +1528,7 @@
 
   **Реализация C:** [crypto_kdf.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-24)
 
-  Источник: [crypto_kdf.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf.h:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_85567a7eda122d4e).
 
@@ -1546,7 +1546,7 @@
 
   **Реализация C:** [crypto_kdf.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-36)
 
-  Источник: [crypto_kdf.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:5600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5600)
+  Источник: [crypto_kdf.h:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:5600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c1263ef774ba3c78).
 
@@ -1564,7 +1564,7 @@
 
   **Реализация C:** [crypto_kdf.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-30)
 
-  Источник: [crypto_kdf.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b66efed617127f94).
 
@@ -1582,7 +1582,7 @@
 
   **Реализация C:** [crypto_kdf.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-46)
 
-  Источник: [crypto_kdf.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:8523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8523)
+  Источник: [crypto_kdf.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:8523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8523)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d93ab2862c3b5409).
 
@@ -1600,7 +1600,7 @@
 
   **Реализация C:** [crypto_kdf.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-6)
 
-  Источник: [crypto_kdf.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_kdf.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_bedff9519fb84c08).
 
@@ -1638,7 +1638,7 @@
 
   **Реализация C:** [psa_crypto.c:5726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5726)
 
-  Источник: [crypto.h:4082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4082) · [Адаптер LMX: crypto.lm2:22617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22617) · [crypto.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4105) · [Адаптер LMX: crypto.lm2:22617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22617)
+  Источник: [crypto.h:4082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4082) · [LMX adapter: crypto.lm2:22617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22617) · [crypto.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4105) · [LMX adapter: crypto.lm2:22617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_dbb04053485ce555).
 
@@ -1684,7 +1684,7 @@
 
   **Реализация C:** [psa_crypto.c:5796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5796)
 
-  Источник: [crypto.h:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3317) · [Адаптер LMX: crypto.lm2:13495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13495) · [crypto.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3336) · [Адаптер LMX: crypto.lm2:13495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13495)
+  Источник: [crypto.h:3317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3317) · [LMX adapter: crypto.lm2:13495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13495) · [crypto.h:3336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3336) · [LMX adapter: crypto.lm2:13495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13495)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bac40cc3f1cab66d).
 
@@ -1729,7 +1729,7 @@
 
   **Реализация C:** [psa_crypto.c:7676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7676)
 
-  Источник: [crypto.h:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3377) · [Адаптер LMX: crypto.lm2:19339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19339) · [crypto.h:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3417) · [Адаптер LMX: crypto.lm2:19339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19339)
+  Источник: [crypto.h:3377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3377) · [LMX adapter: crypto.lm2:19339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19339) · [crypto.h:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3417) · [LMX adapter: crypto.lm2:19339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19339)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a9d7d109f6208d89).
 
@@ -1774,7 +1774,7 @@
 
   **Реализация C:** [psa_crypto.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7697)
 
-  Источник: [crypto.h:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3423) · [Адаптер LMX: crypto.lm2:19421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19421) · [crypto.h:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3460) · [Адаптер LMX: crypto.lm2:19421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19421)
+  Источник: [crypto.h:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3423) · [LMX adapter: crypto.lm2:19421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19421) · [crypto.h:3460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3460) · [LMX adapter: crypto.lm2:19421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19421)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_272ab15948d727d7).
 
@@ -1830,7 +1830,7 @@
 
   **Реализация C:** [psa_crypto.c:7705](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7705)
 
-  Источник: [crypto.h:3465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3465) · [Адаптер LMX: crypto.lm2:19396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19396) · [crypto.h:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3528) · [Адаптер LMX: crypto.lm2:19396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19396)
+  Источник: [crypto.h:3465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3465) · [LMX adapter: crypto.lm2:19396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19396) · [crypto.h:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3528) · [LMX adapter: crypto.lm2:19396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19396)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_88d03291682cb896).
 
@@ -1880,7 +1880,7 @@
 
   **Реализация C:** [psa_crypto.c:7855](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-7855)
 
-  Источник: [crypto.h:3533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3533) · [Адаптер LMX: crypto.lm2:19363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19363) · [crypto.h:3596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3596) · [Адаптер LMX: crypto.lm2:19363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19363)
+  Источник: [crypto.h:3533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3533) · [LMX adapter: crypto.lm2:19363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19363) · [crypto.h:3596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3596) · [LMX adapter: crypto.lm2:19363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19363)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bc63c1a5421d6f8d).
 
@@ -1898,9 +1898,9 @@
   crypto\mbedtls\psa_key_derivation_operation_init()
   ```
 
-  **Реализация в заголовке:** [crypto_struct.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-219) · [Адаптер LMX: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
+  **Реализация в заголовке:** [crypto_struct.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-219) · [LMX adapter: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
 
-  Источник: [crypto.h:3250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3250) · [Адаптер LMX: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817) · [crypto.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3252) · [Адаптер LMX: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
+  Источник: [crypto.h:3250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3250) · [LMX adapter: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817) · [crypto.h:3252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3252) · [LMX adapter: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_df5f005509b37845).
 
@@ -1947,7 +1947,7 @@
 
   **Реализация C:** [psa_crypto.c:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6260)
 
-  Источник: [crypto.h:3603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3603) · [Адаптер LMX: crypto.lm2:19471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19471) · [crypto.h:3643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3643) · [Адаптер LMX: crypto.lm2:19471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19471)
+  Источник: [crypto.h:3603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3603) · [LMX adapter: crypto.lm2:19471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19471) · [crypto.h:3643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3643) · [LMX adapter: crypto.lm2:19471](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19471)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_74efe395d72e9c0b).
 
@@ -2050,7 +2050,7 @@
 
   **Реализация C:** [psa_crypto.c:6748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6748)
 
-  Источник: [crypto.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3648) · [Адаптер LMX: crypto.lm2:13428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13428) · [crypto.h:3798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3798) · [Адаптер LMX: crypto.lm2:13428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13428)
+  Источник: [crypto.h:3648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3648) · [LMX adapter: crypto.lm2:13428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13428) · [crypto.h:3798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3798) · [LMX adapter: crypto.lm2:13428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13428)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_550ea21bd2f54098).
 
@@ -2104,7 +2104,7 @@
 
   **Реализация C:** [psa_crypto.c:6678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6678)
 
-  Источник: [crypto.h:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3803) · [Адаптер LMX: crypto.lm2:13347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13347) · [crypto.h:3870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3870) · [Адаптер LMX: crypto.lm2:13347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13347)
+  Источник: [crypto.h:3803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3803) · [LMX adapter: crypto.lm2:13347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13347) · [crypto.h:3870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3870) · [LMX adapter: crypto.lm2:13347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13347)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4218d945646c7309).
 
@@ -2158,7 +2158,7 @@
 
   **Реализация C:** [psa_crypto.c:6734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6734)
 
-  Источник: [crypto.h:3884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3884) · [Адаптер LMX: crypto.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13388) · [crypto.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3952) · [Адаптер LMX: crypto.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13388)
+  Источник: [crypto.h:3884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3884) · [LMX adapter: crypto.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13388) · [crypto.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3952) · [LMX adapter: crypto.lm2:13388](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13388)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b75b215a962195f7).
 
@@ -2196,7 +2196,7 @@
 
   **Реализация C:** [psa_crypto.c:5808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-5808)
 
-  Источник: [crypto.h:3340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3340) · [Адаптер LMX: crypto.lm2:19493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19493) · [crypto.h:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3364) · [Адаптер LMX: crypto.lm2:19493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19493)
+  Источник: [crypto.h:3340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3340) · [LMX adapter: crypto.lm2:19493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19493) · [crypto.h:3364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3364) · [LMX adapter: crypto.lm2:19493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_218d14f95f1fd715).
 
@@ -2256,7 +2256,7 @@
 
   **Реализация C:** [psa_crypto.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-6950)
 
-  Источник: [crypto.h:3254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3254) · [Адаптер LMX: crypto.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19318) · [crypto.h:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3313) · [Адаптер LMX: crypto.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19318)
+  Источник: [crypto.h:3254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3254) · [LMX adapter: crypto.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19318) · [crypto.h:3313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3313) · [LMX adapter: crypto.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19318)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_91404c1c50875221).
 
@@ -2312,7 +2312,7 @@
 
   </details>
 
-  Источник: [crypto.h:3960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3960) · [Адаптер LMX: crypto.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19295) · [crypto.h:4013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4013) · [Адаптер LMX: crypto.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19295)
+  Источник: [crypto.h:3960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-3960) · [LMX adapter: crypto.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19295) · [crypto.h:4013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4013) · [LMX adapter: crypto.lm2:19295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19295)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5dc65b22fecd9d95).
 
@@ -2359,7 +2359,7 @@
 
   </details>
 
-  Источник: [crypto.h:4018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4018) · [Адаптер LMX: crypto.lm2:19443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19443) · [crypto.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4078) · [Адаптер LMX: crypto.lm2:19443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19443)
+  Источник: [crypto.h:4018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4018) · [LMX adapter: crypto.lm2:19443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19443) · [crypto.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto.h&lang=ru#line-4078) · [LMX adapter: crypto.lm2:19443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6116d8d902870251).
 
@@ -2389,7 +2389,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-115)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha256.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_38d75f164add473a).
 
@@ -2407,7 +2407,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-109)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha256.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_b8397e7828a74e6b).
 
@@ -2425,7 +2425,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-55)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:5466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5466)
+  Источник: [crypto_kdf_hkdf_sha256.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:5466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5466)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_56e834be3ed0327a).
 
@@ -2443,7 +2443,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-35)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5962)
+  Источник: [crypto_kdf_hkdf_sha256.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:5962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5b94c12038119255).
 
@@ -2461,7 +2461,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-25)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2987)
+  Источник: [crypto_kdf_hkdf_sha256.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:2987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2987)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7f65557ae95be84a).
 
@@ -2479,7 +2479,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-11)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:2973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2973)
+  Источник: [crypto_kdf_hkdf_sha256.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:2973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2973)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7b0a63c22483cabc).
 
@@ -2497,7 +2497,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-18)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:2960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2960)
+  Источник: [crypto_kdf_hkdf_sha256.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:2960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2960)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_eafab61bc37c5fac).
 
@@ -2528,7 +2528,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-103)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha256.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a9c67a15c857a86).
 
@@ -2546,7 +2546,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-49)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:8532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8532)
+  Источник: [crypto_kdf_hkdf_sha256.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:8532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_431bfc436726991f).
 
@@ -2564,7 +2564,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha256.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-120)
 
-  Источник: [crypto_kdf_hkdf_sha256.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha256.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f1ff2d5696381dc2).
 
@@ -2582,7 +2582,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-115)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha512.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_060e4e9b4ef52ee0).
 
@@ -2600,7 +2600,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-109)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha512.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5f1675d3b5b6b682).
 
@@ -2618,7 +2618,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-55)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:5485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5485)
+  Источник: [crypto_kdf_hkdf_sha512.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:5485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5485)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_81291d6bfcce8a79).
 
@@ -2636,7 +2636,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-35)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5981)
+  Источник: [crypto_kdf_hkdf_sha512.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:5981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5981)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f291b5b86eade9f6).
 
@@ -2654,7 +2654,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-25)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:3027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3027)
+  Источник: [crypto_kdf_hkdf_sha512.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:3027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3027)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_9a1a650d1b46a55c).
 
@@ -2672,7 +2672,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-11)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3013)
+  Источник: [crypto_kdf_hkdf_sha512.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:3013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_47fa46365d384b3f).
 
@@ -2690,7 +2690,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-18)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:3000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3000)
+  Источник: [crypto_kdf_hkdf_sha512.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:3000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_1c17e54670902303).
 
@@ -2708,7 +2708,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-103)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha512.h:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_e177a372776592ca).
 
@@ -2726,7 +2726,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-49)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:8542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8542)
+  Источник: [crypto_kdf_hkdf_sha512.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:8542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8542)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d44998fee53d5486).
 
@@ -2744,7 +2744,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [kdf_hkdf_sha512.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-120)
 
-  Источник: [crypto_kdf_hkdf_sha512.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_kdf_hkdf_sha512.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_06e37249b61f094d).
 
@@ -2762,7 +2762,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [monocypher-ed25519.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-399)
 
-  Источник: [monocypher-ed25519.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-109) · [Адаптер LMX: crypto.lm2:26058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26058)
+  Источник: [monocypher-ed25519.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-109) · [LMX adapter: crypto.lm2:26058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26058)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_878bb623edff5862).
 
@@ -2780,7 +2780,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [monocypher-ed25519.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-366)
 
-  Источник: [monocypher-ed25519.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-106) · [Адаптер LMX: crypto.lm2:26100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26100)
+  Источник: [monocypher-ed25519.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=ru#line-106) · [LMX adapter: crypto.lm2:26100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26100)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_monocypher.ru.md#method-capi_69de428f899daf0e).
 
@@ -2804,7 +2804,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [hkdf.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-16)
 
-  Источник: [hkdf.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:12596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12596) · [hkdf.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:12596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12596)
+  Источник: [hkdf.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:12596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12596) · [hkdf.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:12596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12596)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_9a4c3be5bc28245e).
 
@@ -2838,7 +2838,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [hkdf.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-63)
 
-  Источник: [hkdf.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12675) · [hkdf.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12675)
+  Источник: [hkdf.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12675) · [hkdf.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-116) · [LMX adapter: crypto.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12675)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_77ca5e4580fcf940).
 
@@ -2872,7 +2872,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [hkdf.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-36)
 
-  Источник: [hkdf.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:12650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12650) · [hkdf.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:12650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12650)
+  Источник: [hkdf.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:12650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12650) · [hkdf.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fhkdf.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:12650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12650)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_99026d1403eeb74c).
 
@@ -2900,7 +2900,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-158)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:5786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5786)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:5786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5786)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_09add31a8de09e8d).
 
@@ -2918,7 +2918,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-74)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7139a1267eef2e0c).
 
@@ -2936,7 +2936,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-68)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f350bb8da6bfa8c4).
 
@@ -2954,7 +2954,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [crypto_scrypt-common.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fcrypto_scrypt-common.c&lang=ru#line-244)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:2525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2525)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:2525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_63fb6d1ef35a9559).
 
@@ -2972,7 +2972,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-140)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-69) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-69) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_ac61a7386161c6df).
 
@@ -2990,7 +2990,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-128)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c99ca2a6d79b330d).
 
@@ -3008,7 +3008,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-122)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_a4343603bd190822).
 
@@ -3026,7 +3026,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-152)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-77) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_860812f33189d01b).
 
@@ -3044,7 +3044,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-134)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-65) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_c4c554f10bc4b504).
 
@@ -3062,7 +3062,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-116)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_63275bc51d8461e6).
 
@@ -3080,7 +3080,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-110)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_7aaf81cc09a39f20).
 
@@ -3098,7 +3098,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-146)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_84fa5403bda99924).
 
@@ -3116,7 +3116,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-86)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_4faf2549121cccfa).
 
@@ -3134,7 +3134,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-80)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d3c090d0eafce45a).
 
@@ -3152,7 +3152,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-92)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_f8cdd2e63dbd01d8).
 
@@ -3170,7 +3170,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-191)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:2275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2275)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:2275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2275)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_59713471c680310c).
 
@@ -3188,7 +3188,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-275)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-111) · [LMX adapter: crypto.lm2:2362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_cf0c4b208d0812ef).
 
@@ -3206,7 +3206,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-245)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-98) · [LMX adapter: crypto.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_5563b58084b3cc2a).
 
@@ -3236,7 +3236,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-98)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:6434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_d24a59b115457b86).
 
@@ -3254,7 +3254,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-104)
 
-  Источник: [crypto_pwhash_scryptsalsa208sha256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+  Источник: [crypto_pwhash_scryptsalsa208sha256.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:6303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_libsodium.ru.md#method-capi_877eed32ca1de9ef).
 
@@ -3297,7 +3297,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-142)
 
-  Источник: [ecjpake.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-139) · [ecjpake.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-133) · [Адаптер LMX: crypto.lm2:21253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21253)
+  Источник: [ecjpake.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-139) · [ecjpake.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-133) · [LMX adapter: crypto.lm2:21253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21253)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cce65f7b5042fa27).
 
@@ -3320,7 +3320,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-759)
 
-  Источник: [ecjpake.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-226) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-244) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
+  Источник: [ecjpake.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-226) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-244) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ad51ba928285282e).
 
@@ -3349,7 +3349,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-70)
 
-  Источник: [ecjpake.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-67) · [ecjpake.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-272) · [Адаптер LMX: crypto.lm2:22029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22029)
+  Источник: [ecjpake.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-67) · [ecjpake.h:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-272) · [LMX adapter: crypto.lm2:22029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1315a0a4fe99f3b5).
 
@@ -3376,7 +3376,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-50)
 
-  Источник: [ecjpake.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-47) · [ecjpake.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-82) · [Адаптер LMX: crypto.lm2:22029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22029)
+  Источник: [ecjpake.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-47) · [ecjpake.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-82) · [LMX adapter: crypto.lm2:22029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22029)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_40be432d910d6286).
 
@@ -3406,7 +3406,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-516)
 
-  Источник: [ecjpake.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-513) · [ecjpake.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-168) · [Адаптер LMX: crypto.lm2:15641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15641)
+  Источник: [ecjpake.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-513) · [ecjpake.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-168) · [LMX adapter: crypto.lm2:15641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_60f7bcf8a97a18cc).
 
@@ -3436,7 +3436,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-566)
 
-  Источник: [ecjpake.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-563) · [ecjpake.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-209) · [Адаптер LMX: crypto.lm2:15641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15641)
+  Источник: [ecjpake.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-563) · [ecjpake.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-209) · [LMX adapter: crypto.lm2:15641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_1d5c1fe616842e7a).
 
@@ -3458,7 +3458,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C — варианты исходников:** [ecjpake.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-831) · [ecjpake.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-1053)
 
-  Источник: [ecjpake.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-1050) · [ecjpake.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-284) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
+  Источник: [ecjpake.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-1050) · [ecjpake.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-284) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2402bc260724de9b).
 
@@ -3481,7 +3481,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-126)
 
-  Источник: [ecjpake.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-118) · [Адаптер LMX: crypto.lm2:15670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15670) · [ecjpake.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:15670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15670)
+  Источник: [ecjpake.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-118) · [LMX adapter: crypto.lm2:15670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15670) · [ecjpake.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-130) · [LMX adapter: crypto.lm2:15670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15670)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_8d94633d6a1e7ae8).
 
@@ -3513,7 +3513,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-93)
 
-  Источник: [ecjpake.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-90) · [ecjpake.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:15685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15685)
+  Источник: [ecjpake.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-90) · [ecjpake.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:15685](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15685)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_321a9859a2ea9f37).
 
@@ -3536,7 +3536,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-529)
 
-  Источник: [ecjpake.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-144) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-163) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
+  Источник: [ecjpake.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-144) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-163) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_56be17fd6a70e102).
 
@@ -3559,7 +3559,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-652)
 
-  Источник: [ecjpake.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-186) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-204) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
+  Источник: [ecjpake.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-186) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-204) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_3e2122ea8d9dcd5b).
 
@@ -3582,7 +3582,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [ecjpake.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-793)
 
-  Источник: [ecjpake.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-249) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-267) · [Адаптер LMX: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
+  Источник: [ecjpake.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-249) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710) · [ecjpake.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fecjpake.h&lang=ru#line-267) · [LMX adapter: crypto.lm2:15710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-15710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cdbea3bce1c7cafb).
 
@@ -3606,7 +3606,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8747)
 
-  Источник: [crypto_extra.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1597) · [Адаптер LMX: crypto.lm2:13098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13098) · [crypto_extra.h:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1607) · [Адаптер LMX: crypto.lm2:13098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13098)
+  Источник: [crypto_extra.h:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1597) · [LMX adapter: crypto.lm2:13098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13098) · [crypto_extra.h:1607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1607) · [LMX adapter: crypto.lm2:13098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13098)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_250e4a16cb3a61cd).
 
@@ -3629,7 +3629,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8667)
 
-  Источник: [crypto_extra.h:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1517) · [Адаптер LMX: crypto.lm2:13152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13152) · [crypto_extra.h:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1529) · [Адаптер LMX: crypto.lm2:13152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13152)
+  Источник: [crypto_extra.h:1517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1517) · [LMX adapter: crypto.lm2:13152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13152) · [crypto_extra.h:1529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1529) · [LMX adapter: crypto.lm2:13152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13152)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_6c5bccd53e95bf1e).
 
@@ -3652,7 +3652,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8654)
 
-  Источник: [crypto_extra.h:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1503) · [Адаптер LMX: crypto.lm2:13112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13112) · [crypto_extra.h:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1513) · [Адаптер LMX: crypto.lm2:13112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13112)
+  Источник: [crypto_extra.h:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1503) · [LMX adapter: crypto.lm2:13112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13112) · [crypto_extra.h:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1513) · [LMX adapter: crypto.lm2:13112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13112)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b02202dc32d0e513).
 
@@ -3676,7 +3676,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8729)
 
-  Источник: [crypto_extra.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1579) · [Адаптер LMX: crypto.lm2:13169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13169) · [crypto_extra.h:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1593) · [Адаптер LMX: crypto.lm2:13169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13169)
+  Источник: [crypto_extra.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1579) · [LMX adapter: crypto.lm2:13169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13169) · [crypto_extra.h:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1593) · [LMX adapter: crypto.lm2:13169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_2ce6bf81a75b545a).
 
@@ -3711,7 +3711,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8716)
 
-  Источник: [crypto_extra.h:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1547) · [Адаптер LMX: crypto.lm2:13125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13125) · [crypto_extra.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1557) · [Адаптер LMX: crypto.lm2:13125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13125)
+  Источник: [crypto_extra.h:1547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1547) · [LMX adapter: crypto.lm2:13125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13125) · [crypto_extra.h:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1557) · [LMX adapter: crypto.lm2:13125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13125)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5a1d0cfd383b2367).
 
@@ -3735,7 +3735,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8698)
 
-  Источник: [crypto_extra.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1561) · [Адаптер LMX: crypto.lm2:13187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13187) · [crypto_extra.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1575) · [Адаптер LMX: crypto.lm2:13187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13187)
+  Источник: [crypto_extra.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1561) · [LMX adapter: crypto.lm2:13187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13187) · [crypto_extra.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1575) · [LMX adapter: crypto.lm2:13187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13187)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b8a6c1e5f38f601b).
 
@@ -3758,7 +3758,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8685)
 
-  Источник: [crypto_extra.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1533) · [Адаптер LMX: crypto.lm2:13138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13138) · [crypto_extra.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1543) · [Адаптер LMX: crypto.lm2:13138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13138)
+  Источник: [crypto_extra.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1533) · [LMX adapter: crypto.lm2:13138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13138) · [crypto_extra.h:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1543) · [LMX adapter: crypto.lm2:13138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_913a88eb8a229daf).
 
@@ -3795,7 +3795,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:9327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9327)
 
-  Источник: [crypto_extra.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2040) · [Адаптер LMX: crypto.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22657) · [crypto_extra.h:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2064) · [Адаптер LMX: crypto.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22657)
+  Источник: [crypto_extra.h:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2040) · [LMX adapter: crypto.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22657) · [crypto_extra.h:2064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2064) · [LMX adapter: crypto.lm2:22657](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-22657)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5e4129c2824ff0fd).
 
@@ -3813,9 +3813,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cipher_suite_init()
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2129) · [Адаптер LMX: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
+  **Реализация в заголовке:** [crypto_extra.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2129) · [LMX adapter: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
 
-  Источник: [crypto_extra.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1360) · [Адаптер LMX: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835) · [crypto_extra.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1362) · [Адаптер LMX: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
+  Источник: [crypto_extra.h:1360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1360) · [LMX adapter: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835) · [crypto_extra.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1362) · [LMX adapter: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_970423fe5d685bb7).
 
@@ -3835,9 +3835,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2068) · [Адаптер LMX: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
+  **Реализация в заголовке:** [crypto_extra.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2068) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
-  Источник: [crypto_extra.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1364) · [Адаптер LMX: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623) · [crypto_extra.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1370) · [Адаптер LMX: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
+  Источник: [crypto_extra.h:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1364) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623) · [crypto_extra.h:1370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1370) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_e5e8537444b41d8a).
 
@@ -3857,9 +3857,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2107) · [Адаптер LMX: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
+  **Реализация в заголовке:** [crypto_extra.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2107) · [LMX adapter: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
 
-  Источник: [crypto_extra.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1424) · [Адаптер LMX: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664) · [crypto_extra.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1430) · [Адаптер LMX: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
+  Источник: [crypto_extra.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1424) · [LMX adapter: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664) · [crypto_extra.h:1430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1430) · [LMX adapter: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_46dffea4aaef01ae).
 
@@ -3879,9 +3879,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2101) · [Адаптер LMX: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
+  **Реализация в заголовке:** [crypto_extra.h:2101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2101) · [LMX adapter: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
 
-  Источник: [crypto_extra.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1415) · [Адаптер LMX: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642) · [crypto_extra.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1421) · [Адаптер LMX: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
+  Источник: [crypto_extra.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1415) · [LMX adapter: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642) · [crypto_extra.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1421) · [LMX adapter: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5364548c3e6cf9b2).
 
@@ -3901,9 +3901,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2113) · [Адаптер LMX: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
+  **Реализация в заголовке:** [crypto_extra.h:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2113) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
-  Источник: [crypto_extra.h:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1433) · [Адаптер LMX: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623) · [crypto_extra.h:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1441) · [Адаптер LMX: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
+  Источник: [crypto_extra.h:1433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1433) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623) · [crypto_extra.h:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1441) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_a81fdd8ed59c55ff).
 
@@ -3923,9 +3923,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2085) · [Адаптер LMX: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
+  **Реализация в заголовке:** [crypto_extra.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2085) · [LMX adapter: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
 
-  Источник: [crypto_extra.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1390) · [Адаптер LMX: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653) · [crypto_extra.h:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1396) · [Адаптер LMX: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
+  Источник: [crypto_extra.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1390) · [LMX adapter: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653) · [crypto_extra.h:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1396) · [LMX adapter: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_79f6013f45111d2a).
 
@@ -3954,9 +3954,9 @@ Extract получает промежуточный ключ, expand строи�
 
   </details>
 
-  **Реализация в заголовке:** [crypto_extra.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2074) · [Адаптер LMX: crypto.lm2:19622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
+  **Реализация в заголовке:** [crypto_extra.h:2074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2074) · [LMX adapter: crypto.lm2:19622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
 
-  Источник: [crypto_extra.h:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1373) · [Адаптер LMX: crypto.lm2:19622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622) · [crypto_extra.h:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1387) · [Адаптер LMX: crypto.lm2:19622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
+  Источник: [crypto_extra.h:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1373) · [LMX adapter: crypto.lm2:19622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622) · [crypto_extra.h:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1387) · [LMX adapter: crypto.lm2:19622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19622)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e1f00fb039c7264).
 
@@ -3985,9 +3985,9 @@ Extract получает промежуточный ключ, expand строи�
 
   </details>
 
-  **Реализация в заголовке:** [crypto_extra.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2119) · [Адаптер LMX: crypto.lm2:19634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
+  **Реализация в заголовке:** [crypto_extra.h:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2119) · [LMX adapter: crypto.lm2:19634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
 
-  Источник: [crypto_extra.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1444) · [Адаптер LMX: crypto.lm2:19634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634) · [crypto_extra.h:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1460) · [Адаптер LMX: crypto.lm2:19634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
+  Источник: [crypto_extra.h:1444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1444) · [LMX adapter: crypto.lm2:19634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634) · [crypto_extra.h:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1460) · [LMX adapter: crypto.lm2:19634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_53064cbcb9371cc3).
 
@@ -4015,9 +4015,9 @@ Extract получает промежуточный ключ, expand строи�
 
   </details>
 
-  **Реализация в заголовке:** [crypto_extra.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2092) · [Адаптер LMX: crypto.lm2:19647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
+  **Реализация в заголовке:** [crypto_extra.h:2092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2092) · [LMX adapter: crypto.lm2:19647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
 
-  Источник: [crypto_extra.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1399) · [Адаптер LMX: crypto.lm2:19647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647) · [crypto_extra.h:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1412) · [Адаптер LMX: crypto.lm2:19647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
+  Источник: [crypto_extra.h:1399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1399) · [LMX adapter: crypto.lm2:19647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647) · [crypto_extra.h:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1412) · [LMX adapter: crypto.lm2:19647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19647)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_d0a2fe01464bafbb).
 
@@ -4067,7 +4067,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:9278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9278)
 
-  Источник: [crypto_extra.h:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1979) · [Адаптер LMX: crypto.lm2:19833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19833) · [crypto_extra.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2037) · [Адаптер LMX: crypto.lm2:19833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19833)
+  Источник: [crypto_extra.h:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1979) · [LMX adapter: crypto.lm2:19833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19833) · [crypto_extra.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2037) · [LMX adapter: crypto.lm2:19833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19833)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_159d563db859670a).
 
@@ -4114,7 +4114,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:9201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9201)
 
-  Источник: [crypto_extra.h:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1925) · [Адаптер LMX: crypto.lm2:19755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19755) · [crypto_extra.h:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1974) · [Адаптер LMX: crypto.lm2:19755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19755)
+  Источник: [crypto_extra.h:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1925) · [LMX adapter: crypto.lm2:19755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19755) · [crypto_extra.h:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1974) · [LMX adapter: crypto.lm2:19755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_55489862d4d2ab4b).
 
@@ -4132,9 +4132,9 @@ Extract получает промежуточный ключ, expand строи�
   crypto\mbedtls\psa_pake_operation_init()
   ```
 
-  **Реализация в заголовке:** [crypto_extra.h:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2135) · [Адаптер LMX: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
+  **Реализация в заголовке:** [crypto_extra.h:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2135) · [LMX adapter: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
 
-  Источник: [crypto_extra.h:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1499) · [Адаптер LMX: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844) · [crypto_extra.h:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1501) · [Адаптер LMX: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
+  Источник: [crypto_extra.h:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1499) · [LMX adapter: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844) · [crypto_extra.h:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1501) · [LMX adapter: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4e09e97178e52f6a).
 
@@ -4185,7 +4185,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:9124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-9124)
 
-  Источник: [crypto_extra.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1864) · [Адаптер LMX: crypto.lm2:19781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19781) · [crypto_extra.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1919) · [Адаптер LMX: crypto.lm2:19781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19781)
+  Источник: [crypto_extra.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1864) · [LMX adapter: crypto.lm2:19781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19781) · [crypto_extra.h:1919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1919) · [LMX adapter: crypto.lm2:19781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19781)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_02507c020488d140).
 
@@ -4229,7 +4229,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8810)
 
-  Источник: [crypto_extra.h:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1684) · [Адаптер LMX: crypto.lm2:19706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19706) · [crypto_extra.h:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1729) · [Адаптер LMX: crypto.lm2:19706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19706)
+  Источник: [crypto_extra.h:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1684) · [LMX adapter: crypto.lm2:19706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19706) · [crypto_extra.h:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1729) · [LMX adapter: crypto.lm2:19706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19706)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_4b3f07897239a1ac).
 
@@ -4272,7 +4272,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8901)
 
-  Источник: [crypto_extra.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1777) · [Адаптер LMX: crypto.lm2:19660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19660) · [crypto_extra.h:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1819) · [Адаптер LMX: crypto.lm2:19660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19660)
+  Источник: [crypto_extra.h:1777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1777) · [LMX adapter: crypto.lm2:19660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19660) · [crypto_extra.h:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1819) · [LMX adapter: crypto.lm2:19660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_12daeb2ce6ccc148).
 
@@ -4310,7 +4310,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8945)
 
-  Источник: [crypto_extra.h:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1823) · [Адаптер LMX: crypto.lm2:19733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19733) · [crypto_extra.h:1861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1861) · [Адаптер LMX: crypto.lm2:19733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19733)
+  Источник: [crypto_extra.h:1823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1823) · [LMX adapter: crypto.lm2:19733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19733) · [crypto_extra.h:1861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1861) · [LMX adapter: crypto.lm2:19733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19733)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_c2e0d0a12fa5c4b3).
 
@@ -4353,7 +4353,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8857)
 
-  Источник: [crypto_extra.h:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1732) · [Адаптер LMX: crypto.lm2:19683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19683) · [crypto_extra.h:1773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1773) · [Адаптер LMX: crypto.lm2:19683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19683)
+  Источник: [crypto_extra.h:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1732) · [LMX adapter: crypto.lm2:19683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19683) · [crypto_extra.h:1773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1773) · [LMX adapter: crypto.lm2:19683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_07474e6eaa736fb0).
 
@@ -4413,7 +4413,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [psa_crypto.c:8760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8760)
 
-  Источник: [crypto_extra.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1611) · [Адаптер LMX: crypto.lm2:19810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19810) · [crypto_extra.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1681) · [Адаптер LMX: crypto.lm2:19810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19810)
+  Источник: [crypto_extra.h:1611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1611) · [LMX adapter: crypto.lm2:19810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19810) · [crypto_extra.h:1681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-1681) · [LMX adapter: crypto.lm2:19810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-19810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_40c870e34674e78a).
 
@@ -4447,7 +4447,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация через макрос:** [oid.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-912) · [тело макроса: oid.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
 
-  Источник: [oid.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-708) · [Адаптер LMX: crypto.lm2:12169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12169) · [oid.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-718) · [Адаптер LMX: crypto.lm2:12169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12169)
+  Источник: [oid.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-708) · [LMX adapter: crypto.lm2:12169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12169) · [oid.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Foid.h&lang=ru#line-718) · [LMX adapter: crypto.lm2:12169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12169)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_5ae643aac34f909e).
 
@@ -4478,7 +4478,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs12.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-326)
 
-  Источник: [pkcs12.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-150) · [Адаптер LMX: crypto.lm2:20573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20573) · [pkcs12.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-177) · [Адаптер LMX: crypto.lm2:20573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20573)
+  Источник: [pkcs12.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-150) · [LMX adapter: crypto.lm2:20573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20573) · [pkcs12.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-177) · [LMX adapter: crypto.lm2:20573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20573)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ac5eef8187b9d5a4).
 
@@ -4518,7 +4518,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs12.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-132)
 
-  Источник: [pkcs12.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:13950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13950) · [pkcs12.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-89) · [Адаптер LMX: crypto.lm2:13950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13950)
+  Источник: [pkcs12.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:13950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13950) · [pkcs12.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-89) · [LMX adapter: crypto.lm2:13950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13950)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_056a5db5b155f26b).
 
@@ -4552,7 +4552,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs12.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs12.c&lang=ru#line-150)
 
-  Источник: [pkcs12.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-99) · [Адаптер LMX: crypto.lm2:13915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13915) · [pkcs12.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-139) · [Адаптер LMX: crypto.lm2:13915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13915)
+  Источник: [pkcs12.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-99) · [LMX adapter: crypto.lm2:13915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13915) · [pkcs12.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs12.h&lang=ru#line-139) · [LMX adapter: crypto.lm2:13915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-13915)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_97cea0fe14aa1a62).
 
@@ -4591,7 +4591,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs5.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-113)
 
-  Источник: [pkcs5.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:12034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12034) · [pkcs5.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:12034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12034)
+  Источник: [pkcs5.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:12034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12034) · [pkcs5.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:12034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12034)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_bd2377128106d3ce).
 
@@ -4624,7 +4624,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs5.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-129)
 
-  Источник: [pkcs5.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:12060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12060) · [pkcs5.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-125) · [Адаптер LMX: crypto.lm2:12060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12060)
+  Источник: [pkcs5.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-92) · [LMX adapter: crypto.lm2:12060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12060) · [pkcs5.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-125) · [LMX adapter: crypto.lm2:12060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-12060)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_cfa6c3900830c5d0).
 
@@ -4653,7 +4653,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs5.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-358)
 
-  Источник: [pkcs5.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:16814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16814) · [pkcs5.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-173) · [Адаптер LMX: crypto.lm2:16814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16814)
+  Источник: [pkcs5.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-157) · [LMX adapter: crypto.lm2:16814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16814) · [pkcs5.h:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-173) · [LMX adapter: crypto.lm2:16814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-16814)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_836d1228004f2c9f).
 
@@ -4675,7 +4675,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C:** [pkcs5.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-369)
 
-  Источник: [pkcs5.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-135) · [Адаптер LMX: crypto.lm2:10912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10912) · [pkcs5.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-149) · [Адаптер LMX: crypto.lm2:10912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10912)
+  Источник: [pkcs5.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-135) · [LMX adapter: crypto.lm2:10912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10912) · [pkcs5.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-149) · [LMX adapter: crypto.lm2:10912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10912)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_ec42a76d411adce3).
 
@@ -4711,7 +4711,7 @@ Extract получает промежуточный ключ, expand строи�
 
   **Реализация C — варианты исходников:** [pkcs5.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-399) · [pkcs5.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-460)
 
-  Источник: [pkcs5.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-185) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [pkcs5.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-190) · [Адаптер LMX: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
+  Источник: [pkcs5.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-185) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043) · [pkcs5.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fpkcs5.h&lang=ru#line-190) · [LMX adapter: crypto.lm2:10043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-10043)
 
   [Полная справка](../../docs/core_catalog/bindings/help/base_mbedtls.ru.md#method-capi_b472d17fc095f685).
 

@@ -72,7 +72,7 @@ math\optimize\liblbfgs\lbfgs(input_n input_x input_ptr_fx input_proc_evaluate in
 
 **Реализация C:** [lbfgs.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-249)
 
-Источник: [lbfgs.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-440) · [Адаптер LMX: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516) · [lbfgs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-477) · [Адаптер LMX: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516)
+Источник: [lbfgs.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-440) · [LMX adapter: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516) · [lbfgs.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-477) · [LMX adapter: math.lm2:36516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36516)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -134,7 +134,7 @@ math\optimize\liblbfgs\lbfgs_free(input_x)
 
 **Реализация C:** [lbfgs.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-239)
 
-Источник: [lbfgs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-510) · [Адаптер LMX: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562) · [lbfgs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [Адаптер LMX: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562)
+Источник: [lbfgs.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-510) · [LMX adapter: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562) · [lbfgs.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-516) · [LMX adapter: math.lm2:36562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36562)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -186,7 +186,7 @@ hasAddress :int (address != 0)
 
 **Реализация C:** [lbfgs.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-227)
 
-Источник: [lbfgs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-497) · [Адаптер LMX: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505) · [lbfgs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [Адаптер LMX: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505)
+Источник: [lbfgs.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-497) · [LMX adapter: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505) · [lbfgs.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-508) · [LMX adapter: math.lm2:36505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36505)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -223,7 +223,7 @@ math\optimize\liblbfgs\lbfgs_parameter_init(input_param)
 
 **Реализация C:** [lbfgs.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-244)
 
-Источник: [lbfgs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-487) · [Адаптер LMX: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552) · [lbfgs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [Адаптер LMX: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552)
+Источник: [lbfgs.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-487) · [LMX adapter: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552) · [lbfgs.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-495) · [LMX adapter: math.lm2:36552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36552)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)
 
@@ -255,6 +255,6 @@ math\optimize\liblbfgs\lbfgs_strerror(input_err)
 
 **Реализация C:** [lbfgs.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Flib%2Flbfgs.c&lang=ru#line-647)
 
-Источник: [lbfgs.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-518) · [Адаптер LMX: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495) · [lbfgs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-523) · [Адаптер LMX: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495)
+Источник: [lbfgs.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-518) · [LMX adapter: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495) · [lbfgs.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliblbfgs%2Finclude%2Flbfgs.h&lang=ru#line-523) · [LMX adapter: math.lm2:36495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36495)
 
 [По теме: Как optimization подбирает параметры и уменьшает ошибку](../../../../html/read.html?doc=html/reading/optimization.ru.md&lang=ru)

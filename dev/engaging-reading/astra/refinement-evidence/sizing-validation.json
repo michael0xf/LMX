@@ -1,0 +1,37 @@
+{
+  "result": "PASS",
+  "figures": 280,
+  "unchanged_geometry_and_viewbox": true,
+  "deterministic_sizes": true,
+  "minimum_body_px": 12.0,
+  "sizes": [
+    {
+      "width": 460,
+      "height": 250,
+      "count": 195
+    },
+    {
+      "width": 552,
+      "height": 300,
+      "count": 50
+    },
+    {
+      "width": 644,
+      "height": 350,
+      "count": 23
+    },
+    {
+      "width": 736,
+      "height": 400,
+      "count": 8
+    },
+    {
+      "width": 828,
+      "height": 450,
+      "count": 4
+    }
+  ],
+  "canvas": "#8da9c2",
+  "preview_body": "#02091d",
+  "preview_image_rule": "width:auto; max-width:100%; height:auto"
+}

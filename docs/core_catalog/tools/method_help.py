@@ -654,7 +654,7 @@ def adapter_source_link(record, language="en", compact=False):
         data_line = location.get("data_line", record.get("typed_adapter", {}).get("data_line"))
         line = (data_line + bool(record["arguments"]) if type(data_line) is int and data_line > 0
                 else location["line"])
-        label = "Адаптер LMX: " if language.startswith("ru") else "LMX adapter: "
+        label = "LMX adapter: "
     from implementation_help import source_viewer_url
     label += Path(path).name + ":" + str(line)
     url = source_viewer_url(path, line, reader_document(record, language, compact), language)

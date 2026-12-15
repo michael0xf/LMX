@@ -693,7 +693,7 @@ The basic forms define the structure of a program. The remaining sections group 
 <a id="adapter-use"></a>
 ## Calling through adapters
 
-An **adapter** is an LMX method that calls a library function. For example, `math.sqrt` computes the square root using the default implementation. To choose a specific library, include it in the path, as in `math.sdl\sqrt` or `math.cephes\sqrt`.
+An **adapter** presents a library call as an LMX method and passes its arguments to the library function. For example, `math.sqrt` computes the square root using the default implementation. To choose a specific library, include it in the path, as in `math.sdl\sqrt` or `math.cephes\sqrt`.
 
 A method entry matches C parameters to LMX declarations. Find the inputs first, then check where to read the result. A function can return it directly or write it to an address you supply.
 

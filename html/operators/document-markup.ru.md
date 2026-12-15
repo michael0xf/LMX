@@ -4,17 +4,17 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `document\markup`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L67552) | Разбор XML в деревья с заимствованными строками атрибутов и текста. |
-| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L67821) | Разбор HTML5 и операции над ограниченными строками и векторами. |
-| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68056) | Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. |
-| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L68143) | Побайтовый разбор XML с парсером и стеком в памяти вызывающего. |
-| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L66179) | Потоковый разбор XML: обработчики получают элементы с атрибутами и текст. |
+| ezXML | [Справка](../../docs/core_catalog/bindings/documents_ezxml.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L67552) | Разбор XML в деревья с заимствованными строками атрибутов и текста. |
+| Gumbo | [Справка](../../docs/core_catalog/bindings/documents_gumbo.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L67821) | Разбор HTML5 и операции над ограниченными строками и векторами. |
+| MD4C | [Справка](../../docs/core_catalog/bindings/documents_md4c.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68056) | Разбор Markdown через синхронные обработчики блоков, фрагментов и текста. |
+| yxml | [Справка](../../docs/core_catalog/bindings/documents_yxml.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L68143) | Побайтовый разбор XML с парсером и стеком в памяти вызывающего. |
+| Expat | [Справка](../../docs/core_catalog/bindings/xlsxio_expat.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L66179) | Потоковый разбор XML: обработчики получают элементы с атрибутами и текст. |
 
 ## Содержание
 
@@ -44,7 +44,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1719)
 
-  Источник: [expat.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-887) · [Адаптер LMX: document.lm2:67215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67215)
+  Источник: [expat.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-887) · [LMX adapter: document.lm2:67215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c0746902cd2ae0dd).
 
@@ -62,7 +62,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2346)
 
-  Источник: [expat.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-786) · [Адаптер LMX: document.lm2:66932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66932)
+  Источник: [expat.h:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-786) · [LMX adapter: document.lm2:66932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_05824a9ffe42e3ee).
 
@@ -112,7 +112,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2357)
 
-  Источник: [expat.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-790) · [Адаптер LMX: document.lm2:66947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66947)
+  Источник: [expat.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-790) · [LMX adapter: document.lm2:66947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66947)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e8706ef1c7c4a01).
 
@@ -130,7 +130,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2606)
 
-  Источник: [expat.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-800) · [Адаптер LMX: document.lm2:67113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67113)
+  Источник: [expat.h:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-800) · [LMX adapter: document.lm2:67113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67113)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0b4f821583baddb2).
 
@@ -168,7 +168,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2619)
 
-  Источник: [expat.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-804) · [Адаптер LMX: document.lm2:67256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67256) · [elements.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-107)
+  Источник: [expat.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-804) · [LMX adapter: document.lm2:67256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67256) · [elements.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-107)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_49d7a904d935c5d9).
 
@@ -206,7 +206,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1083)
 
-  Источник: [expat.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:67345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67345) · [elements.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-77)
+  Источник: [expat.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-262) · [LMX adapter: document.lm2:67345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67345) · [elements.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-77)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4ee9f74c4d42665e).
 
@@ -224,7 +224,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1088)
 
-  Источник: [expat.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-287) · [Адаптер LMX: document.lm2:67290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67290)
+  Источник: [expat.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-287) · [LMX adapter: document.lm2:67290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67290)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_86661bd30cfac284).
 
@@ -242,7 +242,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1313)
 
-  Источник: [expat.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:67304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67304)
+  Источник: [expat.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-299) · [LMX adapter: document.lm2:67304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62bc54b9f78c93c4).
 
@@ -280,7 +280,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1904)
 
-  Источник: [expat.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1031) · [Адаптер LMX: document.lm2:66562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562) · [elements.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-93)
+  Источник: [expat.h:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1031) · [LMX adapter: document.lm2:66562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562) · [elements.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-93)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f0c0f3421de2450d).
 
@@ -298,7 +298,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1626)
 
-  Источник: [expat.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-313) · [Адаптер LMX: document.lm2:67190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67190)
+  Источник: [expat.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-313) · [LMX adapter: document.lm2:67190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67190)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_4d8855cb3ef63ed4).
 
@@ -316,7 +316,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2881)
 
-  Источник: [expat.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-853) · [Адаптер LMX: document.lm2:66502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502)
+  Источник: [expat.h:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-853) · [LMX adapter: document.lm2:66502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66502)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fb0a37ff6a66a134).
 
@@ -334,7 +334,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:3440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3440)
 
-  Источник: [expat.h:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1151) · [Адаптер LMX: document.lm2:66602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66602)
+  Источник: [expat.h:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1151) · [LMX adapter: document.lm2:66602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66602)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_8bf773e1af9d9c4d).
 
@@ -352,7 +352,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2164)
 
-  Источник: [expat.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-637) · [Адаптер LMX: document.lm2:66909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66909)
+  Источник: [expat.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-637) · [LMX adapter: document.lm2:66909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66909)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5ea75af69220e706).
 
@@ -390,7 +390,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:2845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2845)
 
-  Источник: [expat.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-838) · [Адаптер LMX: document.lm2:66614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66614) · [element_declarations.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-185)
+  Источник: [expat.h:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-838) · [LMX adapter: document.lm2:66614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66614) · [element_declarations.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-185)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0295af201fc02376).
 
@@ -408,7 +408,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [xmlparse.c:1984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1984)
 
-  Источник: [expat.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-725) · [Адаптер LMX: document.lm2:66562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
+  Источник: [expat.h:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-725) · [LMX adapter: document.lm2:66562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8720628062353ae).
 
@@ -428,7 +428,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [ezxml.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-626)
 
-  Источник: [ezxml.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-623) · [ezxml.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:67617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67617)
+  Источник: [ezxml.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-623) · [ezxml.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-62) · [LMX adapter: document.lm2:67617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e05c0ef009c8dde9).
 
@@ -470,7 +470,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [ezxml.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-656)
 
-  Источник: [ezxml.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-655) · [ezxml.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-67) · [Адаптер LMX: document.lm2:67556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67556)
+  Источник: [ezxml.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-655) · [ezxml.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-67) · [LMX adapter: document.lm2:67556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67556)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_465a455d60beba97).
 
@@ -490,7 +490,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [ezxml.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-605)
 
-  Источник: [ezxml.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-602) · [ezxml.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-70) · [Адаптер LMX: document.lm2:67765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67765)
+  Источник: [ezxml.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-602) · [ezxml.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-70) · [LMX adapter: document.lm2:67765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67765)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_1db9d26b8a0fa878).
 
@@ -517,7 +517,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [ezxml.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-470)
 
-  Источник: [ezxml.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-469) · [ezxml.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-56) · [Адаптер LMX: document.lm2:67750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67750)
+  Источник: [ezxml.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-469) · [ezxml.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-56) · [LMX adapter: document.lm2:67750](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67750)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_fda3a8e750816438).
 
@@ -544,7 +544,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [parser.c:4066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4066)
 
-  Источник: [gumbo.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-648) · [Адаптер LMX: document.lm2:67897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67897) · [gumbo.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [Адаптер LMX: document.lm2:67897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67897)
+  Источник: [gumbo.h:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-648) · [LMX adapter: document.lm2:67897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67897) · [gumbo.h:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-655) · [LMX adapter: document.lm2:67897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67897)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_c9ebbb232ddc24bc).
 
@@ -615,7 +615,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [parser.c:4071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4071)
 
-  Источник: [gumbo.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:67946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67946) · [gumbo.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:67946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67946)
+  Источник: [gumbo.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-657) · [LMX adapter: document.lm2:67946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67946) · [gumbo.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-661) · [LMX adapter: document.lm2:67946](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67946)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_53d532c4109be566).
 
@@ -646,7 +646,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [md4c.c:7339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7339)
 
-  Источник: [md4c.c:7334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7334) · [md4c.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-479) · [Адаптер LMX: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
+  Источник: [md4c.c:7334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.c&lang=ru#line-7334) · [md4c.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-479) · [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_30bf1b1fd3228f1f).
 
@@ -664,7 +664,7 @@ Expat и yxml разбирают XML, MD4C — Markdown, Gumbo — HTML. Пот�
 
   **Реализация C:** [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
-  Источник: [yxml.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-134) · [Адаптер LMX: document.lm2:68162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68162) · [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
+  Источник: [yxml.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-134) · [LMX adapter: document.lm2:68162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68162) · [yxml.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_97192bcdb93d77e2).
 
@@ -771,7 +771,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3272)
 
-  Источник: [expat.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1088) · [Адаптер LMX: document.lm2:67327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67327)
+  Источник: [expat.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1088) · [LMX adapter: document.lm2:67327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67327)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_11b025eec4a97283).
 
@@ -789,7 +789,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2247)
 
-  Источник: [expat.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-234) · [Адаптер LMX: document.lm2:66591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66591)
+  Источник: [expat.h:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-234) · [LMX adapter: document.lm2:66591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e8787e17092ed803).
 
@@ -809,7 +809,7 @@ ReadHeading:
 
   **Реализация C:** [ezxml.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-892)
 
-  Источник: [ezxml.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-890) · [ezxml.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-124) · [Адаптер LMX: document.lm2:67693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67693)
+  Источник: [ezxml.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-890) · [ezxml.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-124) · [LMX adapter: document.lm2:67693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67693)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_5e5993d402406093).
 
@@ -892,7 +892,7 @@ ReadHeading:
 
   **Реализация C:** [ezxml.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-60)
 
-  Источник: [ezxml.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:67641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67641) · [ezxml.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-77) · [Адаптер LMX: document.lm2:67641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67641)
+  Источник: [ezxml.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-75) · [LMX adapter: document.lm2:67641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67641) · [ezxml.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-77) · [LMX adapter: document.lm2:67641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_992928b90745f64e).
 
@@ -923,7 +923,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3119)
 
-  Источник: [expat.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-685) · [Адаптер LMX: document.lm2:66562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
+  Источник: [expat.h:685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-685) · [LMX adapter: document.lm2:66562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66562)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_5e236de9a4cbdf48).
 
@@ -941,7 +941,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3417)
 
-  Источник: [expat.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1145) · [Адаптер LMX: document.lm2:67270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
+  Источник: [expat.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1145) · [LMX adapter: document.lm2:67270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a767b61602670e98).
 
@@ -959,7 +959,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3393)
 
-  Источник: [expat.h:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1140) · [Адаптер LMX: document.lm2:67072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
+  Источник: [expat.h:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1140) · [LMX adapter: document.lm2:67072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2592bf059f378030).
 
@@ -977,7 +977,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2026)
 
-  Источник: [expat.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-758) · [Адаптер LMX: document.lm2:67179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67179)
+  Источник: [expat.h:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-758) · [LMX adapter: document.lm2:67179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67179)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_aaffce21d516dc3e).
 
@@ -995,7 +995,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3365)
 
-  Источник: [expat.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1135) · [Адаптер LMX: document.lm2:67270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
+  Источник: [expat.h:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1135) · [LMX adapter: document.lm2:67270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_48901735b112caa2).
 
@@ -1013,7 +1013,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3341)
 
-  Источник: [expat.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1129) · [Адаптер LMX: document.lm2:67072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
+  Источник: [expat.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1129) · [LMX adapter: document.lm2:67072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67072)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_40989275a185221d).
 
@@ -1031,7 +1031,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2102)
 
-  Источник: [expat.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-599) · [Адаптер LMX: document.lm2:66810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66810)
+  Источник: [expat.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-599) · [LMX adapter: document.lm2:66810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66810)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_728d60d2550eb950).
 
@@ -1049,7 +1049,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2082)
 
-  Источник: [expat.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-589) · [Адаптер LMX: document.lm2:66638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66638)
+  Источник: [expat.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-589) · [LMX adapter: document.lm2:66638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66638)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c6799fae3f8c5fa1).
 
@@ -1067,7 +1067,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2096)
 
-  Источник: [expat.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-596) · [Адаптер LMX: document.lm2:66649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66649)
+  Источник: [expat.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-596) · [LMX adapter: document.lm2:66649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66649)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_be0afb9d2301c46f).
 
@@ -1085,7 +1085,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2126)
 
-  Источник: [expat.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-616) · [Адаптер LMX: document.lm2:66660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
+  Источник: [expat.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-616) · [LMX adapter: document.lm2:66660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd25818782d71bf5).
 
@@ -1103,7 +1103,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2134)
 
-  Источник: [expat.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-623) · [Адаптер LMX: document.lm2:66660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
+  Источник: [expat.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-623) · [LMX adapter: document.lm2:66660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66660)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1336f1937a8971c3).
 
@@ -1121,7 +1121,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2142)
 
-  Источник: [expat.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-626) · [Адаптер LMX: document.lm2:66834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66834)
+  Источник: [expat.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-626) · [LMX adapter: document.lm2:66834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66834)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ebb3ba4a5a246bc).
 
@@ -1159,7 +1159,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2241)
 
-  Источник: [expat.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-219) · [Адаптер LMX: document.lm2:66677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66677) · [element_declarations.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-200)
+  Источник: [expat.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-219) · [LMX adapter: document.lm2:66677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66677) · [element_declarations.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-200)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_3bfa2aea74fd02d2).
 
@@ -1197,7 +1197,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2061)
 
-  Источник: [expat.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-579) · [Адаптер LMX: document.lm2:66858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66858) · [elements.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-87)
+  Источник: [expat.h:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-579) · [LMX adapter: document.lm2:66858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66858) · [elements.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-87)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_2e2aa41854eb3787).
 
@@ -1215,7 +1215,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:1693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1693)
 
-  Источник: [expat.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-718) · [Адаптер LMX: document.lm2:67202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67202)
+  Источник: [expat.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-718) · [LMX adapter: document.lm2:67202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67202)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f6690b77df546973).
 
@@ -1233,7 +1233,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2119)
 
-  Источник: [expat.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-608) · [Адаптер LMX: document.lm2:66688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66688)
+  Источник: [expat.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-608) · [LMX adapter: document.lm2:66688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66688)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dee98d1c89ec874d).
 
@@ -1251,7 +1251,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2158)
 
-  Источник: [expat.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-634) · [Адаптер LMX: document.lm2:66699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66699)
+  Источник: [expat.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-634) · [LMX adapter: document.lm2:66699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a6c38536e31815c5).
 
@@ -1269,7 +1269,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2076)
 
-  Источник: [expat.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-586) · [Адаптер LMX: document.lm2:66710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66710)
+  Источник: [expat.h:586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-586) · [LMX adapter: document.lm2:66710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66710)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0d0ec409060bdff5).
 
@@ -1287,7 +1287,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2194)
 
-  Источник: [expat.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-653) · [Адаптер LMX: document.lm2:66721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66721)
+  Источник: [expat.h:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-653) · [LMX adapter: document.lm2:66721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66721)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_484ddf04e0aaf05d).
 
@@ -1305,7 +1305,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2253)
 
-  Источник: [expat.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-396) · [Адаптер LMX: document.lm2:66732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66732)
+  Источник: [expat.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-396) · [LMX adapter: document.lm2:66732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_965075ee6f9785fd).
 
@@ -1323,7 +1323,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2208)
 
-  Источник: [expat.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-661) · [Адаптер LMX: document.lm2:66743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66743)
+  Источник: [expat.h:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-661) · [LMX adapter: document.lm2:66743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b25eff3919e44acf).
 
@@ -1341,7 +1341,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2215)
 
-  Источник: [expat.h:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-669) · [Адаптер LMX: document.lm2:67126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67126)
+  Источник: [expat.h:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-669) · [LMX adapter: document.lm2:67126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1c22ae0285a72254).
 
@@ -1391,7 +1391,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2316)
 
-  Источник: [expat.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-944) · [Адаптер LMX: document.lm2:66963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66963)
+  Источник: [expat.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-944) · [LMX adapter: document.lm2:66963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66963)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b6cc821d0286eb16).
 
@@ -1409,7 +1409,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2177)
 
-  Источник: [expat.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-644) · [Адаптер LMX: document.lm2:66882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66882)
+  Источник: [expat.h:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-644) · [LMX adapter: document.lm2:66882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66882)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b250b4e07ab4975a).
 
@@ -1427,7 +1427,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2201)
 
-  Источник: [expat.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-657) · [Адаптер LMX: document.lm2:66754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66754)
+  Источник: [expat.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-657) · [LMX adapter: document.lm2:66754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_efdc3dc869b1a84d).
 
@@ -1445,7 +1445,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2171)
 
-  Источник: [expat.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-641) · [Адаптер LMX: document.lm2:66766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66766)
+  Источник: [expat.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-641) · [LMX adapter: document.lm2:66766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ce7de13d8d9cda3a).
 
@@ -1463,7 +1463,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2265)
 
-  Источник: [expat.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-921) · [Адаптер LMX: document.lm2:66975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66975)
+  Источник: [expat.h:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-921) · [LMX adapter: document.lm2:66975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_62c9b326f1331e78).
 
@@ -1481,7 +1481,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2089)
 
-  Источник: [expat.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-593) · [Адаптер LMX: document.lm2:66777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66777)
+  Источник: [expat.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-593) · [LMX adapter: document.lm2:66777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66777)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_eabd178e02e3e11f).
 
@@ -1499,7 +1499,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3447)
 
-  Источник: [expat.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1116) · [Адаптер LMX: document.lm2:66988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66988)
+  Источник: [expat.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1116) · [LMX adapter: document.lm2:66988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66988)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_f7993c84d3164ab8).
 
@@ -1517,7 +1517,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3470)
 
-  Источник: [expat.h:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1119) · [Адаптер LMX: document.lm2:67002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67002)
+  Источник: [expat.h:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1119) · [LMX adapter: document.lm2:67002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47372c1b3b48b66b).
 
@@ -1535,7 +1535,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3499)
 
-  Источник: [expat.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1122) · [Адаптер LMX: document.lm2:67058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67058)
+  Источник: [expat.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1122) · [LMX adapter: document.lm2:67058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67058)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b64ff9a5959b8413).
 
@@ -1553,7 +1553,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2006)
 
-  Источник: [expat.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-702) · [Адаптер LMX: document.lm2:67091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67091)
+  Источник: [expat.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-702) · [LMX adapter: document.lm2:67091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_1eeb86dc0a90d0ba).
 
@@ -1571,7 +1571,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2225)
 
-  Источник: [expat.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-672) · [Адаптер LMX: document.lm2:66788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66788)
+  Источник: [expat.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-672) · [LMX adapter: document.lm2:66788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66788)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffeabc04a4a77d5b).
 
@@ -1589,7 +1589,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2112)
 
-  Источник: [expat.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-604) · [Адаптер LMX: document.lm2:66799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66799)
+  Источник: [expat.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-604) · [LMX adapter: document.lm2:66799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_08500afb4606471b).
 
@@ -1607,7 +1607,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2151)
 
-  Источник: [expat.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-630) · [Адаптер LMX: document.lm2:66823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66823)
+  Источник: [expat.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-630) · [LMX adapter: document.lm2:66823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_854408799efbcc16).
 
@@ -1625,7 +1625,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2070)
 
-  Источник: [expat.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:66847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66847)
+  Источник: [expat.h:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-583) · [LMX adapter: document.lm2:66847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66847)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_28d1d33903a48ba3).
 
@@ -1643,7 +1643,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2187)
 
-  Источник: [expat.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-649) · [Адаптер LMX: document.lm2:66871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66871)
+  Источник: [expat.h:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-649) · [LMX adapter: document.lm2:66871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66871)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_a8d752857e97365f).
 
@@ -1661,7 +1661,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2232)
 
-  Источник: [expat.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-676) · [Адаптер LMX: document.lm2:66895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66895)
+  Источник: [expat.h:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-676) · [LMX adapter: document.lm2:66895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ffa691af2a3a42cc).
 
@@ -1699,7 +1699,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2016)
 
-  Источник: [expat.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-706) · [Адаптер LMX: document.lm2:67146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67146) · [elements.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-86)
+  Источник: [expat.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-706) · [LMX adapter: document.lm2:67146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67146) · [elements.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-86)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_80fe0daacd35fea2).
 
@@ -1717,7 +1717,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2259)
 
-  Источник: [expat.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-250) · [Адаптер LMX: document.lm2:66920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66920)
+  Источник: [expat.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-250) · [LMX adapter: document.lm2:66920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_ef0ebe7d44df20aa).
 
@@ -1735,7 +1735,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:1990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-1990)
 
-  Источник: [expat.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-747) · [Адаптер LMX: document.lm2:66625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66625)
+  Источник: [expat.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-747) · [LMX adapter: document.lm2:66625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66625)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_b343026eaf45adf0).
 
@@ -1780,7 +1780,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3134)
 
-  Источник: [expat.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1035) · [Адаптер LMX: document.lm2:66581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66581) · [elements.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
+  Источник: [expat.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1035) · [LMX adapter: document.lm2:66581](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66581) · [elements.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_47aa5b7890ac2eb4).
 
@@ -1798,7 +1798,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3242)
 
-  Источник: [expat.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1039) · [Адаптер LMX: document.lm2:67335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67335)
+  Источник: [expat.h:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1039) · [LMX adapter: document.lm2:67335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_580f9c57f65d092f).
 
@@ -1816,7 +1816,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3261)
 
-  Источник: [expat.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1051) · [Адаптер LMX: document.lm2:67319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67319)
+  Источник: [expat.h:1051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1051) · [LMX adapter: document.lm2:67319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67319)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_0206c199f66d1c0f).
 
@@ -1862,7 +1862,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2960)
 
-  Источник: [expat.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-989) · [Адаптер LMX: document.lm2:66543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
+  Источник: [expat.h:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-989) · [LMX adapter: document.lm2:66543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_fa19884b4c447a37).
 
@@ -1896,7 +1896,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2938)
 
-  Источник: [expat.h:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-980) · [Адаптер LMX: document.lm2:66525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66525)
+  Источник: [expat.h:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-980) · [LMX adapter: document.lm2:66525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66525)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd08d162f8255bfd).
 
@@ -1930,7 +1930,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3055)
 
-  Источник: [expat.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-977) · [Адаптер LMX: document.lm2:66543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
+  Источник: [expat.h:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-977) · [LMX adapter: document.lm2:66543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_c03f745c58a8484e).
 
@@ -1984,7 +1984,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:3032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3032)
 
-  Источник: [expat.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-974) · [Адаптер LMX: document.lm2:66543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543) · [elements.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-109)
+  Источник: [expat.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-974) · [LMX adapter: document.lm2:66543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66543) · [elements.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_34b7ef32abb4b031).
 
@@ -2022,7 +2022,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2931)
 
-  Источник: [expat.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-950) · [Адаптер LMX: document.lm2:66493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493) · [elements.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
+  Источник: [expat.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-950) · [LMX adapter: document.lm2:66493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66493) · [elements.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-110)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_73a8f7b613882994).
 
@@ -2040,7 +2040,7 @@ ReadHeading:
 
   **Реализация C:** [xmlparse.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2923)
 
-  Источник: [expat.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-868) · [Адаптер LMX: document.lm2:67168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67168)
+  Источник: [expat.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-868) · [LMX adapter: document.lm2:67168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67168)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_e4b7490eea144f01).
 
@@ -2107,7 +2107,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:3078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3078)
 
-  Источник: [expat.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1014) · [Адаптер LMX: document.lm2:67157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67157) · [element_declarations.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-183)
+  Источник: [expat.h:1014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1014) · [LMX adapter: document.lm2:67157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67157) · [element_declarations.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felement_declarations.c&lang=ru#line-183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_87474315b2bf15c3).
 
@@ -2125,7 +2125,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2040)
 
-  Источник: [expat.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-761) · [Адаптер LMX: document.lm2:66534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66534)
+  Источник: [expat.h:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-761) · [LMX adapter: document.lm2:66534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66534)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_373d980f444c88ae).
 
@@ -2163,7 +2163,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2725)
 
-  Источник: [expat.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-793) · [Адаптер LMX: document.lm2:67101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67101) · [elements.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-90)
+  Источник: [expat.h:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-793) · [LMX adapter: document.lm2:67101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67101) · [elements.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fexpat%2Fexamples%2Felements.c&lang=ru#line-90)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_bb3ecd4e78be4eec).
 
@@ -2181,7 +2181,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2738)
 
-  Источник: [expat.h:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-797) · [Адаптер LMX: document.lm2:67244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67244)
+  Источник: [expat.h:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-797) · [LMX adapter: document.lm2:67244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67244)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_98c2d91e795620fc).
 
@@ -2199,7 +2199,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:2054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2054)
 
-  Источник: [expat.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-779) · [Адаптер LMX: document.lm2:66511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
+  Источник: [expat.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-779) · [LMX adapter: document.lm2:66511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_85a480f05b1d394b).
 
@@ -2233,7 +2233,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2979)
 
-  Источник: [expat.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1005) · [Адаптер LMX: document.lm2:67230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67230)
+  Источник: [expat.h:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1005) · [LMX adapter: document.lm2:67230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67230)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_dd8288bf54fed455).
 
@@ -2251,7 +2251,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:3529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3529)
 
-  Источник: [expat.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1107) · [Адаптер LMX: document.lm2:67016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67016)
+  Источник: [expat.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1107) · [LMX adapter: document.lm2:67016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67016)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_714bed509313ae45).
 
@@ -2269,7 +2269,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:3556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3556)
 
-  Источник: [expat.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1110) · [Адаптер LMX: document.lm2:67030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67030)
+  Источник: [expat.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1110) · [LMX adapter: document.lm2:67030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_10a19c4c3251c35f).
 
@@ -2287,7 +2287,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3585)
 
-  Источник: [expat.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1113) · [Адаптер LMX: document.lm2:67044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67044)
+  Источник: [expat.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1113) · [LMX adapter: document.lm2:67044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_165a7bd9809470a1).
 
@@ -2318,7 +2318,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-2047)
 
-  Источник: [expat.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-770) · [Адаптер LMX: document.lm2:66511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
+  Источник: [expat.h:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-770) · [LMX adapter: document.lm2:66511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-66511)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7ecae66ef4559ba7).
 
@@ -2336,7 +2336,7 @@ XmlLine:
 
   **Реализация C:** [xmlparse.c:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fxmlparse.c&lang=ru#line-3108)
 
-  Источник: [expat.h:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1027) · [Адаптер LMX: document.lm2:67136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67136)
+  Источник: [expat.h:1027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fexpat%2Flib%2Fexpat.h&lang=ru#line-1027) · [LMX adapter: document.lm2:67136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67136)
 
   [Полная справка](../../docs/core_catalog/bindings/help/xlsxio_expat.ru.md#method-capi_7704fc04908fea29).
 
@@ -2399,7 +2399,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-76)
 
-  Источник: [ezxml.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-75) · [ezxml.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-93) · [Адаптер LMX: document.lm2:67629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67629)
+  Источник: [ezxml.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-75) · [ezxml.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-93) · [LMX adapter: document.lm2:67629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d40db43917262b03).
 
@@ -2434,7 +2434,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-966)
 
-  Источник: [ezxml.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-965) · [ezxml.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:67577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67577)
+  Источник: [ezxml.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-965) · [ezxml.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-150) · [LMX adapter: document.lm2:67577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67577)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_23e3cb58bf89e52b).
 
@@ -2461,7 +2461,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-827)
 
-  Источник: [ezxml.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-826) · [ezxml.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:67587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67587)
+  Источник: [ezxml.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-826) · [ezxml.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-115) · [LMX adapter: document.lm2:67587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67587)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_faee904cba24c597).
 
@@ -2488,7 +2488,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-784)
 
-  Источник: [ezxml.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-783) · [ezxml.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-112) · [Адаптер LMX: document.lm2:67607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67607)
+  Источник: [ezxml.c:783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-783) · [ezxml.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-112) · [LMX adapter: document.lm2:67607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67607)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_29727c81456c35c2).
 
@@ -2531,7 +2531,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-69)
 
-  Источник: [ezxml.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-67) · [ezxml.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-83) · [Адаптер LMX: document.lm2:67723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67723)
+  Источник: [ezxml.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-67) · [ezxml.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-83) · [LMX adapter: document.lm2:67723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67723)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_e808c9fb7010b0a3).
 
@@ -2551,7 +2551,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-849)
 
-  Источник: [ezxml.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-848) · [ezxml.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-153) · [Адаптер LMX: document.lm2:67709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67709)
+  Источник: [ezxml.c:848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-848) · [ezxml.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-153) · [LMX adapter: document.lm2:67709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67709)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_6f2046823b043242).
 
@@ -2571,7 +2571,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-834)
 
-  Источник: [ezxml.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-833) · [ezxml.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:67566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67566)
+  Источник: [ezxml.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-833) · [ezxml.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-118) · [LMX adapter: document.lm2:67566](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67566)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_9bc2d779acaa09fb).
 
@@ -2598,7 +2598,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-124)
 
-  Источник: [ezxml.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-122) · [ezxml.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-108) · [Адаптер LMX: document.lm2:67653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67653)
+  Источник: [ezxml.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-122) · [ezxml.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-108) · [LMX adapter: document.lm2:67653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_98090be0e798bf9f).
 
@@ -2618,7 +2618,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-918)
 
-  Источник: [ezxml.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-916) · [ezxml.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-139) · [Адаптер LMX: document.lm2:67678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67678)
+  Источник: [ezxml.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-916) · [ezxml.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-139) · [LMX adapter: document.lm2:67678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67678)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_de5b4a1fa60dd301).
 
@@ -2638,7 +2638,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-959)
 
-  Источник: [ezxml.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-958) · [ezxml.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:67737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67737)
+  Источник: [ezxml.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-958) · [ezxml.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-147) · [LMX adapter: document.lm2:67737](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67737)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_bbe2b58e6c125af7).
 
@@ -2658,7 +2658,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-907)
 
-  Источник: [ezxml.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-906) · [ezxml.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-132) · [Адаптер LMX: document.lm2:67665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67665)
+  Источник: [ezxml.c:906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-906) · [ezxml.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-132) · [LMX adapter: document.lm2:67665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67665)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_d1e703225cac16c7).
 
@@ -2678,7 +2678,7 @@ XmlLine:
 
   **Реализация C:** [ezxml.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-745)
 
-  Источник: [ezxml.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-743) · [ezxml.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:67597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67597)
+  Источник: [ezxml.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.c&lang=ru#line-743) · [ezxml.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fezxml%2Fezxml.h&lang=ru#line-104) · [LMX adapter: document.lm2:67597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67597)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_ezxml.ru.md#method-capi_3f78ca0b18a71760).
 
@@ -2734,7 +2734,7 @@ XmlLine:
 
   **Реализация C:** [md4c-html.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.c&lang=ru#line-618)
 
-  Источник: [md4c-html.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-43) · [Адаптер LMX: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090) · [md4c-html.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
+  Источник: [md4c-html.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-43) · [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090) · [md4c-html.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59) · [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_md4c.ru.md#method-capi_cc00007eea7cd145).
 
@@ -2780,7 +2780,7 @@ XmlLine:
 
   **Реализация C:** [yxml.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
 
-  Источник: [yxml.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-137) · [Адаптер LMX: document.lm2:68189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189) · [yxml.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:68189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189)
+  Источник: [yxml.h:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-137) · [LMX adapter: document.lm2:68189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189) · [yxml.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-143) · [LMX adapter: document.lm2:68189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68189)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_23a6863cfadd7c26).
 
@@ -2798,7 +2798,7 @@ XmlLine:
 
   **Реализация C:** [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
-  Источник: [yxml.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:68175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68175) · [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
+  Источник: [yxml.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-131) · [LMX adapter: document.lm2:68175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68175) · [yxml.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_9ebfdf3b6695c6fa).
 
@@ -2816,9 +2816,9 @@ XmlLine:
   document\markup\yxml\yxml_symlen(input_x input_s)
   ```
 
-  **Реализация в заголовке:** [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
+  **Реализация в заголовке:** [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
 
-  Источник: [yxml.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [Адаптер LMX: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147) · [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
+  Источник: [yxml.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [LMX adapter: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147) · [yxml.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_yxml.ru.md#method-capi_0a12629201f8dfec).
 
@@ -2907,7 +2907,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [parser.c:4177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-4177)
 
-  Источник: [gumbo.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-664) · [Адаптер LMX: document.lm2:67962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67962) · [gumbo.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [Адаптер LMX: document.lm2:67962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67962)
+  Источник: [gumbo.h:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-664) · [LMX adapter: document.lm2:67962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67962) · [gumbo.h:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-665) · [LMX adapter: document.lm2:67962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67962)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_be734616003b04fd).
 
@@ -2927,7 +2927,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [attribute.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fattribute.c&lang=ru#line-28)
 
-  Источник: [gumbo.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:67975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67975) · [gumbo.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:67975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67975)
+  Источник: [gumbo.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-280) · [LMX adapter: document.lm2:67975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67975) · [gumbo.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-285) · [LMX adapter: document.lm2:67975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67975)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_ae6679635bb5e163).
 
@@ -2956,7 +2956,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [parser.c:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fparser.c&lang=ru#line-1671)
 
-  Источник: [gumbo.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-186) · [Адаптер LMX: document.lm2:68020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68020) · [gumbo.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [Адаптер LMX: document.lm2:68020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68020)
+  Источник: [gumbo.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-186) · [LMX adapter: document.lm2:68020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68020) · [gumbo.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-198) · [LMX adapter: document.lm2:68020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68020)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_dd70a688154d68a9).
 
@@ -2976,7 +2976,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [tag.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-35)
 
-  Источник: [gumbo.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-167) · [Адаптер LMX: document.lm2:67885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67885) · [gumbo.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [Адаптер LMX: document.lm2:67885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67885)
+  Источник: [gumbo.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-167) · [LMX adapter: document.lm2:67885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67885) · [gumbo.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-172) · [LMX adapter: document.lm2:67885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_0e1e4b31c44256f7).
 
@@ -2996,7 +2996,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [string_piece.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-30)
 
-  Источник: [gumbo.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-99) · [Адаптер LMX: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002) · [gumbo.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [Адаптер LMX: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002)
+  Источник: [gumbo.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-99) · [LMX adapter: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002) · [gumbo.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-103) · [LMX adapter: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_cafcbfab56552dae).
 
@@ -3016,7 +3016,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [string_piece.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fstring_piece.c&lang=ru#line-36)
 
-  Источник: [gumbo.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-106) · [Адаптер LMX: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002) · [gumbo.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [Адаптер LMX: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002)
+  Источник: [gumbo.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-106) · [LMX adapter: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002) · [gumbo.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-110) · [LMX adapter: document.lm2:68002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68002)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b28737df7f011191).
 
@@ -3051,7 +3051,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [tag.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-93)
 
-  Источник: [gumbo.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-200) · [Адаптер LMX: document.lm2:67908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67908) · [gumbo.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:67908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67908)
+  Источник: [gumbo.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-200) · [LMX adapter: document.lm2:67908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67908) · [gumbo.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-204) · [LMX adapter: document.lm2:67908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67908)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_1e16ec3fea535930).
 
@@ -3071,7 +3071,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [tag.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-40)
 
-  Источник: [gumbo.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-174) · [Адаптер LMX: document.lm2:67989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989) · [gumbo.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [Адаптер LMX: document.lm2:67989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989)
+  Источник: [gumbo.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-174) · [LMX adapter: document.lm2:67989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989) · [gumbo.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-184) · [LMX adapter: document.lm2:67989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67989)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_7888b70b8f37675f).
 
@@ -3089,7 +3089,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [tag.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Ftag.c&lang=ru#line-80)
 
-  Источник: [gumbo.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [Адаптер LMX: document.lm2:67920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67920)
+  Источник: [gumbo.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-205) · [LMX adapter: document.lm2:67920](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67920)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_b63b50c074d02711).
 
@@ -3109,7 +3109,7 @@ Gumbo различает исходное написание тега и нор�
 
   **Реализация C:** [vector.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fvector.c&lang=ru#line-85)
 
-  Источник: [gumbo.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:67932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67932) · [gumbo.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [Адаптер LMX: document.lm2:67932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67932)
+  Источник: [gumbo.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-138) · [LMX adapter: document.lm2:67932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67932) · [gumbo.h:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgumbo%2Fsrc%2Fgumbo.h&lang=ru#line-142) · [LMX adapter: document.lm2:67932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67932)
 
   [Полная справка](../../docs/core_catalog/bindings/help/documents_gumbo.ru.md#method-capi_2671948aec07e0bd).
 

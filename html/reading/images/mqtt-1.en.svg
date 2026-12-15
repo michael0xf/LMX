@@ -1,35 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">The publisher need not list recipients</title>
 <desc id="description">The broker matches a publication topic against interested clients’ subscriptions.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">The publisher need not list recipients</tspan>
 </text>
-<line x1="256" y1="260" x2="345.22" y2="260" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<line x1="565.885" y1="217" x2="656" y2="178.59" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<line x1="571" y1="260" x2="650.22" y2="260" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<line x1="565.885" y1="303" x2="656" y2="341.41" stroke="#24324a" stroke-width="4" marker-end="url(#arrow)"/>
-<rect x="48" y="218" width="204" height="84" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
-<text x="150" y="267.92" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="256" y1="260" x2="345.22" y2="260" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="565.885" y1="217" x2="656" y2="178.59" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="571" y1="260" x2="650.22" y2="260" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<line x1="565.885" y1="303" x2="656" y2="341.41" stroke="#172a43" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="48" y="218" width="204" height="84" rx="15" fill="#59b4ca" stroke="#172a43" stroke-width="5"/>
+<text x="150" y="267.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="150" dy="0">Sensor</tspan>
 </text>
-<rect x="363" y="218" width="204" height="84" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
-<text x="465" y="267.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="363" y="218" width="204" height="84" rx="15" fill="#d8b365" stroke="#172a43" stroke-width="5"/>
+<text x="465" y="267.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="465" dy="0">Broker</tspan>
 </text>
-<rect x="668" y="88" width="204" height="84" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
-<text x="770" y="137.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="668" y="88" width="204" height="84" rx="15" fill="#8cb27b" stroke="#172a43" stroke-width="5"/>
+<text x="770" y="137.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="770" dy="0">Display</tspan>
 </text>
-<rect x="668" y="218" width="204" height="84" rx="15" fill="#ad94ef" stroke="#24324a" stroke-width="5"/>
-<text x="770" y="267.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="668" y="218" width="204" height="84" rx="15" fill="#ac94ca" stroke="#172a43" stroke-width="5"/>
+<text x="770" y="267.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="770" dy="0">Logger</tspan>
 </text>
-<rect x="668" y="348" width="204" height="84" rx="15" fill="#ef7774" stroke="#24324a" stroke-width="5"/>
-<text x="770" y="397.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="668" y="348" width="204" height="84" rx="15" fill="#d17c82" stroke="#172a43" stroke-width="5"/>
+<text x="770" y="397.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="770" dy="0">Controller</tspan>
 </text>
 </g>

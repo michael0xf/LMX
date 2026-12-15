@@ -4,15 +4,15 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `net\ssh`.
 
 Установите SSH-сеанс, проверьте ключ удалённой стороны и выполните аутентификацию пользователя. Затем открывайте каналы команд или передачи данных; SFTP предоставляет отдельный набор файловых операций поверх сеанса.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L29354) | Подключения SSH2, удалённые команды и передача файлов по SCP и SFTP. |
+| libssh2 | [Справка](../../docs/core_catalog/bindings/systems_libssh2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L29354) | Подключения SSH2, удалённые команды и передача файлов по SCP и SFTP. |
 
 ## Содержание
 
@@ -60,7 +60,7 @@
 
   **Реализация C:** [keepalive.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-46)
 
-  Источник: [keepalive.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-43) · [libssh2.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1459) · [Адаптер LMX: net.lm2:30532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30532)
+  Источник: [keepalive.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-43) · [libssh2.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1459) · [LMX adapter: net.lm2:30532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30532)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_922b44198dec93cf).
 
@@ -93,7 +93,7 @@
 
   **Реализация C:** [session.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-390)
 
-  Источник: [session.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-386) · [libssh2.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-662) · [Адаптер LMX: net.lm2:30167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30167)
+  Источник: [session.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-386) · [libssh2.h:662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-662) · [LMX adapter: net.lm2:30167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30167)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d49326b6895bfa61).
 
@@ -136,7 +136,7 @@
 
   **Реализация C:** [session.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-492)
 
-  Источник: [session.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-485) · [libssh2.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-656) · [Адаптер LMX: net.lm2:30517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30517)
+  Источник: [session.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-485) · [libssh2.h:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-656) · [LMX adapter: net.lm2:30517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30517)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_41d2708655d39350).
 
@@ -183,7 +183,7 @@
 
   **Реализация C:** [session.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1464)
 
-  Источник: [session.c:1458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1458) · [libssh2.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-988) · [Адаптер LMX: net.lm2:30407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30407)
+  Источник: [session.c:1458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1458) · [libssh2.h:988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-988) · [LMX adapter: net.lm2:30407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30407)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dec40dc1cf20fe86).
 
@@ -212,7 +212,7 @@
 
   **Реализация C:** [session.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1406)
 
-  Источник: [session.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1397) · [libssh2.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-699) · [Адаптер LMX: net.lm2:30443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30443)
+  Источник: [session.c:1397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1397) · [libssh2.h:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-699) · [LMX adapter: net.lm2:30443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_08db38349e9ff476).
 
@@ -239,7 +239,7 @@
 
   **Реализация C:** [session.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1507)
 
-  Источник: [session.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1501) · [libssh2.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-999) · [Адаптер LMX: net.lm2:30560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30560)
+  Источник: [session.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1501) · [libssh2.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-999) · [LMX adapter: net.lm2:30560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_206ddc39c1b4d003).
 
@@ -266,7 +266,7 @@
 
   **Реализация C:** [session.c:1486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1486)
 
-  Источник: [session.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1480) · [libssh2.h:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-995) · [Адаптер LMX: net.lm2:30560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30560)
+  Источник: [session.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1480) · [libssh2.h:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-995) · [LMX adapter: net.lm2:30560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30560)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3c73ef10426fa31a).
 
@@ -304,7 +304,7 @@
 
   **Реализация C:** [keepalive.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkeepalive.c&lang=ru#line-58)
 
-  Источник: [libssh2.h:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1476) · [Адаптер LMX: net.lm2:30605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30605) · [libssh2.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1484) · [Адаптер LMX: net.lm2:30605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30605)
+  Источник: [libssh2.h:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1476) · [LMX adapter: net.lm2:30605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30605) · [libssh2.h:1484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1484) · [LMX adapter: net.lm2:30605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30605)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b3e06160e6e38e7b).
 
@@ -324,7 +324,7 @@
 
   **Реализация C:** [session.c:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1327)
 
-  Источник: [session.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1323) · [libssh2.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-651) · [Адаптер LMX: net.lm2:31239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31239)
+  Источник: [session.c:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1323) · [libssh2.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-651) · [LMX adapter: net.lm2:31239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31239)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_47aa38ff0fa10c0f).
 
@@ -344,7 +344,7 @@
 
   **Реализация C:** [session.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1244)
 
-  Источник: [session.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1240) · [libssh2.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-674) · [Адаптер LMX: net.lm2:30472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30472)
+  Источник: [session.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1240) · [libssh2.h:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-674) · [LMX adapter: net.lm2:30472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2a6c5a7294a0702).
 
@@ -373,7 +373,7 @@
 
   **Реализация C:** [session.c:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1421)
 
-  Источник: [session.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1414) · [libssh2.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-704) · [Адаптер LMX: net.lm2:30503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30503)
+  Источник: [session.c:1414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1414) · [libssh2.h:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-704) · [LMX adapter: net.lm2:30503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30503)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b1ea56fab3b87cda).
 
@@ -426,7 +426,7 @@
 
   **Реализация C:** [session.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-874)
 
-  Источник: [session.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-865) · [libssh2.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-672) · [Адаптер LMX: net.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30546)
+  Источник: [session.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-865) · [libssh2.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-672) · [LMX adapter: net.lm2:30546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30546)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0f77e79cdd32c328).
 
@@ -473,7 +473,7 @@
 
   **Реализация C:** [session.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1392)
 
-  Источник: [session.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1387) · [libssh2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-698) · [Адаптер LMX: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
+  Источник: [session.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1387) · [libssh2.h:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-698) · [LMX adapter: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3ec512da8f82916d).
 
@@ -520,7 +520,7 @@
 
   **Реализация C:** [session.c:1339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1339)
 
-  Источник: [session.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1332) · [libssh2.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-695) · [Адаптер LMX: net.lm2:30631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30631)
+  Источник: [session.c:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1332) · [libssh2.h:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-695) · [LMX adapter: net.lm2:30631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30631)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0ce0e800cd9a0091).
 
@@ -540,7 +540,7 @@
 
   **Реализация C:** [kex.c:4192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4192)
 
-  Источник: [kex.c:4188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4188) · [libssh2.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-690) · [Адаптер LMX: net.lm2:30457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30457)
+  Источник: [kex.c:4188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4188) · [libssh2.h:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-690) · [LMX adapter: net.lm2:30457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30457)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_719b0229e833d928).
 
@@ -569,7 +569,7 @@
 
   **Реализация C:** [session.c:1264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1264)
 
-  Источник: [session.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1256) · [libssh2.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-693) · [Адаптер LMX: net.lm2:30430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30430)
+  Источник: [session.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1256) · [libssh2.h:693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-693) · [LMX adapter: net.lm2:30430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_acda8a99e838a70d).
 
@@ -625,7 +625,7 @@
 
   **Реализация C:** [kex.c:4331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4331)
 
-  Источник: [kex.c:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4325) · [libssh2.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-630) · [Адаптер LMX: net.lm2:30488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30488)
+  Источник: [kex.c:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4325) · [libssh2.h:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-630) · [LMX adapter: net.lm2:30488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30488)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cfa87105ea531c6e).
 
@@ -663,7 +663,7 @@
 
   **Реализация C:** [session.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1948)
 
-  Источник: [session.c:1943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1943) · [libssh2.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-706) · [Адаптер LMX: net.lm2:31138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31138)
+  Источник: [session.c:1943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1943) · [libssh2.h:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-706) · [LMX adapter: net.lm2:31138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6e6338cbe1ee54d4).
 
@@ -690,7 +690,7 @@
 
   **Реализация C:** [session.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1474)
 
-  Источник: [session.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1469) · [libssh2.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-990) · [Адаптер LMX: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
+  Источник: [session.c:1469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1469) · [libssh2.h:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-990) · [LMX adapter: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a6a231b558cfc21e).
 
@@ -717,7 +717,7 @@
 
   **Реализация C:** [session.c:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1520)
 
-  Источник: [session.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1515) · [libssh2.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1001) · [Адаптер LMX: net.lm2:31183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31183)
+  Источник: [session.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1515) · [libssh2.h:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1001) · [LMX adapter: net.lm2:31183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4b844768fb82112d).
 
@@ -744,7 +744,7 @@
 
   **Реализация C:** [session.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1496)
 
-  Источник: [session.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1491) · [libssh2.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-997) · [Адаптер LMX: net.lm2:31183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31183)
+  Источник: [session.c:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1491) · [libssh2.h:997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-997) · [LMX adapter: net.lm2:31183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31183)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_9804452fd85ac2ba).
 
@@ -830,7 +830,7 @@ IsNonblocking:
 
   **Реализация C:** [session.c:1176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1176)
 
-  Источник: [session.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1169) · [libssh2.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-682) · [Адаптер LMX: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
+  Источник: [session.c:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1169) · [libssh2.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-682) · [LMX adapter: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b648ae195fcbd073).
 
@@ -919,7 +919,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-816)
 
-  Источник: [agent.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-808) · [libssh2.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1355) · [Адаптер LMX: net.lm2:31010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31010)
+  Источник: [agent.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-808) · [libssh2.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1355) · [LMX adapter: net.lm2:31010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f4a34fad7704030c).
 
@@ -954,7 +954,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-970)
 
-  Источник: [agent.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-962) · [libssh2.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1421) · [Адаптер LMX: net.lm2:31010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31010)
+  Источник: [agent.c:962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-962) · [libssh2.h:1421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1421) · [LMX adapter: net.lm2:31010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ecb223bb7401e6e).
 
@@ -989,7 +989,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-836)
 
-  Источник: [agent.c:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-828) · [libssh2.h:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1365) · [Адаптер LMX: net.lm2:31010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31010)
+  Источник: [agent.c:828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-828) · [libssh2.h:1365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1365) · [LMX adapter: net.lm2:31010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31010)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3b175b5881bd333f).
 
@@ -1024,7 +1024,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-919)
 
-  Источник: [agent.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-911) · [libssh2.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1404) · [Адаптер LMX: net.lm2:29601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29601)
+  Источник: [agent.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-911) · [libssh2.h:1404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1404) · [LMX adapter: net.lm2:29601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29601)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c14b67e02db40f2d).
 
@@ -1059,7 +1059,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-889)
 
-  Источник: [agent.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-881) · [libssh2.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1392) · [Адаптер LMX: net.lm2:29570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29570)
+  Источник: [agent.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-881) · [libssh2.h:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1392) · [LMX adapter: net.lm2:29570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29570)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cef5e4bd797a009c).
 
@@ -1086,7 +1086,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1222)
 
-  Источник: [channel.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1213) · [libssh2.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-883) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1213) · [libssh2.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-883) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1a92a97867dee381).
 
@@ -1133,7 +1133,7 @@ IsNonblocking:
 
   **Реализация C:** [hostkey.c:1392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1392)
 
-  Источник: [hostkey.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1383) · [libssh2.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-684) · [Адаптер LMX: net.lm2:30418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30418)
+  Источник: [hostkey.c:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1383) · [libssh2.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-684) · [LMX adapter: net.lm2:30418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30418)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b29d195275c1b6a0).
 
@@ -1171,7 +1171,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-284)
 
-  Источник: [knownhost.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-261) · [libssh2.h:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1158) · [Адаптер LMX: net.lm2:29910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29910)
+  Источник: [knownhost.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-261) · [libssh2.h:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1158) · [LMX adapter: net.lm2:29910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29910)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_25c6910a61a3edcb).
 
@@ -1229,7 +1229,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-322)
 
-  Источник: [knownhost.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-294) · [libssh2.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1164) · [Адаптер LMX: net.lm2:29885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29885)
+  Источник: [knownhost.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-294) · [libssh2.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1164) · [LMX adapter: net.lm2:29885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29885)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b36be01363a6c0ad).
 
@@ -1280,7 +1280,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-518)
 
-  Источник: [knownhost.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-499) · [libssh2.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1199) · [Адаптер LMX: net.lm2:29931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29931)
+  Источник: [knownhost.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-499) · [libssh2.h:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1199) · [LMX adapter: net.lm2:29931](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29931)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_7dabfdfc1ca7606c).
 
@@ -1342,7 +1342,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-551)
 
-  Источник: [knownhost.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-527) · [libssh2.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1229) · [Адаптер LMX: net.lm2:29977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29977)
+  Источник: [knownhost.c:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-527) · [libssh2.h:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1229) · [LMX adapter: net.lm2:29977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29977)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bf9e2b984771692).
 
@@ -1373,7 +1373,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-569)
 
-  Источник: [knownhost.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-562) · [libssh2.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1238) · [Адаптер LMX: net.lm2:30038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30038)
+  Источник: [knownhost.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-562) · [libssh2.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1238) · [LMX adapter: net.lm2:30038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30038)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2bfbf83ba1fdf475).
 
@@ -1430,7 +1430,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-960)
 
-  Источник: [knownhost.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-950) · [libssh2.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1270) · [Адаптер LMX: net.lm2:29954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29954)
+  Источник: [knownhost.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-950) · [libssh2.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1270) · [LMX adapter: net.lm2:29954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29954)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_fb03d0be8dc139a2).
 
@@ -1483,7 +1483,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-879)
 
-  Источник: [knownhost.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-850) · [libssh2.h:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1258) · [Адаптер LMX: net.lm2:30004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30004)
+  Источник: [knownhost.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-850) · [libssh2.h:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1258) · [LMX adapter: net.lm2:30004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30004)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_3d2af56b34609659).
 
@@ -1536,7 +1536,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1200)
 
-  Источник: [knownhost.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1194) · [libssh2.h:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1306) · [Адаптер LMX: net.lm2:29954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29954)
+  Источник: [knownhost.c:1194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1194) · [libssh2.h:1306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1306) · [LMX adapter: net.lm2:29954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29954)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2c138bfd0cd9a675).
 
@@ -1567,7 +1567,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:1177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1177)
 
-  Источник: [libssh2.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1287) · [Адаптер LMX: net.lm2:30052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30052) · [libssh2.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1300) · [Адаптер LMX: net.lm2:30052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30052)
+  Источник: [libssh2.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1287) · [LMX adapter: net.lm2:30052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30052) · [libssh2.h:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1300) · [LMX adapter: net.lm2:30052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30052)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_959f615e4685c70b).
 
@@ -1594,7 +1594,7 @@ IsNonblocking:
 
   **Реализация C:** [publickey.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-589)
 
-  Источник: [publickey.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-583) · [libssh2_publickey.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-90) · [Адаптер LMX: net.lm2:30090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30090)
+  Источник: [publickey.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-583) · [libssh2_publickey.h:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-90) · [LMX adapter: net.lm2:30090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30090)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c8fc0a4d736106dd).
 
@@ -1614,7 +1614,7 @@ IsNonblocking:
 
   **Реализация C:** [publickey.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-822)
 
-  Источник: [publickey.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-818) · [libssh2_publickey.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-115) · [Адаптер LMX: net.lm2:30151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30151)
+  Источник: [publickey.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-818) · [libssh2_publickey.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-115) · [LMX adapter: net.lm2:30151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30151)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b5dba35622047202).
 
@@ -1634,7 +1634,7 @@ IsNonblocking:
 
   **Реализация C:** [publickey.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-737)
 
-  Источник: [publickey.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-732) · [libssh2_publickey.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-104) · [Адаптер LMX: net.lm2:30117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30117)
+  Источник: [publickey.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-732) · [libssh2_publickey.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-104) · [LMX adapter: net.lm2:30117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30117)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_787cf16e0a8d3973).
 
@@ -1681,7 +1681,7 @@ IsNonblocking:
 
   **Реализация C:** [hostkey.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1479)
 
-  Источник: [hostkey.c:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1472) · [libssh2.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-687) · [Адаптер LMX: net.lm2:30687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30687)
+  Источник: [hostkey.c:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fhostkey.c&lang=ru#line-1472) · [libssh2.h:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-687) · [LMX adapter: net.lm2:30687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30687)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1ca62bf4663872fe).
 
@@ -1716,7 +1716,7 @@ IsNonblocking:
 
   **Реализация C:** [userauth.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-278)
 
-  Источник: [userauth.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-271) · [libssh2.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-714) · [Адаптер LMX: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
+  Источник: [userauth.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-271) · [libssh2.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-714) · [LMX adapter: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dcbe8b7dab6343f5).
 
@@ -1744,7 +1744,7 @@ IsNonblocking:
 
   **Реализация C:** [userauth.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-254)
 
-  Источник: [userauth.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-247) · [libssh2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-712) · [Адаптер LMX: net.lm2:30618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30618)
+  Источник: [userauth.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-247) · [libssh2.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-712) · [LMX adapter: net.lm2:30618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30618)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2f63f6fe3c1e96a0).
 
@@ -1764,7 +1764,7 @@ IsNonblocking:
 
   **Реализация C:** [userauth.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-1239)
 
-  Источник: [userauth.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-1235) · [libssh2.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-756) · [Адаптер LMX: net.lm2:30348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30348)
+  Источник: [userauth.c:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-1235) · [libssh2.h:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-756) · [LMX adapter: net.lm2:30348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30348)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_7f2103dcb411aac4).
 
@@ -1776,7 +1776,7 @@ IsNonblocking:
 
   response_callback снабжен заполненным array подсказок библиотеки, но клиент должен выделить и заполнить отдельные ответы. array ответов уже выделен. Данные ответов будут освобождены libssh2 после возврата callback, но до последующего вызова callback.
 
-  **Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+  **Форма вызова `libssh2_userauth_keyboard_interactive_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -1838,7 +1838,7 @@ IsNonblocking:
 
   **Реализация C:** [userauth.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-238)
 
-  Источник: [userauth.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-230) · [libssh2.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-708) · [Адаптер LMX: net.lm2:30314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30314)
+  Источник: [userauth.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-230) · [libssh2.h:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-708) · [LMX adapter: net.lm2:30314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30314)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_39c7acb5656ff490).
 
@@ -1850,7 +1850,7 @@ IsNonblocking:
 
   libssh2_userauth_password_ex
 
-  **Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+  **Форма вызова `libssh2_userauth_password_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -1873,7 +1873,7 @@ IsNonblocking:
 
   libssh2_userauth_publickey_ex Аутентификация с использованием внешней callback.
 
-  **Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+  **Форма вызова `libssh2_userauth_publickey`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   **Реализация C:** [userauth.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2072)
 
@@ -1897,7 +1897,7 @@ IsNonblocking:
 
   **Реализация C:** [userauth.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2047)
 
-  Источник: [userauth.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2043) · [libssh2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-732) · [Адаптер LMX: net.lm2:30329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30329)
+  Источник: [userauth.c:2043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2043) · [libssh2.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-732) · [LMX adapter: net.lm2:30329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30329)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4c6e8a25c016e258).
 
@@ -1917,7 +1917,7 @@ IsNonblocking:
 
   **Реализация C:** [userauth.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2017)
 
-  Источник: [userauth.c:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2013) · [libssh2.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-779) · [Адаптер LMX: net.lm2:30289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30289)
+  Источник: [userauth.c:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2013) · [libssh2.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-779) · [LMX adapter: net.lm2:30289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30289)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_53d7382f4479ca49).
 
@@ -1929,7 +1929,7 @@ IsNonblocking:
 
   libssh2_userauth_publickey_sk
 
-  **Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+  **Форма вызова `libssh2_userauth_publickey_sk`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   <details>
   <summary>Подробности из документации библиотеки</summary>
@@ -1980,7 +1980,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-984)
 
-  Источник: [agent.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-977) · [libssh2.h:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1431) · [Адаптер LMX: net.lm2:31032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31032)
+  Источник: [agent.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-977) · [libssh2.h:1431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1431) · [LMX adapter: net.lm2:31032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31032)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a612651f2d8bd1a7).
 
@@ -2031,7 +2031,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-602)
 
-  Источник: [knownhost.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-595) · [libssh2.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1249) · [Адаптер LMX: net.lm2:31095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31095)
+  Источник: [knownhost.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-595) · [libssh2.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1249) · [LMX adapter: net.lm2:31095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31095)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_16a9392296e547b5).
 
@@ -2051,7 +2051,7 @@ IsNonblocking:
 
   **Реализация C:** [publickey.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1222)
 
-  Источник: [publickey.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1218) · [libssh2_publickey.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-119) · [Адаптер LMX: net.lm2:30138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30138)
+  Источник: [publickey.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1218) · [libssh2_publickey.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-119) · [LMX adapter: net.lm2:30138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_12c83ff6bd789d63).
 
@@ -2082,7 +2082,7 @@ IsNonblocking:
 
   **Реализация C:** [publickey.c:1248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1248)
 
-  Источник: [publickey.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1244) · [libssh2_publickey.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-122) · [Адаптер LMX: net.lm2:31126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31126)
+  Источник: [publickey.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1244) · [libssh2_publickey.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-122) · [LMX adapter: net.lm2:31126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31126)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4a312f4dbe0b3300).
 
@@ -2125,7 +2125,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-857)
 
-  Источник: [agent.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-844) · [libssh2.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1375) · [Адаптер LMX: net.lm2:29585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29585)
+  Источник: [agent.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-844) · [libssh2.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1375) · [LMX adapter: net.lm2:29585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29585)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c8fb2fa8cd8e04e5).
 
@@ -2168,7 +2168,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1029)
 
-  Источник: [agent.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1023) · [libssh2.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1450) · [Адаптер LMX: net.lm2:31000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31000)
+  Источник: [agent.c:1023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1023) · [libssh2.h:1450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1450) · [LMX adapter: net.lm2:31000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31000)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6278d81e00628fa5).
 
@@ -2202,7 +2202,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:1257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1257)
 
-  Источник: [knownhost.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1245) · [libssh2.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1319) · [Адаптер LMX: net.lm2:30021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30021)
+  Источник: [knownhost.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-1245) · [libssh2.h:1319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1319) · [LMX adapter: net.lm2:30021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30021)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_df235e6d19d02f1c).
 
@@ -2251,7 +2251,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-784)
 
-  Источник: [agent.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-777) · [libssh2.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1346) · [Адаптер LMX: net.lm2:31199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31199)
+  Источник: [agent.c:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-777) · [libssh2.h:1346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1346) · [LMX adapter: net.lm2:31199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31199)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_227f387c01fc0796).
 
@@ -2302,7 +2302,7 @@ IsNonblocking:
 
   **Реализация C:** [knownhost.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-94)
 
-  Источник: [knownhost.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-87) · [libssh2.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1103) · [Адаптер LMX: net.lm2:31209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31209)
+  Источник: [knownhost.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fknownhost.c&lang=ru#line-87) · [libssh2.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1103) · [LMX adapter: net.lm2:31209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31209)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_6c838e22d303555a).
 
@@ -2331,7 +2331,7 @@ IsNonblocking:
 
   **Реализация C:** [publickey.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-572)
 
-  Источник: [publickey.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-566) · [libssh2_publickey.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-85) · [Адаптер LMX: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31219)
+  Источник: [publickey.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-566) · [libssh2_publickey.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_publickey.h&lang=ru#line-85) · [LMX adapter: net.lm2:31219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31219)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_46bcbc15085bfab4).
 
@@ -2381,7 +2381,7 @@ IsNonblocking:
 
   **Реализация C:** [agent.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-1005)
 
-  Источник: [agent.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-998) · [libssh2.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1440) · [Адаптер LMX: net.lm2:29558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29558)
+  Источник: [agent.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fagent.c&lang=ru#line-998) · [libssh2.h:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1440) · [LMX adapter: net.lm2:29558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29558)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ac1ee00684dbfb77).
 
@@ -2439,7 +2439,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2735)
 
-  Источник: [channel.c:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2729) · [libssh2.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1045) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:2729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2729) · [libssh2.h:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1045) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_29cb60341dd84180).
 
@@ -2499,7 +2499,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2902)
 
-  Источник: [channel.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2893) · [libssh2.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1047) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2893) · [libssh2.h:1047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1047) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f1699f30b1988a24).
 
@@ -2526,7 +2526,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2796)
 
-  Источник: [channel.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2790) · [libssh2.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1046) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2790) · [libssh2.h:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1046) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bc98da778b57d7d3).
 
@@ -2567,7 +2567,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-521)
 
-  Источник: [channel.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-515) · [libssh2.h:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-856) · [Адаптер LMX: net.lm2:30180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30180)
+  Источник: [channel.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-515) · [libssh2.h:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-856) · [LMX adapter: net.lm2:30180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30180)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5b4de338abe80f04).
 
@@ -2594,7 +2594,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-443)
 
-  Источник: [channel.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-437) · [libssh2.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-850) · [Адаптер LMX: net.lm2:30196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30196)
+  Источник: [channel.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-437) · [libssh2.h:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-850) · [LMX adapter: net.lm2:30196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30196)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0d07ae9c9df07499).
 
@@ -2632,7 +2632,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2544)
 
-  Источник: [channel.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2538) · [libssh2.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1043) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:2538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2538) · [libssh2.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1043) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4bbed693c5d12453).
 
@@ -2659,7 +2659,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1768)
 
-  Источник: [channel.c:1761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1761) · [libssh2.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1028) · [Адаптер LMX: net.lm2:29736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29736)
+  Источник: [channel.c:1761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1761) · [libssh2.h:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1028) · [LMX adapter: net.lm2:29736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29736)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c7a3771913413b26).
 
@@ -2686,7 +2686,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-865)
 
-  Источник: [channel.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-859) · [libssh2.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-870) · [Адаптер LMX: net.lm2:31115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31115)
+  Источник: [channel.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-859) · [libssh2.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-870) · [LMX adapter: net.lm2:31115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31115)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a7569e0363015ed4).
 
@@ -2715,7 +2715,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-809)
 
-  Источник: [channel.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-800) · [libssh2.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-867) · [Адаптер LMX: net.lm2:31105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31105)
+  Источник: [channel.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-800) · [libssh2.h:867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-867) · [LMX adapter: net.lm2:31105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31105)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_84ab3728bf1adf4e).
 
@@ -2742,7 +2742,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-696)
 
-  Источник: [channel.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-690) · [libssh2.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-861) · [Адаптер LMX: net.lm2:30235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30235)
+  Источник: [channel.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-690) · [libssh2.h:861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-861) · [LMX adapter: net.lm2:30235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30235)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_646dc8de5f49b8cb).
 
@@ -2788,7 +2788,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2028)
 
-  Источник: [channel.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2023) · [libssh2.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1008) · [Адаптер LMX: net.lm2:29724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29724)
+  Источник: [channel.c:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2023) · [libssh2.h:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1008) · [LMX adapter: net.lm2:29724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29724)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_efdfa59577d4b8a1).
 
@@ -2817,7 +2817,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-358)
 
-  Источник: [channel.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-352) · [libssh2.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-835) · [Адаптер LMX: net.lm2:30374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30374)
+  Источник: [channel.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-352) · [libssh2.h:835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-835) · [LMX adapter: net.lm2:30374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30374)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8795cf0e3701a886).
 
@@ -2844,7 +2844,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1634)
 
-  Источник: [channel.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1628) · [libssh2.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-922) · [Адаптер LMX: net.lm2:29640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29640)
+  Источник: [channel.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1628) · [libssh2.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-922) · [LMX adapter: net.lm2:29640](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29640)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ae41489e08b6da18).
 
@@ -2876,7 +2876,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2242)
 
-  Источник: [channel.c:2227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2227) · [libssh2.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-938) · [Адаптер LMX: net.lm2:29799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29799)
+  Источник: [channel.c:2227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2227) · [libssh2.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-938) · [LMX adapter: net.lm2:29799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29799)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_201906a64d697ce9).
 
@@ -2933,7 +2933,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1979)
 
-  Источник: [channel.c:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1967) · [libssh2.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-966) · [Адаптер LMX: net.lm2:29867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29867)
+  Источник: [channel.c:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1967) · [libssh2.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-966) · [LMX adapter: net.lm2:29867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29867)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_557b5bc57d5cd720).
 
@@ -2953,7 +2953,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1272)
 
-  Источник: [channel.c:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1267) · [libssh2.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-885) · [Адаптер LMX: net.lm2:29677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29677)
+  Источник: [channel.c:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1267) · [libssh2.h:885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-885) · [LMX adapter: net.lm2:29677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29677)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d46838c0bd6285d1).
 
@@ -2980,7 +2980,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2527)
 
-  Источник: [channel.c:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2521) · [libssh2.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1042) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2521) · [libssh2.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1042) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c7dea1e9c895aacf).
 
@@ -2998,7 +2998,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-3063)
 
-  Источник: [libssh2.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-916) · [Адаптер LMX: net.lm2:29626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29626)
+  Источник: [libssh2.h:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-916) · [LMX adapter: net.lm2:29626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29626)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_617e229cdc8a9574).
 
@@ -3025,7 +3025,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2635)
 
-  Источник: [channel.c:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2629) · [libssh2.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1044) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2629) · [libssh2.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1044) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f4f7fb14a0a26456).
 
@@ -3043,7 +3043,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2922)
 
-  Источник: [libssh2.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-952) · [Адаптер LMX: net.lm2:29853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29853)
+  Источник: [libssh2.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-952) · [LMX adapter: net.lm2:29853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29853)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_00a091b3db677d48).
 
@@ -3070,7 +3070,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2978)
 
-  Источник: [channel.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2969) · [libssh2.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-983) · [Адаптер LMX: net.lm2:29839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29839)
+  Источник: [channel.c:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2969) · [libssh2.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-983) · [LMX adapter: net.lm2:29839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29839)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_98c75183f8d2440e).
 
@@ -3097,7 +3097,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2476)
 
-  Источник: [channel.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2470) · [libssh2.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-971) · [Адаптер LMX: net.lm2:29767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29767)
+  Источник: [channel.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2470) · [libssh2.h:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-971) · [LMX adapter: net.lm2:29767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29767)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_33ed26c8697e55d6).
 
@@ -3117,7 +3117,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1504)
 
-  Источник: [channel.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1499) · [libssh2.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-908) · [Адаптер LMX: net.lm2:29749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29749)
+  Источник: [channel.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1499) · [libssh2.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-908) · [LMX adapter: net.lm2:29749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29749)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_313bc317232d20b7).
 
@@ -3144,7 +3144,7 @@ IsNonblocking:
 
   **Реализация C:** [session.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1532)
 
-  Источник: [session.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1525) · [libssh2.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-948) · [Адаптер LMX: net.lm2:29712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29712)
+  Источник: [session.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1525) · [libssh2.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-948) · [LMX adapter: net.lm2:29712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29712)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_ced40319b1b973c0).
 
@@ -3202,7 +3202,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1808)
 
-  Источник: [channel.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1797) · [libssh2.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1035) · [Адаптер LMX: net.lm2:29816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29816)
+  Источник: [channel.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1797) · [libssh2.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1035) · [LMX adapter: net.lm2:29816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29816)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c869d83719fe01ea).
 
@@ -3249,7 +3249,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1789)
 
-  Источник: [channel.c:1780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1780) · [libssh2.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1034) · [Адаптер LMX: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
+  Источник: [channel.c:1780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1780) · [libssh2.h:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1034) · [LMX adapter: net.lm2:31042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31042)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_8c6a767239004f0c).
 
@@ -3267,7 +3267,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1348)
 
-  Источник: [libssh2.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-901) · [Адаптер LMX: net.lm2:29784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29784)
+  Источник: [libssh2.h:901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-901) · [LMX adapter: net.lm2:29784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29784)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b28aafd557264b20).
 
@@ -3299,7 +3299,7 @@ IsNonblocking:
 
   **Реализация C:** [sftp.c:3968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3968)
 
-  Источник: [sftp.c:3964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3964) · [libssh2_sftp.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-226) · [Адаптер LMX: net.lm2:31260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31260)
+  Источник: [sftp.c:3964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3964) · [libssh2_sftp.h:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-226) · [LMX adapter: net.lm2:31260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31260)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1f9eb3e647267e4f).
 
@@ -3348,7 +3348,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:1657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1657)
 
-  Источник: [channel.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1650) · [libssh2.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-992) · [Адаптер LMX: net.lm2:29701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29701)
+  Источник: [channel.c:1650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1650) · [libssh2.h:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-992) · [LMX adapter: net.lm2:29701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29701)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_076f159eff9774af).
 
@@ -3375,7 +3375,7 @@ IsNonblocking:
 
   **Реализация C:** [channel.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-992)
 
-  Источник: [channel.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-986) · [libssh2.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-872) · [Адаптер LMX: net.lm2:29658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29658)
+  Источник: [channel.c:986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-986) · [libssh2.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-872) · [LMX adapter: net.lm2:29658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a893b43d8abf410e).
 
@@ -3447,7 +3447,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [scp.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-842)
 
-  Источник: [scp.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-834) · [libssh2.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1055) · [Адаптер LMX: net.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30274)
+  Источник: [scp.c:834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-834) · [libssh2.h:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1055) · [LMX adapter: net.lm2:30274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30274)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_10b582d6f0c5d488).
 
@@ -3474,7 +3474,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [scp.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1178)
 
-  Источник: [scp.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1172) · [libssh2.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1064) · [Адаптер LMX: net.lm2:30215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30215)
+  Источник: [scp.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1172) · [libssh2.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1064) · [LMX adapter: net.lm2:30215](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30215)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f7c5ff43bfaa6a6e).
 
@@ -3501,7 +3501,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [scp.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1162)
 
-  Источник: [scp.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1156) · [libssh2.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1059) · [Адаптер LMX: net.lm2:30254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30254)
+  Источник: [scp.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fscp.c&lang=ru#line-1156) · [libssh2.h:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1059) · [LMX adapter: net.lm2:30254](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30254)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bdd56adb547cf008).
 
@@ -3548,7 +3548,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [session.c:1938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1938)
 
-  Источник: [session.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1930) · [libssh2.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-702) · [Адаптер LMX: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
+  Источник: [session.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1930) · [libssh2.h:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-702) · [LMX adapter: net.lm2:31148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31148)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_155648a6f97585a5).
 
@@ -3568,7 +3568,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2527)
 
-  Источник: [sftp.c:2523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2523) · [libssh2_sftp.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-283) · [Адаптер LMX: net.lm2:30729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30729)
+  Источник: [sftp.c:2523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2523) · [libssh2_sftp.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-283) · [LMX adapter: net.lm2:30729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30729)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bcd4fd3e5b3d0d83).
 
@@ -3588,7 +3588,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3277)
 
-  Источник: [sftp.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3272) · [libssh2_sftp.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30745)
+  Источник: [sftp.c:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3272) · [libssh2_sftp.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-321) · [LMX adapter: net.lm2:30745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30745)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4271df1d8bf7937a).
 
@@ -3608,7 +3608,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2403)
 
-  Источник: [sftp.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2399) · [libssh2_sftp.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-269) · [Адаптер LMX: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31281)
+  Источник: [sftp.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2399) · [libssh2_sftp.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-269) · [LMX adapter: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_e5b955b2b6204c5a).
 
@@ -3648,7 +3648,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3956)
 
-  Источник: [sftp.c:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3952) · [libssh2_sftp.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-225) · [Адаптер LMX: net.lm2:31270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31270)
+  Источник: [sftp.c:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3952) · [libssh2_sftp.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-225) · [LMX adapter: net.lm2:31270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31270)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_2179e8f3ca5e952b).
 
@@ -3668,7 +3668,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3532)
 
-  Источник: [sftp.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3528) · [libssh2_sftp.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-329) · [Адаптер LMX: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30922)
+  Источник: [sftp.c:3528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3528) · [libssh2_sftp.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-329) · [LMX adapter: net.lm2:30922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30922)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4b193c5b48d3f857).
 
@@ -3695,7 +3695,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:1364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1364)
 
-  Источник: [sftp.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1361) · [libssh2_sftp.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-228) · [Адаптер LMX: net.lm2:30961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30961)
+  Источник: [sftp.c:1361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1361) · [libssh2_sftp.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-228) · [LMX adapter: net.lm2:30961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30961)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_447cc4fe1e29752f).
 
@@ -3715,7 +3715,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1382)
 
-  Источник: [sftp.c:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1379) · [libssh2_sftp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-244) · [Адаптер LMX: net.lm2:30826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30826)
+  Источник: [sftp.c:1379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1379) · [libssh2_sftp.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-244) · [LMX adapter: net.lm2:30826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30826)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_85130bc48d4a9b2e).
 
@@ -3735,7 +3735,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3137)
 
-  Источник: [sftp.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3132) · [libssh2_sftp.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-306) · [Адаптер LMX: net.lm2:30787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30787)
+  Источник: [sftp.c:3132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3132) · [libssh2_sftp.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-306) · [LMX adapter: net.lm2:30787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30787)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_825dc0350b0b3808).
 
@@ -3775,7 +3775,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1797)
 
-  Источник: [sftp.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1793) · [libssh2_sftp.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-255) · [Адаптер LMX: net.lm2:30760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30760)
+  Источник: [sftp.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1793) · [libssh2_sftp.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-255) · [LMX adapter: net.lm2:30760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30760)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_93a9ba4deae5aca9).
 
@@ -3785,7 +3785,7 @@ SFTP и SCP задают файловый обмен с собственными
 
 - [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
 
-  **Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело нативного адаптера и допуск к вызову для этого сохранённого контракта ещё не сформированы.
+  **Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
   **Реализация C:** [sftp.c:2030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2030)
 
@@ -3816,7 +3816,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3007)
 
-  Источник: [sftp.c:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3003) · [libssh2_sftp.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-291) · [Адаптер LMX: net.lm2:30880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30880)
+  Источник: [sftp.c:3003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3003) · [libssh2_sftp.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-291) · [LMX adapter: net.lm2:30880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_0a968e5e684d38e2).
 
@@ -3836,7 +3836,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3636)
 
-  Источник: [sftp.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3632) · [libssh2_sftp.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-335) · [Адаптер LMX: net.lm2:30865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30865)
+  Источник: [sftp.c:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3632) · [libssh2_sftp.h:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-335) · [LMX adapter: net.lm2:30865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30865)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_4ad12504d74337fe).
 
@@ -3856,7 +3856,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2569)
 
-  Источник: [sftp.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2565) · [libssh2_sftp.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-275) · [Адаптер LMX: net.lm2:30775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30775)
+  Источник: [sftp.c:2565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2565) · [libssh2_sftp.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-275) · [LMX adapter: net.lm2:30775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30775)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b6a32bd3b0c4746a).
 
@@ -3876,7 +3876,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2543)
 
-  Источник: [sftp.c:2539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2539) · [libssh2_sftp.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-276) · [Адаптер LMX: net.lm2:30717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30717)
+  Источник: [sftp.c:2539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2539) · [libssh2_sftp.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-276) · [LMX adapter: net.lm2:30717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30717)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5d90aa1cc207e87c).
 
@@ -3896,7 +3896,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3777)
 
-  Источник: [sftp.c:3773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3773) · [libssh2_sftp.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-341) · [Адаптер LMX: net.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30902)
+  Источник: [sftp.c:3773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3773) · [libssh2_sftp.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-341) · [LMX adapter: net.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30902)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_5ba3b6e6b339c446).
 
@@ -3916,7 +3916,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3412)
 
-  Источник: [sftp.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3407) · [libssh2_sftp.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-324) · [Адаптер LMX: net.lm2:30807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30807)
+  Источник: [sftp.c:3407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3407) · [libssh2_sftp.h:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-324) · [LMX adapter: net.lm2:30807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30807)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_84afa6da9808c7ce).
 
@@ -3936,7 +3936,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:3939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3939)
 
-  Источник: [sftp.c:3935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3935) · [libssh2_sftp.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-356) · [Адаптер LMX: net.lm2:30939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30939)
+  Источник: [sftp.c:3935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3935) · [libssh2_sftp.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-356) · [LMX adapter: net.lm2:30939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30939)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_a3007cba8463940d).
 
@@ -3968,7 +3968,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2578)
 
-  Источник: [sftp.c:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2574) · [libssh2_sftp.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-280) · [Адаптер LMX: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31307)
+  Источник: [sftp.c:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2574) · [libssh2_sftp.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-280) · [LMX adapter: net.lm2:31307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31307)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_94d3e65703ee3026).
 
@@ -3988,7 +3988,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2593)
 
-  Источник: [sftp.c:2589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2589) · [libssh2_sftp.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-281) · [Адаптер LMX: net.lm2:31297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31297)
+  Источник: [sftp.c:2589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2589) · [libssh2_sftp.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-281) · [LMX adapter: net.lm2:31297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31297)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b507f35658462b24).
 
@@ -4008,7 +4008,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2868)
 
-  Источник: [sftp.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2864) · [libssh2_sftp.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-315) · [Адаптер LMX: net.lm2:30851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30851)
+  Источник: [sftp.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2864) · [libssh2_sftp.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-315) · [LMX adapter: net.lm2:30851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30851)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_c5b364146b72541b).
 
@@ -4028,7 +4028,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2298)
 
-  Источник: [sftp.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2294) · [libssh2_sftp.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-267) · [Адаптер LMX: net.lm2:30702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30702)
+  Источник: [sftp.c:2294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2294) · [libssh2_sftp.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-267) · [LMX adapter: net.lm2:30702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30702)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_f73e2d46aa018fb8).
 
@@ -4061,7 +4061,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:2766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2766)
 
-  Источник: [sftp.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2760) · [libssh2_sftp.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-271) · [Адаптер LMX: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31281)
+  Источник: [sftp.c:2760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2760) · [libssh2_sftp.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-271) · [LMX adapter: net.lm2:31281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31281)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_e16496f5ee64722b).
 
@@ -4112,7 +4112,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1129)
 
-  Источник: [sftp.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1125) · [libssh2_sftp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-224) · [Адаптер LMX: net.lm2:31250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31250)
+  Источник: [sftp.c:1125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1125) · [libssh2_sftp.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-224) · [LMX adapter: net.lm2:31250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31250)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_366f8f706ec4ad61).
 
@@ -4177,7 +4177,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [sftp.c:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1034)
 
-  Источник: [sftp.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1031) · [libssh2_sftp.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-222) · [Адаптер LMX: net.lm2:31229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31229)
+  Источник: [sftp.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1031) · [libssh2_sftp.h:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2_sftp.h&lang=ru#line-222) · [LMX adapter: net.lm2:31229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31229)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_dcb0478dd26d6763).
 
@@ -4235,7 +4235,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [misc.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-361)
 
-  Источник: [misc.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-356) · [libssh2.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1070) · [Адаптер LMX: net.lm2:30648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30648)
+  Источник: [misc.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-356) · [libssh2.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1070) · [LMX adapter: net.lm2:30648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30648)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_cf3ddf31bace3461).
 
@@ -4253,7 +4253,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [version.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=ru#line-51)
 
-  Источник: [libssh2.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1088) · [Адаптер LMX: net.lm2:30982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30982)
+  Источник: [libssh2.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1088) · [LMX adapter: net.lm2:30982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30982)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2ae6c00b02086bd).
 
@@ -4300,7 +4300,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [global.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-60)
 
-  Источник: [libssh2.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-616) · [Адаптер LMX: net.lm2:30990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30990) · [libssh2.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-621) · [Адаптер LMX: net.lm2:30990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30990)
+  Источник: [libssh2.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-616) · [LMX adapter: net.lm2:30990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30990) · [libssh2.h:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-621) · [LMX adapter: net.lm2:30990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30990)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_1b35217636878d6a).
 
@@ -4329,7 +4329,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [misc.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-512)
 
-  Источник: [misc.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-509) · [libssh2.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-623) · [Адаптер LMX: net.lm2:30579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30579)
+  Источник: [misc.c:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-509) · [libssh2.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-623) · [LMX adapter: net.lm2:30579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30579)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_09cc2e799c91c792).
 
@@ -4382,7 +4382,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [global.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fglobal.c&lang=ru#line-47)
 
-  Источник: [libssh2.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-600) · [Адаптер LMX: net.lm2:29538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29538) · [libssh2.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-614) · [Адаптер LMX: net.lm2:29538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29538)
+  Источник: [libssh2.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-600) · [LMX adapter: net.lm2:29538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29538) · [libssh2.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-614) · [LMX adapter: net.lm2:29538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29538)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d2e2a72555aba9ee).
 
@@ -4445,7 +4445,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [session.c:1596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1596)
 
-  Источник: [session.c:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1590) · [libssh2.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-820) · [Адаптер LMX: net.lm2:30074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30074)
+  Источник: [session.c:1590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1590) · [libssh2.h:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-820) · [LMX adapter: net.lm2:30074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30074)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_11a50de4e7a9fece).
 
@@ -4463,7 +4463,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [userauth.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-903)
 
-  Источник: [libssh2.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-442) · [Адаптер LMX: net.lm2:30667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30667)
+  Источник: [libssh2.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-442) · [LMX adapter: net.lm2:30667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30667)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_bab9f4e3f5f3c953).
 
@@ -4503,7 +4503,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C — варианты исходников:** [misc.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-521) · [misc.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-603)
 
-  Источник: [libssh2.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1487) · [Адаптер LMX: net.lm2:30395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30395) · [libssh2.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1491) · [Адаптер LMX: net.lm2:30395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30395)
+  Источник: [libssh2.h:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1487) · [LMX adapter: net.lm2:30395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30395) · [libssh2.h:1491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1491) · [LMX adapter: net.lm2:30395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30395)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_b2920da4f2ecf27d).
 
@@ -4521,7 +4521,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C — варианты исходников:** [misc.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-528) · [misc.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-611)
 
-  Источник: [libssh2.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1506) · [Адаптер LMX: net.lm2:30591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30591)
+  Источник: [libssh2.h:1506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1506) · [LMX adapter: net.lm2:30591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-30591)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_d3d7d932e64b5a15).
 
@@ -4551,7 +4551,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   **Реализация C:** [version.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=ru#line-43)
 
-  Источник: [libssh2.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1076) · [Адаптер LMX: net.lm2:29548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29548)
+  Источник: [libssh2.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Finclude%2Flibssh2.h&lang=ru#line-1076) · [LMX adapter: net.lm2:29548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29548)
 
   [Полная справка](../../docs/core_catalog/bindings/help/systems_libssh2.ru.md#method-capi_9de08b4af9d25c94).
 

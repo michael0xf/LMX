@@ -4,7 +4,7 @@ Encoding and parsing — the libsodium and Mbed TLS libraries.
 
 [All operator groups](../operators.en.md) · [Cryptography](crypto.en.md)
 
-Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
 Group: `crypto`.
 

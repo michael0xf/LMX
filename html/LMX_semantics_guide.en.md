@@ -717,7 +717,7 @@ The arrow can also be called by its exact name: `` `->`(tokens := (int int int))
 
 The priority of `::` equals assignment priority, while the arrow has addition priority. The arrow signature therefore forms first in fFlat, allowing the outer parentheses to be omitted. A DATA template supplies the same kind of requirements: `x :int f()` contributes int without calling f, and an ordinary nested Structure adds no input. Names and defaults are not part of signature identity.
 
-Both signature descriptions—DATA and type sequences—use the same positional compatibility rule. It applies to storage, argument supply, return, satisfies, signature inspection and constructing adapter methods. A compatible method retains its ordinary calling behavior; signature names denote its input positions. [Signature forms](LMX_semantics.en.md#fn-forms-equivalent)
+Both signature descriptions—DATA and type sequences—use the same positional compatibility rule. It applies to storage, argument supply, return, satisfies, signature inspection and constructing **adapters**, methods that arrange a call to another target, for example by binding some arguments in advance. A compatible method retains its ordinary calling behavior; signature names denote its input positions. [Signature forms](LMX_semantics.en.md#fn-forms-equivalent)
 
 <a id="removed-builtins"></a>
 <a id="shadowing-levels"></a>

@@ -1,4 +1,4 @@
-"""The two reading trees retain every static parent at both ends of a leaf."""
+"""Reading parents stay at both ends; documentation parents stay only below."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -20,9 +20,11 @@ class ReadingRouteTests(unittest.TestCase):
                 for i in range(count)]
 
     def page(self, navigation):
-        return ("# Контрольные суммы\n\n" + TOP_ANCHOR + "\n\n" + navigation + "\n\n"
-                + CONTENT_ANCHOR + "\n\nОбъяснение.\n\n" + SOURCES_ANCHOR
-                + "\n\nИсточники и лицензии.\n\n" + BOTTOM_ANCHOR + "\n\n" + navigation + "\n")
+        top = render_parent_links(self.reading, self.documentation(), from_document=self.topic,
+                                  language="ru", include_documentation=False)
+        return ("# Контрольные суммы\n\n" + TOP_ANCHOR + "\n\n" + top + "\n\n"
+                + CONTENT_ANCHOR + "\n\nОбъяснение.\n\n" + BOTTOM_ANCHOR
+                + "\n\n" + navigation + "\n\n" + SOURCES_ANCHOR + "\n\nИсточники и лицензии.\n")
 
     def test_exact_repository_target_and_anchor_survive_nested_page_location(self):
         url = reader_url("docs/core_catalog/bindings/help/base_zlib.md", "en", "adler32",
@@ -56,7 +58,8 @@ class ReadingRouteTests(unittest.TestCase):
         self.assertNotIn("reading-from", nav)
         result = validate_parent_links(self.page(nav), self.reading, origins,
                                        from_document=self.topic, language="ru")
-        self.assertEqual(result, {"reading_parents": 1, "documentation_parents": 2, "copies": 2})
+        self.assertEqual(result, {"reading_parents": 1, "documentation_parents": 2,
+                                  "reading_copies": 2, "documentation_copies": 1})
 
     def test_large_parent_set_is_collapsed_without_omitting_any_static_link(self):
         origins = self.documentation(350)
@@ -71,12 +74,12 @@ class ReadingRouteTests(unittest.TestCase):
                                        from_document=self.topic, language="ru")
         self.assertEqual(result["documentation_parents"], 351)
 
-    def test_missing_footer_parent_or_content_after_footer_is_rejected(self):
+    def test_missing_footer_parent_or_unlisted_navigation_is_rejected(self):
         origins = self.documentation(2)
         nav = render_parent_links(self.reading, origins, from_document=self.topic, language="ru")
         good = self.page(nav)
         broken = good.rsplit("#method-1", 1)
-        for text in ("#not-a-parent".join(broken), good + "Unlisted navigation\n",
+        for text in ("#not-a-parent".join(broken), good.replace(SOURCES_ANCHOR, "Unlisted navigation\n" + SOURCES_ANCHOR),
                      good.replace(BOTTOM_ANCHOR, "")):
             with self.subTest(text=text[-60:]), self.assertRaises(ValueError):
                 validate_parent_links(text, self.reading, origins,

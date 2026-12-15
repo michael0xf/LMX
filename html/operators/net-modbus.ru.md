@@ -4,15 +4,15 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `net\modbus`.
 
 Modbus обращается к битам и регистрам устройства по адресу и номеру функции. Выберите транспорт и адрес узла, затем задайте диапазон чтения или записи. Параметры ожидания и контрольная сумма относятся к обмену, а не к значению регистра.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/net.lm2#L26439) | Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. |
+| nanoMODBUS | [Справка](../../docs/core_catalog/bindings/control_extra_nanomodbus.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/net.lm2#L26439) | Клиентские и серверные операции Modbus RTU/TCP с транспортными функциями приложения. |
 
 ## Содержание
 
@@ -47,7 +47,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1989)
 
-  Источник: [nanomodbus.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-352) · [Адаптер LMX: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653) · [nanomodbus.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-360) · [Адаптер LMX: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653)
+  Источник: [nanomodbus.h:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-352) · [LMX adapter: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653) · [nanomodbus.h:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-360) · [LMX adapter: net.lm2:26653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26653)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_6333411f696f30d9).
 
@@ -69,7 +69,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2357)
 
-  Источник: [nanomodbus.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-510) · [Адаптер LMX: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784) · [nanomodbus.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-518) · [Адаптер LMX: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784)
+  Источник: [nanomodbus.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-510) · [LMX adapter: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784) · [nanomodbus.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-518) · [LMX adapter: net.lm2:26784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26784)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_16c74b04ce969c29).
 
@@ -91,7 +91,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2249)
 
-  Источник: [nanomodbus.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-469) · [Адаптер LMX: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518) · [nanomodbus.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-478) · [Адаптер LMX: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518)
+  Источник: [nanomodbus.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-469) · [LMX adapter: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518) · [nanomodbus.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-478) · [LMX adapter: net.lm2:26518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26518)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ffb2855e26f471c4).
 
@@ -113,7 +113,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2321)
 
-  Источник: [nanomodbus.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-494) · [Адаптер LMX: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823) · [nanomodbus.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-506) · [Адаптер LMX: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823)
+  Источник: [nanomodbus.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-494) · [LMX adapter: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823) · [nanomodbus.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-506) · [LMX adapter: net.lm2:26823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26823)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_78416b4a0135c0fb).
 
@@ -135,7 +135,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2285)
 
-  Источник: [nanomodbus.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-481) · [Адаптер LMX: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498) · [nanomodbus.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-491) · [Адаптер LMX: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498)
+  Источник: [nanomodbus.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-481) · [LMX adapter: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498) · [nanomodbus.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-491) · [LMX adapter: net.lm2:26498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26498)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_eaa752d188749f18).
 
@@ -157,7 +157,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1994)
 
-  Источник: [nanomodbus.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-362) · [Адаптер LMX: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669) · [nanomodbus.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-370) · [Адаптер LMX: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669)
+  Источник: [nanomodbus.h:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-362) · [LMX adapter: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669) · [nanomodbus.h:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-370) · [LMX adapter: net.lm2:26669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26669)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_896bc9e7db416b69).
 
@@ -179,7 +179,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2141)
 
-  Источник: [nanomodbus.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-430) · [Адаптер LMX: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713) · [nanomodbus.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-439) · [Адаптер LMX: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713)
+  Источник: [nanomodbus.h:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-430) · [LMX adapter: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713) · [nanomodbus.h:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-439) · [LMX adapter: net.lm2:26713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9e0077755d086aae).
 
@@ -201,7 +201,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2021)
 
-  Источник: [nanomodbus.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-372) · [Адаптер LMX: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-380) · [Адаптер LMX: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
+  Источник: [nanomodbus.h:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-372) · [LMX adapter: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-380) · [LMX adapter: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3c2112b0822b51ca).
 
@@ -223,7 +223,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2026)
 
-  Источник: [nanomodbus.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-382) · [Адаптер LMX: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-390) · [Адаптер LMX: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
+  Источник: [nanomodbus.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-382) · [LMX adapter: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686) · [nanomodbus.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-390) · [LMX adapter: net.lm2:26686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26686)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_8743e02e095efe8b).
 
@@ -245,7 +245,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2206)
 
-  Источник: [nanomodbus.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-454) · [Адаптер LMX: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732) · [nanomodbus.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-465) · [Адаптер LMX: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732)
+  Источник: [nanomodbus.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-454) · [LMX adapter: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732) · [nanomodbus.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-465) · [LMX adapter: net.lm2:26732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26732)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_14ee930cb1545d43).
 
@@ -284,7 +284,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2390)
 
-  Источник: [nanomodbus.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-531) · [Адаптер LMX: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552) · [nanomodbus.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-538) · [Адаптер LMX: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552)
+  Источник: [nanomodbus.h:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-531) · [LMX adapter: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552) · [nanomodbus.h:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-538) · [LMX adapter: net.lm2:26552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c6ee27c00e06ebbe).
 
@@ -304,7 +304,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-252)
 
-  Источник: [nanomodbus.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-278) · [Адаптер LMX: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-285) · [Адаптер LMX: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
+  Источник: [nanomodbus.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-278) · [LMX adapter: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-285) · [LMX adapter: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_649c240b0b841837).
 
@@ -336,7 +336,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2376)
 
-  Источник: [nanomodbus.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-520) · [Адаптер LMX: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766) · [nanomodbus.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-529) · [Адаптер LMX: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766)
+  Источник: [nanomodbus.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-520) · [LMX adapter: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766) · [nanomodbus.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-529) · [LMX adapter: net.lm2:26766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26766)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_0b3db436a56508fa).
 
@@ -358,7 +358,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2171)
 
-  Источник: [nanomodbus.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-442) · [Адаптер LMX: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634) · [nanomodbus.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-451) · [Адаптер LMX: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634)
+  Источник: [nanomodbus.h:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-442) · [LMX adapter: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634) · [nanomodbus.h:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-451) · [LMX adapter: net.lm2:26634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_79551df3b5374d3f).
 
@@ -380,7 +380,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2073)
 
-  Источник: [nanomodbus.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-410) · [Адаптер LMX: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600) · [nanomodbus.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-418) · [Адаптер LMX: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600)
+  Источник: [nanomodbus.h:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-410) · [LMX adapter: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600) · [nanomodbus.h:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-418) · [LMX adapter: net.lm2:26600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26600)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_5869c1097fc90d25).
 
@@ -402,7 +402,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2107)
 
-  Источник: [nanomodbus.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-420) · [Адаптер LMX: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617) · [nanomodbus.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-428) · [Адаптер LMX: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617)
+  Источник: [nanomodbus.h:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-420) · [LMX adapter: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617) · [nanomodbus.h:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-428) · [LMX adapter: net.lm2:26617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26617)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_d598ed73619d0437).
 
@@ -441,7 +441,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2031)
 
-  Источник: [nanomodbus.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-392) · [Адаптер LMX: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569) · [nanomodbus.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-399) · [Адаптер LMX: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569)
+  Источник: [nanomodbus.h:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-392) · [LMX adapter: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569) · [nanomodbus.h:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-399) · [LMX adapter: net.lm2:26569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26569)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_429f92611ca5076b).
 
@@ -463,7 +463,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2053)
 
-  Источник: [nanomodbus.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-401) · [Адаптер LMX: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585) · [nanomodbus.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-408) · [Адаптер LMX: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585)
+  Источник: [nanomodbus.h:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-401) · [LMX adapter: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585) · [nanomodbus.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-408) · [LMX adapter: net.lm2:26585](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26585)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9660b78995c131cb).
 
@@ -494,7 +494,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1895)
 
-  Источник: [nanomodbus.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-305) · [Адаптер LMX: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860) · [nanomodbus.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-308) · [Адаптер LMX: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860)
+  Источник: [nanomodbus.h:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-305) · [LMX adapter: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860) · [nanomodbus.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-308) · [LMX adapter: net.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26860)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_63c99a8e5a69fb81).
 
@@ -516,7 +516,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1961)
 
-  Источник: [nanomodbus.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-338) · [Адаптер LMX: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537) · [nanomodbus.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-344) · [Адаптер LMX: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537)
+  Источник: [nanomodbus.h:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-338) · [LMX adapter: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537) · [nanomodbus.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-344) · [LMX adapter: net.lm2:26537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26537)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_fa0c996e9eac46f4).
 
@@ -536,7 +536,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-281)
 
-  Источник: [nanomodbus.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-541) · [Адаптер LMX: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443) · [nanomodbus.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-546) · [Адаптер LMX: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443)
+  Источник: [nanomodbus.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-541) · [LMX adapter: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443) · [nanomodbus.h:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-546) · [LMX adapter: net.lm2:26443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_bce7824b23c58671).
 
@@ -581,7 +581,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-262)
 
-  Источник: [nanomodbus.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-293) · [Адаптер LMX: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870) · [nanomodbus.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-296) · [Адаптер LMX: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870)
+  Источник: [nanomodbus.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-293) · [LMX adapter: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870) · [nanomodbus.h:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-296) · [LMX adapter: net.lm2:26870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_148e00fd8ed9464d).
 
@@ -603,7 +603,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1901)
 
-  Источник: [nanomodbus.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-310) · [Адаптер LMX: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803) · [nanomodbus.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-318) · [Адаптер LMX: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803)
+  Источник: [nanomodbus.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-310) · [LMX adapter: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803) · [nanomodbus.h:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-318) · [LMX adapter: net.lm2:26803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26803)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c00a582f5b2df6c3).
 
@@ -625,7 +625,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1920)
 
-  Источник: [nanomodbus.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-321) · [Адаптер LMX: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880) · [nanomodbus.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-328) · [Адаптер LMX: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880)
+  Источник: [nanomodbus.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-321) · [LMX adapter: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880) · [nanomodbus.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-328) · [LMX adapter: net.lm2:26880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26880)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_346021da5466ae43).
 
@@ -645,7 +645,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-257)
 
-  Источник: [nanomodbus.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-287) · [Адаптер LMX: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-291) · [Адаптер LMX: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
+  Источник: [nanomodbus.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-287) · [LMX adapter: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458) · [nanomodbus.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-291) · [LMX adapter: net.lm2:26458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_e5d2ecb1ab826809).
 
@@ -665,7 +665,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1954)
 
-  Источник: [nanomodbus.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-330) · [Адаптер LMX: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479) · [nanomodbus.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-334) · [Адаптер LMX: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
+  Источник: [nanomodbus.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-330) · [LMX adapter: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479) · [nanomodbus.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-334) · [LMX adapter: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_ef6d0e3a2b01d6ec).
 
@@ -685,7 +685,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-271)
 
-  Источник: [nanomodbus.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-346) · [Адаптер LMX: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754) · [nanomodbus.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-350) · [Адаптер LMX: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754)
+  Источник: [nanomodbus.h:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-346) · [LMX adapter: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754) · [nanomodbus.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-350) · [LMX adapter: net.lm2:26754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26754)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_9843b2b70f975cfa).
 
@@ -705,7 +705,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-276)
 
-  Источник: [nanomodbus.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-298) · [Адаптер LMX: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479) · [nanomodbus.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-302) · [Адаптер LMX: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
+  Источник: [nanomodbus.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-298) · [LMX adapter: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479) · [nanomodbus.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-302) · [LMX adapter: net.lm2:26479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26479)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_c0fef3744b773109).
 
@@ -739,7 +739,7 @@ Modbus обращается к битам и регистрам устройст
 
   **Реализация C:** [nanomodbus.c:2418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2418)
 
-  Источник: [nanomodbus.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-549) · [Адаптер LMX: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848) · [nanomodbus.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-554) · [Адаптер LMX: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848)
+  Источник: [nanomodbus.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-549) · [LMX adapter: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848) · [nanomodbus.h:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.h&lang=ru#line-554) · [LMX adapter: net.lm2:26848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26848)
 
   [Полная справка](../../docs/core_catalog/bindings/help/control_extra_nanomodbus.ru.md#method-capi_3ba89788dff69a56).
 

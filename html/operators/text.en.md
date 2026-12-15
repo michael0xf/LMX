@@ -4,7 +4,7 @@ Text — the Apache APR, Embedded Artistry libc, gb, LibWapcaplet, Ryū, SDL 3, 
 
 [All operator groups](../operators.en.md)
 
-Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
 Group: `text`.
 

@@ -95,12 +95,13 @@ class ReadingEntryTests(unittest.TestCase):
             self.assertEqual(text.count('<a id="reading-quote-1"></a>'), 1)
             self.assertIn("oldid=123#Allocation", url)
             for paragraph in quote[language].split("\n\n"):
-                pattern = r"> " + re.escape(paragraph) + r"\n\n\[[^\n]+\]\(" + re.escape(url) + r"\)\."
+                prefix = "перевод " if language == "ru" else ""
+                pattern = r"> " + re.escape(paragraph) + r"\n\n" + prefix + r"\[[^\n]+…\]\(" + re.escape(url) + r"\)\."
                 self.assertRegex(text, pattern)
             self.assertNotIn("CC BY-SA", text)
             self.assertNotIn("contributors and revision history", text)
 
-    def test_leaf_has_both_complete_static_parent_sets_and_all_sources_after_the_body(self):
+    def test_leaf_keeps_reading_parents_twice_reference_parents_below_and_sources_at_both_ends(self):
         taxonomy, topic, context = small_tree()
         leaf = taxonomy["leaves"][0]
         for language in ("en", "ru"):
@@ -111,8 +112,9 @@ class ReadingEntryTests(unittest.TestCase):
             checked = routes.validate_parent_links(markdown, parents, context["origins"][language],
                                                    from_document=document, language=language)
             self.assertEqual(checked["documentation_parents"], 8)
-            self.assertEqual(checked["copies"], 2)
-            self.assertEqual(markdown.count("<details>"), 3)  # Two long parent sets and the source list.
+            self.assertEqual(checked["reading_copies"], 2)
+            self.assertEqual(checked["documentation_copies"], 1)
+            self.assertEqual(markdown.count("<details>"), 3)  # One long parent set and two source lists.
             self.assertEqual(validation.validate_quote_paragraphs(markdown, topic, language), 2)
             self.assertEqual(validation.validate_source_footer(markdown, context, language), 2)
             self.assertEqual(sum(name.endswith(".svg") for name in outputs), 2)
@@ -120,16 +122,17 @@ class ReadingEntryTests(unittest.TestCase):
             notices = markdown.index(routes.SOURCES_ANCHOR)
             footer = markdown.index(routes.BOTTOM_ANCHOR)
             self.assertLess(content, markdown.index('reading-quote-1'))
-            self.assertLess(markdown.index('reading-quote-1'), notices)
+            self.assertLess(markdown.index('reading-quote-1'), footer)
+            self.assertLess(footer, notices)
             self.assertLess(notices, markdown.index(build.LICENSE))
-            self.assertLess(markdown.index(build.LICENSE), footer)
-            expected = routes.reader_url("html/reading/memory.en.md", "en", "reading-quote-1",
-                                         from_document="html/reading/memory.ru.md")
-            if language == "ru":
-                self.assertIn("[English](" + expected + ")", markdown)
+            self.assertEqual(markdown.count(build.page_notice(language)), 1)
+            self.assertTrue(markdown.rstrip().endswith(build.page_notice(language)))
+            self.assertTrue(markdown.startswith(build.related_materials(context, language)))
+            caption = "Связанные материалы (2)" if language == "ru" else "Related materials (2)"
+            self.assertEqual(markdown.count("<summary>" + caption + "</summary>"), 2)
             for origin in context["origins"][language]:
                 url = routes.reader_url(origin["document"], language, origin["anchor"], from_document=document)
-                self.assertEqual(markdown.count("](" + url + ")"), 2)
+                self.assertEqual(markdown.count("](" + url + ")"), 1)
             self.assertEqual(build.render_topic(leaf, topic, context, taxonomy, language), outputs)
 
     def test_hierarchy_links_to_the_same_localized_leaf_as_the_reference(self):

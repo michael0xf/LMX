@@ -78,7 +78,7 @@ crypto\libsodium\crypto_aead_aegis128l_abytes()
 
 **Реализация C:** [aead_aegis128l.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-43)
 
-Источник: [crypto_aead_aegis128l.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis128l.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -116,7 +116,7 @@ crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec i
 
 **Реализация C:** [aead_aegis128l.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-84)
 
-Источник: [crypto_aead_aegis128l.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aegis128l.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-84)
+Источник: [crypto_aead_aegis128l.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aegis128l.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-84)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -154,7 +154,7 @@ crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input
 
 **Реализация C:** [aead_aegis128l.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-128)
 
-Источник: [crypto_aead_aegis128l.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aegis128l.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-128)
+Источник: [crypto_aead_aegis128l.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aegis128l.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-128)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -192,7 +192,7 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m inpu
 
 **Реализация C:** [aead_aegis128l.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-61)
 
-Источник: [crypto_aead_aegis128l.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aegis128l.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-61)
+Источник: [crypto_aead_aegis128l.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aegis128l.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-61)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -231,7 +231,7 @@ crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_
 
 **Реализация C:** [aead_aegis128l.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-107)
 
-Источник: [crypto_aead_aegis128l.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aegis128l.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-107)
+Источник: [crypto_aead_aegis128l.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aegis128l.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-107)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -270,7 +270,7 @@ size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes(), hexDigits :=
 
 **Реализация C:** [aead_aegis128l.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-25)
 
-Источник: [crypto_aead_aegis128l.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis128l.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -298,7 +298,7 @@ crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
 
 **Реализация C:** [aead_aegis128l.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-55)
 
-Источник: [crypto_aead_aegis128l.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8369) · [aead_aegis128l.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-54)
+Источник: [crypto_aead_aegis128l.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:8369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8369) · [aead_aegis128l.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-54)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -326,7 +326,7 @@ crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
 
 **Реализация C:** [aead_aegis128l.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-49)
 
-Источник: [crypto_aead_aegis128l.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis128l.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -354,7 +354,7 @@ crypto\libsodium\crypto_aead_aegis128l_npubbytes()
 
 **Реализация C:** [aead_aegis128l.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-37)
 
-Источник: [crypto_aead_aegis128l.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis128l.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -382,7 +382,7 @@ crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
 
 **Реализация C:** [aead_aegis128l.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-31)
 
-Источник: [crypto_aead_aegis128l.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis128l.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis128l.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -421,7 +421,7 @@ size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes(), hexDigits := by
 
 **Реализация C:** [aead_aegis256.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-43)
 
-Источник: [crypto_aead_aegis256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -459,7 +459,7 @@ crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec in
 
 **Реализация C:** [aead_aegis256.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-84)
 
-Источник: [crypto_aead_aegis256.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aegis256.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-84)
+Источник: [crypto_aead_aegis256.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aegis256.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-84)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -497,7 +497,7 @@ crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_
 
 **Реализация C:** [aead_aegis256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-128)
 
-Источник: [crypto_aead_aegis256.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aegis256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-128)
+Источник: [crypto_aead_aegis256.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aegis256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-128)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -535,7 +535,7 @@ crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input
 
 **Реализация C:** [aead_aegis256.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-61)
 
-Источник: [crypto_aead_aegis256.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aegis256.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-61)
+Источник: [crypto_aead_aegis256.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aegis256.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-61)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -574,7 +574,7 @@ crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_m
 
 **Реализация C:** [aead_aegis256.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-107)
 
-Источник: [crypto_aead_aegis256.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aegis256.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-107)
+Источник: [crypto_aead_aegis256.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aegis256.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-107)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -602,7 +602,7 @@ crypto\libsodium\crypto_aead_aegis256_keybytes()
 
 **Реализация C:** [aead_aegis256.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-25)
 
-Источник: [crypto_aead_aegis256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -630,7 +630,7 @@ crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
 
 **Реализация C:** [aead_aegis256.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-55)
 
-Источник: [crypto_aead_aegis256.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8379) · [aead_aegis256.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-54)
+Источник: [crypto_aead_aegis256.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:8379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8379) · [aead_aegis256.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-54)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -658,7 +658,7 @@ crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
 
 **Реализация C:** [aead_aegis256.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-49)
 
-Источник: [crypto_aead_aegis256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -686,7 +686,7 @@ crypto\libsodium\crypto_aead_aegis256_npubbytes()
 
 **Реализация C:** [aead_aegis256.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-37)
 
-Источник: [crypto_aead_aegis256.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis256.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -714,7 +714,7 @@ crypto\libsodium\crypto_aead_aegis256_nsecbytes()
 
 **Реализация C:** [aead_aegis256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-31)
 
-Источник: [crypto_aead_aegis256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aegis256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aegis256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -742,7 +742,7 @@ crypto\libsodium\crypto_aead_aes256gcm_abytes()
 
 **Реализация C:** [aead_aes256gcm.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-27)
 
-Источник: [crypto_aead_aes256gcm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aes256gcm.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -775,7 +775,7 @@ crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-100) · [aead_aes256gcm_aesni.c:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-720) · [aead_aes256gcm_armcrypto.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-772)
 
-Источник: [crypto_aead_aes256gcm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-115) · [Адаптер LMX: crypto.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2593) · [crypto_aead_aes256gcm.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-118) · [Адаптер LMX: crypto.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2593)
+Источник: [crypto_aead_aes256gcm.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-115) · [LMX adapter: crypto.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2593) · [crypto_aead_aes256gcm.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-118) · [LMX adapter: crypto.lm2:2593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2593)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -813,7 +813,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec i
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-90) · [aead_aes256gcm_aesni.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-989) · [aead_aes256gcm_armcrypto.c:1041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1041)
 
-Источник: [crypto_aead_aes256gcm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aes256gcm_aesni.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-989)
+Источник: [crypto_aead_aes256gcm.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-79) · [LMX adapter: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_aes256gcm_aesni.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-989)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -851,7 +851,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p inpu
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-141) · [aead_aes256gcm_aesni.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-943) · [aead_aes256gcm_armcrypto.c:995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-995)
 
-Источник: [crypto_aead_aes256gcm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-135) · [Адаптер LMX: crypto.lm2:5338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5338)
+Источник: [crypto_aead_aes256gcm.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-135) · [LMX adapter: crypto.lm2:5338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5338)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -889,7 +889,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-79) · [aead_aes256gcm_aesni.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-966) · [aead_aes256gcm_armcrypto.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1018)
 
-Источник: [crypto_aead_aes256gcm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aes256gcm_aesni.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-966)
+Источник: [crypto_aead_aes256gcm.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_aes256gcm_aesni.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-966)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -927,7 +927,7 @@ crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_ns
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-130) · [aead_aes256gcm_aesni.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-898) · [aead_aes256gcm_armcrypto.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-950)
 
-Источник: [crypto_aead_aes256gcm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-160) · [Адаптер LMX: crypto.lm2:4771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4771)
+Источник: [crypto_aead_aes256gcm.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-160) · [LMX adapter: crypto.lm2:4771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4771)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -965,7 +965,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m inpu
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-69) · [aead_aes256gcm_aesni.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-779) · [aead_aes256gcm_armcrypto.c:831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-831)
 
-Источник: [crypto_aead_aes256gcm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aes256gcm_aesni.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-779)
+Источник: [crypto_aead_aes256gcm.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_aes256gcm_aesni.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-779)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1003,7 +1003,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p inpu
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-119) · [aead_aes256gcm_aesni.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-819) · [aead_aes256gcm_armcrypto.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-871)
 
-Источник: [crypto_aead_aes256gcm.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:5216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5216)
+Источник: [crypto_aead_aes256gcm.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-123) · [LMX adapter: crypto.lm2:5216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5216)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1042,7 +1042,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-58) · [aead_aes256gcm_aesni.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-797) · [aead_aes256gcm_armcrypto.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-849)
 
-Источник: [crypto_aead_aes256gcm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aes256gcm_aesni.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-797)
+Источник: [crypto_aead_aes256gcm.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_aes256gcm_aesni.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-797)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1081,7 +1081,7 @@ crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_ma
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-107) · [aead_aes256gcm_aesni.c:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-737) · [aead_aes256gcm_armcrypto.c:789](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-789)
 
-Источник: [crypto_aead_aes256gcm.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-147) · [Адаптер LMX: crypto.lm2:5083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5083)
+Источник: [crypto_aead_aes256gcm.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-147) · [LMX adapter: crypto.lm2:5083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5083)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1109,7 +1109,7 @@ crypto\libsodium\crypto_aead_aes256gcm_is_available()
 
 **Реализация C — варианты исходников:** [aead_aes256gcm.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-152) · [aead_aes256gcm_aesni.c:1011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-1011) · [aead_aes256gcm_armcrypto.c:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1063)
 
-Источник: [crypto_aead_aes256gcm.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [crypto_aead_aes256gcm.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1137,7 +1137,7 @@ crypto\libsodium\crypto_aead_aes256gcm_keybytes()
 
 **Реализация C:** [aead_aes256gcm.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-9)
 
-Источник: [crypto_aead_aes256gcm.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aes256gcm.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1165,7 +1165,7 @@ crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
 
 **Реализация C:** [aead_aes256gcm.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-45)
 
-Источник: [crypto_aead_aes256gcm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-172) · [Адаптер LMX: crypto.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8389) · [aead_aes256gcm.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-44)
+Источник: [crypto_aead_aes256gcm.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-172) · [LMX adapter: crypto.lm2:8389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8389) · [aead_aes256gcm.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-44)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1193,7 +1193,7 @@ crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
 
 **Реализация C:** [aead_aes256gcm.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-39)
 
-Источник: [crypto_aead_aes256gcm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aes256gcm.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1221,7 +1221,7 @@ crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
 
 **Реализация C:** [aead_aes256gcm.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-21)
 
-Источник: [crypto_aead_aes256gcm.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aes256gcm.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1249,7 +1249,7 @@ crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
 
 **Реализация C:** [aead_aes256gcm.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-15)
 
-Источник: [crypto_aead_aes256gcm.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aes256gcm.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1277,7 +1277,7 @@ crypto\libsodium\crypto_aead_aes256gcm_statebytes()
 
 **Реализация C:** [aead_aes256gcm.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-33)
 
-Источник: [crypto_aead_aes256gcm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_aes256gcm.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_aes256gcm.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1305,7 +1305,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-387)
 
-Источник: [crypto_aead_chacha20poly1305.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1343,7 +1343,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input
 
 **Реализация C:** [aead_chacha20poly1305.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-218)
 
-Источник: [crypto_aead_chacha20poly1305.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_chacha20poly1305.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-218)
+Источник: [crypto_aead_chacha20poly1305.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_chacha20poly1305.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-218)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1381,7 +1381,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nse
 
 **Реализация C:** [aead_chacha20poly1305.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-167)
 
-Источник: [crypto_aead_chacha20poly1305.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_chacha20poly1305.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-167)
+Источник: [crypto_aead_chacha20poly1305.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-153) · [LMX adapter: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_chacha20poly1305.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-167)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1419,7 +1419,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input
 
 **Реализация C:** [aead_chacha20poly1305.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-61)
 
-Источник: [crypto_aead_chacha20poly1305.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_chacha20poly1305.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-61)
+Источник: [crypto_aead_chacha20poly1305.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-116) · [LMX adapter: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_chacha20poly1305.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-61)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1458,7 +1458,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac
 
 **Реализация C:** [aead_chacha20poly1305.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-21)
 
-Источник: [crypto_aead_chacha20poly1305.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_chacha20poly1305.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-21)
+Источник: [crypto_aead_chacha20poly1305.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-140) · [LMX adapter: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_chacha20poly1305.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-21)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1486,7 +1486,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-351)
 
-Источник: [crypto_aead_chacha20poly1305.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1524,7 +1524,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p 
 
 **Реализация C:** [aead_chacha20poly1305.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-303)
 
-Источник: [crypto_aead_chacha20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_chacha20poly1305.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-303)
+Источник: [crypto_aead_chacha20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_chacha20poly1305.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1562,7 +1562,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m inpu
 
 **Реализация C:** [aead_chacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-248)
 
-Источник: [crypto_aead_chacha20poly1305.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_chacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-248)
+Источник: [crypto_aead_chacha20poly1305.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-77) · [LMX adapter: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_chacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-248)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1600,7 +1600,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p 
 
 **Реализация C:** [aead_chacha20poly1305.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-136)
 
-Источник: [crypto_aead_chacha20poly1305.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_chacha20poly1305.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-136)
+Источник: [crypto_aead_chacha20poly1305.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_chacha20poly1305.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-136)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1639,7 +1639,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c inpu
 
 **Реализация C:** [aead_chacha20poly1305.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-92)
 
-Источник: [crypto_aead_chacha20poly1305.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_chacha20poly1305.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-92)
+Источник: [crypto_aead_chacha20poly1305.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_chacha20poly1305.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-92)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1669,7 +1669,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-333)
 
-Источник: [crypto_aead_chacha20poly1305.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-14) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_aead_chacha20poly1305.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-14) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_aead_chacha20poly1305.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1697,7 +1697,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
 
 **Реализация C:** [aead_chacha20poly1305.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-363)
 
-Источник: [crypto_aead_chacha20poly1305.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-89) · [Адаптер LMX: crypto.lm2:8409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8409) · [aead_chacha20poly1305.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-362)
+Источник: [crypto_aead_chacha20poly1305.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-89) · [LMX adapter: crypto.lm2:8409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8409) · [aead_chacha20poly1305.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-362)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1725,7 +1725,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
 
 **Реализация C:** [aead_chacha20poly1305.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-357)
 
-Источник: [crypto_aead_chacha20poly1305.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1753,7 +1753,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-339)
 
-Источник: [crypto_aead_chacha20poly1305.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1781,7 +1781,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-345)
 
-Источник: [crypto_aead_chacha20poly1305.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1824,7 +1824,7 @@ size_t:
 
 **Реализация C:** [aead_chacha20poly1305.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-369)
 
-Источник: [crypto_aead_chacha20poly1305.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_aead_chacha20poly1305.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-96) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-92) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_aead_chacha20poly1305.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-96) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1852,7 +1852,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
 
 **Реализация C:** [aead_chacha20poly1305.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-399)
 
-Источник: [crypto_aead_chacha20poly1305.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-165) · [Адаптер LMX: crypto.lm2:8399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8399) · [aead_chacha20poly1305.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-398)
+Источник: [crypto_aead_chacha20poly1305.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-165) · [LMX adapter: crypto.lm2:8399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8399) · [aead_chacha20poly1305.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-398)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1880,7 +1880,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
 
 **Реализация C:** [aead_chacha20poly1305.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-393)
 
-Источник: [crypto_aead_chacha20poly1305.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-113) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-113) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1908,7 +1908,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-375)
 
-Источник: [crypto_aead_chacha20poly1305.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1936,7 +1936,7 @@ crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
 
 **Реализация C:** [aead_chacha20poly1305.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-381)
 
-Источник: [crypto_aead_chacha20poly1305.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_chacha20poly1305.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_chacha20poly1305.h&lang=ru#line-100) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -1964,7 +1964,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
 
 **Реализация C:** [aead_xchacha20poly1305.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-248)
 
-Источник: [crypto_aead_xchacha20poly1305.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_xchacha20poly1305.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2002,7 +2002,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p
 
 **Реализация C:** [aead_xchacha20poly1305.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-200)
 
-Источник: [crypto_aead_xchacha20poly1305.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_xchacha20poly1305.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-200)
+Источник: [crypto_aead_xchacha20poly1305.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:5364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5364) · [aead_xchacha20poly1305.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-200)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2040,7 +2040,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m inp
 
 **Реализация C:** [aead_xchacha20poly1305.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-176)
 
-Источник: [crypto_aead_xchacha20poly1305.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_xchacha20poly1305.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-176)
+Источник: [crypto_aead_xchacha20poly1305.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:4852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4852) · [aead_xchacha20poly1305.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-176)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2078,7 +2078,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p
 
 **Реализация C:** [aead_xchacha20poly1305.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-148)
 
-Источник: [crypto_aead_xchacha20poly1305.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_xchacha20poly1305.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-148)
+Источник: [crypto_aead_xchacha20poly1305.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:5109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5109) · [aead_xchacha20poly1305.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-148)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2117,7 +2117,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c inp
 
 **Реализация C:** [aead_xchacha20poly1305.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-122)
 
-Источник: [crypto_aead_xchacha20poly1305.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_xchacha20poly1305.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-122)
+Источник: [crypto_aead_xchacha20poly1305.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:4958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4958) · [aead_xchacha20poly1305.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-122)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2145,7 +2145,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
 
 **Реализация C:** [aead_xchacha20poly1305.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-230)
 
-Источник: [crypto_aead_xchacha20poly1305.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_xchacha20poly1305.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-16) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2173,7 +2173,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
 
 **Реализация C:** [aead_xchacha20poly1305.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-260)
 
-Источник: [crypto_aead_xchacha20poly1305.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8419) · [aead_xchacha20poly1305.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-259)
+Источник: [crypto_aead_xchacha20poly1305.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:8419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8419) · [aead_xchacha20poly1305.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-259)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2201,7 +2201,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
 
 **Реализация C:** [aead_xchacha20poly1305.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-254)
 
-Источник: [crypto_aead_xchacha20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_xchacha20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2229,7 +2229,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
 
 **Реализация C:** [aead_xchacha20poly1305.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-236)
 
-Источник: [crypto_aead_xchacha20poly1305.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_xchacha20poly1305.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2257,7 +2257,7 @@ crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
 
 **Реализация C:** [aead_xchacha20poly1305.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-242)
 
-Источник: [crypto_aead_xchacha20poly1305.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_aead_xchacha20poly1305.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_aead_xchacha20poly1305.h&lang=ru#line-20) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2290,7 +2290,7 @@ crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
 
 **Реализация C:** [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
-Источник: [crypto_auth.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
+Источник: [crypto_auth.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_auth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2318,7 +2318,7 @@ crypto\libsodium\crypto_auth_bytes()
 
 **Реализация C:** [crypto_auth.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-6)
 
-Источник: [crypto_auth.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -2351,7 +2351,7 @@ crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
 
 **Реализация C:** [auth_hmacsha256.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
 
-Источник: [crypto_auth_hmacsha256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha256.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
+Источник: [crypto_auth_hmacsha256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha256.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2379,7 +2379,7 @@ crypto\libsodium\crypto_auth_hmacsha256_bytes()
 
 **Реализация C:** [auth_hmacsha256.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-14)
 
-Источник: [crypto_auth_hmacsha256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2410,7 +2410,7 @@ crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
 
 **Реализация C:** [auth_hmacsha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
 
-Источник: [crypto_auth_hmacsha256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2636) · [auth_hmacsha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
+Источник: [crypto_auth_hmacsha256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2636) · [auth_hmacsha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2442,7 +2442,7 @@ crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
 
 **Реализация C:** [auth_hmacsha256.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
 
-Источник: [crypto_auth_hmacsha256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2606) · [auth_hmacsha256.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
+Источник: [crypto_auth_hmacsha256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2606) · [auth_hmacsha256.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2470,7 +2470,7 @@ crypto\libsodium\crypto_auth_hmacsha256_keybytes()
 
 **Реализация C:** [auth_hmacsha256.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-20)
 
-Источник: [crypto_auth_hmacsha256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2498,7 +2498,7 @@ crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
 
 **Реализация C:** [auth_hmacsha256.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-32)
 
-Источник: [crypto_auth_hmacsha256.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:8439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8439) · [auth_hmacsha256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-31)
+Источник: [crypto_auth_hmacsha256.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:8439](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8439) · [auth_hmacsha256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-31)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2526,7 +2526,7 @@ crypto\libsodium\crypto_auth_hmacsha256_statebytes()
 
 **Реализация C:** [auth_hmacsha256.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-26)
 
-Источник: [crypto_auth_hmacsha256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2558,7 +2558,7 @@ crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
 
 **Реализация C:** [auth_hmacsha256.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
 
-Источник: [crypto_auth_hmacsha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2621) · [auth_hmacsha256.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
+Источник: [crypto_auth_hmacsha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:2621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2621) · [auth_hmacsha256.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2591,7 +2591,7 @@ crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen inpu
 
 **Реализация C:** [auth_hmacsha256.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
 
-Источник: [crypto_auth_hmacsha256.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha256.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
+Источник: [crypto_auth_hmacsha256.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha256.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha256.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2624,7 +2624,7 @@ crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
 
 **Реализация C:** [auth_hmacsha512.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
 
-Источник: [crypto_auth_hmacsha512.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
+Источник: [crypto_auth_hmacsha512.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2657,7 +2657,7 @@ crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_
 
 **Реализация C:** [auth_hmacsha512256.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
 
-Источник: [crypto_auth_hmacsha512256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512256.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
+Источник: [crypto_auth_hmacsha512256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [auth_hmacsha512256.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2685,7 +2685,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_bytes()
 
 **Реализация C:** [auth_hmacsha512256.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-14)
 
-Источник: [crypto_auth_hmacsha512256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha512256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2716,7 +2716,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
 
 **Реализация C:** [auth_hmacsha512256.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
 
-Источник: [crypto_auth_hmacsha512256.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2679) · [auth_hmacsha512256.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
+Источник: [crypto_auth_hmacsha512256.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2679) · [auth_hmacsha512256.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2748,7 +2748,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keyl
 
 **Реализация C:** [auth_hmacsha512256.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
 
-Источник: [crypto_auth_hmacsha512256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2649) · [auth_hmacsha512256.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
+Источник: [crypto_auth_hmacsha512256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2649) · [auth_hmacsha512256.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2776,7 +2776,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
 
 **Реализация C:** [auth_hmacsha512256.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-20)
 
-Источник: [crypto_auth_hmacsha512256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha512256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2804,7 +2804,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
 
 **Реализация C:** [auth_hmacsha512256.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-32)
 
-Источник: [crypto_auth_hmacsha512256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8449) · [auth_hmacsha512256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-31)
+Источник: [crypto_auth_hmacsha512256.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:8449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8449) · [auth_hmacsha512256.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-31)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2832,7 +2832,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
 
 **Реализация C:** [auth_hmacsha512256.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-26)
 
-Источник: [crypto_auth_hmacsha512256.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha512256.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2864,7 +2864,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inl
 
 **Реализация C:** [auth_hmacsha512256.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
 
-Источник: [crypto_auth_hmacsha512256.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:2664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2664) · [auth_hmacsha512256.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
+Источник: [crypto_auth_hmacsha512256.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:2664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2664) · [auth_hmacsha512256.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2897,7 +2897,7 @@ crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen i
 
 **Реализация C:** [auth_hmacsha512256.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
 
-Источник: [crypto_auth_hmacsha512256.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512256.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
+Источник: [crypto_auth_hmacsha512256.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512256.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512256.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2925,7 +2925,7 @@ crypto\libsodium\crypto_auth_hmacsha512_bytes()
 
 **Реализация C:** [auth_hmacsha512.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-14)
 
-Источник: [crypto_auth_hmacsha512.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha512.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2956,7 +2956,7 @@ crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
 
 **Реализация C:** [auth_hmacsha512.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
 
-Источник: [crypto_auth_hmacsha512.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2723) · [auth_hmacsha512.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
+Источник: [crypto_auth_hmacsha512.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2723) · [auth_hmacsha512.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -2988,7 +2988,7 @@ crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
 
 **Реализация C:** [auth_hmacsha512.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
 
-Источник: [crypto_auth_hmacsha512.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:2693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2693) · [auth_hmacsha512.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
+Источник: [crypto_auth_hmacsha512.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:2693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2693) · [auth_hmacsha512.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -3016,7 +3016,7 @@ crypto\libsodium\crypto_auth_hmacsha512_keybytes()
 
 **Реализация C:** [auth_hmacsha512.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-20)
 
-Источник: [crypto_auth_hmacsha512.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha512.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -3044,7 +3044,7 @@ crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
 
 **Реализация C:** [auth_hmacsha512.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-32)
 
-Источник: [crypto_auth_hmacsha512.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:8459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8459) · [auth_hmacsha512.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-31)
+Источник: [crypto_auth_hmacsha512.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:8459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8459) · [auth_hmacsha512.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-31)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -3072,7 +3072,7 @@ crypto\libsodium\crypto_auth_hmacsha512_statebytes()
 
 **Реализация C:** [auth_hmacsha512.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-26)
 
-Источник: [crypto_auth_hmacsha512.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth_hmacsha512.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -3104,7 +3104,7 @@ crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
 
 **Реализация C:** [auth_hmacsha512.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
 
-Источник: [crypto_auth_hmacsha512.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2708) · [auth_hmacsha512.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
+Источник: [crypto_auth_hmacsha512.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2708) · [auth_hmacsha512.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -3137,7 +3137,7 @@ crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen inpu
 
 **Реализация C:** [auth_hmacsha512.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
 
-Источник: [crypto_auth_hmacsha512.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
+Источник: [crypto_auth_hmacsha512.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth_hmacsha512.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [auth_hmacsha512.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -3165,7 +3165,7 @@ crypto\libsodium\crypto_auth_keybytes()
 
 **Реализация C:** [crypto_auth.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-12)
 
-Источник: [crypto_auth.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_auth.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3193,7 +3193,7 @@ crypto\libsodium\crypto_auth_keygen(input_k)
 
 **Реализация C:** [crypto_auth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-38)
 
-Источник: [crypto_auth.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:8429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8429) · [crypto_auth.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-37)
+Источник: [crypto_auth.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:8429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8429) · [crypto_auth.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-37)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3221,7 +3221,7 @@ crypto\libsodium\crypto_auth_primitive()
 
 **Реализация C:** [crypto_auth.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-18)
 
-Источник: [crypto_auth.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_auth.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3254,7 +3254,7 @@ crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
 
 **Реализация C:** [crypto_auth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 
-Источник: [crypto_auth.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_auth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
+Источник: [crypto_auth.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_auth.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_auth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3289,7 +3289,7 @@ crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk
 
 **Реализация C:** [crypto_box.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
 
-Источник: [crypto_box.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-151) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [crypto_box.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
+Источник: [crypto_box.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-151) · [LMX adapter: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [crypto_box.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-101)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3323,7 +3323,7 @@ crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
 
 **Реализация C:** [crypto_box.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
 
-Источник: [crypto_box.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-163) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_box.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
+Источник: [crypto_box.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-163) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_box.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-85)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3355,7 +3355,7 @@ crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
 
 **Реализация C:** [crypto_box.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
 
-Источник: [crypto_box.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-95) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [crypto_box.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
+Источник: [crypto_box.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-95) · [LMX adapter: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [crypto_box.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-78)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3385,7 +3385,7 @@ crypto\libsodium\crypto_box_beforenmbytes()
 
 **Реализация C:** [crypto_box.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-23)
 
-Источник: [crypto_box.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-92) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3413,7 +3413,7 @@ crypto\libsodium\crypto_box_boxzerobytes()
 
 **Реализация C:** [crypto_box.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-41)
 
-Источник: [crypto_box.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-148) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-148) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -3447,7 +3447,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenm(input_k input_p
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-41)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [crypto_box_curve25519xchacha20poly1305.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [box_curve25519xchacha20poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-41)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-94) · [LMX adapter: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [crypto_box_curve25519xchacha20poly1305.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [box_curve25519xchacha20poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-41)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3475,7 +3475,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_beforenmbytes()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-186)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3511,7 +3511,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached(input_c input_m
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-66)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4734) · [box_curve25519xchacha20poly1305.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-66)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4734) · [box_curve25519xchacha20poly1305.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-66)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3546,7 +3546,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_detached_afternm(input_c
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-58)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-119) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [box_curve25519xchacha20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-58)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-119) · [LMX adapter: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [box_curve25519xchacha20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-58)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3581,7 +3581,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy(input_c input_m inp
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-101)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [box_curve25519xchacha20poly1305.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-101)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [box_curve25519xchacha20poly1305.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-101)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3615,7 +3615,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_easy_afternm(input_c inp
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-87)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-103) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [box_curve25519xchacha20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-87)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-103) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [box_curve25519xchacha20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-87)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3646,7 +3646,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_keypair(input_pk input_s
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-32)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [box_curve25519xchacha20poly1305.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-32)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [box_curve25519xchacha20poly1305.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-32)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3674,7 +3674,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_macbytes()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-198)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3702,7 +3702,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_messagebytes_max()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-204)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3730,7 +3730,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_noncebytes()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-192)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3766,7 +3766,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached(input_m in
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-123)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3970) · [box_curve25519xchacha20poly1305.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-123)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3970) · [box_curve25519xchacha20poly1305.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-123)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3801,7 +3801,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_detached_afternm(in
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-114)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [box_curve25519xchacha20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-114)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [box_curve25519xchacha20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-114)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3836,7 +3836,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy(input_m input_
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-155)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [box_curve25519xchacha20poly1305.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-155)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [box_curve25519xchacha20poly1305.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-155)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3870,7 +3870,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_open_easy_afternm(input_
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-142)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [box_curve25519xchacha20poly1305.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-142)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-111) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [box_curve25519xchacha20poly1305.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-142)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3898,7 +3898,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_publickeybytes()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-174)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3931,7 +3931,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal(input_c input_m inp
 
 **Реализация C:** [box_seal_curve25519xchacha20poly1305.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=ru#line-30)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-146) · [Адаптер LMX: crypto.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4048)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-146) · [LMX adapter: crypto.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4048)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3965,7 +3965,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seal_open(input_m input_
 
 **Реализация C:** [box_seal_curve25519xchacha20poly1305.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=ru#line-56)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-153) · [Адаптер LMX: crypto.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4558)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-153) · [LMX adapter: crypto.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4558)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -3993,7 +3993,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_sealbytes()
 
 **Реализация C:** [box_seal_curve25519xchacha20poly1305.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_seal_curve25519xchacha20poly1305.c&lang=ru#line-78)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-143) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-143) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4021,7 +4021,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_secretkeybytes()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-180)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4053,7 +4053,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seed_keypair(input_pk in
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-18)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [box_curve25519xchacha20poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-18)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [box_curve25519xchacha20poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-18)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4081,7 +4081,7 @@ crypto\libsodium\crypto_box_curve25519xchacha20poly1305_seedbytes()
 
 **Реализация C:** [box_curve25519xchacha20poly1305.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xchacha20poly1305%2Fbox_curve25519xchacha20poly1305.c&lang=ru#line-168)
 
-Источник: [crypto_box_curve25519xchacha20poly1305.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xchacha20poly1305.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xchacha20poly1305.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4116,7 +4116,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305(input_c input_m input_mle
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-72)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [box_curve25519xsalsa20poly1305.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-72)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [box_curve25519xsalsa20poly1305.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-72)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4150,7 +4150,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_afternm(input_c input_m i
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-52)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [box_curve25519xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-52)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-93) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [box_curve25519xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-52)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4182,7 +4182,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenm(input_k input_pk
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-35)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [box_curve25519xsalsa20poly1305.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-35)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:3693](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3693) · [box_curve25519xsalsa20poly1305.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-35)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4210,7 +4210,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_beforenmbytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-126)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4252,7 +4252,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-144)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box_curve25519xsalsa20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box_curve25519xsalsa20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4283,7 +4283,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_keypair(input_pk input_sk
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-26)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [box_curve25519xsalsa20poly1305.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-26)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [box_curve25519xsalsa20poly1305.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-26)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4311,7 +4311,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_macbytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-150)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4339,7 +4339,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_messagebytes_max()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-156)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4367,7 +4367,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_noncebytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-132)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4402,7 +4402,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open(input_m input_c inpu
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-91)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [box_curve25519xsalsa20poly1305.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-91)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [box_curve25519xsalsa20poly1305.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-91)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4436,7 +4436,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_open_afternm(input_m inpu
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-62)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [box_curve25519xsalsa20poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-62)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-101) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [box_curve25519xsalsa20poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-62)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4464,7 +4464,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_publickeybytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-114)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4492,7 +4492,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_secretkeybytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-120)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4524,7 +4524,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seed_keypair(input_pk inp
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-12)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [box_curve25519xsalsa20poly1305.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-12)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [box_curve25519xsalsa20poly1305.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-12)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4552,7 +4552,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_seedbytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-108)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4580,7 +4580,7 @@ crypto\libsodium\crypto_box_curve25519xsalsa20poly1305_zerobytes()
 
 **Реализация C:** [box_curve25519xsalsa20poly1305.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcurve25519xsalsa20poly1305%2Fbox_curve25519xsalsa20poly1305.c&lang=ru#line-138)
 
-Источник: [crypto_box_curve25519xsalsa20poly1305.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box_curve25519xsalsa20poly1305.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box_curve25519xsalsa20poly1305.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -4616,7 +4616,7 @@ crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_
 
 **Реализация C:** [crypto_box_easy.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
 
-Источник: [crypto_box.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4734) · [crypto_box_easy.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
+Источник: [crypto_box.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:4734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4734) · [crypto_box_easy.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-21)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4651,7 +4651,7 @@ crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mle
 
 **Реализация C:** [crypto_box_easy.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
 
-Источник: [crypto_box.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [crypto_box_easy.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
+Источник: [crypto_box.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-111) · [LMX adapter: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [crypto_box_easy.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-13)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4686,7 +4686,7 @@ crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk inp
 
 **Реализация C:** [crypto_box_easy.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
 
-Источник: [crypto_box.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [crypto_box_easy.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
+Источник: [crypto_box.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:4161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4161) · [crypto_box_easy.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-52)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4720,7 +4720,7 @@ crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n inpu
 
 **Реализация C:** [crypto_box_easy.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
 
-Источник: [crypto_box.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-100) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_box_easy.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
+Источник: [crypto_box.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-100) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_box_easy.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-40)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4751,7 +4751,7 @@ crypto\libsodium\crypto_box_keypair(input_pk input_sk)
 
 **Реализация C:** [crypto_box.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
 
-Источник: [crypto_box.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [crypto_box.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
+Источник: [crypto_box.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279) · [crypto_box.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-72)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4779,7 +4779,7 @@ crypto\libsodium\crypto_box_macbytes()
 
 **Реализация C:** [crypto_box.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-47)
 
-Источник: [crypto_box.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4807,7 +4807,7 @@ crypto\libsodium\crypto_box_messagebytes_max()
 
 **Реализация C:** [crypto_box.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-53)
 
-Источник: [crypto_box.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-45) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4835,7 +4835,7 @@ crypto\libsodium\crypto_box_noncebytes()
 
 **Реализация C:** [crypto_box.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-29)
 
-Источник: [crypto_box.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4870,7 +4870,7 @@ crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk inp
 
 **Реализация C:** [crypto_box.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
 
-Источник: [crypto_box.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [crypto_box.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
+Источник: [crypto_box.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-157) · [LMX adapter: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [crypto_box.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-109)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4904,7 +4904,7 @@ crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n inpu
 
 **Реализация C:** [crypto_box.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
 
-Источник: [crypto_box.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-168) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_box.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
+Источник: [crypto_box.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-168) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_box.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-93)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4940,7 +4940,7 @@ crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen i
 
 **Реализация C:** [crypto_box_easy.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
 
-Источник: [crypto_box.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3970) · [crypto_box_easy.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
+Источник: [crypto_box.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:3970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3970) · [crypto_box_easy.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-74)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -4975,7 +4975,7 @@ crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac inpu
 
 **Реализация C:** [crypto_box_easy.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
 
-Источник: [crypto_box.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-117) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [crypto_box_easy.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
+Источник: [crypto_box.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-117) · [LMX adapter: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [crypto_box_easy.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-64)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5010,7 +5010,7 @@ crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_p
 
 **Реализация C:** [crypto_box_easy.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
 
-Источник: [crypto_box.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [crypto_box_easy.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
+Источник: [crypto_box.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:4220](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4220) · [crypto_box_easy.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-105)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5044,7 +5044,7 @@ crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n
 
 **Реализация C:** [crypto_box_easy.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
 
-Источник: [crypto_box.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-105) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_box_easy.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
+Источник: [crypto_box.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-105) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_box_easy.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=ru#line-92)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5072,7 +5072,7 @@ crypto\libsodium\crypto_box_primitive()
 
 **Реализация C:** [crypto_box.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-59)
 
-Источник: [crypto_box.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_box.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5100,7 +5100,7 @@ crypto\libsodium\crypto_box_publickeybytes()
 
 **Реализация C:** [crypto_box.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-11)
 
-Источник: [crypto_box.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5133,7 +5133,7 @@ crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
 
 **Реализация C:** [crypto_box_seal.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-25)
 
-Источник: [crypto_box.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-130) · [Адаптер LMX: crypto.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4048)
+Источник: [crypto_box.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-130) · [LMX adapter: crypto.lm2:4048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4048)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5167,7 +5167,7 @@ crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_
 
 **Реализация C:** [crypto_box_seal.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-49)
 
-Источник: [crypto_box.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-135) · [Адаптер LMX: crypto.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4558)
+Источник: [crypto_box.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-135) · [LMX adapter: crypto.lm2:4558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4558)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5209,7 +5209,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [crypto_box_seal.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=ru#line-67)
 
-Источник: [crypto_box.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-127) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-123) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-127) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5237,7 +5237,7 @@ crypto\libsodium\crypto_box_secretkeybytes()
 
 **Реализация C:** [crypto_box.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-17)
 
-Источник: [crypto_box.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5269,7 +5269,7 @@ crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [crypto_box.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
 
-Источник: [crypto_box.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [crypto_box.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
+Источник: [crypto_box.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677) · [crypto_box.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-65)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5297,7 +5297,7 @@ crypto\libsodium\crypto_box_seedbytes()
 
 **Реализация C:** [crypto_box.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-5)
 
-Источник: [crypto_box.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5327,7 +5327,7 @@ crypto\libsodium\crypto_box_zerobytes()
 
 **Реализация C:** [crypto_box.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=ru#line-35)
 
-Источник: [crypto_box.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-144) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_box.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-140) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_box.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_box.h&lang=ru#line-144) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5359,7 +5359,7 @@ crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
 
 **Реализация C:** [core_ed25519.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-26)
 
-Источник: [crypto_core_ed25519.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
+Источник: [crypto_core_ed25519.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5387,7 +5387,7 @@ crypto\libsodium\crypto_core_ed25519_bytes()
 
 **Реализация C:** [core_ed25519.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-200)
 
-Источник: [crypto_core_ed25519.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ed25519.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5420,7 +5420,7 @@ crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
 
 **Реализация C:** [core_ed25519.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-75)
 
-Источник: [core_ed25519.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-73) · [crypto_core_ed25519.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3549)
+Источник: [core_ed25519.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-73) · [crypto_core_ed25519.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:3549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3549)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5453,7 +5453,7 @@ crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
 
 **Реализация C:** [core_ed25519.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-66)
 
-Источник: [crypto_core_ed25519.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572) · [crypto_core_ed25519.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572)
+Источник: [crypto_core_ed25519.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-45) · [LMX adapter: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572) · [crypto_core_ed25519.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-50) · [LMX adapter: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5481,7 +5481,7 @@ crypto\libsodium\crypto_core_ed25519_hashbytes()
 
 **Реализация C:** [core_ed25519.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-218)
 
-Источник: [crypto_core_ed25519.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ed25519.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5524,7 +5524,7 @@ if: flag
 
 **Реализация C:** [core_ed25519.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-11)
 
-Источник: [crypto_core_ed25519.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2162)
+Источник: [crypto_core_ed25519.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2162)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5552,7 +5552,7 @@ crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
 
 **Реализация C:** [core_ed25519.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-206)
 
-Источник: [crypto_core_ed25519.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ed25519.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5582,7 +5582,7 @@ crypto\libsodium\crypto_core_ed25519_random(input_p)
 
 **Реализация C:** [core_ed25519.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-84)
 
-Источник: [core_ed25519.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-81) · [crypto_core_ed25519.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8265)
+Источник: [core_ed25519.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-81) · [crypto_core_ed25519.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8265)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5612,7 +5612,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
 
 **Реализация C:** [core_ed25519.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-156)
 
-Источник: [crypto_core_ed25519.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
+Источник: [crypto_core_ed25519.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-78) · [LMX adapter: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5641,7 +5641,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
 
 **Реализация C:** [core_ed25519.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-136)
 
-Источник: [crypto_core_ed25519.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-74) · [Адаптер LMX: crypto.lm2:3495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3495)
+Источник: [crypto_core_ed25519.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-74) · [LMX adapter: crypto.lm2:3495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3495)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5672,7 +5672,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
 
 **Реализация C:** [core_ed25519.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-103)
 
-Источник: [crypto_core_ed25519.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:3626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3626)
+Источник: [crypto_core_ed25519.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:3626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3626)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5702,7 +5702,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
 
 **Реализация C:** [core_ed25519.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-181)
 
-Источник: [crypto_core_ed25519.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
+Источник: [crypto_core_ed25519.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5731,7 +5731,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
 
 **Реализация C:** [core_ed25519.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-118)
 
-Источник: [crypto_core_ed25519.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3533)
+Источник: [crypto_core_ed25519.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-70) · [LMX adapter: crypto.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3533)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5759,7 +5759,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
 
 **Реализация C:** [core_ed25519.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-93)
 
-Источник: [crypto_core_ed25519.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:8332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8332)
+Источник: [crypto_core_ed25519.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:8332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8332)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5790,7 +5790,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
 
 **Реализация C:** [core_ed25519.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-188)
 
-Источник: [crypto_core_ed25519.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643) · [crypto_core_ed25519.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643)
+Источник: [crypto_core_ed25519.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-92) · [LMX adapter: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643) · [crypto_core_ed25519.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5820,7 +5820,7 @@ crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
 
 **Реализация C:** [core_ed25519.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-171)
 
-Источник: [crypto_core_ed25519.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-83) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
+Источник: [crypto_core_ed25519.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-83) · [LMX adapter: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5848,7 +5848,7 @@ crypto\libsodium\crypto_core_ed25519_scalarbytes()
 
 **Реализация C:** [core_ed25519.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-224)
 
-Источник: [crypto_core_ed25519.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ed25519.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5880,7 +5880,7 @@ crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
 
 **Реализация C:** [core_ed25519.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-46)
 
-Источник: [crypto_core_ed25519.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
+Источник: [crypto_core_ed25519.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5908,7 +5908,7 @@ crypto\libsodium\crypto_core_ed25519_uniformbytes()
 
 **Реализация C:** [core_ed25519.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-212)
 
-Источник: [crypto_core_ed25519.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ed25519.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ed25519.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -5941,7 +5941,7 @@ crypto\libsodium\crypto_core_hchacha20(input_out input_in input_k input_c)
 
 **Реализация C:** [core_hchacha20.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-17)
 
-Источник: [crypto_core_hchacha20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
+Источник: [crypto_core_hchacha20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5969,7 +5969,7 @@ crypto\libsodium\crypto_core_hchacha20_constbytes()
 
 **Реализация C:** [core_hchacha20.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-90)
 
-Источник: [crypto_core_hchacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hchacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -5997,7 +5997,7 @@ crypto\libsodium\crypto_core_hchacha20_inputbytes()
 
 **Реализация C:** [core_hchacha20.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-78)
 
-Источник: [crypto_core_hchacha20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hchacha20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6025,7 +6025,7 @@ crypto\libsodium\crypto_core_hchacha20_keybytes()
 
 **Реализация C:** [core_hchacha20.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-84)
 
-Источник: [crypto_core_hchacha20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hchacha20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6053,7 +6053,7 @@ crypto\libsodium\crypto_core_hchacha20_outputbytes()
 
 **Реализация C:** [core_hchacha20.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhchacha20%2Fcore_hchacha20.c&lang=ru#line-72)
 
-Источник: [crypto_core_hchacha20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hchacha20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hchacha20.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6088,7 +6088,7 @@ crypto\libsodium\crypto_core_hsalsa20(input_out input_in input_k input_c)
 
 **Реализация C:** [core_hsalsa20_ref2.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=ru#line-17)
 
-Источник: [core_hsalsa20_ref2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=ru#line-1) · [crypto_core_hsalsa20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
+Источник: [core_hsalsa20_ref2.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fref2%2Fcore_hsalsa20_ref2.c&lang=ru#line-1) · [crypto_core_hsalsa20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6116,7 +6116,7 @@ crypto\libsodium\crypto_core_hsalsa20_constbytes()
 
 **Реализация C:** [core_hsalsa20.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-19)
 
-Источник: [crypto_core_hsalsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hsalsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6144,7 +6144,7 @@ crypto\libsodium\crypto_core_hsalsa20_inputbytes()
 
 **Реализация C:** [core_hsalsa20.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-9)
 
-Источник: [crypto_core_hsalsa20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hsalsa20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6172,7 +6172,7 @@ crypto\libsodium\crypto_core_hsalsa20_keybytes()
 
 **Реализация C:** [core_hsalsa20.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-14)
 
-Источник: [crypto_core_hsalsa20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hsalsa20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6200,7 +6200,7 @@ crypto\libsodium\crypto_core_hsalsa20_outputbytes()
 
 **Реализация C:** [core_hsalsa20.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fhsalsa20%2Fcore_hsalsa20.c&lang=ru#line-4)
 
-Источник: [crypto_core_hsalsa20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_hsalsa20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_hsalsa20.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6231,7 +6231,7 @@ crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes in
 
 **Реализация C:** [keccak1600.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-40)
 
-Источник: [crypto_core_keccak1600.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2579)
+Источник: [crypto_core_keccak1600.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:2579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2579)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6259,7 +6259,7 @@ crypto\libsodium\crypto_core_keccak1600_init(input_state)
 
 **Реализация C:** [keccak1600.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-26)
 
-Источник: [crypto_core_keccak1600.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
+Источник: [crypto_core_keccak1600.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6287,7 +6287,7 @@ crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
 
 **Реализация C:** [keccak1600.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-54)
 
-Источник: [crypto_core_keccak1600.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
+Источник: [crypto_core_keccak1600.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6315,7 +6315,7 @@ crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
 
 **Реализация C:** [keccak1600.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-48)
 
-Источник: [crypto_core_keccak1600.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
+Источник: [crypto_core_keccak1600.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:8134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8134)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6356,7 +6356,7 @@ size_t:
 
 **Реализация C:** [keccak1600.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-20)
 
-Источник: [crypto_core_keccak1600.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_keccak1600.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6387,7 +6387,7 @@ crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_
 
 **Реализация C:** [keccak1600.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=ru#line-32)
 
-Источник: [crypto_core_keccak1600.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2736)
+Источник: [crypto_core_keccak1600.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_keccak1600.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:2736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2736)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6419,7 +6419,7 @@ crypto\libsodium\crypto_core_ristretto255_add(input_r input_p input_q)
 
 **Реализация C:** [core_ristretto255.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-23)
 
-Источник: [crypto_core_ristretto255.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
+Источник: [crypto_core_ristretto255.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6447,7 +6447,7 @@ crypto\libsodium\crypto_core_ristretto255_bytes()
 
 **Реализация C:** [core_ristretto255.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-135)
 
-Источник: [crypto_core_ristretto255.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ristretto255.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6478,7 +6478,7 @@ crypto\libsodium\crypto_core_ristretto255_from_hash(input_p input_r)
 
 **Реализация C:** [core_ristretto255.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-63)
 
-Источник: [crypto_core_ristretto255.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572)
+Источник: [crypto_core_ristretto255.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:3572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3572)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -6506,7 +6506,7 @@ crypto\libsodium\crypto_core_ristretto255_hashbytes()
 
 **Реализация C:** [core_ristretto255.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-147)
 
-Источник: [crypto_core_ristretto255.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ristretto255.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -6549,7 +6549,7 @@ if: flag
 
 **Реализация C:** [core_ristretto255.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-12)
 
-Источник: [crypto_core_ristretto255.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2162)
+Источник: [crypto_core_ristretto255.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:2162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2162)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6577,7 +6577,7 @@ crypto\libsodium\crypto_core_ristretto255_nonreducedscalarbytes()
 
 **Реализация C:** [core_ristretto255.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-141)
 
-Источник: [crypto_core_ristretto255.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ristretto255.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6605,7 +6605,7 @@ crypto\libsodium\crypto_core_ristretto255_random(input_p)
 
 **Реализация C:** [core_ristretto255.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-71)
 
-Источник: [crypto_core_ristretto255.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8265)
+Источник: [crypto_core_ristretto255.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:8265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8265)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -6635,7 +6635,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_add(input_z input_x input_y)
 
 **Реализация C:** [core_ristretto255.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-107)
 
-Источник: [crypto_core_ristretto255.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
+Источник: [crypto_core_ristretto255.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-70) · [LMX adapter: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6664,7 +6664,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_complement(input_comp input_s)
 
 **Реализация C:** [core_ristretto255.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-100)
 
-Источник: [crypto_core_ristretto255.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:3495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3495)
+Источник: [crypto_core_ristretto255.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-65) · [LMX adapter: crypto.lm2:3495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3495)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6695,7 +6695,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_invert(input_recip input_s)
 
 **Реализация C:** [core_ristretto255.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-86)
 
-Источник: [crypto_core_ristretto255.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:3626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3626)
+Источник: [crypto_core_ristretto255.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:3626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3626)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6725,7 +6725,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_mul(input_z input_x input_y)
 
 **Реализация C:** [core_ristretto255.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-121)
 
-Источник: [crypto_core_ristretto255.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-82) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
+Источник: [crypto_core_ristretto255.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-82) · [LMX adapter: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6754,7 +6754,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_negate(input_neg input_s)
 
 **Реализация C:** [core_ristretto255.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-93)
 
-Источник: [crypto_core_ristretto255.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3533)
+Источник: [crypto_core_ristretto255.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3533)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6782,7 +6782,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_random(input_r)
 
 **Реализация C:** [core_ristretto255.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-80)
 
-Источник: [crypto_core_ristretto255.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:8332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8332)
+Источник: [crypto_core_ristretto255.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:8332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8332)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -6813,7 +6813,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_reduce(input_r input_s)
 
 **Реализация C:** [core_ristretto255.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-128)
 
-Источник: [crypto_core_ristretto255.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643) · [crypto_core_ristretto255.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-92) · [Адаптер LMX: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643)
+Источник: [crypto_core_ristretto255.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643) · [crypto_core_ristretto255.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-92) · [LMX adapter: crypto.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3643)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6843,7 +6843,7 @@ crypto\libsodium\crypto_core_ristretto255_scalar_sub(input_z input_x input_y)
 
 **Реализация C:** [core_ristretto255.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-114)
 
-Источник: [crypto_core_ristretto255.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
+Источник: [crypto_core_ristretto255.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:3819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3819)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6871,7 +6871,7 @@ crypto\libsodium\crypto_core_ristretto255_scalarbytes()
 
 **Реализация C:** [core_ristretto255.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-153)
 
-Источник: [crypto_core_ristretto255.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_ristretto255.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6903,7 +6903,7 @@ crypto\libsodium\crypto_core_ristretto255_sub(input_r input_p input_q)
 
 **Реализация C:** [core_ristretto255.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ristretto255.c&lang=ru#line-43)
 
-Источник: [crypto_core_ristretto255.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
+Источник: [crypto_core_ristretto255.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_ristretto255.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:3773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3773)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6936,7 +6936,7 @@ crypto\libsodium\crypto_core_salsa20(input_out input_in input_k input_c)
 
 **Реализация C:** [core_salsa_ref.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-98)
 
-Источник: [crypto_core_salsa20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
+Источник: [crypto_core_salsa20.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6971,7 +6971,7 @@ crypto\libsodium\crypto_core_salsa2012(input_out input_in input_k input_c)
 
 **Реализация C:** [core_salsa_ref.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-132)
 
-Источник: [core_salsa_ref.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-130) · [crypto_core_salsa2012.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
+Источник: [core_salsa_ref.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-130) · [crypto_core_salsa2012.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -6999,7 +6999,7 @@ crypto\libsodium\crypto_core_salsa2012_constbytes()
 
 **Реализация C:** [core_salsa_ref.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-158)
 
-Источник: [crypto_core_salsa2012.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa2012.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7027,7 +7027,7 @@ crypto\libsodium\crypto_core_salsa2012_inputbytes()
 
 **Реализация C:** [core_salsa_ref.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-146)
 
-Источник: [crypto_core_salsa2012.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa2012.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7055,7 +7055,7 @@ crypto\libsodium\crypto_core_salsa2012_keybytes()
 
 **Реализация C:** [core_salsa_ref.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-152)
 
-Источник: [crypto_core_salsa2012.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa2012.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7083,7 +7083,7 @@ crypto\libsodium\crypto_core_salsa2012_outputbytes()
 
 **Реализация C:** [core_salsa_ref.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-140)
 
-Источник: [crypto_core_salsa2012.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa2012.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa2012.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7116,7 +7116,7 @@ crypto\libsodium\crypto_core_salsa208(input_out input_in input_k input_c)
 
 **Реализация C:** [core_salsa_ref.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-164)
 
-Источник: [crypto_core_salsa208.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
+Источник: [crypto_core_salsa208.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:3866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3866)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7144,7 +7144,7 @@ crypto\libsodium\crypto_core_salsa208_constbytes()
 
 **Реализация C:** [core_salsa_ref.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-190)
 
-Источник: [crypto_core_salsa208.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa208.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7172,7 +7172,7 @@ crypto\libsodium\crypto_core_salsa208_inputbytes()
 
 **Реализация C:** [core_salsa_ref.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-178)
 
-Источник: [crypto_core_salsa208.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa208.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7200,7 +7200,7 @@ crypto\libsodium\crypto_core_salsa208_keybytes()
 
 **Реализация C:** [core_salsa_ref.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-184)
 
-Источник: [crypto_core_salsa208.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa208.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7228,7 +7228,7 @@ crypto\libsodium\crypto_core_salsa208_outputbytes()
 
 **Реализация C:** [core_salsa_ref.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-172)
 
-Источник: [crypto_core_salsa208.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa208.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa208.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7256,7 +7256,7 @@ crypto\libsodium\crypto_core_salsa20_constbytes()
 
 **Реализация C:** [core_salsa_ref.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-124)
 
-Источник: [crypto_core_salsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7284,7 +7284,7 @@ crypto\libsodium\crypto_core_salsa20_inputbytes()
 
 **Реализация C:** [core_salsa_ref.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-112)
 
-Источник: [crypto_core_salsa20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa20.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7312,7 +7312,7 @@ crypto\libsodium\crypto_core_salsa20_keybytes()
 
 **Реализация C:** [core_salsa_ref.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-118)
 
-Источник: [crypto_core_salsa20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa20.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7340,7 +7340,7 @@ crypto\libsodium\crypto_core_salsa20_outputbytes()
 
 **Реализация C:** [core_salsa_ref.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fsalsa%2Fref%2Fcore_salsa_ref.c&lang=ru#line-106)
 
-Источник: [crypto_core_salsa20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_core_salsa20.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_core_salsa20.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -7375,7 +7375,7 @@ crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen 
 
 **Реализация C:** [crypto_generichash.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-54)
 
-Источник: [crypto_generichash.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:5570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)
+Источник: [crypto_generichash.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:5570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7410,7 +7410,7 @@ crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in inpu
 
 **Реализация C:** [generichash_blake2b.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-12)
 
-Источник: [crypto_generichash_blake2b.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:5570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)
+Источник: [crypto_generichash_blake2b.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:5570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5570)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7438,7 +7438,7 @@ crypto\libsodium\crypto_generichash_blake2b_bytes()
 
 **Реализация C:** [generichash_blake2.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-15)
 
-Источник: [crypto_generichash_blake2b.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7466,7 +7466,7 @@ crypto\libsodium\crypto_generichash_blake2b_bytes_max()
 
 **Реализация C:** [generichash_blake2.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-10)
 
-Источник: [crypto_generichash_blake2b.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7494,7 +7494,7 @@ crypto\libsodium\crypto_generichash_blake2b_bytes_min()
 
 **Реализация C:** [generichash_blake2.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-5)
 
-Источник: [crypto_generichash_blake2b.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7526,7 +7526,7 @@ crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_ou
 
 **Реализация C:** [generichash_blake2b.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-104)
 
-Источник: [crypto_generichash_blake2b.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-110) · [Адаптер LMX: crypto.lm2:2797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2797)
+Источник: [crypto_generichash_blake2b.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-110) · [LMX adapter: crypto.lm2:2797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2797)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7559,7 +7559,7 @@ crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_key
 
 **Реализация C:** [generichash_blake2b.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-46)
 
-Источник: [crypto_generichash_blake2b.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:2768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2768)
+Источник: [crypto_generichash_blake2b.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:2768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2768)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7594,7 +7594,7 @@ crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input
 
 **Реализация C:** [generichash_blake2b.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-69)
 
-Источник: [crypto_generichash_blake2b.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-96) · [Адаптер LMX: crypto.lm2:2750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2750)
+Источник: [crypto_generichash_blake2b.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-96) · [LMX adapter: crypto.lm2:2750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2750)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7622,7 +7622,7 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes()
 
 **Реализация C:** [generichash_blake2.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-30)
 
-Источник: [crypto_generichash_blake2b.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7650,7 +7650,7 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
 
 **Реализация C:** [generichash_blake2.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-25)
 
-Источник: [crypto_generichash_blake2b.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7678,7 +7678,7 @@ crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
 
 **Реализация C:** [generichash_blake2.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-20)
 
-Источник: [crypto_generichash_blake2b.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7706,7 +7706,7 @@ crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
 
 **Реализация C:** [generichash_blake2.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-52)
 
-Источник: [crypto_generichash_blake2b.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-115) · [Адаптер LMX: crypto.lm2:8478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8478)
+Источник: [crypto_generichash_blake2b.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-115) · [LMX adapter: crypto.lm2:8478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8478)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7734,7 +7734,7 @@ crypto\libsodium\crypto_generichash_blake2b_personalbytes()
 
 **Реализация C:** [generichash_blake2.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-40)
 
-Источник: [crypto_generichash_blake2b.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7771,7 +7771,7 @@ crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen
 
 **Реализация C:** [generichash_blake2b.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-28)
 
-Источник: [crypto_generichash_blake2b.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:5547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5547)
+Источник: [crypto_generichash_blake2b.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:5547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5547)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7799,7 +7799,7 @@ crypto\libsodium\crypto_generichash_blake2b_saltbytes()
 
 **Реализация C:** [generichash_blake2.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-35)
 
-Источник: [crypto_generichash_blake2b.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7827,7 +7827,7 @@ crypto\libsodium\crypto_generichash_blake2b_statebytes()
 
 **Реализация C:** [generichash_blake2.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=ru#line-45)
 
-Источник: [crypto_generichash_blake2b.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash_blake2b.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-70) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7859,7 +7859,7 @@ crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_in
 
 **Реализация C:** [generichash_blake2b.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=ru#line-95)
 
-Источник: [crypto_generichash_blake2b.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2783)
+Источник: [crypto_generichash_blake2b.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash_blake2b.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2783)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7898,7 +7898,7 @@ size_t: bytes := crypto\libsodium\crypto_generichash_bytes(), hexDigits := bytes
 
 **Реализация C:** [crypto_generichash.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-18)
 
-Источник: [crypto_generichash.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7926,7 +7926,7 @@ crypto\libsodium\crypto_generichash_bytes_max()
 
 **Реализация C:** [crypto_generichash.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-12)
 
-Источник: [crypto_generichash.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7954,7 +7954,7 @@ crypto\libsodium\crypto_generichash_bytes_min()
 
 **Реализация C:** [crypto_generichash.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-6)
 
-Источник: [crypto_generichash.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -7986,7 +7986,7 @@ crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
 
 **Реализация C:** [crypto_generichash.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-80)
 
-Источник: [crypto_generichash.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2840)
+Источник: [crypto_generichash.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2840)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8019,7 +8019,7 @@ crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen inpu
 
 **Реализация C:** [crypto_generichash.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-62)
 
-Источник: [crypto_generichash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2811)
+Источник: [crypto_generichash.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:2811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2811)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8047,7 +8047,7 @@ crypto\libsodium\crypto_generichash_keybytes()
 
 **Реализация C:** [crypto_generichash.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-36)
 
-Источник: [crypto_generichash.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8075,7 +8075,7 @@ crypto\libsodium\crypto_generichash_keybytes_max()
 
 **Реализация C:** [crypto_generichash.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-30)
 
-Источник: [crypto_generichash.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8103,7 +8103,7 @@ crypto\libsodium\crypto_generichash_keybytes_min()
 
 **Реализация C:** [crypto_generichash.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-24)
 
-Источник: [crypto_generichash.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8131,7 +8131,7 @@ crypto\libsodium\crypto_generichash_keygen(input_k)
 
 **Реализация C:** [crypto_generichash.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-88)
 
-Источник: [crypto_generichash.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:8469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8469)
+Источник: [crypto_generichash.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-77) · [LMX adapter: crypto.lm2:8469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8469)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8159,7 +8159,7 @@ crypto\libsodium\crypto_generichash_primitive()
 
 **Реализация C:** [crypto_generichash.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-42)
 
-Источник: [crypto_generichash.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_generichash.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8187,7 +8187,7 @@ crypto\libsodium\crypto_generichash_statebytes()
 
 **Реализация C:** [crypto_generichash.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-48)
 
-Источник: [crypto_generichash.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_generichash.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8219,7 +8219,7 @@ crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
 
 **Реализация C:** [crypto_generichash.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=ru#line-71)
 
-Источник: [crypto_generichash.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2826)
+Источник: [crypto_generichash.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_generichash.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:2826](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2826)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8251,7 +8251,7 @@ crypto\libsodium\crypto_hash(input_out input_in input_inlen)
 
 **Реализация C:** [crypto_hash.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-11)
 
-Источник: [crypto_hash.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [crypto_hash.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-11)
+Источник: [crypto_hash.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [crypto_hash.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-11)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8279,7 +8279,7 @@ crypto\libsodium\crypto_hash_bytes()
 
 **Реализация C:** [crypto_hash.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-5)
 
-Источник: [crypto_hash.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8307,7 +8307,7 @@ crypto\libsodium\crypto_hash_primitive()
 
 **Реализация C:** [crypto_hash.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=ru#line-18)
 
-Источник: [crypto_hash.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_hash.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8339,7 +8339,7 @@ crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
 
 **Реализация C:** [hash_sha256_cp.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-246)
 
-Источник: [crypto_hash_sha256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha256_cp.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-246)
+Источник: [crypto_hash_sha256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha256_cp.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-246)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8378,7 +8378,7 @@ size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes
 
 **Реализация C:** [hash_sha256.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fhash_sha256.c&lang=ru#line-4)
 
-Источник: [crypto_hash_sha256.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha256.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8409,7 +8409,7 @@ crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
 
 **Реализация C:** [hash_sha256_cp.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-233)
 
-Источник: [crypto_hash_sha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2868) · [hash_sha256_cp.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-233)
+Источник: [crypto_hash_sha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:2868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2868) · [hash_sha256_cp.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-233)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8439,7 +8439,7 @@ crypto\libsodium\crypto_hash_sha256_init(input_state)
 
 **Реализация C:** [hash_sha256_cp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-177)
 
-Источник: [crypto_hash_sha256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:8153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8153) · [hash_sha256_cp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-177)
+Источник: [crypto_hash_sha256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:8153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8153) · [hash_sha256_cp.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-177)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8467,7 +8467,7 @@ crypto\libsodium\crypto_hash_sha256_statebytes()
 
 **Реализация C:** [hash_sha256.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fhash_sha256.c&lang=ru#line-10)
 
-Источник: [crypto_hash_sha256.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha256.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8499,7 +8499,7 @@ crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
 
 **Реализация C:** [hash_sha256_cp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-191)
 
-Источник: [crypto_hash_sha256.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:2854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2854) · [hash_sha256_cp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-191)
+Источник: [crypto_hash_sha256.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha256.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:2854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2854) · [hash_sha256_cp.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=ru#line-191)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8531,7 +8531,7 @@ crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
 
 **Реализация C:** [hash_sha3.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-153)
 
-Источник: [crypto_hash_sha3.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha3.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-153)
+Источник: [crypto_hash_sha3.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha3.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-153)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8570,7 +8570,7 @@ size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes(), hexDigits := byte
 
 **Реализация C:** [hash_sha3.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-120)
 
-Источник: [crypto_hash_sha3.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha3.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8601,7 +8601,7 @@ crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
 
 **Реализация C:** [hash_sha3.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-147)
 
-Источник: [crypto_hash_sha3.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:2895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2895) · [hash_sha3.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-147)
+Источник: [crypto_hash_sha3.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:2895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2895) · [hash_sha3.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-147)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8631,7 +8631,7 @@ crypto\libsodium\crypto_hash_sha3256_init(input_state)
 
 **Реализация C:** [hash_sha3.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-132)
 
-Источник: [crypto_hash_sha3.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8163) · [hash_sha3.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-132)
+Источник: [crypto_hash_sha3.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:8163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8163) · [hash_sha3.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-132)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8659,7 +8659,7 @@ crypto\libsodium\crypto_hash_sha3256_statebytes()
 
 **Реализация C:** [hash_sha3.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-126)
 
-Источник: [crypto_hash_sha3.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha3.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8691,7 +8691,7 @@ crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
 
 **Реализация C:** [hash_sha3.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-140)
 
-Источник: [crypto_hash_sha3.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2880) · [hash_sha3.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-140)
+Источник: [crypto_hash_sha3.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:2880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2880) · [hash_sha3.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-140)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8723,7 +8723,7 @@ crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
 
 **Реализация C:** [hash_sha3.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-199)
 
-Источник: [crypto_hash_sha3.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha3.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-199)
+Источник: [crypto_hash_sha3.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha3.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-199)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8751,7 +8751,7 @@ crypto\libsodium\crypto_hash_sha3512_bytes()
 
 **Реализация C:** [hash_sha3.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-166)
 
-Источник: [crypto_hash_sha3.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha3.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8782,7 +8782,7 @@ crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
 
 **Реализация C:** [hash_sha3.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-193)
 
-Источник: [crypto_hash_sha3.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2922) · [hash_sha3.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-193)
+Источник: [crypto_hash_sha3.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:2922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2922) · [hash_sha3.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-193)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8812,7 +8812,7 @@ crypto\libsodium\crypto_hash_sha3512_init(input_state)
 
 **Реализация C:** [hash_sha3.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-178)
 
-Источник: [crypto_hash_sha3.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:8173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8173) · [hash_sha3.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-178)
+Источник: [crypto_hash_sha3.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:8173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8173) · [hash_sha3.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-178)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8840,7 +8840,7 @@ crypto\libsodium\crypto_hash_sha3512_statebytes()
 
 **Реализация C:** [hash_sha3.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-172)
 
-Источник: [crypto_hash_sha3.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha3.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8872,7 +8872,7 @@ crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
 
 **Реализация C:** [hash_sha3.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-186)
 
-Источник: [crypto_hash_sha3.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2907) · [hash_sha3.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-186)
+Источник: [crypto_hash_sha3.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha3.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:2907](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2907) · [hash_sha3.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=ru#line-186)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8904,7 +8904,7 @@ crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
 
 **Реализация C:** [hash_sha512_cp.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-274)
 
-Источник: [crypto_hash_sha512.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha512_cp.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-274)
+Источник: [crypto_hash_sha512.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:4006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4006) · [hash_sha512_cp.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-274)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8932,7 +8932,7 @@ crypto\libsodium\crypto_hash_sha512_bytes()
 
 **Реализация C:** [hash_sha512.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fhash_sha512.c&lang=ru#line-4)
 
-Источник: [crypto_hash_sha512.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha512.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8963,7 +8963,7 @@ crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
 
 **Реализация C:** [hash_sha512_cp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-261)
 
-Источник: [crypto_hash_sha512.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2948) · [hash_sha512_cp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-261)
+Источник: [crypto_hash_sha512.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:2948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2948) · [hash_sha512_cp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-261)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -8993,7 +8993,7 @@ crypto\libsodium\crypto_hash_sha512_init(input_state)
 
 **Реализация C:** [hash_sha512_cp.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-196)
 
-Источник: [crypto_hash_sha512.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:8183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8183) · [hash_sha512_cp.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-196)
+Источник: [crypto_hash_sha512.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:8183](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8183) · [hash_sha512_cp.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-196)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9021,7 +9021,7 @@ crypto\libsodium\crypto_hash_sha512_statebytes()
 
 **Реализация C:** [hash_sha512.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fhash_sha512.c&lang=ru#line-10)
 
-Источник: [crypto_hash_sha512.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_hash_sha512.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9053,7 +9053,7 @@ crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
 
 **Реализация C:** [hash_sha512_cp.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-211)
 
-Источник: [crypto_hash_sha512.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:2934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2934) · [hash_sha512_cp.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-211)
+Источник: [crypto_hash_sha512.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_hash_sha512.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:2934](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2934) · [hash_sha512_cp.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=ru#line-211)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9092,7 +9092,7 @@ size_t: bytes := crypto\libsodium\crypto_ipcrypt_bytes(), hexDigits := bytes * 2
 
 **Реализация C:** [crypto_ipcrypt.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-24)
 
-Источник: [crypto_ipcrypt.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9122,7 +9122,7 @@ crypto\libsodium\crypto_ipcrypt_decrypt(input_out input_in input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-128)
 
-Источник: [crypto_ipcrypt.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5858)
+Источник: [crypto_ipcrypt.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5858)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9152,7 +9152,7 @@ crypto\libsodium\crypto_ipcrypt_encrypt(input_out input_in input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-120)
 
-Источник: [crypto_ipcrypt.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5858)
+Источник: [crypto_ipcrypt.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-79) · [LMX adapter: crypto.lm2:5858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5858)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9180,7 +9180,7 @@ crypto\libsodium\crypto_ipcrypt_keybytes()
 
 **Реализация C:** [crypto_ipcrypt.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-30)
 
-Источник: [crypto_ipcrypt.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9208,7 +9208,7 @@ crypto\libsodium\crypto_ipcrypt_keygen(input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-96)
 
-Источник: [crypto_ipcrypt.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:8487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8487)
+Источник: [crypto_ipcrypt.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:8487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8487)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9238,7 +9238,7 @@ crypto\libsodium\crypto_ipcrypt_nd_decrypt(input_out input_in input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-145)
 
-Источник: [crypto_ipcrypt.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5909)
+Источник: [crypto_ipcrypt.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-98) · [LMX adapter: crypto.lm2:5909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5909)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9269,7 +9269,7 @@ crypto\libsodium\crypto_ipcrypt_nd_encrypt(input_out input_in input_t input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-136)
 
-Источник: [crypto_ipcrypt.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5923)
+Источник: [crypto_ipcrypt.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:5923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5923)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9297,7 +9297,7 @@ crypto\libsodium\crypto_ipcrypt_nd_inputbytes()
 
 **Реализация C:** [crypto_ipcrypt.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-48)
 
-Источник: [crypto_ipcrypt.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9325,7 +9325,7 @@ crypto\libsodium\crypto_ipcrypt_nd_keybytes()
 
 **Реализация C:** [crypto_ipcrypt.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-36)
 
-Источник: [crypto_ipcrypt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9353,7 +9353,7 @@ crypto\libsodium\crypto_ipcrypt_nd_keygen(input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-102)
 
-Источник: [crypto_ipcrypt.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:8505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8505)
+Источник: [crypto_ipcrypt.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:8505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8505)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9381,7 +9381,7 @@ crypto\libsodium\crypto_ipcrypt_nd_outputbytes()
 
 **Реализация C:** [crypto_ipcrypt.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-54)
 
-Источник: [crypto_ipcrypt.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9409,7 +9409,7 @@ crypto\libsodium\crypto_ipcrypt_nd_tweakbytes()
 
 **Реализация C:** [crypto_ipcrypt.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-42)
 
-Источник: [crypto_ipcrypt.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9439,7 +9439,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_decrypt(input_out input_in input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-162)
 
-Источник: [crypto_ipcrypt.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:5879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5879)
+Источник: [crypto_ipcrypt.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-111) · [LMX adapter: crypto.lm2:5879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5879)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9470,7 +9470,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_encrypt(input_out input_in input_t input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-153)
 
-Источник: [crypto_ipcrypt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5893)
+Источник: [crypto_ipcrypt.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5893)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9498,7 +9498,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_inputbytes()
 
 **Реализация C:** [crypto_ipcrypt.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-72)
 
-Источник: [crypto_ipcrypt.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9526,7 +9526,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_keybytes()
 
 **Реализация C:** [crypto_ipcrypt.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-60)
 
-Источник: [crypto_ipcrypt.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9554,7 +9554,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_keygen(input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-108)
 
-Источник: [crypto_ipcrypt.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:8496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8496)
+Источник: [crypto_ipcrypt.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-71) · [LMX adapter: crypto.lm2:8496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8496)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9582,7 +9582,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_outputbytes()
 
 **Реализация C:** [crypto_ipcrypt.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-78)
 
-Источник: [crypto_ipcrypt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9610,7 +9610,7 @@ crypto\libsodium\crypto_ipcrypt_ndx_tweakbytes()
 
 **Реализация C:** [crypto_ipcrypt.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-66)
 
-Источник: [crypto_ipcrypt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-45) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9638,7 +9638,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_bytes()
 
 **Реализация C:** [crypto_ipcrypt.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-90)
 
-Источник: [crypto_ipcrypt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9668,7 +9668,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_decrypt(input_out input_in input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-178)
 
-Источник: [crypto_ipcrypt.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-123) · [Адаптер LMX: crypto.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5939)
+Источник: [crypto_ipcrypt.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-123) · [LMX adapter: crypto.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5939)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9698,7 +9698,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_encrypt(input_out input_in input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-170)
 
-Источник: [crypto_ipcrypt.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-117) · [Адаптер LMX: crypto.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5939)
+Источник: [crypto_ipcrypt.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-117) · [LMX adapter: crypto.lm2:5939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5939)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9726,7 +9726,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_keybytes()
 
 **Реализация C:** [crypto_ipcrypt.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-84)
 
-Источник: [crypto_ipcrypt.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_ipcrypt.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9754,7 +9754,7 @@ crypto\libsodium\crypto_ipcrypt_pfx_keygen(input_k)
 
 **Реализация C:** [crypto_ipcrypt.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_ipcrypt%2Fcrypto_ipcrypt.c&lang=ru#line-114)
 
-Источник: [crypto_ipcrypt.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:8514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8514)
+Источник: [crypto_ipcrypt.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_ipcrypt.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:8514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8514)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9782,7 +9782,7 @@ crypto\libsodium\crypto_kdf_blake2b_bytes_max()
 
 **Реализация C:** [kdf_blake2b.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-14)
 
-Источник: [crypto_kdf_blake2b.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_blake2b.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9810,7 +9810,7 @@ crypto\libsodium\crypto_kdf_blake2b_bytes_min()
 
 **Реализация C:** [kdf_blake2b.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-8)
 
-Источник: [crypto_kdf_blake2b.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_blake2b.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9838,7 +9838,7 @@ crypto\libsodium\crypto_kdf_blake2b_contextbytes()
 
 **Реализация C:** [kdf_blake2b.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-20)
 
-Источник: [crypto_kdf_blake2b.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_blake2b.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9872,7 +9872,7 @@ crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_le
 
 **Реализация C:** [kdf_blake2b.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-31)
 
-Источник: [crypto_kdf_blake2b.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5619)
+Источник: [crypto_kdf_blake2b.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:5619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5619)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9900,7 +9900,7 @@ crypto\libsodium\crypto_kdf_blake2b_keybytes()
 
 **Реализация C:** [kdf_blake2b.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-26)
 
-Источник: [crypto_kdf_blake2b.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_blake2b.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_blake2b.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -9928,7 +9928,7 @@ crypto\libsodium\crypto_kdf_bytes_max()
 
 **Реализация C:** [crypto_kdf.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-18)
 
-Источник: [crypto_kdf.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9956,7 +9956,7 @@ crypto\libsodium\crypto_kdf_bytes_min()
 
 **Реализация C:** [crypto_kdf.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-12)
 
-Источник: [crypto_kdf.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -9984,7 +9984,7 @@ crypto\libsodium\crypto_kdf_contextbytes()
 
 **Реализация C:** [crypto_kdf.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-24)
 
-Источник: [crypto_kdf.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10018,7 +10018,7 @@ crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_
 
 **Реализация C:** [crypto_kdf.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-36)
 
-Источник: [crypto_kdf.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5600)
+Источник: [crypto_kdf.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5600)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10046,7 +10046,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
 
 **Реализация C:** [kdf_hkdf_sha256.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-115)
 
-Источник: [crypto_kdf_hkdf_sha256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10074,7 +10074,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
 
 **Реализация C:** [kdf_hkdf_sha256.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-109)
 
-Источник: [crypto_kdf_hkdf_sha256.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha256.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10108,7 +10108,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx
 
 **Реализация C:** [kdf_hkdf_sha256.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-55)
 
-Источник: [crypto_kdf_hkdf_sha256.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:5466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5466)
+Источник: [crypto_kdf_hkdf_sha256.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:5466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5466)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10142,7 +10142,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_
 
 **Реализация C:** [kdf_hkdf_sha256.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-35)
 
-Источник: [crypto_kdf_hkdf_sha256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5962)
+Источник: [crypto_kdf_hkdf_sha256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:5962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5962)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10173,7 +10173,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
 
 **Реализация C:** [kdf_hkdf_sha256.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-25)
 
-Источник: [crypto_kdf_hkdf_sha256.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:2987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2987)
+Источник: [crypto_kdf_hkdf_sha256.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:2987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2987)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10205,7 +10205,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt inpu
 
 **Реализация C:** [kdf_hkdf_sha256.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-11)
 
-Источник: [crypto_kdf_hkdf_sha256.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2973)
+Источник: [crypto_kdf_hkdf_sha256.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:2973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2973)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10237,7 +10237,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm inp
 
 **Реализация C:** [kdf_hkdf_sha256.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-18)
 
-Источник: [crypto_kdf_hkdf_sha256.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2960)
+Источник: [crypto_kdf_hkdf_sha256.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:2960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2960)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10278,7 +10278,7 @@ size_t:
 
 **Реализация C:** [kdf_hkdf_sha256.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-103)
 
-Источник: [crypto_kdf_hkdf_sha256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10306,7 +10306,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
 
 **Реализация C:** [kdf_hkdf_sha256.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-49)
 
-Источник: [crypto_kdf_hkdf_sha256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:8532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8532)
+Источник: [crypto_kdf_hkdf_sha256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:8532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8532)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10334,7 +10334,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
 
 **Реализация C:** [kdf_hkdf_sha256.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-120)
 
-Источник: [crypto_kdf_hkdf_sha256.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha256.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha256.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10362,7 +10362,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
 
 **Реализация C:** [kdf_hkdf_sha512.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-115)
 
-Источник: [crypto_kdf_hkdf_sha512.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha512.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10390,7 +10390,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
 
 **Реализация C:** [kdf_hkdf_sha512.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-109)
 
-Источник: [crypto_kdf_hkdf_sha512.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha512.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10424,7 +10424,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx
 
 **Реализация C:** [kdf_hkdf_sha512.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-55)
 
-Источник: [crypto_kdf_hkdf_sha512.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:5485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5485)
+Источник: [crypto_kdf_hkdf_sha512.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:5485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5485)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10458,7 +10458,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_
 
 **Реализация C:** [kdf_hkdf_sha512.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-35)
 
-Источник: [crypto_kdf_hkdf_sha512.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5981)
+Источник: [crypto_kdf_hkdf_sha512.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:5981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5981)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10489,7 +10489,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
 
 **Реализация C:** [kdf_hkdf_sha512.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-25)
 
-Источник: [crypto_kdf_hkdf_sha512.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3027)
+Источник: [crypto_kdf_hkdf_sha512.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:3027](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3027)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10521,7 +10521,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt inpu
 
 **Реализация C:** [kdf_hkdf_sha512.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-11)
 
-Источник: [crypto_kdf_hkdf_sha512.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:3013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3013)
+Источник: [crypto_kdf_hkdf_sha512.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:3013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3013)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10553,7 +10553,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm inp
 
 **Реализация C:** [kdf_hkdf_sha512.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-18)
 
-Источник: [crypto_kdf_hkdf_sha512.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:3000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3000)
+Источник: [crypto_kdf_hkdf_sha512.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:3000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3000)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10581,7 +10581,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
 
 **Реализация C:** [kdf_hkdf_sha512.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-103)
 
-Источник: [crypto_kdf_hkdf_sha512.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha512.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10609,7 +10609,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
 
 **Реализация C:** [kdf_hkdf_sha512.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-49)
 
-Источник: [crypto_kdf_hkdf_sha512.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:8542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8542)
+Источник: [crypto_kdf_hkdf_sha512.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:8542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8542)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10637,7 +10637,7 @@ crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
 
 **Реализация C:** [kdf_hkdf_sha512.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-120)
 
-Источник: [crypto_kdf_hkdf_sha512.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf_hkdf_sha512.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf_hkdf_sha512.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -10665,7 +10665,7 @@ crypto\libsodium\crypto_kdf_keybytes()
 
 **Реализация C:** [crypto_kdf.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-30)
 
-Источник: [crypto_kdf.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kdf.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10693,7 +10693,7 @@ crypto\libsodium\crypto_kdf_keygen(input_k)
 
 **Реализация C:** [crypto_kdf.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-46)
 
-Источник: [crypto_kdf.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:8523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8523)
+Источник: [crypto_kdf.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:8523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8523)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10721,7 +10721,7 @@ crypto\libsodium\crypto_kdf_primitive()
 
 **Реализация C:** [crypto_kdf.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-6)
 
-Источник: [crypto_kdf.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_kdf.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kdf.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10749,7 +10749,7 @@ crypto\libsodium\crypto_kem_ciphertextbytes()
 
 **Реализация C:** [crypto_kem.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-16)
 
-Источник: [crypto_kem.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10781,7 +10781,7 @@ crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
 
 **Реализация C:** [crypto_kem.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-59)
 
-Источник: [crypto_kem.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:3806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3806)
+Источник: [crypto_kem.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:3806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3806)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10813,7 +10813,7 @@ crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
 
 **Реализация C:** [crypto_kem.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-53)
 
-Источник: [crypto_kem.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:4664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4664)
+Источник: [crypto_kem.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:4664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4664)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10844,7 +10844,7 @@ crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
 
 **Реализация C:** [crypto_kem.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-47)
 
-Источник: [crypto_kem.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
+Источник: [crypto_kem.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10872,7 +10872,7 @@ crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
 
 **Реализация C:** [kem_mlkem768.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-17)
 
-Источник: [crypto_kem_mlkem768.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_mlkem768.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10904,7 +10904,7 @@ crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
 
 **Реализация C:** [kem_mlkem768.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-60)
 
-Источник: [crypto_kem_mlkem768.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6060)
+Источник: [crypto_kem_mlkem768.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:6060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6060)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10936,7 +10936,7 @@ crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
 
 **Реализация C:** [kem_mlkem768.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-47)
 
-Источник: [crypto_kem_mlkem768.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6000)
+Источник: [crypto_kem_mlkem768.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6000)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -10969,7 +10969,7 @@ crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_p
 
 **Реализация C:** [kem_mlkem768.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-53)
 
-Источник: [crypto_kem_mlkem768.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:6016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6016)
+Источник: [crypto_kem_mlkem768.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:6016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6016)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11000,7 +11000,7 @@ crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
 
 **Реализация C:** [kem_mlkem768.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-41)
 
-Источник: [crypto_kem_mlkem768.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6048)
+Источник: [crypto_kem_mlkem768.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6048)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11028,7 +11028,7 @@ crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
 
 **Реализация C:** [kem_mlkem768.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-5)
 
-Источник: [crypto_kem_mlkem768.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_mlkem768.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11056,7 +11056,7 @@ crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
 
 **Реализация C:** [kem_mlkem768.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-11)
 
-Источник: [crypto_kem_mlkem768.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_mlkem768.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11088,7 +11088,7 @@ crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [kem_mlkem768.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-35)
 
-Источник: [crypto_kem_mlkem768.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6033)
+Источник: [crypto_kem_mlkem768.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6033)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11116,7 +11116,7 @@ crypto\libsodium\crypto_kem_mlkem768_seedbytes()
 
 **Реализация C:** [kem_mlkem768.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-29)
 
-Источник: [crypto_kem_mlkem768.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_mlkem768.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11144,7 +11144,7 @@ crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
 
 **Реализация C:** [kem_mlkem768.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=ru#line-23)
 
-Источник: [crypto_kem_mlkem768.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_mlkem768.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_mlkem768.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11172,7 +11172,7 @@ crypto\libsodium\crypto_kem_primitive()
 
 **Реализация C:** [crypto_kem.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-34)
 
-Источник: [crypto_kem.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_kem.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-45) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11200,7 +11200,7 @@ crypto\libsodium\crypto_kem_publickeybytes()
 
 **Реализация C:** [crypto_kem.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-4)
 
-Источник: [crypto_kem.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11228,7 +11228,7 @@ crypto\libsodium\crypto_kem_secretkeybytes()
 
 **Реализация C:** [crypto_kem.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-10)
 
-Источник: [crypto_kem.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11260,7 +11260,7 @@ crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [crypto_kem.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-40)
 
-Источник: [crypto_kem.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
+Источник: [crypto_kem.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11299,7 +11299,7 @@ size_t: bytes := crypto\libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
 
 **Реализация C:** [crypto_kem.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-28)
 
-Источник: [crypto_kem.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11327,7 +11327,7 @@ crypto\libsodium\crypto_kem_sharedsecretbytes()
 
 **Реализация C:** [crypto_kem.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=ru#line-22)
 
-Источник: [crypto_kem.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11355,7 +11355,7 @@ crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
 
 **Реализация C:** [kem_xwing.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-66)
 
-Источник: [crypto_kem_xwing.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_xwing.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11387,7 +11387,7 @@ crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
 
 **Реализация C:** [kem_xwing.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-170)
 
-Источник: [crypto_kem_xwing.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6134)
+Источник: [crypto_kem_xwing.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:6134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6134)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11419,7 +11419,7 @@ crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
 
 **Реализация C:** [kem_xwing.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-155)
 
-Источник: [crypto_kem_xwing.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6076)
+Источник: [crypto_kem_xwing.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6076](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6076)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11452,7 +11452,7 @@ crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk i
 
 **Реализация C:** [kem_xwing.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-118)
 
-Источник: [crypto_kem_xwing.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6091)
+Источник: [crypto_kem_xwing.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:6091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6091)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11483,7 +11483,7 @@ crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
 
 **Реализация C:** [kem_xwing.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-105)
 
-Источник: [crypto_kem_xwing.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6122)
+Источник: [crypto_kem_xwing.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6122)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11511,7 +11511,7 @@ crypto\libsodium\crypto_kem_xwing_publickeybytes()
 
 **Реализация C:** [kem_xwing.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-54)
 
-Источник: [crypto_kem_xwing.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_xwing.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11539,7 +11539,7 @@ crypto\libsodium\crypto_kem_xwing_secretkeybytes()
 
 **Реализация C:** [kem_xwing.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-60)
 
-Источник: [crypto_kem_xwing.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_xwing.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11571,7 +11571,7 @@ crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [kem_xwing.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-84)
 
-Источник: [crypto_kem_xwing.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6107)
+Источник: [crypto_kem_xwing.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6107)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11599,7 +11599,7 @@ crypto\libsodium\crypto_kem_xwing_seedbytes()
 
 **Реализация C:** [kem_xwing.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-78)
 
-Источник: [crypto_kem_xwing.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_xwing.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11627,7 +11627,7 @@ crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
 
 **Реализация C:** [kem_xwing.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=ru#line-72)
 
-Источник: [crypto_kem_xwing.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kem_xwing.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kem_xwing.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11661,7 +11661,7 @@ crypto\libsodium\crypto_kx_client_session_keys(input_rx input_tx input_client_pk
 
 **Реализация C:** [crypto_kx.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-34)
 
-Источник: [crypto_kx.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6175)
+Источник: [crypto_kx.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6175)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11692,7 +11692,7 @@ crypto\libsodium\crypto_kx_keypair(input_pk input_sk)
 
 **Реализация C:** [crypto_kx.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-23)
 
-Источник: [crypto_kx.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6150)
+Источник: [crypto_kx.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6150](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6150)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11720,7 +11720,7 @@ crypto\libsodium\crypto_kx_primitive()
 
 **Реализация C:** [crypto_kx.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-140)
 
-Источник: [crypto_kx.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_kx.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11748,7 +11748,7 @@ crypto\libsodium\crypto_kx_publickeybytes()
 
 **Реализация C:** [crypto_kx.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-116)
 
-Источник: [crypto_kx.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kx.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11776,7 +11776,7 @@ crypto\libsodium\crypto_kx_secretkeybytes()
 
 **Реализация C:** [crypto_kx.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-122)
 
-Источник: [crypto_kx.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kx.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11808,7 +11808,7 @@ crypto\libsodium\crypto_kx_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [crypto_kx.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-13)
 
-Источник: [crypto_kx.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6161)
+Источник: [crypto_kx.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6161)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11847,7 +11847,7 @@ size_t: bytes := crypto\libsodium\crypto_kx_seedbytes(), hexDigits := bytes * 2
 
 **Реализация C:** [crypto_kx.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-128)
 
-Источник: [crypto_kx.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kx.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11881,7 +11881,7 @@ crypto\libsodium\crypto_kx_server_session_keys(input_rx input_tx input_server_pk
 
 **Реализация C:** [crypto_kx.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-75)
 
-Источник: [crypto_kx.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6193)
+Источник: [crypto_kx.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6193)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11909,7 +11909,7 @@ crypto\libsodium\crypto_kx_sessionkeybytes()
 
 **Реализация C:** [crypto_kx.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kx%2Fcrypto_kx.c&lang=ru#line-134)
 
-Источник: [crypto_kx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_kx.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_kx.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11942,7 +11942,7 @@ crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
 
 **Реализация C:** [crypto_onetimeauth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
 
-Источник: [crypto_onetimeauth.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_onetimeauth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
+Источник: [crypto_onetimeauth.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [crypto_onetimeauth.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -11970,7 +11970,7 @@ crypto\libsodium\crypto_onetimeauth_bytes()
 
 **Реализация C:** [crypto_onetimeauth.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-12)
 
-Источник: [crypto_onetimeauth.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_onetimeauth.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12001,7 +12001,7 @@ crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
 
 **Реализация C:** [crypto_onetimeauth.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
 
-Источник: [crypto_onetimeauth.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3111) · [crypto_onetimeauth.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
+Источник: [crypto_onetimeauth.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:3111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3111) · [crypto_onetimeauth.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12032,7 +12032,7 @@ crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
 
 **Реализация C:** [crypto_onetimeauth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
 
-Источник: [crypto_onetimeauth.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:3083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3083) · [crypto_onetimeauth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
+Источник: [crypto_onetimeauth.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:3083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3083) · [crypto_onetimeauth.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12060,7 +12060,7 @@ crypto\libsodium\crypto_onetimeauth_keybytes()
 
 **Реализация C:** [crypto_onetimeauth.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-18)
 
-Источник: [crypto_onetimeauth.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_onetimeauth.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12088,7 +12088,7 @@ crypto\libsodium\crypto_onetimeauth_keygen(input_k)
 
 **Реализация C:** [crypto_onetimeauth.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
 
-Источник: [crypto_onetimeauth.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8552) · [crypto_onetimeauth.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
+Источник: [crypto_onetimeauth.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:8552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8552) · [crypto_onetimeauth.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12121,7 +12121,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen inpu
 
 **Реализация C:** [onetimeauth_poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
 
-Источник: [crypto_onetimeauth_poly1305.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [onetimeauth_poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
+Источник: [crypto_onetimeauth_poly1305.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071) · [onetimeauth_poly1305.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12149,7 +12149,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
 
 **Реализация C:** [onetimeauth_poly1305.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-56)
 
-Источник: [crypto_onetimeauth_poly1305.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_onetimeauth_poly1305.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12180,7 +12180,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
 
 **Реализация C:** [onetimeauth_poly1305.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
 
-Источник: [crypto_onetimeauth_poly1305.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-60) · [Адаптер LMX: crypto.lm2:3069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3069) · [onetimeauth_poly1305.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
+Источник: [crypto_onetimeauth_poly1305.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-60) · [LMX adapter: crypto.lm2:3069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3069) · [onetimeauth_poly1305.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12211,7 +12211,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
 
 **Реализация C:** [onetimeauth_poly1305.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
 
-Источник: [crypto_onetimeauth_poly1305.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:3040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3040) · [onetimeauth_poly1305.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
+Источник: [crypto_onetimeauth_poly1305.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:3040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3040) · [onetimeauth_poly1305.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12239,7 +12239,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
 
 **Реализация C:** [onetimeauth_poly1305.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-62)
 
-Источник: [crypto_onetimeauth_poly1305.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_onetimeauth_poly1305.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12267,7 +12267,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
 
 **Реализация C:** [onetimeauth_poly1305.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-74)
 
-Источник: [crypto_onetimeauth_poly1305.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:8562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8562) · [onetimeauth_poly1305.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-73)
+Источник: [crypto_onetimeauth_poly1305.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-65) · [LMX adapter: crypto.lm2:8562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8562) · [onetimeauth_poly1305.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-73)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12295,7 +12295,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
 
 **Реализация C:** [onetimeauth_poly1305.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-68)
 
-Источник: [crypto_onetimeauth_poly1305.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_onetimeauth_poly1305.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12327,7 +12327,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_i
 
 **Реализация C:** [onetimeauth_poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
 
-Источник: [crypto_onetimeauth_poly1305.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:3054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3054) · [onetimeauth_poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
+Источник: [crypto_onetimeauth_poly1305.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:3054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3054) · [onetimeauth_poly1305.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12360,7 +12360,7 @@ crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen
 
 **Реализация C:** [onetimeauth_poly1305.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
 
-Источник: [crypto_onetimeauth_poly1305.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [onetimeauth_poly1305.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
+Источник: [crypto_onetimeauth_poly1305.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth_poly1305.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [onetimeauth_poly1305.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12388,7 +12388,7 @@ crypto\libsodium\crypto_onetimeauth_primitive()
 
 **Реализация C:** [crypto_onetimeauth.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-63)
 
-Источник: [crypto_onetimeauth.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_onetimeauth.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12416,7 +12416,7 @@ crypto\libsodium\crypto_onetimeauth_statebytes()
 
 **Реализация C:** [crypto_onetimeauth.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-6)
 
-Источник: [crypto_onetimeauth.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_onetimeauth.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12448,7 +12448,7 @@ crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
 
 **Реализация C:** [crypto_onetimeauth.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
 
-Источник: [crypto_onetimeauth.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:3097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3097) · [crypto_onetimeauth.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
+Источник: [crypto_onetimeauth.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:3097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3097) · [crypto_onetimeauth.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12481,7 +12481,7 @@ crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
 
 **Реализация C:** [crypto_onetimeauth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
 
-Источник: [crypto_onetimeauth.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_onetimeauth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
+Источник: [crypto_onetimeauth.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_onetimeauth.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2437) · [crypto_onetimeauth.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -12520,7 +12520,7 @@ crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdl
 
 **Реализация C:** [crypto_pwhash.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-129)
 
-Источник: [crypto_pwhash.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-97) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808) · [crypto_pwhash.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
+Источник: [crypto_pwhash.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-97) · [LMX adapter: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808) · [crypto_pwhash.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12548,7 +12548,7 @@ crypto\libsodium\crypto_pwhash_alg_argon2i13()
 
 **Реализация C:** [crypto_pwhash.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-9)
 
-Источник: [crypto_pwhash.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [crypto_pwhash.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12576,7 +12576,7 @@ crypto\libsodium\crypto_pwhash_alg_argon2id13()
 
 **Реализация C:** [crypto_pwhash.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-15)
 
-Источник: [crypto_pwhash.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [crypto_pwhash.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12604,7 +12604,7 @@ crypto\libsodium\crypto_pwhash_alg_default()
 
 **Реализация C:** [crypto_pwhash.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-21)
 
-Источник: [crypto_pwhash.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [crypto_pwhash.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12641,7 +12641,7 @@ crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input
 
 **Реализация C:** [pwhash_argon2i.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-140)
 
-Источник: [crypto_pwhash_argon2i.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
+Источник: [crypto_pwhash_argon2i.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12669,7 +12669,7 @@ crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
 
 **Реализация C:** [pwhash_argon2i.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-22)
 
-Источник: [crypto_pwhash_argon2i.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [crypto_pwhash_argon2i.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12697,7 +12697,7 @@ crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
 
 **Реализация C:** [pwhash_argon2i.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-35)
 
-Источник: [crypto_pwhash_argon2i.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12725,7 +12725,7 @@ crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
 
 **Реализация C:** [pwhash_argon2i.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-28)
 
-Источник: [crypto_pwhash_argon2i.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12753,7 +12753,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
 
 **Реализация C:** [pwhash_argon2i.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-110)
 
-Источник: [crypto_pwhash_argon2i.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12781,7 +12781,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
 
 **Реализация C:** [pwhash_argon2i.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-97)
 
-Источник: [crypto_pwhash_argon2i.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12809,7 +12809,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
 
 **Реализация C:** [pwhash_argon2i.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-90)
 
-Источник: [crypto_pwhash_argon2i.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12837,7 +12837,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
 
 **Реализация C:** [pwhash_argon2i.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-122)
 
-Источник: [crypto_pwhash_argon2i.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12865,7 +12865,7 @@ crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
 
 **Реализация C:** [pwhash_argon2i.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-134)
 
-Источник: [crypto_pwhash_argon2i.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12893,7 +12893,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
 
 **Реализация C:** [pwhash_argon2i.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-104)
 
-Источник: [crypto_pwhash_argon2i.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12921,7 +12921,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
 
 **Реализация C:** [pwhash_argon2i.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-83)
 
-Источник: [crypto_pwhash_argon2i.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12949,7 +12949,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
 
 **Реализация C:** [pwhash_argon2i.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-76)
 
-Источник: [crypto_pwhash_argon2i.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -12977,7 +12977,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
 
 **Реализация C:** [pwhash_argon2i.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-116)
 
-Источник: [crypto_pwhash_argon2i.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13005,7 +13005,7 @@ crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
 
 **Реализация C:** [pwhash_argon2i.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-128)
 
-Источник: [crypto_pwhash_argon2i.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13033,7 +13033,7 @@ crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
 
 **Реализация C:** [pwhash_argon2i.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-49)
 
-Источник: [crypto_pwhash_argon2i.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13061,7 +13061,7 @@ crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
 
 **Реализация C:** [pwhash_argon2i.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-42)
 
-Источник: [crypto_pwhash_argon2i.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13089,7 +13089,7 @@ crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
 
 **Реализация C:** [pwhash_argon2i.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-56)
 
-Источник: [crypto_pwhash_argon2i.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13123,7 +13123,7 @@ crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdle
 
 **Реализация C:** [pwhash_argon2i.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-186)
 
-Источник: [crypto_pwhash_argon2i.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:2239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2239)
+Источник: [crypto_pwhash_argon2i.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-101) · [LMX adapter: crypto.lm2:2239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2239)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13155,7 +13155,7 @@ crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit
 
 **Реализация C:** [pwhash_argon2i.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-283)
 
-Источник: [crypto_pwhash_argon2i.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+Источник: [crypto_pwhash_argon2i.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-114) · [LMX adapter: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13187,7 +13187,7 @@ crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_p
 
 **Реализация C:** [pwhash_argon2i.c:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-217)
 
-Источник: [crypto_pwhash_argon2i.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+Источник: [crypto_pwhash_argon2i.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13227,7 +13227,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [pwhash_argon2i.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-64)
 
-Источник: [crypto_pwhash_argon2i.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2i.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13255,7 +13255,7 @@ crypto\libsodium\crypto_pwhash_argon2i_strprefix()
 
 **Реализация C:** [pwhash_argon2i.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-70)
 
-Источник: [crypto_pwhash_argon2i.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_pwhash_argon2i.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2i.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13292,7 +13292,7 @@ crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd inpu
 
 **Реализация C:** [pwhash_argon2id.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-136)
 
-Источник: [crypto_pwhash_argon2id.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
+Источник: [crypto_pwhash_argon2id.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:5808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5808)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13320,7 +13320,7 @@ crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
 
 **Реализация C:** [pwhash_argon2id.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-18)
 
-Источник: [crypto_pwhash_argon2id.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [crypto_pwhash_argon2id.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13348,7 +13348,7 @@ crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
 
 **Реализация C:** [pwhash_argon2id.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-31)
 
-Источник: [crypto_pwhash_argon2id.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13376,7 +13376,7 @@ crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
 
 **Реализация C:** [pwhash_argon2id.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-24)
 
-Источник: [crypto_pwhash_argon2id.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13404,7 +13404,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
 
 **Реализация C:** [pwhash_argon2id.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-106)
 
-Источник: [crypto_pwhash_argon2id.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13432,7 +13432,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
 
 **Реализация C:** [pwhash_argon2id.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-93)
 
-Источник: [crypto_pwhash_argon2id.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-64) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-64) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13460,7 +13460,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
 
 **Реализация C:** [pwhash_argon2id.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-86)
 
-Источник: [crypto_pwhash_argon2id.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13488,7 +13488,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
 
 **Реализация C:** [pwhash_argon2id.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-118)
 
-Источник: [crypto_pwhash_argon2id.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13516,7 +13516,7 @@ crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
 
 **Реализация C:** [pwhash_argon2id.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-130)
 
-Источник: [crypto_pwhash_argon2id.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13544,7 +13544,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
 
 **Реализация C:** [pwhash_argon2id.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-100)
 
-Источник: [crypto_pwhash_argon2id.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13572,7 +13572,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
 
 **Реализация C:** [pwhash_argon2id.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-79)
 
-Источник: [crypto_pwhash_argon2id.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13600,7 +13600,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
 
 **Реализация C:** [pwhash_argon2id.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-72)
 
-Источник: [crypto_pwhash_argon2id.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13628,7 +13628,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
 
 **Реализация C:** [pwhash_argon2id.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-112)
 
-Источник: [crypto_pwhash_argon2id.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13656,7 +13656,7 @@ crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
 
 **Реализация C:** [pwhash_argon2id.c:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-124)
 
-Источник: [crypto_pwhash_argon2id.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13684,7 +13684,7 @@ crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
 
 **Реализация C:** [pwhash_argon2id.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-45)
 
-Источник: [crypto_pwhash_argon2id.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13712,7 +13712,7 @@ crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
 
 **Реализация C:** [pwhash_argon2id.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-38)
 
-Источник: [crypto_pwhash_argon2id.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13740,7 +13740,7 @@ crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
 
 **Реализация C:** [pwhash_argon2id.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-52)
 
-Источник: [crypto_pwhash_argon2id.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13774,7 +13774,7 @@ crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdl
 
 **Реализация C:** [pwhash_argon2id.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-182)
 
-Источник: [crypto_pwhash_argon2id.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:2257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2257)
+Источник: [crypto_pwhash_argon2id.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-101) · [LMX adapter: crypto.lm2:2257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2257)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13806,7 +13806,7 @@ crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimi
 
 **Реализация C:** [pwhash_argon2i.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-290)
 
-Источник: [crypto_pwhash_argon2id.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+Источник: [crypto_pwhash_argon2id.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-114) · [LMX adapter: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13838,7 +13838,7 @@ crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_
 
 **Реализация C:** [pwhash_argon2id.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-213)
 
-Источник: [crypto_pwhash_argon2id.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+Источник: [crypto_pwhash_argon2id.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13866,7 +13866,7 @@ crypto\libsodium\crypto_pwhash_argon2id_strbytes()
 
 **Реализация C:** [pwhash_argon2id.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-60)
 
-Источник: [crypto_pwhash_argon2id.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_argon2id.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13894,7 +13894,7 @@ crypto\libsodium\crypto_pwhash_argon2id_strprefix()
 
 **Реализация C:** [pwhash_argon2id.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-66)
 
-Источник: [crypto_pwhash_argon2id.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_pwhash_argon2id.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_argon2id.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13922,7 +13922,7 @@ crypto\libsodium\crypto_pwhash_bytes_max()
 
 **Реализация C:** [crypto_pwhash.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-33)
 
-Источник: [crypto_pwhash.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13950,7 +13950,7 @@ crypto\libsodium\crypto_pwhash_bytes_min()
 
 **Реализация C:** [crypto_pwhash.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-27)
 
-Источник: [crypto_pwhash.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -13978,7 +13978,7 @@ crypto\libsodium\crypto_pwhash_memlimit_interactive()
 
 **Реализация C:** [crypto_pwhash.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-99)
 
-Источник: [crypto_pwhash.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-79) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14006,7 +14006,7 @@ crypto\libsodium\crypto_pwhash_memlimit_max()
 
 **Реализация C:** [crypto_pwhash.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-87)
 
-Источник: [crypto_pwhash.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-71) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14034,7 +14034,7 @@ crypto\libsodium\crypto_pwhash_memlimit_min()
 
 **Реализация C:** [crypto_pwhash.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-81)
 
-Источник: [crypto_pwhash.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14062,7 +14062,7 @@ crypto\libsodium\crypto_pwhash_memlimit_moderate()
 
 **Реализация C:** [crypto_pwhash.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-111)
 
-Источник: [crypto_pwhash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-87) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-87) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14090,7 +14090,7 @@ crypto\libsodium\crypto_pwhash_memlimit_sensitive()
 
 **Реализация C:** [crypto_pwhash.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-123)
 
-Источник: [crypto_pwhash.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-95) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-95) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14118,7 +14118,7 @@ crypto\libsodium\crypto_pwhash_opslimit_interactive()
 
 **Реализация C:** [crypto_pwhash.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-93)
 
-Источник: [crypto_pwhash.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14146,7 +14146,7 @@ crypto\libsodium\crypto_pwhash_opslimit_max()
 
 **Реализация C:** [crypto_pwhash.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-75)
 
-Источник: [crypto_pwhash.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14174,7 +14174,7 @@ crypto\libsodium\crypto_pwhash_opslimit_min()
 
 **Реализация C:** [crypto_pwhash.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-69)
 
-Источник: [crypto_pwhash.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14202,7 +14202,7 @@ crypto\libsodium\crypto_pwhash_opslimit_moderate()
 
 **Реализация C:** [crypto_pwhash.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-105)
 
-Источник: [crypto_pwhash.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-83) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-83) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14230,7 +14230,7 @@ crypto\libsodium\crypto_pwhash_opslimit_sensitive()
 
 **Реализация C:** [crypto_pwhash.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-117)
 
-Источник: [crypto_pwhash.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14258,7 +14258,7 @@ crypto\libsodium\crypto_pwhash_passwd_max()
 
 **Реализация C:** [crypto_pwhash.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-45)
 
-Источник: [crypto_pwhash.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14286,7 +14286,7 @@ crypto\libsodium\crypto_pwhash_passwd_min()
 
 **Реализация C:** [crypto_pwhash.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-39)
 
-Источник: [crypto_pwhash.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14314,7 +14314,7 @@ crypto\libsodium\crypto_pwhash_primitive()
 
 **Реализация C:** [crypto_pwhash.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-210)
 
-Источник: [crypto_pwhash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-140) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_pwhash.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-140) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14342,7 +14342,7 @@ crypto\libsodium\crypto_pwhash_saltbytes()
 
 **Реализация C:** [crypto_pwhash.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-51)
 
-Источник: [crypto_pwhash.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14378,7 +14378,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-158)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:5786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5786)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:5786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5786)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14406,7 +14406,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-74)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14434,7 +14434,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-68)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14472,7 +14472,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwd
 
 **Реализация C:** [crypto_scrypt-common.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fcrypto_scrypt-common.c&lang=ru#line-244)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-104) · [Адаптер LMX: crypto.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2525)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-104) · [LMX adapter: crypto.lm2:2525](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2525)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14500,7 +14500,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-140)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-69) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-69) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14528,7 +14528,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-128)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-61) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-61) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14556,7 +14556,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-122)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14584,7 +14584,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-152)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-77) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-77) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14612,7 +14612,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-134)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-65) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14640,7 +14640,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-116)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14668,7 +14668,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-110)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14696,7 +14696,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-146)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14724,7 +14724,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-86)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14752,7 +14752,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-80)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14780,7 +14780,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-92)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14814,7 +14814,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd i
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-191)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-90) · [Адаптер LMX: crypto.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2275)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-90) · [LMX adapter: crypto.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2275)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14846,7 +14846,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str i
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-275)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-111) · [LMX adapter: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14878,7 +14878,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_p
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-245)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-98) · [LMX adapter: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14918,7 +14918,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-98)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14946,7 +14946,7 @@ crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
 
 **Реализация C:** [pwhash_scryptsalsa208sha256.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-104)
 
-Источник: [crypto_pwhash_scryptsalsa208sha256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_pwhash_scryptsalsa208sha256.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash_scryptsalsa208sha256.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -14982,7 +14982,7 @@ crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_
 
 **Реализация C:** [crypto_pwhash.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-148)
 
-Источник: [crypto_pwhash.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-110) · [Адаптер LMX: crypto.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219) · [crypto_pwhash.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219)
+Источник: [crypto_pwhash.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-110) · [LMX adapter: crypto.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219) · [crypto_pwhash.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-116) · [LMX adapter: crypto.lm2:2219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2219)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -15017,7 +15017,7 @@ crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen in
 
 **Реализация C:** [crypto_pwhash.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-157)
 
-Источник: [crypto_pwhash.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-122) · [Адаптер LMX: crypto.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2199)
+Источник: [crypto_pwhash.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-122) · [LMX adapter: crypto.lm2:2199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2199)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -15049,7 +15049,7 @@ crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_m
 
 **Реализация C:** [crypto_pwhash.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-193)
 
-Источник: [crypto_pwhash.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-134) · [Адаптер LMX: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
+Источник: [crypto_pwhash.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-134) · [LMX adapter: crypto.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2362)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -15081,7 +15081,7 @@ crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen
 
 **Реализация C:** [crypto_pwhash.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-175)
 
-Источник: [crypto_pwhash.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-128) · [Адаптер LMX: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
+Источник: [crypto_pwhash.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-128) · [LMX adapter: crypto.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2328)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -15121,7 +15121,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [crypto_pwhash.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-57)
 
-Источник: [crypto_pwhash.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-51) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_pwhash.h:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-51) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -15149,7 +15149,7 @@ crypto\libsodium\crypto_pwhash_strprefix()
 
 **Реализация C:** [crypto_pwhash.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-63)
 
-Источник: [crypto_pwhash.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_pwhash.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_pwhash.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -15192,7 +15192,7 @@ crypto\libsodium\crypto_scalarmult(input_q input_n input_p)
 
 **Реализация C:** [crypto_scalarmult.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-17)
 
-Источник: [crypto_scalarmult.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
+Источник: [crypto_scalarmult.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15223,7 +15223,7 @@ crypto\libsodium\crypto_scalarmult_base(input_q input_n)
 
 **Реализация C:** [crypto_scalarmult.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-11)
 
-Источник: [crypto_scalarmult.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
+Источник: [crypto_scalarmult.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15251,7 +15251,7 @@ crypto\libsodium\crypto_scalarmult_bytes()
 
 **Реализация C:** [crypto_scalarmult.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-24)
 
-Источник: [crypto_scalarmult.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-15) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15294,7 +15294,7 @@ crypto\libsodium\crypto_scalarmult_curve25519(input_q input_n input_p)
 
 **Реализация C:** [scalarmult_curve25519.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-15)
 
-Источник: [crypto_scalarmult_curve25519.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_curve25519.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
+Источник: [crypto_scalarmult_curve25519.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-20) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_curve25519.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15325,7 +15325,7 @@ crypto\libsodium\crypto_scalarmult_curve25519_base(input_q input_n)
 
 **Реализация C:** [scalarmult_curve25519.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-31)
 
-Источник: [crypto_scalarmult_curve25519.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
+Источник: [crypto_scalarmult_curve25519.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15353,7 +15353,7 @@ crypto\libsodium\crypto_scalarmult_curve25519_bytes()
 
 **Реализация C:** [scalarmult_curve25519.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-38)
 
-Источник: [crypto_scalarmult_curve25519.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-14) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult_curve25519.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-14) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15381,7 +15381,7 @@ crypto\libsodium\crypto_scalarmult_curve25519_scalarbytes()
 
 **Реализация C:** [scalarmult_curve25519.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcurve25519%2Fscalarmult_curve25519.c&lang=ru#line-44)
 
-Источник: [crypto_scalarmult_curve25519.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult_curve25519.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_curve25519.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15424,7 +15424,7 @@ crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-60)
 
-Источник: [crypto_scalarmult_ed25519.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_ed25519.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
+Источник: [crypto_scalarmult_ed25519.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_ed25519.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15455,7 +15455,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-98)
 
-Источник: [crypto_scalarmult_ed25519.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
+Источник: [crypto_scalarmult_ed25519.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15486,7 +15486,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-105)
 
-Источник: [crypto_scalarmult_ed25519.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
+Источник: [crypto_scalarmult_ed25519.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15527,7 +15527,7 @@ size_t:
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-112)
 
-Источник: [crypto_scalarmult_ed25519.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult_ed25519.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-15) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15559,7 +15559,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-67)
 
-Источник: [crypto_scalarmult_ed25519.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
+Источник: [crypto_scalarmult_ed25519.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15587,7 +15587,7 @@ crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
 
 **Реализация C:** [scalarmult_ed25519_ref10.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-118)
 
-Источник: [crypto_scalarmult_ed25519.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult_ed25519.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ed25519.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -15615,7 +15615,7 @@ crypto\libsodium\crypto_scalarmult_primitive()
 
 **Реализация C:** [crypto_scalarmult.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-5)
 
-Источник: [crypto_scalarmult.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-23) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_scalarmult.h:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-23) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15658,7 +15658,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255(input_q input_n input_p)
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-10)
 
-Источник: [crypto_scalarmult_ristretto255.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_ristretto255.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
+Источник: [crypto_scalarmult_ristretto255.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729) · [crypto_scalarmult_ristretto255.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:3729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3729)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15689,7 +15689,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255_base(input_q input_n)
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-34)
 
-Источник: [crypto_scalarmult_ristretto255.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
+Источник: [crypto_scalarmult_ristretto255.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:3591](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3591)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15717,7 +15717,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255_bytes()
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-54)
 
-Источник: [crypto_scalarmult_ristretto255.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult_ristretto255.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-15) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15745,7 +15745,7 @@ crypto\libsodium\crypto_scalarmult_ristretto255_scalarbytes()
 
 **Реализация C:** [scalarmult_ristretto255_ref10.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fristretto255%2Fref10%2Fscalarmult_ristretto255_ref10.c&lang=ru#line-60)
 
-Источник: [crypto_scalarmult_ristretto255.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult_ristretto255.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult_ristretto255.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15773,7 +15773,7 @@ crypto\libsodium\crypto_scalarmult_scalarbytes()
 
 **Реализация C:** [crypto_scalarmult.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fcrypto_scalarmult.c&lang=ru#line-30)
 
-Источник: [crypto_scalarmult.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-19) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_scalarmult.h:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_scalarmult.h&lang=ru#line-19) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15807,7 +15807,7 @@ crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
 
 **Реализация C:** [crypto_secretbox.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-48)
 
-Источник: [crypto_secretbox.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_secretbox.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-48)
+Источник: [crypto_secretbox.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-79) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_secretbox.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-48)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15835,7 +15835,7 @@ crypto\libsodium\crypto_secretbox_boxzerobytes()
 
 **Реализация C:** [crypto_secretbox.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-24)
 
-Источник: [crypto_secretbox.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-76) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-76) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15870,7 +15870,7 @@ crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen 
 
 **Реализация C:** [crypto_secretbox_easy.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-17)
 
-Источник: [crypto_secretbox.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [crypto_secretbox_easy.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-17)
+Источник: [crypto_secretbox.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [crypto_secretbox_easy.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-17)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15904,7 +15904,7 @@ crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_
 
 **Реализация C:** [crypto_secretbox_easy.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-71)
 
-Источник: [crypto_secretbox.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-37) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_secretbox_easy.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-71)
+Источник: [crypto_secretbox.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-37) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_secretbox_easy.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-71)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15932,7 +15932,7 @@ crypto\libsodium\crypto_secretbox_keybytes()
 
 **Реализация C:** [crypto_secretbox.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-6)
 
-Источник: [crypto_secretbox.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15960,7 +15960,7 @@ crypto\libsodium\crypto_secretbox_keygen(input_k)
 
 **Реализация C:** [crypto_secretbox.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-64)
 
-Источник: [crypto_secretbox.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-65) · [Адаптер LMX: crypto.lm2:8572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8572) · [crypto_secretbox.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-63)
+Источник: [crypto_secretbox.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-65) · [LMX adapter: crypto.lm2:8572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8572) · [crypto_secretbox.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-63)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -15988,7 +15988,7 @@ crypto\libsodium\crypto_secretbox_macbytes()
 
 **Реализация C:** [crypto_secretbox.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-30)
 
-Источник: [crypto_secretbox.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16016,7 +16016,7 @@ crypto\libsodium\crypto_secretbox_messagebytes_max()
 
 **Реализация C:** [crypto_secretbox.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-36)
 
-Источник: [crypto_secretbox.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16044,7 +16044,7 @@ crypto\libsodium\crypto_secretbox_noncebytes()
 
 **Реализация C:** [crypto_secretbox.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-12)
 
-Источник: [crypto_secretbox.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16078,7 +16078,7 @@ crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_
 
 **Реализация C:** [crypto_secretbox.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-56)
 
-Источник: [crypto_secretbox.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_secretbox.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-56)
+Источник: [crypto_secretbox.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_secretbox.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-56)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16113,7 +16113,7 @@ crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_
 
 **Реализация C:** [crypto_secretbox_easy.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-83)
 
-Источник: [crypto_secretbox.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [crypto_secretbox_easy.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-83)
+Источник: [crypto_secretbox.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [crypto_secretbox_easy.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-83)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16147,7 +16147,7 @@ crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n i
 
 **Реализация C:** [crypto_secretbox_easy.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-138)
 
-Источник: [crypto_secretbox.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_secretbox_easy.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-138)
+Источник: [crypto_secretbox.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [crypto_secretbox_easy.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-138)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16175,7 +16175,7 @@ crypto\libsodium\crypto_secretbox_primitive()
 
 **Реализация C:** [crypto_secretbox.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-42)
 
-Источник: [crypto_secretbox.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_secretbox.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16210,7 +16210,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac i
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-19)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [secretbox_xchacha20poly1305.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-19)
+Источник: [crypto_secretbox_xchacha20poly1305.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:4795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4795) · [secretbox_xchacha20poly1305.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-19)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16244,7 +16244,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_m
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-75)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [secretbox_xchacha20poly1305.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-75)
+Источник: [crypto_secretbox_xchacha20poly1305.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [secretbox_xchacha20poly1305.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-75)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16272,7 +16272,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-159)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xchacha20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16300,7 +16300,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-171)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xchacha20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16328,7 +16328,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-177)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16356,7 +16356,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-165)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xchacha20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16391,7 +16391,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-89)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [secretbox_xchacha20poly1305.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-89)
+Источник: [crypto_secretbox_xchacha20poly1305.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3914) · [secretbox_xchacha20poly1305.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-89)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16425,7 +16425,7 @@ crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c in
 
 **Реализация C:** [secretbox_xchacha20poly1305.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-144)
 
-Источник: [crypto_secretbox_xchacha20poly1305.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [secretbox_xchacha20poly1305.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-144)
+Источник: [crypto_secretbox_xchacha20poly1305.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xchacha20poly1305.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [secretbox_xchacha20poly1305.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-144)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16459,7 +16459,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen in
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-8)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [secretbox_xsalsa20poly1305.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-8)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [secretbox_xsalsa20poly1305.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-8)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16489,7 +16489,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-70)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_secretbox_xsalsa20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-57) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_secretbox_xsalsa20poly1305.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-57) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16517,7 +16517,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-52)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16545,7 +16545,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-88)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:8582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8582) · [secretbox_xsalsa20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-87)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-50) · [LMX adapter: crypto.lm2:8582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8582) · [secretbox_xsalsa20poly1305.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-87)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16573,7 +16573,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-76)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16601,7 +16601,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-82)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16629,7 +16629,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-58)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16663,7 +16663,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_cl
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-27)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [secretbox_xsalsa20poly1305.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-27)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:4461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4461) · [secretbox_xsalsa20poly1305.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-27)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16691,7 +16691,7 @@ crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
 
 **Реализация C:** [secretbox_xsalsa20poly1305.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-64)
 
-Источник: [crypto_secretbox_xsalsa20poly1305.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox_xsalsa20poly1305.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox_xsalsa20poly1305.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -16721,7 +16721,7 @@ crypto\libsodium\crypto_secretbox_zerobytes()
 
 **Реализация C:** [crypto_secretbox.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-18)
 
-Источник: [crypto_secretbox.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-68) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_secretbox.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretbox.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-68) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_secretbox.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretbox.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16762,7 +16762,7 @@ size_t:
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-271)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretstream_xchacha20poly1305.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-20) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16790,7 +16790,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-277)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretstream_xchacha20poly1305.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16822,7 +16822,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state inp
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-68)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-86) · [Адаптер LMX: crypto.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3124)
+Источник: [crypto_secretstream_xchacha20poly1305.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-86) · [LMX adapter: crypto.lm2:3124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3124)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16854,7 +16854,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state inp
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-43)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-71) · [Адаптер LMX: crypto.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3188)
+Источник: [crypto_secretstream_xchacha20poly1305.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-71) · [LMX adapter: crypto.lm2:3188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3188)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16882,7 +16882,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-283)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretstream_xchacha20poly1305.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16910,7 +16910,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-36)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:8592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8592)
+Источник: [crypto_secretstream_xchacha20poly1305.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:8592](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8592)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16938,7 +16938,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-289)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretstream_xchacha20poly1305.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -16975,7 +16975,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m 
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-180)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:3139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3139)
+Источник: [crypto_secretstream_xchacha20poly1305.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-93) · [LMX adapter: crypto.lm2:3139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3139)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17012,7 +17012,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c 
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-111)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:3164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3164)
+Источник: [crypto_secretstream_xchacha20poly1305.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-78) · [LMX adapter: crypto.lm2:3164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3164)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17040,7 +17040,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-83)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-101) · [Адаптер LMX: crypto.lm2:8193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8193)
+Источник: [crypto_secretstream_xchacha20poly1305.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-101) · [LMX adapter: crypto.lm2:8193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8193)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17068,7 +17068,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-265)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_secretstream_xchacha20poly1305.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17096,7 +17096,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-313)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_secretstream_xchacha20poly1305.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17124,7 +17124,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-295)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_secretstream_xchacha20poly1305.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17152,7 +17152,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-301)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-44) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_secretstream_xchacha20poly1305.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-44) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17180,7 +17180,7 @@ crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
 
 **Реализация C:** [secretstream_xchacha20poly1305.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-307)
 
-Источник: [crypto_secretstream_xchacha20poly1305.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_secretstream_xchacha20poly1305.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_secretstream_xchacha20poly1305.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17213,7 +17213,7 @@ crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
 
 **Реализация C:** [crypto_shorthash.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-24)
 
-Источник: [crypto_shorthash.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
+Источник: [crypto_shorthash.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17241,7 +17241,7 @@ crypto\libsodium\crypto_shorthash_bytes()
 
 **Реализация C:** [crypto_shorthash.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-6)
 
-Источник: [crypto_shorthash.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_shorthash.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17269,7 +17269,7 @@ crypto\libsodium\crypto_shorthash_keybytes()
 
 **Реализация C:** [crypto_shorthash.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-12)
 
-Источник: [crypto_shorthash.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_shorthash.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17297,7 +17297,7 @@ crypto\libsodium\crypto_shorthash_keygen(input_k)
 
 **Реализация C:** [crypto_shorthash.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-31)
 
-Источник: [crypto_shorthash.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8602)
+Источник: [crypto_shorthash.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:8602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8602)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17325,7 +17325,7 @@ crypto\libsodium\crypto_shorthash_primitive()
 
 **Реализация C:** [crypto_shorthash.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=ru#line-18)
 
-Источник: [crypto_shorthash.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_shorthash.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17358,7 +17358,7 @@ crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input
 
 **Реализация C:** [shorthash_siphash24_ref.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fref%2Fshorthash_siphash24_ref.c&lang=ru#line-6)
 
-Источник: [crypto_shorthash_siphash24.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
+Источник: [crypto_shorthash_siphash24.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17401,7 +17401,7 @@ size_t:
 
 **Реализация C:** [shorthash_siphash24.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphash24.c&lang=ru#line-4)
 
-Источник: [crypto_shorthash_siphash24.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-14) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_shorthash_siphash24.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_shorthash_siphash24.h:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-14) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_shorthash_siphash24.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17429,7 +17429,7 @@ crypto\libsodium\crypto_shorthash_siphash24_keybytes()
 
 **Реализация C:** [shorthash_siphash24.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphash24.c&lang=ru#line-9)
 
-Источник: [crypto_shorthash_siphash24.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-22) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_shorthash_siphash24.h:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-22) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17462,7 +17462,7 @@ crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen inpu
 
 **Реализация C:** [shorthash_siphashx24_ref.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fref%2Fshorthash_siphashx24_ref.c&lang=ru#line-6)
 
-Источник: [crypto_shorthash_siphash24.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
+Источник: [crypto_shorthash_siphash24.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:4071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4071)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17492,7 +17492,7 @@ crypto\libsodium\crypto_shorthash_siphashx24_bytes()
 
 **Реализация C:** [shorthash_siphashx24.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphashx24.c&lang=ru#line-4)
 
-Источник: [crypto_shorthash_siphash24.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_shorthash_siphash24.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_shorthash_siphash24.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_shorthash_siphash24.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17520,7 +17520,7 @@ crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
 
 **Реализация C:** [shorthash_siphashx24.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphashx24.c&lang=ru#line-9)
 
-Источник: [crypto_shorthash_siphash24.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_shorthash_siphash24.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_shorthash_siphash24.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -17554,7 +17554,7 @@ crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
 
 **Реализация C:** [crypto_sign.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-60)
 
-Источник: [crypto_sign.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
+Источник: [crypto_sign.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17593,7 +17593,7 @@ size_t: bytes := crypto\libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
 
 **Реализация C:** [crypto_sign.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-11)
 
-Источник: [crypto_sign.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17627,7 +17627,7 @@ crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mle
 
 **Реализация C:** [crypto_sign.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-76)
 
-Источник: [crypto_sign.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-73) · [Адаптер LMX: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
+Источник: [crypto_sign.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-73) · [LMX adapter: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -17661,7 +17661,7 @@ crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen i
 
 **Реализация C:** [sign.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=ru#line-105)
 
-Источник: [crypto_sign_ed25519.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
+Источник: [crypto_sign_ed25519.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17689,7 +17689,7 @@ crypto\libsodium\crypto_sign_ed25519_bytes()
 
 **Реализация C:** [sign_ed25519.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-15)
 
-Источник: [crypto_sign_ed25519.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign_ed25519.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17723,7 +17723,7 @@ crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m i
 
 **Реализация C:** [sign.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=ru#line-97)
 
-Источник: [crypto_sign_ed25519.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-55) · [Адаптер LMX: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
+Источник: [crypto_sign_ed25519.h:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-55) · [LMX adapter: crypto.lm2:5276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5276)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17754,7 +17754,7 @@ crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
 
 **Реализация C:** [keypair.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-33)
 
-Источник: [crypto_sign_ed25519.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-70) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
+Источник: [crypto_sign_ed25519.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-70) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17782,7 +17782,7 @@ crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
 
 **Реализация C:** [sign_ed25519.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-39)
 
-Источник: [crypto_sign_ed25519.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign_ed25519.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17816,7 +17816,7 @@ crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_sm
 
 **Реализация C:** [open.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=ru#line-69)
 
-Источник: [crypto_sign_ed25519.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
+Источник: [crypto_sign_ed25519.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17847,7 +17847,7 @@ crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_
 
 **Реализация C:** [keypair.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-46)
 
-Источник: [crypto_sign_ed25519.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-79) · [Адаптер LMX: crypto.lm2:3511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3511)
+Источник: [crypto_sign_ed25519.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-79) · [LMX adapter: crypto.lm2:3511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3511)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17875,7 +17875,7 @@ crypto\libsodium\crypto_sign_ed25519_publickeybytes()
 
 **Реализация C:** [sign_ed25519.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-27)
 
-Источник: [crypto_sign_ed25519.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign_ed25519.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17903,7 +17903,7 @@ crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
 
 **Реализация C:** [sign_ed25519.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-33)
 
-Источник: [crypto_sign_ed25519.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign_ed25519.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17935,7 +17935,7 @@ crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [keypair.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-13)
 
-Источник: [crypto_sign_ed25519.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-74) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
+Источник: [crypto_sign_ed25519.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-74) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17963,7 +17963,7 @@ crypto\libsodium\crypto_sign_ed25519_seedbytes()
 
 **Реализация C:** [sign_ed25519.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-21)
 
-Источник: [crypto_sign_ed25519.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign_ed25519.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -17994,7 +17994,7 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_
 
 **Реализация C:** [keypair.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-71)
 
-Источник: [crypto_sign_ed25519.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-84) · [Адаптер LMX: crypto.lm2:3522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3522)
+Источник: [crypto_sign_ed25519.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-84) · [LMX adapter: crypto.lm2:3522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3522)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18025,7 +18025,7 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
 
 **Реализация C:** [sign_ed25519.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-53)
 
-Источник: [crypto_sign_ed25519.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:3561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3561)
+Источник: [crypto_sign_ed25519.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-94) · [LMX adapter: crypto.lm2:3561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3561)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18056,7 +18056,7 @@ crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
 
 **Реализация C:** [sign_ed25519.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-45)
 
-Источник: [crypto_sign_ed25519.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-89) · [Адаптер LMX: crypto.lm2:3661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3661)
+Источник: [crypto_sign_ed25519.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-89) · [LMX adapter: crypto.lm2:3661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3661)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18089,7 +18089,7 @@ crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mle
 
 **Реализация C:** [open.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=ru#line-60)
 
-Источник: [crypto_sign_ed25519.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2502)
+Источник: [crypto_sign_ed25519.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2502)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18122,7 +18122,7 @@ crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_
 
 **Реализация C:** [sign_ed25519.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-75)
 
-Источник: [crypto_sign_ed25519.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-108) · [Адаптер LMX: crypto.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3231)
+Источник: [crypto_sign_ed25519.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-108) · [LMX adapter: crypto.lm2:3231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3231)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18154,7 +18154,7 @@ crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_
 
 **Реализация C:** [sign_ed25519.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-88)
 
-Источник: [crypto_sign_ed25519.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-115) · [Адаптер LMX: crypto.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3204)
+Источник: [crypto_sign_ed25519.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-115) · [LMX adapter: crypto.lm2:3204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3204)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18184,7 +18184,7 @@ crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
 
 **Реализация C:** [sign_ed25519.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-61)
 
-Источник: [crypto_sign_ed25519.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:8202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8202)
+Источник: [crypto_sign_ed25519.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-98) · [LMX adapter: crypto.lm2:8202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8202)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18212,7 +18212,7 @@ crypto\libsodium\crypto_sign_ed25519ph_statebytes()
 
 **Реализация C:** [sign_ed25519.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-9)
 
-Источник: [crypto_sign_ed25519.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-20) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign_ed25519.h:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-20) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18244,7 +18244,7 @@ crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
 
 **Реализация C:** [sign_ed25519.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-68)
 
-Источник: [crypto_sign_ed25519.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-102) · [Адаптер LMX: crypto.lm2:3217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3217)
+Источник: [crypto_sign_ed25519.h:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_ed25519.h&lang=ru#line-102) · [LMX adapter: crypto.lm2:3217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3217)
 
 [По теме: Как public-key cryptography получает shared secret и проверяет signature](../../../../html/read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
@@ -18278,7 +18278,7 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p inpu
 
 **Реализация C:** [obsolete.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-32)
 
-Источник: [crypto_sign_edwards25519sha512batch.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-31) · [Адаптер LMX: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
+Источник: [crypto_sign_edwards25519sha512batch.h:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-31) · [LMX adapter: crypto.lm2:5302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5302)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -18311,7 +18311,7 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
 
 **Реализация C:** [obsolete.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-15)
 
-Источник: [obsolete.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-13) · [crypto_sign_edwards25519sha512batch.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
+Источник: [obsolete.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-13) · [crypto_sign_edwards25519sha512batch.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -18345,7 +18345,7 @@ crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p i
 
 **Реализация C:** [obsolete.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-70)
 
-Источник: [crypto_sign_edwards25519sha512batch.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
+Источник: [crypto_sign_edwards25519sha512batch.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign_edwards25519sha512batch.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
 
 [По теме: Чем cryptographic hash отличается от MAC](../../../../html/read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
@@ -18378,7 +18378,7 @@ crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p i
 
 **Реализация C:** [crypto_sign.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-104)
 
-Источник: [crypto_sign.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3274)
+Источник: [crypto_sign.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-93) · [LMX adapter: crypto.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3274)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18410,7 +18410,7 @@ crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
 
 **Реализация C:** [crypto_sign.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-111)
 
-Источник: [crypto_sign.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-99) · [Адаптер LMX: crypto.lm2:3247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3247)
+Источник: [crypto_sign.h:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-99) · [LMX adapter: crypto.lm2:3247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3247)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18440,7 +18440,7 @@ crypto\libsodium\crypto_sign_init(input_state)
 
 **Реализация C:** [crypto_sign.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-91)
 
-Источник: [crypto_sign.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-85) · [Адаптер LMX: crypto.lm2:8212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8212)
+Источник: [crypto_sign.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-85) · [LMX adapter: crypto.lm2:8212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8212)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18471,7 +18471,7 @@ crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
 
 **Реализация C:** [crypto_sign.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-54)
 
-Источник: [crypto_sign.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-58) · [Адаптер LMX: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
+Источник: [crypto_sign.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-58) · [LMX adapter: crypto.lm2:8279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8279)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18499,7 +18499,7 @@ crypto\libsodium\crypto_sign_messagebytes_max()
 
 **Реализация C:** [crypto_sign.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-35)
 
-Источник: [crypto_sign.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18533,7 +18533,7 @@ crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen inpu
 
 **Реализация C:** [crypto_sign.c:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-68)
 
-Источник: [crypto_sign.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
+Источник: [crypto_sign.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:5241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5241)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18561,7 +18561,7 @@ crypto\libsodium\crypto_sign_primitive()
 
 **Реализация C:** [crypto_sign.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-41)
 
-Источник: [crypto_sign.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_sign.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-50) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18589,7 +18589,7 @@ crypto\libsodium\crypto_sign_publickeybytes()
 
 **Реализация C:** [crypto_sign.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-23)
 
-Источник: [crypto_sign.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18617,7 +18617,7 @@ crypto\libsodium\crypto_sign_secretkeybytes()
 
 **Реализация C:** [crypto_sign.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-29)
 
-Источник: [crypto_sign.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18649,7 +18649,7 @@ crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
 
 **Реализация C:** [crypto_sign.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-47)
 
-Источник: [crypto_sign.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
+Источник: [crypto_sign.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:4677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4677)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18677,7 +18677,7 @@ crypto\libsodium\crypto_sign_seedbytes()
 
 **Реализация C:** [crypto_sign.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-17)
 
-Источник: [crypto_sign.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18705,7 +18705,7 @@ crypto\libsodium\crypto_sign_statebytes()
 
 **Реализация C:** [crypto_sign.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-5)
 
-Источник: [crypto_sign.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_sign.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18737,7 +18737,7 @@ crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
 
 **Реализация C:** [crypto_sign.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-97)
 
-Источник: [crypto_sign.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-88) · [Адаптер LMX: crypto.lm2:3260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3260)
+Источник: [crypto_sign.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-88) · [LMX adapter: crypto.lm2:3260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3260)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18770,7 +18770,7 @@ crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_
 
 **Реализация C:** [crypto_sign.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-84)
 
-Источник: [crypto_sign.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-78) · [Адаптер LMX: crypto.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2502)
+Источник: [crypto_sign.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_sign.h&lang=ru#line-78) · [LMX adapter: crypto.lm2:2502](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2502)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18803,7 +18803,7 @@ crypto\libsodium\crypto_stream(input_c input_clen input_n input_k)
 
 **Реализация C:** [crypto_stream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-30)
 
-Источник: [crypto_stream.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [crypto_stream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-30)
+Источник: [crypto_stream.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [crypto_stream.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-30)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18838,7 +18838,7 @@ crypto\libsodium\crypto_stream_chacha20(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_chacha20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-60)
 
-Источник: [crypto_stream_chacha20.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [crypto_stream_chacha20.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_chacha20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-60)
+Источник: [crypto_stream_chacha20.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [crypto_stream_chacha20.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_chacha20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-60)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18871,7 +18871,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_chacha20.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-126)
 
-Источник: [crypto_stream_chacha20.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-75) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_chacha20.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-126)
+Источник: [crypto_stream_chacha20.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-75) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_chacha20.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-126)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18914,7 +18914,7 @@ size_t:
 
 **Реализация C:** [stream_chacha20.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-44)
 
-Источник: [crypto_stream_chacha20.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_stream_chacha20.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-63) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_chacha20.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434) · [crypto_stream_chacha20.h:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-63) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18942,7 +18942,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_keygen(input_k)
 
 **Реализация C:** [stream_chacha20.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-160)
 
-Источник: [crypto_stream_chacha20.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-93) · [Адаптер LMX: crypto.lm2:8631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8631) · [stream_chacha20.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-159)
+Источник: [crypto_stream_chacha20.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-93) · [LMX adapter: crypto.lm2:8631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8631) · [stream_chacha20.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-159)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18970,7 +18970,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_messagebytes_max()
 
 **Реализация C:** [stream_chacha20.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-54)
 
-Источник: [crypto_stream_chacha20.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-72) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_chacha20.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-72) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -18998,7 +18998,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_noncebytes()
 
 **Реализация C:** [stream_chacha20.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-49)
 
-Источник: [crypto_stream_chacha20.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-67) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_chacha20.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-67) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19032,7 +19032,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor(input_c input_m input_mlen inpu
 
 **Реализация C:** [stream_chacha20.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-149)
 
-Источник: [crypto_stream_chacha20.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-80) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_chacha20.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-149)
+Источник: [crypto_stream_chacha20.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-80) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_chacha20.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-149)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19067,7 +19067,7 @@ crypto\libsodium\crypto_stream_chacha20_ietf_xor_ic(input_c input_m input_mlen i
 
 **Реализация C:** [stream_chacha20.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-136)
 
-Источник: [crypto_stream_chacha20.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-86) · [Адаптер LMX: crypto.lm2:4584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4584) · [stream_chacha20.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-136)
+Источник: [crypto_stream_chacha20.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-86) · [LMX adapter: crypto.lm2:4584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4584) · [stream_chacha20.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-136)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19095,7 +19095,7 @@ crypto\libsodium\crypto_stream_chacha20_keybytes()
 
 **Реализация C:** [stream_chacha20.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-28)
 
-Источник: [crypto_stream_chacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_chacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19123,7 +19123,7 @@ crypto\libsodium\crypto_stream_chacha20_keygen(input_k)
 
 **Реализация C:** [stream_chacha20.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-166)
 
-Источник: [crypto_stream_chacha20.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:8621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8621) · [stream_chacha20.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-165)
+Источник: [crypto_stream_chacha20.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:8621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8621) · [stream_chacha20.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-165)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19151,7 +19151,7 @@ crypto\libsodium\crypto_stream_chacha20_messagebytes_max()
 
 **Реализация C:** [stream_chacha20.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-38)
 
-Источник: [crypto_stream_chacha20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_chacha20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19179,7 +19179,7 @@ crypto\libsodium\crypto_stream_chacha20_noncebytes()
 
 **Реализация C:** [stream_chacha20.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-33)
 
-Источник: [crypto_stream_chacha20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_chacha20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19213,7 +19213,7 @@ crypto\libsodium\crypto_stream_chacha20_xor(input_c input_m input_mlen input_n i
 
 **Реализация C:** [stream_chacha20.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-82)
 
-Источник: [crypto_stream_chacha20.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_chacha20.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-82)
+Источник: [crypto_stream_chacha20.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_chacha20.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-82)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19248,7 +19248,7 @@ crypto\libsodium\crypto_stream_chacha20_xor_ic(input_c input_m input_mlen input_
 
 **Реализация C:** [stream_chacha20.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-70)
 
-Источник: [crypto_stream_chacha20.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_chacha20.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-70)
+Источник: [crypto_stream_chacha20.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_chacha20.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_chacha20.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fchacha20%2Fstream_chacha20.c&lang=ru#line-70)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19287,7 +19287,7 @@ size_t: bytes := crypto\libsodium\crypto_stream_keybytes(), hexDigits := bytes *
 
 **Реализация C:** [crypto_stream.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-6)
 
-Источник: [crypto_stream.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-26) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream.h:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-26) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19315,7 +19315,7 @@ crypto\libsodium\crypto_stream_keygen(input_k)
 
 **Реализация C:** [crypto_stream.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-46)
 
-Источник: [crypto_stream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-52) · [Адаптер LMX: crypto.lm2:8611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8611) · [crypto_stream.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-45)
+Источник: [crypto_stream.h:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-52) · [LMX adapter: crypto.lm2:8611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8611) · [crypto_stream.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-45)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19343,7 +19343,7 @@ crypto\libsodium\crypto_stream_messagebytes_max()
 
 **Реализация C:** [crypto_stream.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-18)
 
-Источник: [crypto_stream.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19371,7 +19371,7 @@ crypto\libsodium\crypto_stream_noncebytes()
 
 **Реализация C:** [crypto_stream.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-12)
 
-Источник: [crypto_stream.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19399,7 +19399,7 @@ crypto\libsodium\crypto_stream_primitive()
 
 **Реализация C:** [crypto_stream.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-24)
 
-Источник: [crypto_stream.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
+Источник: [crypto_stream.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:6303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6303)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19432,7 +19432,7 @@ crypto\libsodium\crypto_stream_salsa20(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_salsa20.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-53)
 
-Источник: [crypto_stream_salsa20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa20.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-53)
+Источник: [crypto_stream_salsa20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa20.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-53)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19467,7 +19467,7 @@ crypto\libsodium\crypto_stream_salsa2012(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_salsa2012_ref.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-14)
 
-Источник: [stream_salsa2012_ref.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-1) · [crypto_stream_salsa2012.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-35) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa2012_ref.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-14)
+Источник: [stream_salsa2012_ref.c:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-1) · [crypto_stream_salsa2012.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-35) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa2012_ref.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-14)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19495,7 +19495,7 @@ crypto\libsodium\crypto_stream_salsa2012_keybytes()
 
 **Реализация C:** [stream_salsa2012.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-5)
 
-Источник: [crypto_stream_salsa2012.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa2012.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19523,7 +19523,7 @@ crypto\libsodium\crypto_stream_salsa2012_keygen(input_k)
 
 **Реализация C:** [stream_salsa2012.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-23)
 
-Источник: [crypto_stream_salsa2012.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:8641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8641) · [stream_salsa2012.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-22)
+Источник: [crypto_stream_salsa2012.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:8641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8641) · [stream_salsa2012.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-22)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19551,7 +19551,7 @@ crypto\libsodium\crypto_stream_salsa2012_messagebytes_max()
 
 **Реализация C:** [stream_salsa2012.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-17)
 
-Источник: [crypto_stream_salsa2012.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa2012.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19579,7 +19579,7 @@ crypto\libsodium\crypto_stream_salsa2012_noncebytes()
 
 **Реализация C:** [stream_salsa2012.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fstream_salsa2012.c&lang=ru#line-11)
 
-Источник: [crypto_stream_salsa2012.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-28) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa2012.h:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-28) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19613,7 +19613,7 @@ crypto\libsodium\crypto_stream_salsa2012_xor(input_c input_m input_mlen input_n 
 
 **Реализация C:** [stream_salsa2012_ref.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-59)
 
-Источник: [crypto_stream_salsa2012.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-40) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa2012_ref.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-59)
+Источник: [crypto_stream_salsa2012.h:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa2012.h&lang=ru#line-40) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa2012_ref.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa2012%2Fref%2Fstream_salsa2012_ref.c&lang=ru#line-59)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19648,7 +19648,7 @@ crypto\libsodium\crypto_stream_salsa208(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_salsa208_ref.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-16)
 
-Источник: [stream_salsa208_ref.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-13) · [crypto_stream_salsa208.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa208_ref.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-16)
+Источник: [stream_salsa208_ref.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-13) · [crypto_stream_salsa208.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_salsa208_ref.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-16)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19691,7 +19691,7 @@ size_t:
 
 **Реализация C:** [stream_salsa208.c:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-7)
 
-Источник: [stream_salsa208.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-4) · [crypto_stream_salsa208.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [stream_salsa208.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-4) · [crypto_stream_salsa208.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19719,7 +19719,7 @@ crypto\libsodium\crypto_stream_salsa208_keygen(input_k)
 
 **Реализация C:** [stream_salsa208.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-25)
 
-Источник: [crypto_stream_salsa208.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-49) · [Адаптер LMX: crypto.lm2:8651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8651) · [stream_salsa208.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-24)
+Источник: [crypto_stream_salsa208.h:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-49) · [LMX adapter: crypto.lm2:8651](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8651) · [stream_salsa208.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-24)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19747,7 +19747,7 @@ crypto\libsodium\crypto_stream_salsa208_messagebytes_max()
 
 **Реализация C:** [stream_salsa208.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-19)
 
-Источник: [crypto_stream_salsa208.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa208.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19775,7 +19775,7 @@ crypto\libsodium\crypto_stream_salsa208_noncebytes()
 
 **Реализация C:** [stream_salsa208.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fstream_salsa208.c&lang=ru#line-13)
 
-Источник: [crypto_stream_salsa208.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa208.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19809,7 +19809,7 @@ crypto\libsodium\crypto_stream_salsa208_xor(input_c input_m input_mlen input_n i
 
 **Реализация C:** [stream_salsa208_ref.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-61)
 
-Источник: [crypto_stream_salsa208.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa208_ref.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-61)
+Источник: [crypto_stream_salsa208.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa208.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa208_ref.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa208%2Fref%2Fstream_salsa208_ref.c&lang=ru#line-61)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19837,7 +19837,7 @@ crypto\libsodium\crypto_stream_salsa20_keybytes()
 
 **Реализация C:** [stream_salsa20.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-35)
 
-Источник: [crypto_stream_salsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19865,7 +19865,7 @@ crypto\libsodium\crypto_stream_salsa20_keygen(input_k)
 
 **Реализация C:** [stream_salsa20.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-77)
 
-Источник: [crypto_stream_salsa20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8661) · [stream_salsa20.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-76)
+Источник: [crypto_stream_salsa20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:8661](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8661) · [stream_salsa20.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-76)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19893,7 +19893,7 @@ crypto\libsodium\crypto_stream_salsa20_messagebytes_max()
 
 **Реализация C:** [stream_salsa20.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-47)
 
-Источник: [crypto_stream_salsa20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19921,7 +19921,7 @@ crypto\libsodium\crypto_stream_salsa20_noncebytes()
 
 **Реализация C:** [stream_salsa20.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-41)
 
-Источник: [crypto_stream_salsa20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_salsa20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19955,7 +19955,7 @@ crypto\libsodium\crypto_stream_salsa20_xor(input_c input_m input_mlen input_n in
 
 **Реализация C:** [stream_salsa20.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-69)
 
-Источник: [crypto_stream_salsa20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa20.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-69)
+Источник: [crypto_stream_salsa20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_salsa20.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-69)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -19990,7 +19990,7 @@ crypto\libsodium\crypto_stream_salsa20_xor_ic(input_c input_m input_mlen input_n
 
 **Реализация C:** [stream_salsa20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-60)
 
-Источник: [crypto_stream_salsa20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_salsa20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-60)
+Источник: [crypto_stream_salsa20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_salsa20.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_salsa20.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fsalsa20%2Fstream_salsa20.c&lang=ru#line-60)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20023,7 +20023,7 @@ crypto\libsodium\crypto_stream_xchacha20(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_xchacha20.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-29)
 
-Источник: [crypto_stream_xchacha20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_xchacha20.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-29)
+Источник: [crypto_stream_xchacha20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_xchacha20.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-29)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20051,7 +20051,7 @@ crypto\libsodium\crypto_stream_xchacha20_keybytes()
 
 **Реализация C:** [stream_xchacha20.c:11](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-11)
 
-Источник: [crypto_stream_xchacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_xchacha20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20079,7 +20079,7 @@ crypto\libsodium\crypto_stream_xchacha20_keygen(input_k)
 
 **Реализация C:** [stream_xchacha20.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-65)
 
-Источник: [crypto_stream_xchacha20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8671) · [stream_xchacha20.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-64)
+Источник: [crypto_stream_xchacha20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:8671](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8671) · [stream_xchacha20.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-64)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20107,7 +20107,7 @@ crypto\libsodium\crypto_stream_xchacha20_messagebytes_max()
 
 **Реализация C:** [stream_xchacha20.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-23)
 
-Источник: [crypto_stream_xchacha20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_xchacha20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20135,7 +20135,7 @@ crypto\libsodium\crypto_stream_xchacha20_noncebytes()
 
 **Реализация C:** [stream_xchacha20.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-17)
 
-Источник: [crypto_stream_xchacha20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_xchacha20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20169,7 +20169,7 @@ crypto\libsodium\crypto_stream_xchacha20_xor(input_c input_m input_mlen input_n 
 
 **Реализация C:** [stream_xchacha20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-57)
 
-Источник: [crypto_stream_xchacha20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_xchacha20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-57)
+Источник: [crypto_stream_xchacha20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_xchacha20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-57)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20204,7 +20204,7 @@ crypto\libsodium\crypto_stream_xchacha20_xor_ic(input_c input_m input_mlen input
 
 **Реализация C:** [stream_xchacha20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-45)
 
-Источник: [crypto_stream_xchacha20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_xchacha20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-45)
+Источник: [crypto_stream_xchacha20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xchacha20.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_xchacha20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxchacha20%2Fstream_xchacha20.c&lang=ru#line-45)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20238,7 +20238,7 @@ crypto\libsodium\crypto_stream_xor(input_c input_m input_mlen input_n input_k)
 
 **Реализация C:** [crypto_stream.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-38)
 
-Источник: [crypto_stream.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_stream.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-38)
+Источник: [crypto_stream.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [crypto_stream.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fcrypto_stream.c&lang=ru#line-38)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20271,7 +20271,7 @@ crypto\libsodium\crypto_stream_xsalsa20(input_c input_clen input_n input_k)
 
 **Реализация C:** [stream_xsalsa20.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-8)
 
-Источник: [crypto_stream_xsalsa20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_xsalsa20.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-8)
+Источник: [crypto_stream_xsalsa20.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:5638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5638) · [stream_xsalsa20.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-8)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20299,7 +20299,7 @@ crypto\libsodium\crypto_stream_xsalsa20_keybytes()
 
 **Реализация C:** [stream_xsalsa20.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-45)
 
-Источник: [crypto_stream_xsalsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_xsalsa20.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20327,7 +20327,7 @@ crypto\libsodium\crypto_stream_xsalsa20_keygen(input_k)
 
 **Реализация C:** [stream_xsalsa20.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-63)
 
-Источник: [crypto_stream_xsalsa20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-54) · [Адаптер LMX: crypto.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8681) · [stream_xsalsa20.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-62)
+Источник: [crypto_stream_xsalsa20.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-54) · [LMX adapter: crypto.lm2:8681](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8681) · [stream_xsalsa20.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-62)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20355,7 +20355,7 @@ crypto\libsodium\crypto_stream_xsalsa20_messagebytes_max()
 
 **Реализация C:** [stream_xsalsa20.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-57)
 
-Источник: [crypto_stream_xsalsa20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_xsalsa20.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20383,7 +20383,7 @@ crypto\libsodium\crypto_stream_xsalsa20_noncebytes()
 
 **Реализация C:** [stream_xsalsa20.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-51)
 
-Источник: [crypto_stream_xsalsa20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_stream_xsalsa20.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20417,7 +20417,7 @@ crypto\libsodium\crypto_stream_xsalsa20_xor(input_c input_m input_mlen input_n i
 
 **Реализация C:** [stream_xsalsa20.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-37)
 
-Источник: [crypto_stream_xsalsa20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-41) · [Адаптер LMX: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_xsalsa20.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-37)
+Источник: [crypto_stream_xsalsa20.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-41) · [LMX adapter: crypto.lm2:4282](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4282) · [stream_xsalsa20.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-37)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20452,7 +20452,7 @@ crypto\libsodium\crypto_stream_xsalsa20_xor_ic(input_c input_m input_mlen input_
 
 **Реализация C:** [stream_xsalsa20.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-22)
 
-Источник: [crypto_stream_xsalsa20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_xsalsa20.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-22)
+Источник: [crypto_stream_xsalsa20.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_stream_xsalsa20.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4606) · [stream_xsalsa20.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_stream%2Fxsalsa20%2Fstream_xsalsa20.c&lang=ru#line-22)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20483,7 +20483,7 @@ crypto\libsodium\crypto_verify_16(input_x input_y)
 
 **Реализация C:** [verify.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-88)
 
-Источник: [crypto_verify_16.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_16.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
+Источник: [crypto_verify_16.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_16.h&lang=ru#line-16) · [LMX adapter: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20511,7 +20511,7 @@ crypto\libsodium\crypto_verify_16_bytes()
 
 **Реализация C:** [verify.c:10](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-10)
 
-Источник: [crypto_verify_16.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_16.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_verify_16.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_16.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20542,7 +20542,7 @@ crypto\libsodium\crypto_verify_32(input_x input_y)
 
 **Реализация C:** [verify.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-94)
 
-Источник: [crypto_verify_32.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_32.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
+Источник: [crypto_verify_32.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_32.h&lang=ru#line-16) · [LMX adapter: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20570,7 +20570,7 @@ crypto\libsodium\crypto_verify_32_bytes()
 
 **Реализация C:** [verify.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-16)
 
-Источник: [crypto_verify_32.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_32.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_verify_32.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_32.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20601,7 +20601,7 @@ crypto\libsodium\crypto_verify_64(input_x input_y)
 
 **Реализация C:** [verify.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-100)
 
-Источник: [crypto_verify_64.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_64.h&lang=ru#line-16) · [Адаптер LMX: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
+Источник: [crypto_verify_64.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_64.h&lang=ru#line-16) · [LMX adapter: crypto.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2176)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20629,7 +20629,7 @@ crypto\libsodium\crypto_verify_64_bytes()
 
 **Реализация C:** [verify.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_verify%2Fverify.c&lang=ru#line-22)
 
-Источник: [crypto_verify_64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_64.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_verify_64.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_verify_64.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20662,7 +20662,7 @@ crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen
 
 **Реализация C:** [xof_shake128.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-24)
 
-Источник: [crypto_xof_shake128.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
+Источник: [crypto_xof_shake128.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20702,7 +20702,7 @@ atLeast16 :int (measured >= 16)
 
 **Реализация C:** [xof_shake128.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-6)
 
-Источник: [crypto_xof_shake128.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_shake128.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20730,7 +20730,7 @@ crypto\libsodium\crypto_xof_shake128_domain_standard()
 
 **Реализация C:** [xof_shake128.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-18)
 
-Источник: [crypto_xof_shake128.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-25) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_xof_shake128.h:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-25) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20760,7 +20760,7 @@ crypto\libsodium\crypto_xof_shake128_init(input_state)
 
 **Реализация C:** [xof_shake128.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-33)
 
-Источник: [crypto_xof_shake128.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:8222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8222)
+Источник: [crypto_xof_shake128.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:8222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8222)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20791,7 +20791,7 @@ crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
 
 **Реализация C:** [xof_shake128.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-43)
 
-Источник: [crypto_xof_shake128.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3318)
+Источник: [crypto_xof_shake128.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:3318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3318)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20823,7 +20823,7 @@ crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
 
 **Реализация C:** [xof_shake128.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-63)
 
-Источник: [crypto_xof_shake128.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-48) · [Адаптер LMX: crypto.lm2:3304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3304)
+Источник: [crypto_xof_shake128.h:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-48) · [LMX adapter: crypto.lm2:3304](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3304)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20851,7 +20851,7 @@ crypto\libsodium\crypto_xof_shake128_statebytes()
 
 **Реализация C:** [xof_shake128.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-12)
 
-Источник: [crypto_xof_shake128.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_shake128.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20883,7 +20883,7 @@ crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
 
 **Реализация C:** [xof_shake128.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=ru#line-53)
 
-Источник: [crypto_xof_shake128.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-43) · [Адаптер LMX: crypto.lm2:3290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3290)
+Источник: [crypto_xof_shake128.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake128.h&lang=ru#line-43) · [LMX adapter: crypto.lm2:3290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3290)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20918,7 +20918,7 @@ crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen
 
 **Реализация C:** [xof_shake256.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-24)
 
-Источник: [crypto_xof_shake256.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_shake256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
+Источник: [crypto_xof_shake256.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_shake256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20946,7 +20946,7 @@ crypto\libsodium\crypto_xof_shake256_blockbytes()
 
 **Реализация C:** [xof_shake256.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-6)
 
-Источник: [crypto_xof_shake256.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_shake256.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -20974,7 +20974,7 @@ crypto\libsodium\crypto_xof_shake256_domain_standard()
 
 **Реализация C:** [xof_shake256.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-18)
 
-Источник: [crypto_xof_shake256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_xof_shake256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21006,7 +21006,7 @@ crypto\libsodium\crypto_xof_shake256_init(input_state)
 
 **Реализация C:** [xof_shake256.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-33)
 
-Источник: [crypto_xof_shake256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8232) · [crypto_xof_shake256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8232)
+Источник: [crypto_xof_shake256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8232) · [crypto_xof_shake256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:8232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8232)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21039,7 +21039,7 @@ crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
 
 **Реализация C:** [xof_shake256.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-43)
 
-Источник: [crypto_xof_shake256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3358) · [crypto_xof_shake256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3358)
+Источник: [crypto_xof_shake256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:3358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3358) · [crypto_xof_shake256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:3358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3358)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21071,7 +21071,7 @@ crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
 
 **Реализация C:** [xof_shake256.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-63)
 
-Источник: [crypto_xof_shake256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:3344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3344)
+Источник: [crypto_xof_shake256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:3344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3344)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21099,7 +21099,7 @@ crypto\libsodium\crypto_xof_shake256_statebytes()
 
 **Реализация C:** [xof_shake256.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-12)
 
-Источник: [crypto_xof_shake256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_shake256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21131,7 +21131,7 @@ crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
 
 **Реализация C:** [xof_shake256.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=ru#line-53)
 
-Источник: [crypto_xof_shake256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3330)
+Источник: [crypto_xof_shake256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_shake256.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:3330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3330)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21166,7 +21166,7 @@ crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_
 
 **Реализация C:** [xof_turboshake128.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-24)
 
-Источник: [crypto_xof_turboshake128.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_turboshake128.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
+Источник: [crypto_xof_turboshake128.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_turboshake128.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21194,7 +21194,7 @@ crypto\libsodium\crypto_xof_turboshake128_blockbytes()
 
 **Реализация C:** [xof_turboshake128.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-6)
 
-Источник: [crypto_xof_turboshake128.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_turboshake128.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21222,7 +21222,7 @@ crypto\libsodium\crypto_xof_turboshake128_domain_standard()
 
 **Реализация C:** [xof_turboshake128.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-18)
 
-Источник: [crypto_xof_turboshake128.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_xof_turboshake128.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21254,7 +21254,7 @@ crypto\libsodium\crypto_xof_turboshake128_init(input_state)
 
 **Реализация C:** [xof_turboshake128.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-33)
 
-Источник: [crypto_xof_turboshake128.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8243) · [crypto_xof_turboshake128.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8243)
+Источник: [crypto_xof_turboshake128.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:8243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8243) · [crypto_xof_turboshake128.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:8243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8243)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21287,7 +21287,7 @@ crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_dom
 
 **Реализация C:** [xof_turboshake128.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-43)
 
-Источник: [crypto_xof_turboshake128.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3399) · [crypto_xof_turboshake128.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3399)
+Источник: [crypto_xof_turboshake128.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3399) · [crypto_xof_turboshake128.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:3399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3399)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21319,7 +21319,7 @@ crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_ou
 
 **Реализация C:** [xof_turboshake128.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-64)
 
-Источник: [crypto_xof_turboshake128.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:3385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3385)
+Источник: [crypto_xof_turboshake128.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:3385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3385)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21347,7 +21347,7 @@ crypto\libsodium\crypto_xof_turboshake128_statebytes()
 
 **Реализация C:** [xof_turboshake128.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-12)
 
-Источник: [crypto_xof_turboshake128.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_turboshake128.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21379,7 +21379,7 @@ crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inle
 
 **Реализация C:** [xof_turboshake128.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=ru#line-54)
 
-Источник: [crypto_xof_turboshake128.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3371)
+Источник: [crypto_xof_turboshake128.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake128.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:3371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3371)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21414,7 +21414,7 @@ crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_
 
 **Реализация C:** [xof_turboshake256.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-24)
 
-Источник: [crypto_xof_turboshake256.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_turboshake256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
+Источник: [crypto_xof_turboshake256.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504) · [crypto_xof_turboshake256.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:5504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5504)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21442,7 +21442,7 @@ crypto\libsodium\crypto_xof_turboshake256_blockbytes()
 
 **Реализация C:** [xof_turboshake256.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-6)
 
-Источник: [crypto_xof_turboshake256.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-13) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_turboshake256.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-13) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21470,7 +21470,7 @@ crypto\libsodium\crypto_xof_turboshake256_domain_standard()
 
 **Реализация C:** [xof_turboshake256.c:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-18)
 
-Источник: [crypto_xof_turboshake256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
+Источник: [crypto_xof_turboshake256.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:8054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8054)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21502,7 +21502,7 @@ crypto\libsodium\crypto_xof_turboshake256_init(input_state)
 
 **Реализация C:** [xof_turboshake256.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-33)
 
-Источник: [crypto_xof_turboshake256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-32) · [Адаптер LMX: crypto.lm2:8254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8254) · [crypto_xof_turboshake256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-34) · [Адаптер LMX: crypto.lm2:8254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8254)
+Источник: [crypto_xof_turboshake256.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-32) · [LMX adapter: crypto.lm2:8254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8254) · [crypto_xof_turboshake256.h:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-34) · [LMX adapter: crypto.lm2:8254](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8254)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21535,7 +21535,7 @@ crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_dom
 
 **Реализация C:** [xof_turboshake256.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-43)
 
-Источник: [crypto_xof_turboshake256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:3440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3440) · [crypto_xof_turboshake256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-38) · [Адаптер LMX: crypto.lm2:3440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3440)
+Источник: [crypto_xof_turboshake256.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:3440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3440) · [crypto_xof_turboshake256.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-38) · [LMX adapter: crypto.lm2:3440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3440)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21567,7 +21567,7 @@ crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_ou
 
 **Реализация C:** [xof_turboshake256.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-64)
 
-Источник: [crypto_xof_turboshake256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-47) · [Адаптер LMX: crypto.lm2:3426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3426)
+Источник: [crypto_xof_turboshake256.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-47) · [LMX adapter: crypto.lm2:3426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3426)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21595,7 +21595,7 @@ crypto\libsodium\crypto_xof_turboshake256_statebytes()
 
 **Реализация C:** [xof_turboshake256.c:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-12)
 
-Источник: [crypto_xof_turboshake256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-17) · [Адаптер LMX: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
+Источник: [crypto_xof_turboshake256.h:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-17) · [LMX adapter: crypto.lm2:6434](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6434)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21627,7 +21627,7 @@ crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inle
 
 **Реализация C:** [xof_turboshake256.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=ru#line-54)
 
-Источник: [crypto_xof_turboshake256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3412)
+Источник: [crypto_xof_turboshake256.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcrypto_xof_turboshake256.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:3412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3412)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21658,7 +21658,7 @@ random\libsodium\randombytes(input_buf input_buf_len)
 
 **Реализация C:** [randombytes.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-194)
 
-Источник: [randombytes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-62) · [Адаптер LMX: random.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-478) · [randombytes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-65) · [Адаптер LMX: random.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-478)
+Источник: [randombytes.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-62) · [LMX adapter: random.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-478) · [randombytes.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-65) · [LMX adapter: random.lm2:478](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-478)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21687,7 +21687,7 @@ random\libsodium\randombytes_buf(input_buf input_size)
 
 **Реализация C:** [randombytes.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-151)
 
-Источник: [randombytes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-35) · [Адаптер LMX: random.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-490)
+Источник: [randombytes.h:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-35) · [LMX adapter: random.lm2:490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-490)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21717,7 +21717,7 @@ random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
 
 **Реализация C:** [randombytes.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-160)
 
-Источник: [randombytes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-39) · [Адаптер LMX: random.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-501)
+Источник: [randombytes.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-39) · [LMX adapter: random.lm2:501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-501)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21745,7 +21745,7 @@ random\libsodium\randombytes_close()
 
 **Реализация C:** [randombytes.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-185)
 
-Источник: [randombytes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-53) · [Адаптер LMX: random.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-522)
+Источник: [randombytes.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-53) · [LMX adapter: random.lm2:522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-522)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21773,7 +21773,7 @@ random\libsodium\randombytes_implementation_name()
 
 **Реализация C:** [randombytes.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-105)
 
-Источник: [randombytes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-60) · [Адаптер LMX: random.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-514)
+Источник: [randombytes.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-60) · [LMX adapter: random.lm2:514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-514)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21801,7 +21801,7 @@ random\libsodium\randombytes_random()
 
 **Реализация C:** [randombytes.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-112)
 
-Источник: [randombytes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-44) · [Адаптер LMX: random.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-538)
+Источник: [randombytes.h:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-44) · [LMX adapter: random.lm2:538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-538)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21829,7 +21829,7 @@ random\libsodium\randombytes_seedbytes()
 
 **Реализация C:** [randombytes.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-179)
 
-Источник: [randombytes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-32) · [Адаптер LMX: random.lm2:530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-530)
+Источник: [randombytes.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-32) · [LMX adapter: random.lm2:530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-530)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21859,7 +21859,7 @@ random\libsodium\randombytes_set_implementation(input_impl)
 
 **Реализация C:** [randombytes.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-98)
 
-Источник: [randombytes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-56) · [Адаптер LMX: random.lm2:555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-555)
+Источник: [randombytes.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-56) · [LMX adapter: random.lm2:555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-555)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21885,7 +21885,7 @@ random\libsodium\randombytes_stir()
 
 **Реализация C:** [randombytes.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-119)
 
-Источник: [randombytes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-50) · [Адаптер LMX: random.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-546)
+Источник: [randombytes.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-50) · [LMX adapter: random.lm2:546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-546)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21929,7 +21929,7 @@ uint32_t:
 
 **Реализация C:** [randombytes.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-128)
 
-Источник: [randombytes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-47) · [Адаптер LMX: random.lm2:468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-468)
+Источник: [randombytes.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Frandombytes.h&lang=ru#line-47) · [LMX adapter: random.lm2:468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-468)
 
 [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../../../../html/read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
@@ -21959,7 +21959,7 @@ crypto\libsodium\add(input_a input_b input_len)
 
 **Реализация C:** [utils.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-324)
 
-Источник: [utils.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-56) · [Адаптер LMX: crypto.lm2:3673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3673)
+Источник: [utils.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-56) · [LMX adapter: crypto.lm2:3673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3673)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -21990,7 +21990,7 @@ crypto\libsodium\allocarray(input_count input_size)
 
 **Реализация C:** [utils.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-660)
 
-Источник: [utils.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-154) · [Адаптер LMX: crypto.lm2:8346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8346)
+Источник: [utils.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-154) · [LMX adapter: crypto.lm2:8346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8346)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22027,7 +22027,7 @@ crypto\libsodium\base642bin(input_bin input_bin_maxlen input_b64 input_b64_len i
 
 **Реализация C:** [codecs.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-276)
 
-Источник: [utils.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-98) · [Адаптер LMX: crypto.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5762)
+Источник: [utils.h:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-98) · [LMX adapter: crypto.lm2:5762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5762)
 
 [По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
@@ -22058,7 +22058,7 @@ crypto\libsodium\base64_encoded_len(input_bin_len input_variant)
 
 **Реализация C:** [codecs.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-174)
 
-Источник: [utils.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-91) · [Адаптер LMX: crypto.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2397)
+Источник: [utils.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-91) · [LMX adapter: crypto.lm2:2397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2397)
 
 [По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
@@ -22092,7 +22092,7 @@ crypto\libsodium\bin2base64(input_b64 input_b64_maxlen input_bin input_bin_len i
 
 **Реализация C:** [codecs.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-185)
 
-Источник: [utils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-94) · [Адаптер LMX: crypto.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2310)
+Источник: [utils.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-94) · [LMX adapter: crypto.lm2:2310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2310)
 
 [По теме: Как Base64 переносит binary data через текстовый канал](../../../../html/read.html?doc=html/reading/base64.ru.md&lang=ru)
 
@@ -22127,7 +22127,7 @@ crypto\libsodium\bin2hex(input_hex input_hex_maxlen input_bin input_bin_len)
 
 **Реализация C:** [codecs.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-15)
 
-Источник: [codecs.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-13) · [utils.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-62) · [Адаптер LMX: crypto.lm2:2293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2293)
+Источник: [codecs.c:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-13) · [utils.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-62) · [LMX adapter: crypto.lm2:2293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2293)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22159,7 +22159,7 @@ crypto\libsodium\bin2ip(input_ip input_ip_maxlen input_bin)
 
 **Реализация C:** [codecs.c:551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-551)
 
-Источник: [utils.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-107) · [Адаптер LMX: crypto.lm2:2565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2565)
+Источник: [utils.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-107) · [LMX adapter: crypto.lm2:2565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2565)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22193,7 +22193,7 @@ crypto\libsodium\compare(input_b1_ input_b2_ input_len)
 
 **Реализация C:** [utils.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-229)
 
-Источник: [utils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2421) · [utils.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-46) · [Адаптер LMX: crypto.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2421)
+Источник: [utils.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2421) · [utils.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-46) · [LMX adapter: crypto.lm2:2421](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2421)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22221,7 +22221,7 @@ crypto\libsodium\free(input_ptr)
 
 **Реализация C — варианты исходников:** [utils.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-671) · [utils.c:677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-677)
 
-Источник: [utils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-157) · [Адаптер LMX: crypto.lm2:8125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8125)
+Источник: [utils.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-157) · [LMX adapter: crypto.lm2:8125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8125)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22257,7 +22257,7 @@ crypto\libsodium\hex2bin(input_bin input_bin_maxlen input_hex input_hex_len inpu
 
 **Реализация C:** [codecs.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-42)
 
-Источник: [utils.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-66) · [Адаптер LMX: crypto.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5740)
+Источник: [utils.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-66) · [LMX adapter: crypto.lm2:5740](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5740)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22286,7 +22286,7 @@ crypto\libsodium\increment(input_n input_nlen)
 
 **Реализация C:** [utils.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-277)
 
-Источник: [utils.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-53) · [Адаптер LMX: crypto.lm2:3484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3484)
+Источник: [utils.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-53) · [LMX adapter: crypto.lm2:3484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3484)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22314,7 +22314,7 @@ crypto\libsodium\init()
 
 **Реализация C:** [core.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-28)
 
-Источник: [core.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-12) · [Адаптер LMX: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
+Источник: [core.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-12) · [LMX adapter: crypto.lm2:6396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6396)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22384,7 +22384,7 @@ crypto\libsodium\ip2bin(input_bin input_ip input_ip_len_)
 
 **Реализация C:** [codecs.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcodecs.c&lang=ru#line-485)
 
-Источник: [utils.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-103) · [Адаптер LMX: crypto.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5726)
+Источник: [utils.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-103) · [LMX adapter: crypto.lm2:5726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5726)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22415,7 +22415,7 @@ crypto\libsodium\is_zero(input_n input_nlen)
 
 **Реализация C:** [utils.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-260)
 
-Источник: [utils.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-50) · [Адаптер LMX: crypto.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2409)
+Источник: [utils.h:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-50) · [LMX adapter: crypto.lm2:2409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2409)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22473,7 +22473,7 @@ structure crypto_generichash_state упакована, ее длина равн�
 
 **Реализация C:** [utils.c:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-647)
 
-Источник: [utils.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-116) · [Адаптер LMX: crypto.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2151) · [utils.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-151) · [Адаптер LMX: crypto.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2151)
+Источник: [utils.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-116) · [LMX adapter: crypto.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2151) · [utils.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-151) · [LMX adapter: crypto.lm2:2151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2151)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22507,7 +22507,7 @@ crypto\libsodium\memcmp(input_b1_ input_b2_ input_len)
 
 **Реализация C:** [utils.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-184)
 
-Источник: [utils.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-29) · [Адаптер LMX: crypto.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2550) · [utils.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2550)
+Источник: [utils.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-29) · [LMX adapter: crypto.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2550) · [utils.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:2550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2550)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22551,7 +22551,7 @@ if: hasItem
 
 **Реализация C:** [utils.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-123)
 
-Источник: [utils.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-120) · [utils.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6229)
+Источник: [utils.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-120) · [utils.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6229)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22577,7 +22577,7 @@ crypto\libsodium\misuse()
 
 **Реализация C:** [core.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-192)
 
-Источник: [core.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:8097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8097)
+Источник: [core.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:8097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8097)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22608,7 +22608,7 @@ crypto\libsodium\mlock(input_addr input_len)
 
 **Реализация C:** [utils.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-440)
 
-Источник: [utils.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-111) · [Адаптер LMX: crypto.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6212)
+Источник: [utils.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-111) · [LMX adapter: crypto.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6212)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22638,7 +22638,7 @@ crypto\libsodium\mprotect_noaccess(input_ptr)
 
 **Реализация C:** [utils.c:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-734)
 
-Источник: [utils.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-160) · [Адаптер LMX: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
+Источник: [utils.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-160) · [LMX adapter: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22668,7 +22668,7 @@ crypto\libsodium\mprotect_readonly(input_ptr)
 
 **Реализация C:** [utils.c:740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-740)
 
-Источник: [utils.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-163) · [Адаптер LMX: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
+Источник: [utils.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-163) · [LMX adapter: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22698,7 +22698,7 @@ crypto\libsodium\mprotect_readwrite(input_ptr)
 
 **Реализация C:** [utils.c:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-746)
 
-Источник: [utils.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-166) · [Адаптер LMX: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
+Источник: [utils.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-166) · [LMX adapter: crypto.lm2:8106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8106)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22729,7 +22729,7 @@ crypto\libsodium\munlock(input_addr input_len)
 
 **Реализация C:** [utils.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-456)
 
-Источник: [utils.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-114) · [Адаптер LMX: crypto.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6212)
+Источник: [utils.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-114) · [LMX adapter: crypto.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6212)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22763,7 +22763,7 @@ crypto\libsodium\pad(input_padded_buflen_p input_buf input_unpadded_buflen input
 
 **Реализация C:** [utils.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-752)
 
-Источник: [utils.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-169) · [Адаптер LMX: crypto.lm2:3468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3468)
+Источник: [utils.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-169) · [LMX adapter: crypto.lm2:3468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3468)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22791,7 +22791,7 @@ crypto\libsodium\runtime_has_aesni()
 
 **Реализация C:** [runtime.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-391)
 
-Источник: [runtime.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-42) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-42) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22819,7 +22819,7 @@ crypto\libsodium\runtime_has_armcrypto()
 
 **Реализация C:** [runtime.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-337)
 
-Источник: [runtime.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-15) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-15) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22847,7 +22847,7 @@ crypto\libsodium\runtime_has_avx()
 
 **Реализация C:** [runtime.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-367)
 
-Источник: [runtime.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-30) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-30) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22875,7 +22875,7 @@ crypto\libsodium\runtime_has_avx2()
 
 **Реализация C:** [runtime.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-373)
 
-Источник: [runtime.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-33) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-33) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22903,7 +22903,7 @@ crypto\libsodium\runtime_has_avx512f()
 
 **Реализация C:** [runtime.c:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-379)
 
-Источник: [runtime.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-36) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-36) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22931,7 +22931,7 @@ crypto\libsodium\runtime_has_neon()
 
 **Реализация C:** [runtime.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-331)
 
-Источник: [runtime.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-12) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:12](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-12) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22959,7 +22959,7 @@ crypto\libsodium\runtime_has_pclmul()
 
 **Реализация C:** [runtime.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-385)
 
-Источник: [runtime.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-39) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-39) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -22987,7 +22987,7 @@ crypto\libsodium\runtime_has_rdrand()
 
 **Реализация C:** [runtime.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-397)
 
-Источник: [runtime.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-45) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-45) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23015,7 +23015,7 @@ crypto\libsodium\runtime_has_sse2()
 
 **Реализация C:** [runtime.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-343)
 
-Источник: [runtime.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23043,7 +23043,7 @@ crypto\libsodium\runtime_has_sse3()
 
 **Реализация C:** [runtime.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-349)
 
-Источник: [runtime.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-21) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-21) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23071,7 +23071,7 @@ crypto\libsodium\runtime_has_sse41()
 
 **Реализация C:** [runtime.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-361)
 
-Источник: [runtime.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23099,7 +23099,7 @@ crypto\libsodium\runtime_has_ssse3()
 
 **Реализация C:** [runtime.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fruntime.c&lang=ru#line-355)
 
-Источник: [runtime.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-24) · [Адаптер LMX: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
+Источник: [runtime.h:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fruntime.h&lang=ru#line-24) · [LMX adapter: crypto.lm2:6240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6240)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23131,7 +23131,7 @@ crypto\libsodium\set_misuse_handler(input_handler)
 
 **Реализация C:** [core.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-209)
 
-Источник: [core.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-206) · [core.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-18) · [Адаптер LMX: crypto.lm2:8357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8357)
+Источник: [core.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Fcore.c&lang=ru#line-206) · [core.h:18](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Fcore.h&lang=ru#line-18) · [LMX adapter: crypto.lm2:8357](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-8357)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23159,7 +23159,7 @@ crypto\libsodium\stackzero(input_len)
 
 **Реализация C:** [utils.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-157)
 
-Источник: [utils.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-27) · [Адаптер LMX: crypto.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2143)
+Источник: [utils.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-27) · [LMX adapter: crypto.lm2:2143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2143)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23189,7 +23189,7 @@ crypto\libsodium\sub(input_a input_b input_len)
 
 **Реализация C:** [utils.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-373)
 
-Источник: [utils.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-59) · [Адаптер LMX: crypto.lm2:3673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3673)
+Источник: [utils.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-59) · [LMX adapter: crypto.lm2:3673](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3673)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
@@ -23222,6 +23222,6 @@ crypto\libsodium\unpad(input_unpadded_buflen_p input_buf input_padded_buflen inp
 
 **Реализация C:** [utils.c:795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fsodium%2Futils.c&lang=ru#line-795)
 
-Источник: [utils.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-173) · [Адаптер LMX: crypto.lm2:3453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3453)
+Источник: [utils.h:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Finclude%2Fsodium%2Futils.h&lang=ru#line-173) · [LMX adapter: crypto.lm2:3453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-3453)
 
 [По теме: Как encryption и authentication защищают сообщение](../../../../html/read.html?doc=html/reading/encryption.ru.md&lang=ru)

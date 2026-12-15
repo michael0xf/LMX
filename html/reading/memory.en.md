@@ -1,419 +1,5 @@
-<a id="reading-navigation-top"></a>
-
-**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)
-
 <details>
-<summary>Back to the full reference (294)</summary>
-
-**bundles\_extra:ea\_libc — method reference**
-
-- [lmx\_ea\_calloc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_1d19b0ee2943cd26)
-- [lmx\_ea\_memchr](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_3b3ba37911e6f72b)
-- [lmx\_ea\_memcmp](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_e3d3c92578b9a147)
-- [lmx\_ea\_memcpy](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_195a6386dbe920a8)
-- [lmx\_ea\_memmem](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_7d3aad6999a6938d)
-- [lmx\_ea\_memmove](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_a801a34c83a6bb99)
-- [lmx\_ea\_memrchr](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_9aec3123261ce331)
-- [lmx\_ea\_memset](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_ea_libc.md&lang=en#method-capi_186cf5fad08173b8)
-
-**bundles\_extra:gb — method reference**
-
-- [gb\_alloc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_640823b8a8b3840e)
-- [gb\_alloc\_align](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_84885a0d3159e4fc)
-- [gb\_alloc\_copy](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_e7517c7da0606cd9)
-- [gb\_alloc\_copy\_align](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_8f86347cb8ce3ca7)
-- [gb\_alloc\_str](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_9d4908fbcd11540b)
-- [gb\_alloc\_str\_len](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_7b1f3afbd10e3cd9)
-- [gb\_allocation\_header](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_547bf89fb8748a84)
-- [gb\_allocation\_header\_fill](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_3cf8fa56d67fb8fe)
-- [gb\_arena\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_9cdd0166cb081bb6)
-- [gb\_arena\_allocator\_proc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_75d91ff128c093e5)
-- [gb\_arena\_init\_from\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_61a4f0cf7bb3aeeb)
-- [gb\_arena\_init\_from\_memory](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_b72b7620e31681e0)
-- [gb\_free\_list\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_aef628cdfdcea739)
-- [gb\_free\_list\_allocator\_proc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_ec3ad3398e47f62e)
-- [gb\_free\_list\_init\_from\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_31e1d7e0b369b0af)
-- [gb\_heap\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_37586b9166e0c1d4)
-- [gb\_heap\_allocator\_proc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_a0db980c7b2d80e6)
-- [gb\_memchr](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_4a1aef0335fe53ea)
-- [gb\_memcompare](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_513c04371e168498)
-- [gb\_memcopy](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_7b4269e649637d2f)
-- [gb\_memmove](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_0be80850377bfa5d)
-- [gb\_memrchr](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_420b6e009dcbd52d)
-- [gb\_memset](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_e2f57d4c3a035723)
-- [gb\_memswap](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_e7b5a79f907259b0)
-- [gb\_pool\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_2e7399b32ed5df54)
-- [gb\_pool\_allocator\_proc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_d4c14a922abdba5b)
-- [gb\_pool\_free](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_f411834760b53829)
-- [gb\_pool\_init](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_34a2f3cb2f451f2c)
-- [gb\_pool\_init\_align](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_1a07ee3ae2b9eafa)
-- [gb\_scratch\_allocator](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_9ae8f54c876bbf9a)
-- [gb\_scratch\_allocator\_proc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_816fd9b4a53d7376)
-- [gb\_scratch\_memory\_init](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_383a53f98977704b)
-- [gb\_scratch\_memory\_is\_in\_use](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_32dfc451a0b98b17)
-- [gb\_string\_allocation\_size](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_7ee94d32bf1689aa)
-- [gb\_temp\_arena\_memory\_begin](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_f14fc4a2feff298c)
-- [gb\_temp\_arena\_memory\_end](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_10f36c3774c9eb99)
-- [gb\_virtual\_memory](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_513f092ec8b81038)
-- [gb\_virtual\_memory\_page\_size](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_61547321e61465d4)
-- [gb\_vm\_alloc](../read.html?doc=docs/core_catalog/bindings/help/bundles_extra_gb.md&lang=en#method-capi_afb4501447584fdf)
-
-**core\_helpers:tlsf — method reference**
-
-- [tlsf\_add\_pool](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_a4a44249e1e80267)
-- [tlsf\_align\_size](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_3fc7eeb5bb58776d)
-- [tlsf\_alloc\_overhead](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_77116bb8edac684c)
-- [tlsf\_block\_size](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_f0d9f2e58c0cf353)
-- [tlsf\_block\_size\_max](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_f0d9dcc7295e2083)
-- [tlsf\_block\_size\_min](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_7cae2946c705ca8a)
-- [tlsf\_check](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_6cd6e0531a558856)
-- [tlsf\_check\_pool](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_dbe1c9de6b052ea6)
-- [tlsf\_create](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_1ee0a5cb384c014b)
-- [tlsf\_create\_with\_pool](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_2240c27fdeb3c84b)
-- [tlsf\_destroy](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_7f5bb61fc008155c)
-- [tlsf\_free](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_31a02f439095fba3)
-- [tlsf\_get\_pool](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_1444dfad5bbe19a9)
-- [tlsf\_malloc](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_461df9bc6b916efa)
-- [tlsf\_memalign](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_95e289a10228409f)
-- [tlsf\_pool\_overhead](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_2bbccca5cf0ba6e6)
-- [tlsf\_realloc](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_c81c88dc3c771f71)
-- [tlsf\_remove\_pool](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_d7ec2c6ba1a89a6f)
-- [tlsf\_size](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_3d226a183b34852d)
-- [tlsf\_walk\_pool](../read.html?doc=docs/core_catalog/bindings/help/core_helpers_tlsf.md&lang=en#method-capi_d07765b0f992f17d)
-
-**platform\_extra:apr — method reference**
-
-- [apr\_allocator\_align](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_82781adb4160f8d7)
-- [apr\_allocator\_alloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_318d11e9d0f69b86)
-- [apr\_allocator\_create](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_875643dd310abb71)
-- [apr\_allocator\_destroy](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_f3aaa74a489016b3)
-- [apr\_allocator\_free](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_270d86c1591665e0)
-- [apr\_allocator\_max\_free\_set](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_833d8e9dc148ec00)
-- [apr\_allocator\_owner\_get](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_8a0710ee47396f9b)
-- [apr\_allocator\_owner\_set](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_74411d37e3b45a0f)
-- [apr\_palloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_4da0de8c89ad291c)
-- [apr\_palloc\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_e919df55963b99fa)
-- [apr\_pcalloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_ef2fd7c12939a8ae)
-- [apr\_pcalloc\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_721b6d3df265bbf9)
-- [apr\_pmemdup](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_f54519932b76938a)
-- [apr\_pool\_abort\_get](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_b070189d90fa1695)
-- [apr\_pool\_abort\_set](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_db2ca0eee6fd6981)
-- [apr\_pool\_allocator\_get](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_639abca20c8ad815)
-- [apr\_pool\_child\_cleanup\_set](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_580a134934c66df9)
-- [apr\_pool\_cleanup\_for\_exec](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_c24379bca1948eb0)
-- [apr\_pool\_cleanup\_kill](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_4116059f17dec9ea)
-- [apr\_pool\_cleanup\_null](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_386e1f35338c8740)
-- [apr\_pool\_cleanup\_register](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_2f79ced5aab73f05)
-- [apr\_pool\_cleanup\_run](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_0a859421a8778e76)
-- [apr\_pool\_clear](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_145dfedb678bf212)
-- [apr\_pool\_clear\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_e3dd53daabcb4e6d)
-- [apr\_pool\_create](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_4e896e8777faf2b5)
-- [apr\_pool\_create\_core](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_033469b03fb18737)
-- [apr\_pool\_create\_core\_ex](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_fd68067c798b54f6)
-- [apr\_pool\_create\_core\_ex\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_d9fcf5692234bffe)
-- [apr\_pool\_create\_ex](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_4c29962c25cfc890)
-- [apr\_pool\_create\_ex\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_f4c521c3410a9d05)
-- [apr\_pool\_create\_unmanaged](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_a2345c5ec91a6c1f)
-- [apr\_pool\_create\_unmanaged\_ex](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_6b48a0a89d83f65c)
-- [apr\_pool\_create\_unmanaged\_ex\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_ef36af741f11d7eb)
-- [apr\_pool\_destroy](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_228191a45a91b2fd)
-- [apr\_pool\_destroy\_debug](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_bcd8bf9a73c6c582)
-- [apr\_pool\_find](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_66fe0561c79c44b1)
-- [apr\_pool\_initialize](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_c90d9119c769e4a8)
-- [apr\_pool\_is\_ancestor](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_3dff6f432232e09d)
-- [apr\_pool\_join](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_a48199a06c350de9)
-- [apr\_pool\_lock](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_cd866911a67e0599)
-- [apr\_pool\_note\_subprocess](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_64768c8245805e25)
-- [apr\_pool\_num\_bytes](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_75531af439b99605)
-- [apr\_pool\_parent\_get](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_3ef48c53a5b202c0)
-- [apr\_pool\_pre\_cleanup\_register](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_d982e928f1b828e1)
-- [apr\_pool\_tag](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_9696868f98f7de64)
-- [apr\_pool\_terminate](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_b8b357993637937f)
-- [apr\_pool\_userdata\_get](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_d94cf1f5aa14f77b)
-- [apr\_pool\_userdata\_set](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_37424d303ceb7aa2)
-- [apr\_pool\_userdata\_setn](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_e2d1f7c8137ac563)
-- [apr\_pstrmemdup](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_70c18b1ef91f5938)
-- [apr\_skiplist\_alloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_24e99b44c16298b5)
-- [memchr](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr.md&lang=en#method-capi_2d197b9d1cdc1d36)
-
-**platform\_extra:apr\_util — method reference**
-
-- [apr\_bucket\_alloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_eaa38629d5d1b489)
-- [apr\_bucket\_alloc\_aligned\_floor](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_87c12bf88b69b8a5)
-- [apr\_bucket\_alloc\_create](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_495c547084212257)
-- [apr\_bucket\_alloc\_create\_ex](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_7fcd663738e803ff)
-- [apr\_bucket\_alloc\_destroy](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_cbe29002b4e8233a)
-- [apr\_bucket\_pool\_create](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_5238a5162854a807)
-- [apr\_bucket\_pool\_make](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_5d399f3896f3f0c7)
-- [apr\_crypto\_memzero](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_23fe10a3d3c364cd)
-- [apr\_memcache\_add](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_95b2ceac299340d7)
-- [apr\_memcache\_add\_multget\_key](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_dc65b67bace5e8c0)
-- [apr\_memcache\_add\_server](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_92aa75cf9e6612c8)
-- [apr\_memcache\_create](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_64982c7826ce7213)
-- [apr\_memcache\_decr](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_603189dd797aa704)
-- [apr\_memcache\_delete](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_7da03f3e2e1c21e3)
-- [apr\_memcache\_disable\_server](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_77abd9a50fb77688)
-- [apr\_memcache\_enable\_server](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_29c17075638c577f)
-- [apr\_memcache\_find\_server](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_456f4df0fd1e0324)
-- [apr\_memcache\_getp](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_7faa0608d08e93a9)
-- [apr\_memcache\_incr](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_85cb906e34078fa8)
-- [apr\_memcache\_multgetp](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_b2fee75698c739e2)
-- [apr\_memcache\_replace](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_72ee629275c2064b)
-- [apr\_memcache\_server\_create](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_6b395613eb883ed7)
-- [apr\_memcache\_set](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_7c4ba6470f4f3f72)
-- [apr\_memcache\_stats](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_8980fbd56ecd6fa2)
-- [apr\_memcache\_version](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_04c4c2555bbefdf2)
-- [apr\_rmm\_calloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_550e422b805d0719)
-- [apr\_rmm\_malloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_79be1dcd7b38e37c)
-- [apr\_rmm\_realloc](../read.html?doc=docs/core_catalog/bindings/help/platform_extra_apr_util.md&lang=en#method-capi_d0a88c3024ebeec0)
-
-**Memory and secret clearing**
-
-- [apr\_crypto\_memzero](../read.html?doc=html/operators/crypto--memory.en.md&lang=en#reading-method-capi_23fe10a3d3c364cd)
-
-**Data stores**
-
-- [apr\_memcache\_add\_multget\_key](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_dc65b67bace5e8c0)
-- [apr\_memcache\_find\_server](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_456f4df0fd1e0324)
-- [apr\_memcache\_getp](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_7faa0608d08e93a9)
-- [apr\_memcache\_multgetp](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_b2fee75698c739e2)
-- [apr\_memcache\_delete](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_7da03f3e2e1c21e3)
-- [apr\_memcache\_set](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_7c4ba6470f4f3f72)
-- [apr\_memcache\_add](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_95b2ceac299340d7)
-- [apr\_memcache\_add\_server](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_92aa75cf9e6612c8)
-- [apr\_memcache\_create](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_64982c7826ce7213)
-- [apr\_memcache\_decr](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_603189dd797aa704)
-- [apr\_memcache\_disable\_server](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_77abd9a50fb77688)
-- [apr\_memcache\_enable\_server](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_29c17075638c577f)
-- [apr\_memcache\_incr](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_85cb906e34078fa8)
-- [apr\_memcache\_replace](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_72ee629275c2064b)
-- [apr\_memcache\_server\_create](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_6b395613eb883ed7)
-- [apr\_memcache\_stats](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_8980fbd56ecd6fa2)
-- [apr\_memcache\_version](../read.html?doc=html/operators/db.en.md&lang=en#reading-method-capi_04c4c2555bbefdf2)
-
-**Memory**
-
-- [apr\_allocator\_align](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_82781adb4160f8d7)
-- [gb\_alloc\_align](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_84885a0d3159e4fc)
-- [gb\_alloc\_copy\_align](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_8f86347cb8ce3ca7)
-- [gb\_pool\_init\_align](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_1a07ee3ae2b9eafa)
-- [tlsf\_alloc\_overhead](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_77116bb8edac684c)
-- [tlsf\_pool\_overhead](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_2bbccca5cf0ba6e6)
-- [apr\_palloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_4da0de8c89ad291c)
-- [apr\_palloc\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e919df55963b99fa)
-- [apr\_pcalloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_ef2fd7c12939a8ae)
-- [apr\_pcalloc\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_721b6d3df265bbf9)
-- [apr\_rmm\_calloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_550e422b805d0719)
-- [apr\_rmm\_malloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_79be1dcd7b38e37c)
-- [apr\_rmm\_realloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d0a88c3024ebeec0)
-- [gb\_alloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_640823b8a8b3840e)
-- [gb\_alloc\_copy](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e7517c7da0606cd9)
-- [gb\_alloc\_str](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_9d4908fbcd11540b)
-- [gb\_alloc\_str\_len](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_7b1f3afbd10e3cd9)
-- [gb\_allocation\_header](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_547bf89fb8748a84)
-- [gb\_allocation\_header\_fill](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_3cf8fa56d67fb8fe)
-- [lmx\_ea\_calloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_1d19b0ee2943cd26)
-- [apr\_allocator\_alloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_318d11e9d0f69b86)
-- [apr\_allocator\_create](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_875643dd310abb71)
-- [apr\_allocator\_destroy](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_f3aaa74a489016b3)
-- [apr\_allocator\_free](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_270d86c1591665e0)
-- [apr\_allocator\_max\_free\_set](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_833d8e9dc148ec00)
-- [apr\_allocator\_owner\_get](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_8a0710ee47396f9b)
-- [apr\_allocator\_owner\_set](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_74411d37e3b45a0f)
-- [apr\_pool\_abort\_get](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_b070189d90fa1695)
-- [apr\_pool\_abort\_set](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_db2ca0eee6fd6981)
-- [apr\_pool\_allocator\_get](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_639abca20c8ad815)
-- [apr\_pool\_child\_cleanup\_set](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_580a134934c66df9)
-- [apr\_pool\_cleanup\_for\_exec](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_c24379bca1948eb0)
-- [apr\_pool\_cleanup\_kill](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_4116059f17dec9ea)
-- [apr\_pool\_cleanup\_null](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_386e1f35338c8740)
-- [apr\_pool\_cleanup\_register](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_2f79ced5aab73f05)
-- [apr\_pool\_cleanup\_run](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_0a859421a8778e76)
-- [apr\_pool\_clear](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_145dfedb678bf212)
-- [apr\_pool\_clear\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e3dd53daabcb4e6d)
-- [apr\_pool\_create](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_4e896e8777faf2b5)
-- [apr\_pool\_create\_core](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_033469b03fb18737)
-- [apr\_pool\_create\_core\_ex](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_fd68067c798b54f6)
-- [apr\_pool\_create\_core\_ex\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d9fcf5692234bffe)
-- [apr\_pool\_create\_ex](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_4c29962c25cfc890)
-- [apr\_pool\_create\_ex\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_f4c521c3410a9d05)
-- [apr\_pool\_create\_unmanaged](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_a2345c5ec91a6c1f)
-- [apr\_pool\_create\_unmanaged\_ex](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_6b48a0a89d83f65c)
-- [apr\_pool\_create\_unmanaged\_ex\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_ef36af741f11d7eb)
-- [apr\_pool\_destroy](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_228191a45a91b2fd)
-- [apr\_pool\_destroy\_debug](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_bcd8bf9a73c6c582)
-- [apr\_pool\_find](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_66fe0561c79c44b1)
-- [apr\_pool\_initialize](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_c90d9119c769e4a8)
-- [apr\_pool\_is\_ancestor](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_3dff6f432232e09d)
-- [apr\_pool\_join](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_a48199a06c350de9)
-- [apr\_pool\_lock](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_cd866911a67e0599)
-- [apr\_pool\_num\_bytes](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_75531af439b99605)
-- [apr\_pool\_parent\_get](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_3ef48c53a5b202c0)
-- [apr\_pool\_pre\_cleanup\_register](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d982e928f1b828e1)
-- [apr\_pool\_tag](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_9696868f98f7de64)
-- [apr\_pool\_terminate](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_b8b357993637937f)
-- [apr\_pool\_userdata\_get](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d94cf1f5aa14f77b)
-- [apr\_pool\_userdata\_set](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_37424d303ceb7aa2)
-- [apr\_pool\_userdata\_setn](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e2d1f7c8137ac563)
-- [gb\_arena\_allocator](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_9cdd0166cb081bb6)
-- [gb\_arena\_allocator\_proc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_75d91ff128c093e5)
-- [gb\_arena\_init\_from\_allocator](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_61a4f0cf7bb3aeeb)
-- [gb\_free\_list\_allocator](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_aef628cdfdcea739)
-- [gb\_free\_list\_allocator\_proc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_ec3ad3398e47f62e)
-- [gb\_free\_list\_init\_from\_allocator](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_31e1d7e0b369b0af)
-- [gb\_heap\_allocator](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_37586b9166e0c1d4)
-- [gb\_heap\_allocator\_proc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_a0db980c7b2d80e6)
-- [gb\_pool\_allocator](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_2e7399b32ed5df54)
-- [gb\_pool\_allocator\_proc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d4c14a922abdba5b)
-- [gb\_pool\_free](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_f411834760b53829)
-- [gb\_pool\_init](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_34a2f3cb2f451f2c)
-- [tlsf\_add\_pool](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_a4a44249e1e80267)
-- [tlsf\_check\_pool](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_dbe1c9de6b052ea6)
-- [tlsf\_create\_with\_pool](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_2240c27fdeb3c84b)
-- [tlsf\_free](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_31a02f439095fba3)
-- [tlsf\_get\_pool](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_1444dfad5bbe19a9)
-- [tlsf\_malloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_461df9bc6b916efa)
-- [tlsf\_realloc](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_c81c88dc3c771f71)
-- [tlsf\_remove\_pool](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d7ec2c6ba1a89a6f)
-- [tlsf\_walk\_pool](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_d07765b0f992f17d)
-- [tlsf\_block\_size](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_f0d9f2e58c0cf353)
-- [tlsf\_block\_size\_max](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_f0d9dcc7295e2083)
-- [tlsf\_block\_size\_min](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_7cae2946c705ca8a)
-- [gb\_memcompare](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_513c04371e168498)
-- [gb\_memcopy](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_7b4269e649637d2f)
-- [gb\_memmove](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_0be80850377bfa5d)
-- [gb\_memset](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e2f57d4c3a035723)
-- [gb\_memswap](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e7b5a79f907259b0)
-- [lmx\_ea\_memcmp](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_e3d3c92578b9a147)
-- [lmx\_ea\_memcpy](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_195a6386dbe920a8)
-- [lmx\_ea\_memmove](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_a801a34c83a6bb99)
-- [lmx\_ea\_memset](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_186cf5fad08173b8)
-- [gb\_arena\_init\_from\_memory](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_b72b7620e31681e0)
-- [gb\_memchr](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_4a1aef0335fe53ea)
-- [gb\_memrchr](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_420b6e009dcbd52d)
-- [gb\_virtual\_memory](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_513f092ec8b81038)
-- [lmx\_ea\_memchr](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_3b3ba37911e6f72b)
-- [lmx\_ea\_memmem](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_7d3aad6999a6938d)
-- [lmx\_ea\_memrchr](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_9aec3123261ce331)
-- [gb\_virtual\_memory\_page\_size](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_61547321e61465d4)
-- [tlsf\_align\_size](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_3fc7eeb5bb58776d)
-- [tlsf\_memalign](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_95e289a10228409f)
-- [tlsf\_size](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_3d226a183b34852d)
-- [tlsf\_check](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_6cd6e0531a558856)
-- [tlsf\_create](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_1ee0a5cb384c014b)
-- [tlsf\_destroy](../read.html?doc=html/operators/os-memory.en.md&lang=en#reading-method-capi_7f5bb61fc008155c)
-
-**Threads and synchronization**
-
-- [apr\_pool\_note\_subprocess](../read.html?doc=html/operators/os-thread.en.md&lang=en#reading-method-capi_64768c8245805e25)
-
-**Operating system**
-
-- [gb\_scratch\_memory\_init](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_383a53f98977704b)
-- [memchr](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_2d197b9d1cdc1d36)
-- [apr\_skiplist\_alloc](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_24e99b44c16298b5)
-- [gb\_scratch\_allocator](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_9ae8f54c876bbf9a)
-- [gb\_scratch\_allocator\_proc](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_816fd9b4a53d7376)
-- [gb\_scratch\_memory\_is\_in\_use](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_32dfc451a0b98b17)
-- [gb\_temp\_arena\_memory\_begin](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_f14fc4a2feff298c)
-- [gb\_temp\_arena\_memory\_end](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_10f36c3774c9eb99)
-- [gb\_vm\_alloc](../read.html?doc=html/operators/os.en.md&lang=en#reading-method-capi_afb4501447584fdf)
-
-**Buffers and stream blocks**
-
-- [apr\_bucket\_alloc](../read.html?doc=html/operators/seq--buffers.en.md&lang=en#reading-method-capi_eaa38629d5d1b489)
-- [apr\_bucket\_alloc\_aligned\_floor](../read.html?doc=html/operators/seq--buffers.en.md&lang=en#reading-method-capi_87c12bf88b69b8a5)
-- [apr\_bucket\_alloc\_create](../read.html?doc=html/operators/seq--buffers.en.md&lang=en#reading-method-capi_495c547084212257)
-- [apr\_bucket\_alloc\_create\_ex](../read.html?doc=html/operators/seq--buffers.en.md&lang=en#reading-method-capi_7fcd663738e803ff)
-- [apr\_bucket\_alloc\_destroy](../read.html?doc=html/operators/seq--buffers.en.md&lang=en#reading-method-capi_cbe29002b4e8233a)
-
-**Sequences**
-
-- [apr\_bucket\_pool\_create](../read.html?doc=html/operators/seq.en.md&lang=en#reading-method-capi_5238a5162854a807)
-- [apr\_bucket\_pool\_make](../read.html?doc=html/operators/seq.en.md&lang=en#reading-method-capi_5d399f3896f3f0c7)
-
-**Text**
-
-- [apr\_pmemdup](../read.html?doc=html/operators/text.en.md&lang=en#reading-method-capi_f54519932b76938a)
-- [apr\_pstrmemdup](../read.html?doc=html/operators/text.en.md&lang=en#reading-method-capi_70c18b1ef91f5938)
-- [gb\_string\_allocation\_size](../read.html?doc=html/operators/text.en.md&lang=en#reading-method-capi_7ee94d32bf1689aa)
-
-</details>
-
-<a id="reading-content"></a>
-
-# How a program allocates memory and releases it after use
-
-A tree has disappeared from the game world. When can its model memory be reused if the impact sound and rendering queue still refer to it?
-
-## Space and time
-
-Allocation gives a program a region of bytes for a period of time. Size answers “how much”; lifetime answers “until which event”. A pointer locates a region but does not by itself prove that the object still exists. Picture an owner and every temporary user. Releasing memory must respect that agreement.
-
-<a id="reading-connection-events-async"></a>
-
-An [asynchronous operation](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) may access an object after the request, and its lifetime must cover that later access.
-
-![Memory has an owner and a lifetime](images/memory-1.en.svg)
-
-A live object occupies its region. Once all permitted uses are finished, the allocator can reuse that region.
-
-<a id="reading-quote-1"></a>
-
-The source connects allocation with its equally important counterpart: returning storage for later reuse.
-
-> a form of resource management applied to computer memory
-
-[Source: Memory management](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
-
-
-## Free does not always mean usable
-
-Deleting several objects may leave many small gaps. Their total size can be large while no contiguous region fits a particular array. An arena addresses a different problem: objects belonging to one phase are allocated together and released together. That suits a game frame, provided nothing that survives the frame refers into the discarded arena.
-
-<a id="reading-connection-tilemaps"></a>
-
-A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) can store small identifiers for shared images: many cells use one resource set.
-
-![Several gaps do not form one large block](images/memory-2.en.svg)
-
-Total free bytes and the largest contiguous free region are different quantities.
-
-<a id="reading-quote-2"></a>
-
-Heap allocation chooses an available region from a pool whose occupied and free portions change over time.
-
-> some parts of the heap are in use
-
-[Source: Memory management](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
-
-
-## Copying has a cost too
-
-A growing array may move into a larger region and copy its contents. Previously saved addresses can then become invalid. When reading a buffer API, look for growth, alignment, ownership and allocation failure rules. These explain more than an operation name: they tell you which surrounding actions remain valid after the operation.
-
-<a id="reading-connection-arrays-lists"></a>
-
-Growing an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can move its elements, so saved addresses depend on its storage rules.
-
-<a id="reading-sources"></a>
-
-## Sources, translations and rights
-
-<a id="reading-source-1"></a>
-
-1. **Memory management** — [cited passage](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management), [contributors and revision history](https://en.wikipedia.org/wiki/Memory_management?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Block quotations reproduce the indicated short excerpt; the surrounding explanation is newly written.
-
-<a id="reading-source-2"></a>
-
-2. **Memory management** — [cited passage](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request), [contributors and revision history](https://en.wikipedia.org/wiki/Memory_management?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Block quotations reproduce the indicated short excerpt; the surrounding explanation is newly written.
-
-The new explanations, translations and SVG illustrations on this page were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page and the listed sources, link the licence, and identify your changes. All diagrams are original; no third-party images were copied.
-
-<details>
-<summary>All related material retained from the reference (129)</summary>
-
-External manuals, DevDocs entries, source files and repositories retain their own licences. DevDocs combines documentation from different projects: consult the corresponding upstream terms. Listing a resource here does not relicense its documentation or code.
+<summary>Related materials (129)</summary>
 
 - [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
 - [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2283)
@@ -546,6 +132,66 @@ External manuals, DevDocs entries, source files and repositories retain their ow
 - [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
 
 </details>
+
+<a id="reading-navigation-top"></a>
+
+**Back to Reading for the Curious:** [Programs, memory and execution / Program foundations](../read.html?doc=html/reading/index.en.md&lang=en#reading-systems-runtime) · [How sequences, trees and searches organise a collection](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-connection-memory) · [How a tile map builds a game world from cells, layers and objects](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-connection-memory) · [How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-connection-memory)
+
+<a id="reading-content"></a>
+
+# How a program allocates memory and releases it after use
+
+A tree has disappeared from the game world. When can its model memory be reused if the impact sound and rendering queue still refer to it?
+
+## Space and time
+
+Allocation gives a program a region of bytes for a period of time. Size answers “how much”; lifetime answers “until which event”. A pointer locates a region but does not by itself prove that the object still exists. Picture the owner—the part of the program responsible for the object’s lifetime—and every temporary user. Releasing memory must respect that agreement.
+
+<a id="reading-connection-events-async"></a>
+
+An [asynchronous operation](../read.html?doc=html/reading/events-async.en.md&lang=en#reading-content) may access an object after the request, and its lifetime must cover that later access.
+
+![Memory has an owner and a lifetime](images/memory-1.en.svg)
+
+A live object occupies its region. Once all permitted uses are finished, the allocator can reuse that region.
+
+<a id="reading-quote-1"></a>
+
+The source connects allocation with its equally important counterpart: returning storage for later reuse.
+
+> a form of resource management applied to computer memory
+
+[a form of resource management applied to computer…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+
+
+## Free does not always mean usable
+
+Deleting several objects may leave many small gaps. Their total size can be large while no contiguous region fits a particular array. An arena addresses a different problem: objects belonging to one phase are allocated together and released together. That suits a game frame, provided nothing that survives the frame refers into the discarded arena.
+
+<a id="reading-connection-tilemaps"></a>
+
+A [tile map](../read.html?doc=html/reading/tilemaps.en.md&lang=en#reading-content) can store small identifiers for shared images: many cells use one resource set.
+
+![Several gaps do not form one large block](images/memory-2.en.svg)
+
+Total free bytes and the largest contiguous free region are different quantities.
+
+<a id="reading-quote-2"></a>
+
+Heap allocation chooses an available region from a pool whose occupied and free portions change over time.
+
+> some parts of the heap are in use
+
+[some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+
+
+## Copying has a cost too
+
+A growing array may move into a larger region and copy its contents. Previously saved addresses can then become invalid. Placement also has an alignment requirement: data must begin at an address divisible by a specified number of bytes. When reading a buffer API, look for growth, alignment, ownership and allocation failure rules; ownership determines who is responsible for releasing the data. These explain more than an operation name: they tell you which surrounding actions remain valid after the operation.
+
+<a id="reading-connection-arrays-lists"></a>
+
+Growing an [array](../read.html?doc=html/reading/arrays-lists.en.md&lang=en#reading-content) can move its elements, so saved addresses depend on its storage rules.
 
 <a id="reading-navigation-bottom"></a>
 
@@ -888,3 +534,155 @@ External manuals, DevDocs entries, source files and repositories retain their ow
 - [gb\_string\_allocation\_size](../read.html?doc=html/operators/text.en.md&lang=en#reading-method-capi_7ee94d32bf1689aa)
 
 </details>
+
+<a id="reading-sources"></a>
+
+Sources, translations and rights
+
+<a id="reading-source-1"></a>
+
+1. Memory management — [a form of resource management applied to computer…](https://en.wikipedia.org/wiki/Memory_management#:~:text=Memory%20management%20%28also%20dynamic%20memory%20management).
+
+<a id="reading-source-2"></a>
+
+2. Memory management — [some parts of the heap are in use…](https://en.wikipedia.org/wiki/Memory_management#:~:text=The%20task%20of%20fulfilling%20an%20allocation%20request).
+
+<details>
+<summary>Related materials (129)</summary>
+
+- [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
+- [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2283)
+- [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304)
+- [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2530)
+- [LMX adapter: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2543)
+- [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2663)
+- [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2721)
+- [LMX adapter: os.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4642)
+- [LMX adapter: os.lm2:4655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4655)
+- [LMX adapter: os.lm2:4676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4676)
+- [LMX adapter: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4688)
+- [LMX adapter: os.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4702)
+- [LMX adapter: os.lm2:4717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4717)
+- [LMX adapter: os.lm2:4732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4732)
+- [LMX adapter: os.lm2:4744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4744)
+- [LMX adapter: os.lm2:4800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4800)
+- [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4821)
+- [LMX adapter: os.lm2:4875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4875)
+- [LMX adapter: os.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4888)
+- [LMX adapter: os.lm2:4900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4900)
+- [LMX adapter: os.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4914)
+- [LMX adapter: os.lm2:4927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4927)
+- [LMX adapter: os.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4958)
+- [LMX adapter: os.lm2:4983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4983)
+- [LMX adapter: os.lm2:5009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5009)
+- [LMX adapter: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5023)
+- [LMX adapter: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5037)
+- [LMX adapter: os.lm2:5049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5049)
+- [LMX adapter: os.lm2:5059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5059)
+- [LMX adapter: os.lm2:5083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5083)
+- [LMX adapter: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5094)
+- [LMX adapter: os.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5104)
+- [LMX adapter: os.lm2:5113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5113)
+- [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3147)
+- [C source: gb.h:1068 (gb: gb\_virtual\_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1068)
+- [C source: gb.h:1069 (gb: gb\_vm\_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1069)
+- [C source: gb.h:1073 (gb: gb\_virtual\_memory\_page\_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1073)
+- [C source: gb.h:1117 (gb: gb\_alloc\_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1117)
+- [C source: gb.h:1118 (gb: gb\_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1118)
+- [C source: gb.h:1125 (gb: gb\_alloc\_copy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1125)
+- [C source: gb.h:1126 (gb: gb\_alloc\_copy\_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1126)
+- [C source: gb.h:1127 (gb: gb\_alloc\_str)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1127)
+- [C source: gb.h:1128 (gb: gb\_alloc\_str\_len)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1128)
+- [C source: gb.h:1144 (gb: gb\_heap\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1144)
+- [C source: gb.h:1145 (gb: gb\_heap\_allocator\_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1145)
+- [C source: gb.h:1166 (gb: gb\_arena\_init\_from\_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1166)
+- [C source: gb.h:1167 (gb: gb\_arena\_init\_from\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1167)
+- [C source: gb.h:1177 (gb: gb\_arena\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1177)
+- [C source: gb.h:1178 (gb: gb\_arena\_allocator\_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1178)
+- [C source: gb.h:1187 (gb: gb\_temp\_arena\_memory\_begin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1187)
+- [C source: gb.h:1188 (gb: gb\_temp\_arena\_memory\_end)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1188)
+- [C source: gb.h:1210 (gb: gb\_pool\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1210)
+- [C source: gb.h:1211 (gb: gb\_pool\_init\_align)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1211)
+- [C source: gb.h:1212 (gb: gb\_pool\_free)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1212)
+- [C source: gb.h:1215 (gb: gb\_pool\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1215)
+- [C source: gb.h:1216 (gb: gb\_pool\_allocator\_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1216)
+- [C source: gb.h:1225 (gb: gb\_allocation\_header)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1225)
+- [C source: gb.h:1226 (gb: gb\_allocation\_header\_fill)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1226)
+- [C source: gb.h:1264 (gb: gb\_free\_list\_init\_from\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1264)
+- [C source: gb.h:1267 (gb: gb\_free\_list\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1267)
+- [C source: gb.h:1268 (gb: gb\_free\_list\_allocator\_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1268)
+- [C source: gb.h:1283 (gb: gb\_scratch\_memory\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1283)
+- [C source: gb.h:1284 (gb: gb\_scratch\_memory\_is\_in\_use)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1284)
+- [C source: gb.h:1288 (gb: gb\_scratch\_allocator)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1288)
+- [C source: gb.h:1289 (gb: gb\_scratch\_allocator\_proc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1289)
+- [C source: gb.h:1540 (gb: gb\_string\_allocation\_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1540)
+- [C source: gb.h:816 (gb: gb\_memcopy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-816)
+- [C source: gb.h:817 (gb: gb\_memmove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-817)
+- [C source: gb.h:818 (gb: gb\_memset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-818)
+- [C source: gb.h:819 (gb: gb\_memcompare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-819)
+- [C source: gb.h:820 (gb: gb\_memswap)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-820)
+- [C source: gb.h:821 (gb: gb\_memchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-821)
+- [C source: gb.h:822 (gb: gb\_memrchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-822)
+- [DevDocs: Pointer declaration (related C type)](https://devdocs.io/c/language/pointer)
+- [DevDocs: Memory management (related C reference)](https://devdocs.io/c/memory)
+- [DevDocs: calloc (related C operation)](https://devdocs.io/c/memory/calloc)
+- [DevDocs: free (related C operation)](https://devdocs.io/c/memory/free)
+- [DevDocs: malloc (related C operation)](https://devdocs.io/c/memory/malloc)
+- [DevDocs: realloc (related C operation)](https://devdocs.io/c/memory/realloc)
+- [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte)
+- [DevDocs: memcpy (related C operation)](https://devdocs.io/c/string/byte/memcpy)
+- [DevDocs: memmove (related C operation)](https://devdocs.io/c/string/byte/memmove)
+- [DevDocs: memset (related C operation)](https://devdocs.io/c/string/byte/memset)
+- [Wikipedia: Apache Portable Runtime](https://en.wikipedia.org/wiki/Apache_Portable_Runtime)
+- [Wikipedia: C standard library](https://en.wikipedia.org/wiki/C_standard_library)
+- [Wikipedia: Memory management](https://en.wikipedia.org/wiki/Memory_management)
+- [Repository: ea\_libc](https://github.com/embeddedartistry/libc)
+- [Repository: gb: gb\_virtual\_memory](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1068)
+- [Repository: gb: gb\_vm\_alloc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1069)
+- [Repository: gb: gb\_virtual\_memory\_page\_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1073)
+- [Repository: gb: gb\_alloc\_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1117)
+- [Repository: gb: gb\_alloc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1118)
+- [Repository: gb: gb\_alloc\_copy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1125)
+- [Repository: gb: gb\_alloc\_copy\_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1126)
+- [Repository: gb: gb\_alloc\_str](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1127)
+- [Repository: gb: gb\_alloc\_str\_len](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1128)
+- [Repository: gb: gb\_heap\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1144)
+- [Repository: gb: gb\_heap\_allocator\_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1145)
+- [Repository: gb: gb\_arena\_init\_from\_memory](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1166)
+- [Repository: gb: gb\_arena\_init\_from\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1167)
+- [Repository: gb: gb\_arena\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1177)
+- [Repository: gb: gb\_arena\_allocator\_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1178)
+- [Repository: gb: gb\_temp\_arena\_memory\_begin](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1187)
+- [Repository: gb: gb\_temp\_arena\_memory\_end](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1188)
+- [Repository: gb: gb\_pool\_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1210)
+- [Repository: gb: gb\_pool\_init\_align](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1211)
+- [Repository: gb: gb\_pool\_free](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1212)
+- [Repository: gb: gb\_pool\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1215)
+- [Repository: gb: gb\_pool\_allocator\_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1216)
+- [Repository: gb: gb\_allocation\_header](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1225)
+- [Repository: gb: gb\_allocation\_header\_fill](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1226)
+- [Repository: gb: gb\_free\_list\_init\_from\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1264)
+- [Repository: gb: gb\_free\_list\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1267)
+- [Repository: gb: gb\_free\_list\_allocator\_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1268)
+- [Repository: gb: gb\_scratch\_memory\_init](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1283)
+- [Repository: gb: gb\_scratch\_memory\_is\_in\_use](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1284)
+- [Repository: gb: gb\_scratch\_allocator](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1288)
+- [Repository: gb: gb\_scratch\_allocator\_proc](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1289)
+- [Repository: gb: gb\_string\_allocation\_size](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L1540)
+- [Repository: gb: gb\_memcopy](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L816)
+- [Repository: gb: gb\_memmove](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L817)
+- [Repository: gb: gb\_memset](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L818)
+- [Repository: gb: gb\_memcompare](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L819)
+- [Repository: gb: gb\_memswap](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L820)
+- [Repository: gb: gb\_memchr](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L821)
+- [Repository: gb: gb\_memrchr](https://github.com/gingerBill/gb/blob/52a3a542ef6d398d541d5083aa878598189425ef/gb.h#L822)
+- [Repository: tlsf](https://github.com/mattconte/tlsf)
+- [Repository: apr-util](https://svn.apache.org/repos/asf/apr/apr-util/)
+- [Repository: apr](https://svn.apache.org/repos/asf/apr/apr/)
+
+</details>
+
+
+Wikipedia contributors: [Memory management — contributors and revision history](https://en.wikipedia.org/wiki/Memory_management?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+
+This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

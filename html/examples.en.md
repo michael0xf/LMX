@@ -21,7 +21,7 @@ Some examples show a fragment of a program. Find the method first and then look 
 <a id="data-frames"></a>
 ## DATA and call frames
 
-Methods can share a header. Each call owns its declared inputs and CODE locals. A free name can refer to the active lexical owner’s place. Compare [two examples using `change`](LMX_semantics.en.md#retained-data-frame).
+Methods can share a header. Each call has a **call frame**, its own working state with places for declared inputs and CODE locals. A **free name** is a name the method looks up outside its own declarations; it can refer to an active owner's place through the link established by the method's declaration. Compare [two examples using `change`](LMX_semantics.en.md#retained-data-frame).
 
 [Description and expected results (Russian)](../docs/spec/examples/data_frames/README.md).
 
@@ -41,7 +41,7 @@ Methods can share a header. Each call owns its declared inputs and CODE locals. 
 <a id="dynamic-binding"></a>
 ## Lexical and dynamic binding
 
-Where does a missing argument get its value? Lexical lookup follows the declaration. The `context` modifier also permits lookup in the caller’s namespace. Every declaration specifies a type. Compare `context: x :int`, `context: x :T` after `T :lmx`, and `context: x :type(sample)`.
+Where does a missing argument get its value? **Lexical binding** looks up a name according to where the method is declared. **Dynamic binding** uses the caller's environment; in LMX the `context` modifier permits this additional lookup. Every declaration specifies a type. Compare `context: x :int`, `context: x :T` after `T :lmx`, and `context: x :type(sample)`.
 
 [Description and expected results (Russian)](../docs/spec/examples/dynamic_binding/README.md).
 

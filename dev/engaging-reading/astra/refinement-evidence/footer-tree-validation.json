@@ -1,0 +1,28 @@
+{
+  "compact_blocks": 66512,
+  "cross_category_connections": 31,
+  "directed_peer_links": 336,
+  "documentation_backlinks": 133024,
+  "documentation_navigation_copies": 140,
+  "documentation_origins": 133024,
+  "full_help_blocks": 66512,
+  "hierarchy_leaf_links": 140,
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "leaf_pages": 140,
+  "missing_origins": 0,
+  "missing_sources": 0,
+  "origin_target_validation_passes": 1,
+  "penultimate_introduction_items": 2,
+  "quote_paragraphs_with_immediate_sources": 280,
+  "reading_backlinks": 952,
+  "reading_navigation_copies": 280,
+  "reciprocal_connections": 84,
+  "retained_source_urls": 57196,
+  "status": "SHARED_READING_TREE_PASS",
+  "svg_diagrams": 280,
+  "topics": 70,
+  "unique_target_anchors_checked": 133696
+}

@@ -1006,6 +1006,106 @@ def current_method_help(catalogue, index, help_index):
     return enrich_source_catalogue(project_help(records, load_adapters(catalogue)), catalogue)
 
 
+def compact_adapter_terms(markdown, language):
+    """Keep adapter captions and their first explanation consistent in cards.
+
+    This is a display-only projection of retained card framing and prose.
+    Method help supplies its own current captions; old published cards can use
+    the same projection without rescanning sources or regenerating method code.
+    """
+    introductions = {
+        "ru": (
+            "Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).",
+            "**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).",
+        ),
+        "en": (
+            "Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).",
+            "An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).",
+        ),
+    }
+    replacements = [("[Адаптер LMX:", "[LMX adapter:")]
+    if language == "ru":
+        replacements += [("| Адаптеры |", "| Adapters |"),
+                         ("[Адаптеры]", "[Adapters]"),
+                         ("## Примеры адаптеров на LMX", "## Примеры adapters на LMX"),
+                         ("Вызвать нативную функцию через её адаптер.",
+                          "Вызвать нативную функцию через **adapter** — метод LMX, передающий ей аргументы."),
+                         ("Построить адаптер с явно заданным внешним контрактом и обработкой входов и результата.",
+                          "Построить **adapter** — вызываемый объект, который организует вызов другой цели, — с явно заданным внешним контрактом и обработкой входов и результата."),
+                         ("тело нативного адаптера", "тело native adapter"),
+                         ("Адаптер LMX, MIT.", "LMX adapter, MIT."),
+                         ("Получите index адаптера и выхода DXGI для указанного дисплея.",
+                          "Получите index graphics adapter и выхода DXGI для указанного дисплея. **Graphics adapter** — объект API, представляющий графическое устройство; эти индексы выбирают устройство и выход дисплея."),
+                         ("index адаптера", "index graphics adapter")]
+    else:
+        replacements += [("Call a native function through its adapter.",
+                          "Call a native function through an **adapter**, an LMX method that passes arguments to it."),
+                         ("Build an adapter with an explicit external contract and input/result processing.",
+                          "Build an **adapter**, a callable that arranges a call to another target, with an explicit external contract and input/result processing."),
+                         ("Get the DXGI Adapter and Output indices for the specified display.",
+                          "Get the DXGI graphics adapter and Output indices for the specified display. A **graphics adapter** is an API object representing a graphics device; these indices select the device and display output."),
+                         ("The DXGI Adapter and Output indices", "The DXGI graphics adapter and Output indices"),
+                         ("D3D9 adapter index", "D3D9 graphics adapter index"),
+                         ("The returned adapter index", "The returned graphics adapter index")]
+    replacements.insert(0, introductions[language])
+    protected = re.compile(r"(`+)(.*?)\1|<[^>]*>|\]\([^)]*\)")
+    russian_adapter = re.compile(r"\b[Аа]даптер(?:ами|ах|ам|ов|ы|а|у|ом|е)?\b")
+    plural = {"адаптеры", "адаптеров", "адаптерам", "адаптерами", "адаптерах"}
+
+    def english_adapter(match):
+        original = match[0]
+        term = "adapters" if original.lower() in plural else "adapter"
+        return term.capitalize() if original[0].isupper() else term
+
+    def prose_terms(line):
+        """Leave inline code, link destinations and explicit anchor IDs intact."""
+        pieces, start = [], 0
+        for match in protected.finditer(line):
+            pieces += [russian_adapter.sub(english_adapter, line[start:match.start()]), match[0]]
+            start = match.end()
+        pieces.append(russian_adapter.sub(english_adapter, line[start:]))
+        return "".join(pieces)
+
+    example_anchor = '<a id="примеры-адаптеров-на-lmx"></a>'
+    result, fence = [], None
+    for line in markdown.splitlines(keepends=True):
+        delimiter = re.match(r"^[ \t]*(`{3,}|~{3,})", line)
+        if delimiter:
+            token = delimiter[1]
+            if fence is None:
+                fence = token
+            elif token[0] == fence[0] and len(token) >= len(fence):
+                fence = None
+            result.append(line)
+            continue
+        if fence is None and not line.lstrip().startswith(">"):
+            for before, after in replacements:
+                line = line.replace(before, after)
+            if language == "ru":
+                line = prose_terms(line)
+            if (language == "ru" and line.rstrip("\r\n") == "## Примеры adapters на LMX"
+                    and example_anchor not in markdown):
+                result.extend([example_anchor + "\n", "\n"])
+        result.append(line)
+    return "".join(result)
+
+
+def refresh_adapter_terms():
+    """Update only card prose and captions, leaving every source target intact."""
+    changed = 0
+    inspected = 0
+    for path in sorted((ROOT / "html/operators").glob("*.md")):
+        language = "ru" if path.name.endswith(".ru.md") else "en"
+        original = path.read_text(encoding="utf-8")
+        updated = compact_adapter_terms(original, language)
+        inspected += 1
+        if updated != original:
+            path.write_text(updated, encoding="utf-8")
+            changed += 1
+    return {"operation": "adapter_display_terms", "pages": inspected,
+            "changed_pages": changed, "source_rescan": False}
+
+
 def refresh_adapter_help(base):
     """Place sourced method notes under the method lists following Arguments."""
     catalogue = ROOT / "docs/core_catalog"
@@ -1070,7 +1170,7 @@ def refresh_adapter_help(base):
             # A list item's indented continuation belongs to its method card.
             while i < len(lines) and (not lines[i].strip() or lines[i].startswith("  ")):
                 i += 1
-        text = "\n".join(updated).rstrip() + "\n"
+        text = compact_adapter_terms("\n".join(updated).rstrip() + "\n", language)
         if text != original:
             outputs[path] = text
     if errors:
@@ -1319,6 +1419,7 @@ def main():
     mode.add_argument("--check-method-help", action="store_true", help="check English/Russian method references, anchors and Pages publication")
     mode.add_argument("--refresh-adapter-links", action="store_true", help="refresh method and library source anchors from the current grouped adapter index")
     mode.add_argument("--refresh-adapter-help", action="store_true", help="refresh sourced method help after argument blocks and source links")
+    mode.add_argument("--refresh-adapter-terms", action="store_true", help="refresh only compact-card adapter captions and their first explanation; no source scan or publication")
     mode.add_argument("--refresh-implementation-publication", action="store_true",
                       help="refresh the exact Jekyll ancestor allowlist for recorded source implementations and notices")
     mode.add_argument("--refresh-source-files", action="store_true", help="generate exact-revision source provenance for the reader")
@@ -1357,6 +1458,9 @@ def main():
             raise ValueError("Generate --refresh-source-files before the search index")
         report = run_site_search(check=args.check_search_index, report=args.search_report)
         print(json.dumps({key: value for key, value in report.items() if key != "written"}, ensure_ascii=False))
+        return
+    if args.refresh_adapter_terms:
+        print(json.dumps(refresh_adapter_terms(), ensure_ascii=False))
         return
     output = args.publish_to
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()

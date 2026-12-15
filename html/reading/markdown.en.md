@@ -1,8 +1,20 @@
+<details>
+<summary>Related materials (8)</summary>
+
+- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68090)
+- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68111)
+- [C source: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-59)
+- [C source: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-488)
+- [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte)
+- [Wikipedia: Markdown](https://en.wikipedia.org/wiki/Markdown)
+- [Repository: md4c: md\_html](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c-html.h#L59)
+- [Repository: md4c: md\_parse](https://github.com/mity/md4c/blob/7fc1815a5eeba2af7d6120a76202bf59f3b6e6e4/src/md4c.h#L488)
+
+</details>
+
 <a id="reading-navigation-top"></a>
 
 **Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown)
-
-**Back to the full reference:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_cc00007eea7cd145)
 
 <a id="reading-content"></a>
 
@@ -24,7 +36,7 @@ Markdown aims to preserve readability in its unrendered source, not only in the 
 
 > the language be readable as-is
 
-[Source: Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
+[the language be readable as-is…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 
 ## One text, several dialects
@@ -45,7 +57,7 @@ Extensions explain why different processors may support different document featu
 
 > many Markdown implementations appeared
 
-[Source: Markdown](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
+[many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 
 ## Navigation makes writing connected
@@ -56,24 +68,26 @@ A link that describes its subject helps readers choose a next step more effectiv
 
 Printing adds another transformation: [PDF](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-content) fixes the document's arrangement on pages.
 
+<a id="reading-navigation-bottom"></a>
+
+**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown)
+
+**Back to the full reference:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_cc00007eea7cd145)
+
 <a id="reading-sources"></a>
 
-## Sources, translations and rights
+Sources, translations and rights
 
 <a id="reading-source-1"></a>
 
-1. **Markdown** — [cited passage](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability), [contributors and revision history](https://en.wikipedia.org/wiki/Markdown?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Block quotations reproduce the indicated short excerpt; the surrounding explanation is newly written.
+1. Markdown — [the language be readable as-is…](https://en.wikipedia.org/wiki/Markdown#:~:text=Another%20key%20design%20goal%20was%20readability).
 
 <a id="reading-source-2"></a>
 
-2. **Markdown** — [cited passage](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly), [contributors and revision history](https://en.wikipedia.org/wiki/Markdown?action=history). Wikipedia contributors; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Block quotations reproduce the indicated short excerpt; the surrounding explanation is newly written.
-
-The new explanations, translations and SVG illustrations on this page were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page and the listed sources, link the licence, and identify your changes. All diagrams are original; no third-party images were copied.
+2. Markdown — [many Markdown implementations appeared…](https://en.wikipedia.org/wiki/Markdown#:~:text=As%20Markdown%27s%20popularity%20grew%20rapidly).
 
 <details>
-<summary>All related material retained from the reference (8)</summary>
-
-External manuals, DevDocs entries, source files and repositories retain their own licences. DevDocs combines documentation from different projects: consult the corresponding upstream terms. Listing a resource here does not relicense its documentation or code.
+<summary>Related materials (8)</summary>
 
 - [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68090)
 - [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68111)
@@ -86,8 +100,7 @@ External manuals, DevDocs entries, source files and repositories retain their ow
 
 </details>
 
-<a id="reading-navigation-bottom"></a>
 
-**Back to Reading for the Curious:** [Text, documents and formats / Documents for people](../read.html?doc=html/reading/index.en.md&lang=en#reading-text-publishing) · [How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en#reading-connection-markdown) · [How PDF preserves the arrangement of text and pictures on a page](../read.html?doc=html/reading/pdf-print.en.md&lang=en#reading-connection-markdown)
+Wikipedia contributors: [Markdown — contributors and revision history](https://en.wikipedia.org/wiki/Markdown?action=history). [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 
-**Back to the full reference:** [md\_html](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_cc00007eea7cd145) · [md\_parse](../read.html?doc=docs/core_catalog/bindings/help/documents_md4c.md&lang=en#method-capi_30bf1b1fd3228f1f) · [md\_parse](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_30bf1b1fd3228f1f) · [md\_html](../read.html?doc=html/operators/document-markup.en.md&lang=en#reading-method-capi_cc00007eea7cd145)
+This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

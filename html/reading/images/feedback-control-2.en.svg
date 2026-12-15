@@ -1,30 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="250" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">Three PID contributions</title>
 <desc id="description">The terms use present error, accumulated error and change rate in different ways.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">Three PID contributions</tspan>
 </text>
-<line x1="460" y1="185" x2="180" y2="298" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
-<line x1="460" y1="185" x2="460" y2="298" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
-<line x1="460" y1="185" x2="740" y2="298" stroke="#24324a" stroke-width="6" marker-end="url(#arrow)"/>
-<rect x="345" y="105" width="230" height="90" rx="15" fill="#64c9e8" stroke="#24324a" stroke-width="5"/>
-<text x="460" y="157.92" text-anchor="middle" font-size="24" fill="#24324a">
+<line x1="460" y1="185" x2="180" y2="298" stroke="#172a43" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="460" y1="185" x2="460" y2="298" stroke="#172a43" stroke-width="6" marker-end="url(#arrow)"/>
+<line x1="460" y1="185" x2="740" y2="298" stroke="#172a43" stroke-width="6" marker-end="url(#arrow)"/>
+<rect x="345" y="105" width="230" height="90" rx="15" fill="#59b4ca" stroke="#172a43" stroke-width="5"/>
+<text x="460" y="157.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="460" dy="0">Control effort</tspan>
 </text>
-<rect x="65" y="305" width="230" height="90" rx="15" fill="#ffcf58" stroke="#24324a" stroke-width="5"/>
-<text x="180" y="357.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="65" y="305" width="230" height="90" rx="15" fill="#d8b365" stroke="#172a43" stroke-width="5"/>
+<text x="180" y="357.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="180" dy="0">Proportional</tspan>
 </text>
-<rect x="345" y="305" width="230" height="90" rx="15" fill="#8bd47b" stroke="#24324a" stroke-width="5"/>
-<text x="460" y="357.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="345" y="305" width="230" height="90" rx="15" fill="#8cb27b" stroke="#172a43" stroke-width="5"/>
+<text x="460" y="357.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="460" dy="0">Integral</tspan>
 </text>
-<rect x="625" y="305" width="230" height="90" rx="15" fill="#ad94ef" stroke="#24324a" stroke-width="5"/>
-<text x="740" y="357.92" text-anchor="middle" font-size="24" fill="#24324a">
+<rect x="625" y="305" width="230" height="90" rx="15" fill="#ac94ca" stroke="#172a43" stroke-width="5"/>
+<text x="740" y="357.92" text-anchor="middle" font-size="24" fill="#172a43">
 <tspan x="740" dy="0">Derivative</tspan>
 </text>
 </g>

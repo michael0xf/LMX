@@ -4,14 +4,14 @@
 
 [Все группы операторов](../operators.ru.md)
 
-Таблицы используют имена нативных параметров. [Имена полей LMX, вызов и результат адаптера](../operators.ru.md#adapter-use).
+**Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
 Группа: `document\html`.
 
-| Библиотека | Справка | Адаптеры | Что делает |
+| Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
-| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L61625) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
-| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Адаптеры](../../docs/core_catalog/bindings/document.lm2#L61794) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
+| Hubbub | [Справка](../../docs/core_catalog/bindings/netsurf_extra_libhubbub.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61625) | Пошаговая токенизация и построение HTML-дерева с настройками парсера и синхронными обработчиками. |
+| libxml2 | [Справка](../../docs/core_catalog/bindings/scientific_formats_libxml2.help.lm2) · [Пример](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#example) | [Adapters](../../docs/core_catalog/bindings/document.lm2#L61794) | Разбор, создание и изменение XML, поиск XPath и проверка документов. |
 
 ## Содержание
 
@@ -57,7 +57,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5322)
 
-  Источник: [HTMLparser.c:5307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5307) · [HTMLparser.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-162) · [Адаптер LMX: document.lm2:61858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61858)
+  Источник: [HTMLparser.c:5307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5307) · [HTMLparser.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-162) · [LMX adapter: document.lm2:61858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61858)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8393bec132e885e2).
 
@@ -86,7 +86,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4681)
 
-  Источник: [HTMLparser.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4670) · [HTMLparser.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-147) · [Адаптер LMX: document.lm2:61930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61930)
+  Источник: [HTMLparser.c:4670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4670) · [HTMLparser.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-147) · [LMX adapter: document.lm2:61930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61930)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c226153d6de3468).
 
@@ -115,7 +115,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5218)
 
-  Источник: [HTMLparser.c:5205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5205) · [HTMLparser.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-193) · [Адаптер LMX: document.lm2:62240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62240)
+  Источник: [HTMLparser.c:5205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5205) · [HTMLparser.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-193) · [LMX adapter: document.lm2:62240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62240)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d8af7ab2f6a3d1dd).
 
@@ -142,7 +142,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5491)
 
-  Источник: [HTMLparser.c:5483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5483) · [HTMLparser.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-299) · [Адаптер LMX: document.lm2:62727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62727)
+  Источник: [HTMLparser.c:5483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5483) · [HTMLparser.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-299) · [LMX adapter: document.lm2:62727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b9a749a3cfdd86f8).
 
@@ -173,7 +173,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5567)
 
-  Источник: [HTMLparser.c:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5553) · [HTMLparser.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-301) · [Адаптер LMX: document.lm2:62191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62191)
+  Источник: [HTMLparser.c:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5553) · [HTMLparser.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-301) · [LMX adapter: document.lm2:62191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_54666ed822a6148a).
 
@@ -211,7 +211,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5593)
 
-  Источник: [HTMLparser.c:5572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5572) · [HTMLparser.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-304) · [Адаптер LMX: document.lm2:62191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62191)
+  Источник: [HTMLparser.c:5572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5572) · [HTMLparser.h:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-304) · [LMX adapter: document.lm2:62191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62191)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_fc747a640127d44a).
 
@@ -231,7 +231,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4583)
 
-  Источник: [HTMLparser.c:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4576) · [HTMLparser.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-211) · [Адаптер LMX: document.lm2:62727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62727)
+  Источник: [HTMLparser.c:4576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4576) · [HTMLparser.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-211) · [LMX adapter: document.lm2:62727](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62727)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9ad7ae0db4d717ae).
 
@@ -266,7 +266,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4603)
 
-  Источник: [HTMLparser.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4588) · [HTMLparser.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-141) · [Адаптер LMX: document.lm2:62609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62609)
+  Источник: [HTMLparser.c:4588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4588) · [HTMLparser.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-141) · [LMX adapter: document.lm2:62609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62609)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_9d8fb9ada012a8a9).
 
@@ -300,7 +300,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4624)
 
-  Источник: [HTMLparser.c:4608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4608) · [HTMLparser.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-143) · [Адаптер LMX: document.lm2:62109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62109)
+  Источник: [HTMLparser.c:4608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4608) · [HTMLparser.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-143) · [LMX adapter: document.lm2:62109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62109)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59fef8f394eab9e5).
 
@@ -322,7 +322,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-41)
 
-  Источник: [parser.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-30) · [parser.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:61641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641)
+  Источник: [parser.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-30) · [parser.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-66) · [LMX adapter: document.lm2:61641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61641)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_86a323297ca71ae4).
 
@@ -359,7 +359,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-102)
 
-  Источник: [parser.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-96) · [parser.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-69) · [Адаптер LMX: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+  Источник: [parser.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-96) · [parser.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-69) · [LMX adapter: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_8d1840bcbefef2a3).
 
@@ -381,7 +381,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-305)
 
-  Источник: [parser.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-298) · [parser.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-101) · [Адаптер LMX: document.lm2:61699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699)
+  Источник: [parser.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-298) · [parser.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-101) · [LMX adapter: document.lm2:61699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61699)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_e2784a553a9c62f1).
 
@@ -403,7 +403,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-126)
 
-  Источник: [parser.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-118) · [parser.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-72) · [Адаптер LMX: document.lm2:61683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683)
+  Источник: [parser.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-118) · [parser.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-72) · [LMX adapter: document.lm2:61683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_53e6c2b008cdd53d).
 
@@ -440,7 +440,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5622)
 
-  Источник: [HTMLparser.c:5612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5612) · [HTMLparser.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-334) · [Адаптер LMX: document.lm2:62226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62226)
+  Источник: [HTMLparser.c:5612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5612) · [HTMLparser.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-334) · [LMX adapter: document.lm2:62226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62226)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_11f1ae941b26a5e2).
 
@@ -469,7 +469,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5850)
 
-  Источник: [HTMLparser.c:5837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5837) · [HTMLparser.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-337) · [Адаптер LMX: document.lm2:62533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62533)
+  Источник: [HTMLparser.c:5837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5837) · [HTMLparser.h:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-337) · [LMX adapter: document.lm2:62533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62533)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed04e8707b462b55).
 
@@ -500,7 +500,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5950)
 
-  Источник: [HTMLparser.c:5934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5934) · [HTMLparser.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-355) · [Адаптер LMX: document.lm2:62514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62514)
+  Источник: [HTMLparser.c:5934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5934) · [HTMLparser.h:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-355) · [LMX adapter: document.lm2:62514](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62514)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bb909daa38e0818c).
 
@@ -529,7 +529,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5882](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5882)
 
-  Источник: [HTMLparser.c:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5869) · [HTMLparser.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-343) · [Адаптер LMX: document.lm2:62476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62476)
+  Источник: [HTMLparser.c:5869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5869) · [HTMLparser.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-343) · [LMX adapter: document.lm2:62476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62476)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1b903145c34b1de2).
 
@@ -558,7 +558,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5983)
 
-  Источник: [HTMLparser.c:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5968) · [HTMLparser.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-361) · [Адаптер LMX: document.lm2:62552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62552)
+  Источник: [HTMLparser.c:5968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5968) · [HTMLparser.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-361) · [LMX adapter: document.lm2:62552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62552)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_31f4aada4be6f0d2).
 
@@ -587,7 +587,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5915)
 
-  Источник: [HTMLparser.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5900) · [HTMLparser.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-348) · [Адаптер LMX: document.lm2:62493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62493)
+  Источник: [HTMLparser.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5900) · [HTMLparser.h:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-348) · [LMX adapter: document.lm2:62493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62493)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e8940987c859ecda).
 
@@ -623,7 +623,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5157)
 
-  Источник: [HTMLparser.c:5134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5134) · [HTMLparser.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-204) · [Адаптер LMX: document.lm2:62174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62174)
+  Источник: [HTMLparser.c:5134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5134) · [HTMLparser.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-204) · [LMX adapter: document.lm2:62174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62174)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_672df058f269aa56).
 
@@ -654,7 +654,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5302)
 
-  Источник: [HTMLparser.c:5289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5289) · [HTMLparser.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-159) · [Адаптер LMX: document.lm2:62124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62124)
+  Источник: [HTMLparser.c:5289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5289) · [HTMLparser.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-159) · [LMX adapter: document.lm2:62124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62124)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_81286061657f6dc4).
 
@@ -676,7 +676,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4397)
 
-  Источник: [HTMLparser.c:4388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4388) · [HTMLparser.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-151) · [Адаптер LMX: document.lm2:62715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62715)
+  Источник: [HTMLparser.c:4388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4388) · [HTMLparser.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-151) · [LMX adapter: document.lm2:62715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62715)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ad5b75884791da72).
 
@@ -703,7 +703,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:4307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4307)
 
-  Источник: [HTMLparser.c:4299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4299) · [HTMLparser.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-138) · [Адаптер LMX: document.lm2:62705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62705)
+  Источник: [HTMLparser.c:4299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-4299) · [HTMLparser.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-138) · [LMX adapter: document.lm2:62705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62705)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1dd78901faf0e1aa).
 
@@ -737,7 +737,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5401)
 
-  Источник: [HTMLparser.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5392) · [HTMLparser.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-171) · [Адаптер LMX: document.lm2:61870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61870)
+  Источник: [HTMLparser.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5392) · [HTMLparser.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-171) · [LMX adapter: document.lm2:61870](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61870)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_63fb2f2c9da20a24).
 
@@ -766,7 +766,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5666)
 
-  Источник: [HTMLparser.c:5653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5653) · [HTMLparser.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-307) · [Адаптер LMX: document.lm2:62138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62138)
+  Источник: [HTMLparser.c:5653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5653) · [HTMLparser.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-307) · [LMX adapter: document.lm2:62138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62138)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_87eccb35e77d2c9f).
 
@@ -797,7 +797,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5778)
 
-  Источник: [HTMLparser.c:5762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5762) · [HTMLparser.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-322) · [Адаптер LMX: document.lm2:62013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62013)
+  Источник: [HTMLparser.c:5762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5762) · [HTMLparser.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-322) · [LMX adapter: document.lm2:62013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62013)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3bd21c478838235).
 
@@ -826,7 +826,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5701)
 
-  Источник: [HTMLparser.c:5689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5689) · [HTMLparser.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-312) · [Адаптер LMX: document.lm2:61895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61895)
+  Источник: [HTMLparser.c:5689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5689) · [HTMLparser.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-312) · [LMX adapter: document.lm2:61895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61895)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34acf63c3ecc1941).
 
@@ -855,7 +855,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5814)
 
-  Источник: [HTMLparser.c:5799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5799) · [HTMLparser.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-327) · [Адаптер LMX: document.lm2:62575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62575)
+  Источник: [HTMLparser.c:5799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5799) · [HTMLparser.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-327) · [LMX adapter: document.lm2:62575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62575)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e7a3144acdb46a0d).
 
@@ -884,7 +884,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5736)
 
-  Источник: [HTMLparser.c:5722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5722) · [HTMLparser.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-316) · [Адаптер LMX: document.lm2:61945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61945)
+  Источник: [HTMLparser.c:5722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5722) · [HTMLparser.h:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-316) · [LMX adapter: document.lm2:61945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61945)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8de8fd71e53ca73c).
 
@@ -913,7 +913,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5265)
 
-  Источник: [HTMLparser.c:5249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5249) · [HTMLparser.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-154) · [Адаптер LMX: document.lm2:62155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62155)
+  Источник: [HTMLparser.c:5249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5249) · [HTMLparser.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-154) · [LMX adapter: document.lm2:62155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62155)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4bb4b6c3b7f9c1d9).
 
@@ -942,7 +942,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [HTMLparser.c:5366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5366)
 
-  Источник: [HTMLparser.c:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5349) · [HTMLparser.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-166) · [Адаптер LMX: document.lm2:61911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61911)
+  Источник: [HTMLparser.c:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5349) · [HTMLparser.h:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-166) · [LMX adapter: document.lm2:61911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61911)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_a7c7622ba7fcaac8).
 
@@ -964,7 +964,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-279)
 
-  Источник: [parser.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-273) · [parser.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-98) · [Адаптер LMX: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
+  Источник: [parser.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-273) · [parser.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-98) · [LMX adapter: document.lm2:61713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61713)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_4cd886a8d69706ad).
 
@@ -999,7 +999,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-218)
 
-  Источник: [parser.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-206) · [parser.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+  Источник: [parser.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-206) · [parser.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-82) · [LMX adapter: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_08a5921e4bfab31c).
 
@@ -1028,7 +1028,7 @@ HTML разбирают целиком или порциями через кон
 
   **Реализация C:** [parser.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-235)
 
-  Источник: [parser.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-227) · [parser.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
+  Источник: [parser.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=ru#line-227) · [parser.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Fparser.h&lang=ru#line-78) · [LMX adapter: document.lm2:61658](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61658)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_23415260c32947c8).
 
@@ -1110,7 +1110,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5457)
 
-  Источник: [HTMLparser.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-380) · [Адаптер LMX: document.lm2:62091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62091) · [HTMLparser.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-384) · [Адаптер LMX: document.lm2:62091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62091)
+  Источник: [HTMLparser.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-380) · [LMX adapter: document.lm2:62091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62091) · [HTMLparser.h:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-384) · [LMX adapter: document.lm2:62091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62091)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d290060082c8b3e9).
 
@@ -1139,7 +1139,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1438)
 
-  Источник: [HTMLparser.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1424) · [HTMLparser.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-126) · [Адаптер LMX: document.lm2:62335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62335)
+  Источник: [HTMLparser.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1424) · [HTMLparser.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-126) · [LMX adapter: document.lm2:62335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62335)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f853e8ad985646c8).
 
@@ -1157,7 +1157,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
 
-  Источник: [HTMLparser.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-386) · [Адаптер LMX: document.lm2:62077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62077) · [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
+  Источник: [HTMLparser.h:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-386) · [LMX adapter: document.lm2:62077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62077) · [HTMLparser.c:5430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5430)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_f28a22cf311da822).
 
@@ -1175,7 +1175,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
 
-  Источник: [HTMLparser.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-388) · [Адаптер LMX: document.lm2:62621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62621) · [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
+  Источник: [HTMLparser.h:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-388) · [LMX adapter: document.lm2:62621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62621) · [HTMLparser.c:5443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5443)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_b25acf0a3821f4ab).
 
@@ -1205,7 +1205,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2053)
 
-  Источник: [HTMLparser.c:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2036) · [HTMLparser.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-181) · [Адаптер LMX: document.lm2:62282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62282)
+  Источник: [HTMLparser.c:2036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2036) · [HTMLparser.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-181) · [LMX adapter: document.lm2:62282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62282)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_0c524fcd50efe970).
 
@@ -1236,7 +1236,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1894)
 
-  Источник: [HTMLparser.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1883) · [HTMLparser.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-115) · [Адаптер LMX: document.lm2:62672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62672)
+  Источник: [HTMLparser.c:1883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1883) · [HTMLparser.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-115) · [LMX adapter: document.lm2:62672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62672)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_16d58fa24bc5d4dd).
 
@@ -1279,7 +1279,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1925)
 
-  Источник: [HTMLparser.c:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1914) · [HTMLparser.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-118) · [Адаптер LMX: document.lm2:62755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62755)
+  Источник: [HTMLparser.c:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1914) · [HTMLparser.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-118) · [LMX adapter: document.lm2:62755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62755)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_2e79d9d41fda12bb).
 
@@ -1308,7 +1308,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5415)
 
-  Источник: [HTMLparser.c:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5405) · [HTMLparser.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-190) · [Адаптер LMX: document.lm2:61883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61883)
+  Источник: [HTMLparser.c:5405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5405) · [HTMLparser.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-190) · [LMX adapter: document.lm2:61883](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61883)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_4468d0dba82a2fb5).
 
@@ -1335,7 +1335,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1245)
 
-  Источник: [HTMLparser.c:1241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1241) · [HTMLparser.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:62595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62595)
+  Источник: [HTMLparser.c:1241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1241) · [HTMLparser.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-104) · [LMX adapter: document.lm2:62595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_051ff4681a148e3e).
 
@@ -1364,7 +1364,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1464)
 
-  Источник: [HTMLparser.c:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1452) · [HTMLparser.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-122) · [Адаптер LMX: document.lm2:62384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62384)
+  Источник: [HTMLparser.c:1452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1452) · [HTMLparser.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-122) · [LMX adapter: document.lm2:62384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62384)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_db9c43b7f028951b).
 
@@ -1393,7 +1393,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1568)
 
-  Источник: [HTMLparser.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1559) · [HTMLparser.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-187) · [Адаптер LMX: document.lm2:62654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62654)
+  Источник: [HTMLparser.c:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1559) · [HTMLparser.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-187) · [LMX adapter: document.lm2:62654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c0b2f5e39c4f7b3b).
 
@@ -1411,7 +1411,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
 
-  Источник: [HTMLparser.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-390) · [Адаптер LMX: document.lm2:62399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62399) · [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
+  Источник: [HTMLparser.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-390) · [LMX adapter: document.lm2:62399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62399) · [HTMLparser.c:5472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-5472)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5eb083bf48cb1e56).
 
@@ -1429,7 +1429,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:3414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-3414)
 
-  Источник: [HTMLparser.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-135) · [Адаптер LMX: document.lm2:62695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62695)
+  Источник: [HTMLparser.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-135) · [LMX adapter: document.lm2:62695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62695)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_eb45d178916ffdae).
 
@@ -1447,7 +1447,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2858)
 
-  Источник: [HTMLparser.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-131) · [Адаптер LMX: document.lm2:62213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62213)
+  Источник: [HTMLparser.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-131) · [LMX adapter: document.lm2:62213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62213)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_e1b998525c62ee99).
 
@@ -1476,7 +1476,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1265)
 
-  Источник: [HTMLparser.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1256) · [HTMLparser.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-112) · [Адаптер LMX: document.lm2:62683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62683)
+  Источник: [HTMLparser.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1256) · [HTMLparser.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-112) · [LMX adapter: document.lm2:62683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62683)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_34f49b53634b8f84).
 
@@ -1506,7 +1506,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1952)
 
-  Источник: [HTMLparser.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1936) · [HTMLparser.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-175) · [Адаптер LMX: document.lm2:62262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62262)
+  Источник: [HTMLparser.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-1936) · [HTMLparser.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLparser.h&lang=ru#line-175) · [LMX adapter: document.lm2:62262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62262)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_5c11e7de2ea85a2a).
 
@@ -1534,7 +1534,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1159)
 
-  Источник: [HTMLtree.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-104) · [Адаптер LMX: document.lm2:62426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62426)
+  Источник: [HTMLtree.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-104) · [LMX adapter: document.lm2:62426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62426)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c731cf166741cf73).
 
@@ -1552,7 +1552,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1175)
 
-  Источник: [HTMLtree.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-100) · [Адаптер LMX: document.lm2:62412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62412)
+  Источник: [HTMLtree.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-100) · [LMX adapter: document.lm2:62412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62412)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_efccc1b94bd67996).
 
@@ -1586,7 +1586,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1205)
 
-  Источник: [HTMLtree.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1186) · [HTMLtree.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-75) · [Адаптер LMX: document.lm2:62030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62030)
+  Источник: [HTMLtree.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1186) · [HTMLtree.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-75) · [LMX adapter: document.lm2:62030](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62030)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3a5bf4c89e476eb2).
 
@@ -1606,7 +1606,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-651)
 
-  Источник: [HTMLtree.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-640) · [HTMLtree.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-50) · [Адаптер LMX: document.lm2:62352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62352)
+  Источник: [HTMLtree.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-640) · [HTMLtree.h:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-50) · [LMX adapter: document.lm2:62352](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62352)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_32961f78c865db65).
 
@@ -1633,7 +1633,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-602)
 
-  Источник: [HTMLtree.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-587) · [HTMLtree.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-54) · [Адаптер LMX: document.lm2:62367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62367)
+  Источник: [HTMLtree.c:587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-587) · [HTMLtree.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-54) · [LMX adapter: document.lm2:62367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62367)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_12cfd49e6d4a9b15).
 
@@ -1655,7 +1655,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-511)
 
-  Источник: [HTMLtree.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-502) · [HTMLtree.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-71) · [Адаптер LMX: document.lm2:62304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62304)
+  Источник: [HTMLtree.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-502) · [HTMLtree.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-71) · [LMX adapter: document.lm2:62304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62304)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3af4115cfda5bbee).
 
@@ -1675,7 +1675,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-583)
 
-  Источник: [HTMLtree.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-573) · [HTMLtree.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-78) · [Адаптер LMX: document.lm2:62044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62044)
+  Источник: [HTMLtree.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-573) · [HTMLtree.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-78) · [LMX adapter: document.lm2:62044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62044)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_14ee6c5bfc4105f4).
 
@@ -1693,7 +1693,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-548)
 
-  Источник: [HTMLtree.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-82) · [Адаптер LMX: document.lm2:62059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62059)
+  Источник: [HTMLtree.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-82) · [LMX adapter: document.lm2:62059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62059)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_c3d54f6a39afe1df).
 
@@ -1711,7 +1711,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1128)
 
-  Источник: [HTMLtree.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-94) · [Адаптер LMX: document.lm2:62458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62458)
+  Источник: [HTMLtree.h:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-94) · [LMX adapter: document.lm2:62458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62458)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_bca5c497b46a5686).
 
@@ -1729,7 +1729,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1145)
 
-  Источник: [HTMLtree.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-89) · [Адаптер LMX: document.lm2:62442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62442)
+  Источник: [HTMLtree.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-89) · [LMX adapter: document.lm2:62442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62442)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_8b4eb78c9f6bff90).
 
@@ -1774,7 +1774,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1243)
 
-  Источник: [HTMLtree.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1229) · [HTMLtree.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-59) · [Адаптер LMX: document.lm2:61965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61965)
+  Источник: [HTMLtree.c:1229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1229) · [HTMLtree.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-59) · [LMX adapter: document.lm2:61965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61965)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ed6778065df8e8b0).
 
@@ -1803,7 +1803,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1308)
 
-  Источник: [HTMLtree.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1295) · [HTMLtree.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-62) · [Адаптер LMX: document.lm2:61979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61979)
+  Источник: [HTMLtree.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1295) · [HTMLtree.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-62) · [LMX adapter: document.lm2:61979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61979)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_d0119b3a4c861ae0).
 
@@ -1836,7 +1836,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1266)
 
-  Источник: [HTMLtree.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1247) · [HTMLtree.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-66) · [Адаптер LMX: document.lm2:61995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61995)
+  Источник: [HTMLtree.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-1247) · [HTMLtree.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-66) · [LMX adapter: document.lm2:61995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61995)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_59a27fc74244c192).
 
@@ -1871,7 +1871,7 @@ FinishParagraph:
 
   **Реализация C:** [SAX2.c:2838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2838)
 
-  Источник: [SAX2.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2833) · [SAX2.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-165) · [Адаптер LMX: document.lm2:62595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62595)
+  Источник: [SAX2.c:2833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2833) · [SAX2.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FSAX2.h&lang=ru#line-165) · [LMX adapter: document.lm2:62595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62595)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_3037e19b85c044a6).
 
@@ -1912,7 +1912,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-264)
 
-  Источник: [HTMLtree.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-253) · [HTMLtree.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-44) · [Адаптер LMX: document.lm2:62743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62743)
+  Источник: [HTMLtree.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-253) · [HTMLtree.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-44) · [LMX adapter: document.lm2:62743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62743)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_988e44ca2edb0836).
 
@@ -1941,7 +1941,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-361)
 
-  Источник: [HTMLtree.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-351) · [HTMLtree.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-113) · [Адаптер LMX: document.lm2:62654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62654)
+  Источник: [HTMLtree.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-351) · [HTMLtree.h:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-113) · [LMX adapter: document.lm2:62654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62654)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_30d6fec7ef74dd90).
 
@@ -1963,7 +1963,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2279)
 
-  Источник: [HTMLparser.c:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2271) · [HTMLtree.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-35) · [Адаптер LMX: document.lm2:62634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62634)
+  Источник: [HTMLparser.c:2271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2271) · [HTMLtree.h:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-35) · [LMX adapter: document.lm2:62634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_ae9c41d03439067e).
 
@@ -1985,7 +1985,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLparser.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2229)
 
-  Источник: [HTMLparser.c:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2220) · [HTMLtree.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-41) · [Адаптер LMX: document.lm2:62634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62634)
+  Источник: [HTMLparser.c:2220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=ru#line-2220) · [HTMLtree.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-41) · [LMX adapter: document.lm2:62634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62634)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_768c5290e505c981).
 
@@ -2014,7 +2014,7 @@ FinishParagraph:
 
   **Реализация C:** [HTMLtree.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-299)
 
-  Источник: [HTMLtree.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-288) · [HTMLtree.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-46) · [Адаптер LMX: document.lm2:62320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62320)
+  Источник: [HTMLtree.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=ru#line-288) · [HTMLtree.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2FHTMLtree.h&lang=ru#line-46) · [LMX adapter: document.lm2:62320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-62320)
 
   [Полная справка](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.ru.md#method-capi_1889663e66243c7c).
 
@@ -2043,7 +2043,7 @@ FinishParagraph:
 
   **Реализация C:** [errors.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-18)
 
-  Источник: [errors.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-34) · [Адаптер LMX: document.lm2:61629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629)
+  Источник: [errors.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Futils%2Ferrors.c&lang=ru#line-12) · [errors.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Finclude%2Fhubbub%2Ferrors.h&lang=ru#line-34) · [LMX adapter: document.lm2:61629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-61629)
 
   [Полная справка](../../docs/core_catalog/bindings/help/netsurf_extra_libhubbub.ru.md#method-capi_17cca74c4d6d4e21).
 

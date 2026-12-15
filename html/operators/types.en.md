@@ -9,7 +9,7 @@
 
 ## Shared type catalogue
 
-The table connects the LMX types in method declarations with their exact C declarations. Each C source link is followed by its corresponding LMX adapter where one exists. The [shared table](../../docs/core_catalog/types/type_table.lmx) supplies all 237 mappings to both the adapters and this reference.
+The table connects the LMX types in method declarations with their exact C declarations. An **adapter** is an LMX method that passes arguments to an external library function. Each C source link is followed by its corresponding LMX adapter where one exists. The [shared table](../../docs/core_catalog/types/type_table.lmx) supplies all 237 mappings to both the adapters and this reference.
 
 Pointers use the ordinary LMX notation: `@char`, `@@char`, `@@@char`. With `const`, the last form is `const: @@@char`; `const: @(3)char` is equivalent. These are type expressions composed from `char`, not separate named types. Several C declarations can have the same LMX form, so the adjacent C column retains their qualifiers and parameter dimensions.
 

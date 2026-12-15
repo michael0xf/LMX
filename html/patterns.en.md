@@ -36,7 +36,7 @@ Comparison tables: [01–09](../docs/spec/patterns/LMX_Comparison_2026-11-20.en.
 
 ## 01. UI and navigation
 
-When a user changes a value on screen, who updates the data and who refreshes the view? Follow one action through MVC, MVP and MVVM.
+When a user changes a value on screen, who updates the data and who refreshes the view? In these approaches the **Model** holds data and the rules for changing it, while the **View** presents it to the user. **MVC** gives a Controller responsibility for handling input. In **MVP**, a Presenter coordinates the Model and View. **MVVM** exposes a ViewModel: state and actions to which the View binds. Follow one action through these three arrangements.
 
 [Comparison table](../docs/spec/patterns/01_ui_and_navigation/LMX_Comparison_01_ui_and_navigation.en.md)
 
@@ -170,7 +170,7 @@ Several participants want to update the same data. Compare when they must wait, 
 
 ## 08. Objects and composition
 
-Who creates an object and how does the caller get it? Compare receiving a ready object, looking it up by name and borrowing one from a pool.
+Who creates an object and how does the caller get it? Compare receiving a ready object, looking it up by name and borrowing one from an **object pool**. A pool keeps prepared instances: the program takes one for a task and then returns it for reuse.
 
 [Comparison table](../docs/spec/patterns/08_objects_and_composition/LMX_Comparison_08_objects_and_composition.en.md)
 
@@ -187,7 +187,7 @@ Who creates an object and how does the caller get it? Compare receiving a ready 
 
 ## 09. Functional computation
 
-A method can be an argument or a result. Identify which arguments are known now and which must wait for the next call.
+A method can be an argument or a result. **Partial application** fixes some arguments and produces a callable result for the remaining ones. **Currying** represents a function of several arguments as a chain of functions that each take one argument. Identify which values are known now and which must wait for the next call.
 
 [Comparison table](../docs/spec/patterns/09_functional_computation/LMX_Comparison_09_functional_computation.en.md)
 

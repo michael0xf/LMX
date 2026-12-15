@@ -4,7 +4,7 @@ Operating system — the Apache APR, Apache APR-util, gb and SDL 3 libraries.
 
 [All operator groups](../operators.en.md)
 
-Tables use native parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
+An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
 Group: `os`.
 
@@ -2142,7 +2142,7 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
 
-  Get the DXGI Adapter and Output indices for the specified display.
+  Get the DXGI graphics adapter and Output indices for the specified display. A **graphics adapter** is an API object representing a graphics device; these indices select the device and display output.
 
   **Result:** true on success or false on failure; call SDL_GetError() for more
   information.
@@ -2156,7 +2156,7 @@ Queries return properties of the current platform, devices and available instruc
   <details>
   <summary>Details from the library documentation</summary>
 
-  The DXGI Adapter and Output indices can be passed to `EnumAdapters` and
+  The DXGI graphics adapter and Output indices can be passed to `EnumAdapters` and
   `EnumOutputs` respectively to get the objects required to create a DX10 or
   DX11 device and swap chain.
 
@@ -2176,9 +2176,9 @@ Queries return properties of the current platform, devices and available instruc
 
 - [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
 
-  Get the D3D9 adapter index that matches the specified display.
+  Get the D3D9 graphics adapter index that matches the specified display.
 
-  **Result:** the D3D9 adapter index on success or -1 on failure; call
+  **Result:** the D3D9 graphics adapter index on success or -1 on failure; call
   SDL_GetError() for more information.
 
   **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918):**
@@ -2190,7 +2190,7 @@ Queries return properties of the current platform, devices and available instruc
   <details>
   <summary>Details from the library documentation</summary>
 
-  The returned adapter index can be passed to `IDirect3D9::CreateDevice` and
+  The returned graphics adapter index can be passed to `IDirect3D9::CreateDevice` and
   controls on which monitor a full screen application will appear.
 
   since: This function is available since SDL 3.2.0.

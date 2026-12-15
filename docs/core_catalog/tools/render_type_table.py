@@ -54,7 +54,7 @@ def canonicalize_repo_blob_urls(text):
 def viewer_link(location, lang, output, label=None):
     labels = {
         'description': ('LMX description', 'Описание LMX'),
-        'adapter': ('LMX adapter', 'Адаптер LMX'),
+        'adapter': ('LMX adapter', 'LMX adapter'),
         'profile': ('LMX profile', 'Профиль LMX'),
         'declaration': ('C declaration', 'Объявление C'),
         'implementation': ('C implementation', 'Реализация C'),
@@ -79,6 +79,7 @@ def text(lang, en, ru):
 def russian_description(value):
     """Use Russian prose for display while keeping type identifiers unchanged."""
     replacements = (
+        ('адаптер передаёт C адрес storage.', 'adapter передаёт C адрес storage.'),
         ('Native-указатель callback', 'Нативный указатель на функцию обратного вызова'),
         ('Native-запись', 'Нативная запись'),
         ('Native-тип', 'Нативный тип'),
@@ -195,14 +196,14 @@ def render_catalog(table, lang, output, sources=None):
     lines = [BEGIN, '<a id="type-registry"></a>', '',
              text(lang, '## Shared type catalogue', '## Каталог общих типов'), '',
              text(lang,
-                  f'The table connects the LMX types in method declarations with their exact C declarations. Each C source link is followed by its corresponding LMX adapter where one exists. The [shared table]({setting}) supplies all {len(rows)} mappings to both the adapters and this reference.',
-                  f'Таблица связывает типы LMX в объявлениях методов с их точными объявлениями C. После ссылки на исходник C приведена ссылка на соответствующий адаптер LMX, когда он есть. Все {len(rows)} соответствий адаптеры и справочник берут из [общей таблицы]({setting}).'), '',
+                  f'The table connects the LMX types in method declarations with their exact C declarations. An **adapter** is an LMX method that passes arguments to an external library function. Each C source link is followed by its corresponding LMX adapter where one exists. The [shared table]({setting}) supplies all {len(rows)} mappings to both the adapters and this reference.',
+                  f'Таблица связывает типы LMX в объявлениях методов с их точными объявлениями C. **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. После ссылки на исходник C приведена ссылка на соответствующий LMX adapter, когда он есть. Все {len(rows)} соответствий adapters и справочник берут из [общей таблицы]({setting}).'), '',
              text(lang,
                   'Pointers use the ordinary LMX notation: `@char`, `@@char`, `@@@char`. With `const`, the last form is `const: @@@char`; `const: @(3)char` is equivalent. These are type expressions composed from `char`, not separate named types. Several C declarations can have the same LMX form, so the adjacent C column retains their qualifiers and parameter dimensions.',
                   'Указатели записаны обычными средствами LMX: `@char`, `@@char`, `@@@char`. С `const` последняя форма выглядит как `const: @@@char`; равнозначная запись — `const: @(3)char`. Это выражения типа, составленные из `char`. Разные объявления C могут иметь одну форму LMX, поэтому соседний столбец сохраняет их квалификаторы и размеры параметров.'), '',
              text(lang,
                   'A scalar such as `int` is a built-in counterpart of a C type; it has no separate C source file. Standard and platform types such as `FILE` and `socklen_t` come from the headers of the selected C toolchain. A link to a library declaration shows how that type is used. When there is no adapter, the paired LMX link opens the type description or numeric profile. All source links open at the indicated line in the source viewer.',
-                  'Скаляр вроде `int` — встроенный аналог типа C; отдельного C-файла у него нет. Стандартные и платформенные типы, например `FILE` и `socklen_t`, задаются заголовками выбранных средств сборки C. Ссылка на библиотечное объявление показывает применение такого типа. Если адаптера нет, парная ссылка LMX открывает описание типа или числовой профиль. Все ссылки на исходники открывают нужную строку в просмотрщике.'), '',
+                  'Скаляр вроде `int` — встроенный аналог типа C; отдельного C-файла у него нет. Стандартные и платформенные типы, например `FILE` и `socklen_t`, задаются заголовками выбранных средств сборки C. Ссылка на библиотечное объявление показывает применение такого типа. Если adapter нет, парная ссылка LMX открывает описание типа или числовой профиль. Все ссылки на исходники открывают нужную строку в просмотрщике.'), '',
              text(lang,
                   f'A [TypeRef]({type_refs}) points to the full description of a type. Two values can occupy the same number of bytes and still have different types. At the [C boundary]({l2}), check the pointer depth, qualifiers and array dimensions. The target platform determines size, alignment and calling convention.',
                   f'[TypeRef]({type_refs}) — ссылка на полное описание типа. Два значения могут занимать одинаковое число байтов и иметь разные типы. При [обращении к C]({l2}) учитываются число уровней указателя, уточнения вроде `const` и размеры массива. Размер, выравнивание и способ передачи аргументов зависят от платформы.'), '',
@@ -243,10 +244,10 @@ def render_catalog(table, lang, output, sources=None):
         elif anchor == 'native-arrays':
             lines += [text(lang,
                 'An adapter that uses the original Array declares a pointer to it: `@[]int: intArr`. Passing an Array to this parameter preserves its identity, including when the actual argument is written without `@`. A value parameter `[]int: intArr` instead copies elements into its own storage; it does not acquire the source descriptor.',
-                'Адаптер, которому нужен исходный массив, объявляет указатель на него: `@[]int: intArr`. При передаче массива в такой параметр сохраняется исходный объект, в том числе когда аргумент записан без `@`. Параметр `[]int: intArr` копирует элементы в собственный storage и сохраняет свой дескриптор.'), '',
+                'Adapter, которому нужен исходный массив, объявляет указатель на него: `@[]int: intArr`. При передаче массива в такой параметр сохраняется исходный объект, в том числе когда аргумент записан без `@`. Параметр `[]int: intArr` копирует элементы в собственный storage и сохраняет свой дескриптор.'), '',
                 text(lang,
                 'A one-dimensional C array parameter therefore has the LMX form `@[]T`. A C parameter `T[N][M]` uses `@[][M]T`: the inner dimension determines the row layout, while the written outer C bound stays in the exact C contract. Inside the adapter, `sys.storage(intArr)` supplies C with the element-storage address. A scalar pointer `@int` remains a different requirement.',
-                'Поэтому одномерному параметру-массиву C соответствует форма LMX `@[]T`. Для параметра C `T[N][M]` используется `@[][M]T`: внутренний размер определяет устройство строки, а записанная внешняя граница C остаётся в точном договоре C. Внутри адаптера `sys.storage(intArr)` передаёт C адрес хранилища элементов. Указатель на скаляр `@int` сохраняет своё отдельное назначение.'), '',
+                'Поэтому одномерному параметру-массиву C соответствует форма LMX `@[]T`. Для параметра C `T[N][M]` используется `@[][M]T`: внутренний размер определяет устройство строки, а записанная внешняя граница C остаётся в точном договоре C. Внутри adapter `sys.storage(intArr)` передаёт C адрес хранилища элементов. Указатель на скаляр `@int` сохраняет своё отдельное назначение.'), '',
                 text(lang, '#### Copying and borrowing an Array', '#### Копирование массива и передача указателя'), '',
                 text(lang,
                 'Both calls below receive the same `source`. `Copy\\setFirst` changes the first element of its own copy to 77, leaving the original at 10. `Borrow\\setFirst` then changes the original element to 99. The recorded results are `(77 10 99)`.',
@@ -259,7 +260,7 @@ def render_catalog(table, lang, output, sources=None):
         elif anchor == 'native-callbacks':
             lines += [text(lang,
                 'The shared names below describe roles confirmed by their source uses. A library-specific callback has its own descriptor beside that library\'s adapters, named after the native operation and parameter: for example, `sqlite3_set_authorizer_xAuth_callback` or `mbedtls_ssl_conf_dbg_f_dbg_callback`. Its complete C prototype remains in `cType`. Equal prototypes alone do not establish a shared callback contract.',
-                'Общие имена ниже обозначают роли, подтверждённые использованием в исходниках. У библиотечной функции обратного вызова своё описание рядом с адаптерами библиотеки; имя образуется из нативной операции и параметра, например `sqlite3_set_authorizer_xAuth_callback` или `mbedtls_ssl_conf_dbg_f_dbg_callback`. Полный C-прототип хранится в `cType`. Совпадения прототипов недостаточно для общего договора функции обратного вызова.'), '', text(lang,
+                'Общие имена ниже обозначают роли, подтверждённые использованием в исходниках. У библиотечной функции обратного вызова своё описание рядом с adapters библиотеки; имя образуется из нативной операции и параметра, например `sqlite3_set_authorizer_xAuth_callback` или `mbedtls_ssl_conf_dbg_f_dbg_callback`. Полный C-прототип хранится в `cType`. Совпадения прототипов недостаточно для общего договора функции обратного вызова.'), '', text(lang,
                 'A named C callback typedef retains its original name and calling convention. A native callback pointer does not imply an implemented LMX trampoline. A function parameter declared with empty `()` retains its unspecified parameter list; it is not rewritten as a `(void)` prototype.',
                 'Именованный C-тип функции обратного вызова сохраняет исходное имя и соглашение вызова. Переходник к вызываемому LMX требует собственной реализации. Параметр-функция с пустыми `()` сохраняет неуточнённый список параметров; он не превращается в прототип `(void)`.'), '']
         elif anchor == 'numeric-types':
@@ -296,7 +297,7 @@ def render_varargs(lang, output):
         text(lang, '## One Array argument for C `...`', '## Один аргумент-массив для C `...`'), '',
         text(lang,
              'A C function may accept a variable number of arguments after its fixed parameters. In LMX the variable part occupies one input, `[]lmx: varargs`. Each array element refers to a typed value. The adapter reads these elements in order and applies the default C promotions for that call.',
-             'У функции C после обязательных параметров может стоять `...`. В LMX этой части вызова соответствует один вход `[]lmx: varargs`. Элементы массива ссылаются на типизированные значения. Адаптер читает их по порядку и передаёт функции с обычными для C повышениями типов.'), '',
+             'У функции C после обязательных параметров может стоять `...`. В LMX этой части вызова соответствует один вход `[]lmx: varargs`. Элементы массива ссылаются на типизированные значения. Adapter читает их по порядку и передаёт функции с обычными для C повышениями типов.'), '',
         text(lang,
              f'A `va_list` records the state of an argument traversal in C. Its lifetime follows `va_start`, `va_copy` and `va_end`. See [passing arguments]({guide}) for details.',
              f'Тип `va_list` хранит состояние обхода аргументов в C. Время его жизни задают операции `va_start`, `va_copy` и `va_end`. Подробнее о [передаче аргументов]({guide}).'), '',

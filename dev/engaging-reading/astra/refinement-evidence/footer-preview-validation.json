@@ -1,0 +1,18 @@
+{
+  "result": "PASS",
+  "topics": 70,
+  "embedded_svg": 140,
+  "related_dropdowns": 140,
+  "retained_source_occurrences": 57196,
+  "local_links": 378,
+  "missing_targets": 0,
+  "duplicate_ids": 0,
+  "empty_source_labels": 0,
+  "sources_after_all_topics": true,
+  "credits_after_all_source_groups": true,
+  "copyright_credits": 70,
+  "source_heading_count": 1,
+  "page_notice_count": 1,
+  "output": "LMX-reading-preview-ru-2026-12-15-v2.html",
+  "bytes": 13568203
+}

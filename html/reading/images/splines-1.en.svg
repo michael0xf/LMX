@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="552" height="300" viewBox="0 0 920 500" role="img" aria-labelledby="title description">
 <title id="title">A control polygon and a smooth curve</title>
 <desc id="description">The control polygon guides the shape; the spline need not pass through every control point.</desc>
 <metadata>Original illustration for LMX documentation. CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/ Source: https://github.com/michael0xf/LMX/tree/main/html/reading</metadata>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#24324a"/></marker></defs>
-<rect width="920" height="500" rx="28" fill="#fff9ef"/>
-<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#24324a" stroke-linecap="round" stroke-linejoin="round">
-<text x="460" y="39" text-anchor="middle" font-size="29" fill="#24324a">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#172a43"/></marker></defs>
+<rect width="920" height="500" rx="28" fill="#8da9c2"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#172a43" stroke-linecap="round" stroke-linejoin="round">
+<text x="460" y="39" text-anchor="middle" font-size="29" fill="#172a43">
 <tspan x="460" dy="0">A control polygon and a smooth curve</tspan>
 </text>
-<path d="M 110.00 370.00 L 285.00 100.00 L 615.00 410.00 L 805.00 160.00" fill="none" stroke="#aaaaaa" stroke-width="3"/>
-<path d="M 110.00 370.00 L 115.30 362.07 L 120.68 354.49 L 126.16 347.24 L 131.73 340.31 L 137.38 333.71 L 143.11 327.42 L 148.93 321.43 L 154.82 315.75 L 160.80 310.36 L 166.86 305.26 L 172.98 300.44 L 179.19 295.89 L 185.46 291.60 L 191.80 287.58 L 198.22 283.80 L 204.70 280.27 L 211.24 276.99 L 217.85 273.93 L 224.51 271.09 L 231.24 268.48 L 238.02 266.08 L 244.86 263.88 L 251.76 261.88 L 258.71 260.06 L 265.70 258.44 L 272.75 256.99 L 279.84 255.71 L 286.98 254.59 L 294.16 253.63 L 301.38 252.82 L 308.65 252.15 L 315.95 251.62 L 323.29 251.22 L 330.66 250.94 L 338.06 250.77 L 345.50 250.72 L 352.97 250.76 L 360.46 250.90 L 367.98 251.13 L 375.52 251.44 L 383.08 251.82 L 390.67 252.28 L 398.27 252.79 L 405.89 253.35 L 413.53 253.97 L 421.18 254.62 L 428.84 255.31 L 436.51 256.02 L 444.19 256.75 L 451.88 257.50 L 459.56 258.25 L 467.26 259.00 L 474.95 259.75 L 482.64 260.48 L 490.33 261.18 L 498.02 261.86 L 505.70 262.51 L 513.37 263.11 L 521.03 263.66 L 528.68 264.16 L 536.32 264.60 L 543.94 264.96 L 551.54 265.25 L 559.13 265.46 L 566.70 265.58 L 574.24 265.60 L 581.76 265.52 L 589.26 265.32 L 596.73 265.01 L 604.16 264.58 L 611.57 264.02 L 618.95 263.31 L 626.29 262.47 L 633.59 261.47 L 640.86 260.31 L 648.09 258.99 L 655.27 257.50 L 662.41 255.83 L 669.51 253.97 L 676.56 251.92 L 683.56 249.67 L 690.51 247.22 L 697.41 244.55 L 704.26 241.66 L 711.05 238.55 L 717.78 235.20 L 724.45 231.61 L 731.06 227.78 L 737.61 223.69 L 744.10 219.34 L 750.51 214.72 L 756.86 209.83 L 763.14 204.66 L 769.35 199.20 L 775.49 193.44 L 781.55 187.38 L 787.53 181.02 L 793.43 174.34 L 799.26 167.33 L 805.00 160.00" fill="none" stroke="#3476b5" stroke-width="7"/>
-<circle cx="110" cy="370" r="10" fill="#64c9e8" stroke="#24324a" stroke-width="3"/>
-<circle cx="285" cy="100" r="10" fill="#ffcf58" stroke="#24324a" stroke-width="3"/>
-<circle cx="615" cy="410" r="10" fill="#8bd47b" stroke="#24324a" stroke-width="3"/>
-<circle cx="805" cy="160" r="10" fill="#ad94ef" stroke="#24324a" stroke-width="3"/>
-<text x="460" y="454" text-anchor="middle" font-size="23" fill="#24324a">
+<path d="M 110.00 370.00 L 285.00 100.00 L 615.00 410.00 L 805.00 160.00" fill="none" stroke="#62778b" stroke-width="3"/>
+<path d="M 110.00 370.00 L 115.30 362.07 L 120.68 354.49 L 126.16 347.24 L 131.73 340.31 L 137.38 333.71 L 143.11 327.42 L 148.93 321.43 L 154.82 315.75 L 160.80 310.36 L 166.86 305.26 L 172.98 300.44 L 179.19 295.89 L 185.46 291.60 L 191.80 287.58 L 198.22 283.80 L 204.70 280.27 L 211.24 276.99 L 217.85 273.93 L 224.51 271.09 L 231.24 268.48 L 238.02 266.08 L 244.86 263.88 L 251.76 261.88 L 258.71 260.06 L 265.70 258.44 L 272.75 256.99 L 279.84 255.71 L 286.98 254.59 L 294.16 253.63 L 301.38 252.82 L 308.65 252.15 L 315.95 251.62 L 323.29 251.22 L 330.66 250.94 L 338.06 250.77 L 345.50 250.72 L 352.97 250.76 L 360.46 250.90 L 367.98 251.13 L 375.52 251.44 L 383.08 251.82 L 390.67 252.28 L 398.27 252.79 L 405.89 253.35 L 413.53 253.97 L 421.18 254.62 L 428.84 255.31 L 436.51 256.02 L 444.19 256.75 L 451.88 257.50 L 459.56 258.25 L 467.26 259.00 L 474.95 259.75 L 482.64 260.48 L 490.33 261.18 L 498.02 261.86 L 505.70 262.51 L 513.37 263.11 L 521.03 263.66 L 528.68 264.16 L 536.32 264.60 L 543.94 264.96 L 551.54 265.25 L 559.13 265.46 L 566.70 265.58 L 574.24 265.60 L 581.76 265.52 L 589.26 265.32 L 596.73 265.01 L 604.16 264.58 L 611.57 264.02 L 618.95 263.31 L 626.29 262.47 L 633.59 261.47 L 640.86 260.31 L 648.09 258.99 L 655.27 257.50 L 662.41 255.83 L 669.51 253.97 L 676.56 251.92 L 683.56 249.67 L 690.51 247.22 L 697.41 244.55 L 704.26 241.66 L 711.05 238.55 L 717.78 235.20 L 724.45 231.61 L 731.06 227.78 L 737.61 223.69 L 744.10 219.34 L 750.51 214.72 L 756.86 209.83 L 763.14 204.66 L 769.35 199.20 L 775.49 193.44 L 781.55 187.38 L 787.53 181.02 L 793.43 174.34 L 799.26 167.33 L 805.00 160.00" fill="none" stroke="#225f95" stroke-width="7"/>
+<circle cx="110" cy="370" r="10" fill="#59b4ca" stroke="#172a43" stroke-width="3"/>
+<circle cx="285" cy="100" r="10" fill="#d8b365" stroke="#172a43" stroke-width="3"/>
+<circle cx="615" cy="410" r="10" fill="#8cb27b" stroke="#172a43" stroke-width="3"/>
+<circle cx="805" cy="160" r="10" fill="#ac94ca" stroke="#172a43" stroke-width="3"/>
+<text x="460" y="454" text-anchor="middle" font-size="23" fill="#172a43">
 <tspan x="460" dy="0">Control points · Spline · Control polygon</tspan>
 </text>
 </g>

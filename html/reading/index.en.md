@@ -2,8 +2,6 @@
 
 **Back to Reading for the Curious:** [Introduction](../read.html?doc=html/introduction.en.md&lang=en)
 
-**Back to the full reference:** [Operators and full reference](../read.html?doc=html/operators.en.md&lang=en#reading-index-link)
-
 <a id="reading-content"></a>
 
 # Reading for the Curious
@@ -232,14 +230,14 @@ Start with an interesting problem or a familiar concept. Each topic combines exp
 - [How tensors, layers and learning turn examples into neural-network answers](../read.html?doc=html/reading/neural-networks.en.md&lang=en)
 - [How vector representations help find similar words and objects](../read.html?doc=html/reading/embeddings.en.md&lang=en)
 
-<a id="reading-sources"></a>
-
-## Sources and rights
-
-Sources, contributors and reuse terms appear at the end of each topic. The new organisation and explanations of this index are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-
 <a id="reading-navigation-bottom"></a>
 
 **Back to Reading for the Curious:** [Introduction](../read.html?doc=html/introduction.en.md&lang=en)
 
 **Back to the full reference:** [Operators and full reference](../read.html?doc=html/operators.en.md&lang=en#reading-index-link)
+
+<a id="reading-sources"></a>
+
+Sources, translations and rights
+
+This page's text, translations and illustrations were created for LMX and are available under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). When redistributing, credit this page, link the licence and identify your changes.

@@ -145,9 +145,10 @@ EXPECTED_EXIT = {
 
 # Extra C sources and link flags of one case. Only the named case receives them: every other case compiles exactly as before.
 # The probe wraps pthread_create, pthread_join and free; those wrappers must not reach any other case.
+# Source paths are relative to the tree named by --tree-root (lmx-dev/kernel-3 or lmx-dev/kernel-draft).
 CASE_LINK = {
     "executor_watchdog": {
-        "sources": ("lmx-dev/kernel-3/tests/watchdog_join.c",),
+        "sources": ("tests/watchdog_join.c",),
         "flags": ("-pthread", "-Wl,--wrap=pthread_create,--wrap=pthread_join,--wrap=free"),
     },
 }
@@ -744,15 +745,17 @@ def case_link(name: str) -> dict:
     return CASE_LINK.get(name, {})
 
 
-def linked_inventory(name: str) -> dict:
-    """SHA-256 of each extra C source of one case, keyed by its tree-relative path."""
-    return {path: sha(ROOT / path) for path in case_link(name).get("sources", ())}
+def linked_inventory(name: str, tree_root: str = DEFAULT_TREE) -> dict:
+    """SHA-256 of each extra C source of one case, keyed by its path relative to the selected tree."""
+    tree = select_tree(ROOT, tree_root).path
+    return {path: sha(tree / path) for path in case_link(name).get("sources", ())}
 
 
-def compile_argv(prefix, compile_flags, c_path, executable, link_flags, name: str) -> list[str]:
+def compile_argv(prefix, compile_flags, c_path, executable, link_flags, name: str, tree_root: str = DEFAULT_TREE) -> list[str]:
     """The compiler command of one case. An ordinary case gets the form it had before CASE_LINK existed."""
     link = case_link(name)
-    return [*prefix, *compile_flags, str(c_path), *(str(ROOT / path) for path in link.get("sources", ())),
+    tree = select_tree(ROOT, tree_root).path
+    return [*prefix, *compile_flags, str(c_path), *(str(tree / path) for path in link.get("sources", ())),
             "-o", str(executable), *link_flags, *link.get("flags", ())]
 
 
@@ -789,8 +792,10 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
     print(name + ": C compilation", flush=True)
     compile_before = children_peak_rss_mb()
     try:
-        linked_before = linked_inventory(name)
-        compilation = process(compile_argv(compiler.prefix, compile_flags, artifacts["c"]["path"], executable, link_flags, name),
+        tree_root = getattr(args, "tree_root", DEFAULT_TREE)
+        linked_before = linked_inventory(name, tree_root)
+        compilation = process(compile_argv(compiler.prefix, compile_flags, artifacts["c"]["path"], executable, link_flags, name,
+                                           tree_root),
                               directory, "compile", args.timeout, cancel,
                               memory_floor=config.get("memory_floor_mb", 0))
     finally:
@@ -804,7 +809,7 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
                 atomic_provider.inspect_c(Path(artifacts["c"]["path"]), inspected["sha256"])
             except Exception as error:
                 work.update(stale=True, atomicInputError=str(error))
-    if linked_inventory(name) != linked_before:
+    if linked_inventory(name, tree_root) != linked_before:
         work.update(stale=True, linkedSourceError="A linked C source changed during compilation")
         raise ValueError(work["linkedSourceError"])
     work["linkedSources"] = linked_before

@@ -723,6 +723,11 @@
       "sha256": "4c2759551490913bc278bd7dc956be44f2cd982acd5a3711ad12a2dbfb865f15"
     },
     {
+      "target": "lmx-dev/kernel-draft/tests/watchdog_join.c",
+      "activeSource": "lmx-dev/kernel-3/tests/watchdog_join.c",
+      "sha256": "e534c231220e09da0d5149b4cacc67bef3be0427c2ab5af85b8ce78502ea2b02"
+    },
+    {
       "target": "lmx-dev/kernel-draft/tests/executor_mail.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/executor_mail.lm2",
       "previousActiveSha256": "3a210a46363bdf18a5dd50543d59d32b7e175a5de85bfe3028ea1e4c7532765f",
@@ -1981,6 +1986,11 @@
       "activeSource": "lmx-dev/kernel-3/tests/executor.lm2",
       "previousActiveSha256": "ca69c6591b790a4d7b5b5b0bede7f638ca97b85a1b82871f4a1fc43cb7b378cf",
       "sha256": "4c2759551490913bc278bd7dc956be44f2cd982acd5a3711ad12a2dbfb865f15"
+    },
+    {
+      "target": "lmx-dev/redesign/astra/kernel-draft/tests/watchdog_join.c",
+      "activeSource": "lmx-dev/kernel-3/tests/watchdog_join.c",
+      "sha256": "e534c231220e09da0d5149b4cacc67bef3be0427c2ab5af85b8ce78502ea2b02"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/executor_mail.lm2",

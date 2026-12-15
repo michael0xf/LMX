@@ -5,6 +5,7 @@ include: "<string.h>"
 # and name rows without interning again, so a name is identified by its spelling address (switch).
 # Each check opens its own parent arena, so a failure in one check does not hide the others.
 NameIdentityCheck:
+    return: int
     arena_plain:
         canonical :@KernelArena
         return: @KernelArena
@@ -20,7 +21,6 @@ NameIdentityCheck:
         ---
     check_independent:
         canonical :@KernelArena
-        return: int
         child_a :@KernelArena arena_plain\plain(canonical)
         child_b :@KernelArena arena_plain\plain(canonical)
         if: child_a = 0 || child_b = 0
@@ -38,7 +38,6 @@ NameIdentityCheck:
         return: 0
     check_attached_fields:
         canonical :@KernelArena
-        return: int
         parent :@KernelArena arena_plain\plain(canonical)
         child_a :@KernelArena arena_plain\plain(canonical)
         child_b :@KernelArena arena_plain\plain(canonical)
@@ -71,7 +70,6 @@ NameIdentityCheck:
         return: 0
     check_attached_dense:
         canonical :@KernelArena
-        return: int
         parent :@KernelArena arena_plain\plain(canonical)
         child :@KernelArena arena_plain\plain(canonical)
         if: parent = 0 || child = 0
@@ -104,7 +102,6 @@ NameIdentityCheck:
         return: 0
     check_collected:
         canonical :@KernelArena
-        return: int
         parent :@KernelArena arena_plain\plain(canonical)
         child :@KernelArena arena_plain\plain(canonical)
         if: parent = 0 || child = 0

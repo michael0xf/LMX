@@ -20,6 +20,12 @@ dev/pointer_forms/helper/p2911/strings2-cases/** -text
 *.xlsx -text
 *.zip -text
 *.gz -text
+# Bundled reading fonts are byte-pinned binary inputs, including on Windows.
+docs/core_catalog/tools/reading_art_fonts/Nunito-Black.ttf -text
+docs/core_catalog/tools/reading_art_fonts/DejaVuSans-Symbols.ttf -text
+# Preserve the upstream font notices byte for byte, including their spaces.
+docs/core_catalog/tools/reading_art_fonts/Nunito-OFL.txt -text whitespace=-blank-at-eol,-blank-at-eof
+docs/core_catalog/tools/reading_art_fonts/DejaVuSans-LICENSE.txt -text whitespace=-blank-at-eol,-blank-at-eof
 # Binaries of the author's compact C99 bundle, by their exact paths; the text files of that bundle stay under the
 # ordinary rule.
 third_party/lmx_c99_compact/extensions/postgresql/prebuilt/windows-x86_64/bin/libpq.dll -text

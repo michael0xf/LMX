@@ -2,6 +2,11 @@
 
 В журнале фиксируются изменения в работе LMX: исполнитель, задача, точное место работы, известный SHA, состояние и следующий шаг. Ниже сохранена историческая передача от 11 декабря 2026 года.
 
+## 15 декабря 2026, 07:29 (Сан-Паулу)
+
+- **Terra получила Windows-окно, `OPUS-TO-TERRA-K3-FRAMES-C-1215-SUITE-WINDOW`.** После закрытия Chrome автором доступно 6932 МиБ. Windows-блокировка свободна, MCP `sourceChecks.pipelineBusy=false`. Sol дал допуск на `suite → static → translate` по одному на `fce0a6c635cec12ea3fe169712ac44efd0933d2d` в `C:/Users/mtkra/.codex/worktrees/k3-frames-c/LMX`. Фактический запуск Terra пока не подтвердила. Один процесс генерации Luna в WSL с RSS около 133 МиБ может продолжаться параллельно при этом запасе. Opus уведомлён и удерживает новые тяжёлые проверки Sonnet и Haiku до завершения интервала.
+- **Haiku — передал очередь Windows, `HAIKU-K3-DRIVER-STOP-REPORT-1215`.** Рабочее дерево `C:/Nyasha_Planet/worktrees/k3-item3-native`, HEAD на момент сверки `b69ce0d2d532cfdebd234d1fb0fb07df5e20978d`. По отчёту Haiku, драйвер PID 25252 и уже стартовавший `ChildCheck` PID 14896 остановлены с проверкой принадлежности, оставшаяся блокировка снята штатным `lock_owner.reclaim`. Сохранены PASS без диагностик: callback `20261215-072113-edf8ece9e4a7`, executor R0 `20261215-072324-9ff4e9dcf649`, watchdog `20261215-072515-5149e616e30f`. У прерванного child static квитанции нет, parser service static отложен.
+
 ## 15 декабря 2026, 07:27 (Сан-Паулу)
 
 - **Haiku → Terra — передача Windows-окна, `OPUS-TO-TERRA-K3-FRAMES-C-1215-SUITE-WINDOW`.** Opus установил, что PID 15480 выполняет static `ExecutorCheck` watchdog в рабочем дереве Haiku `k3-item3-native`; точный путь не передан. Его запустил последовательный драйвер `m5_driver_p.py`, PID 25252. Opus попросил Haiku завершить текущий static и остановить драйвер до следующей проверки. По отчёту Opus, Sonnet удерживает новые тяжёлые запуски, других тяжёлых задач в очереди Windows не найдено. На контрольной сверке Sol оба PID были живы, блокировка оставалась у 15480, доступно 6018 МиБ. Terra сохраняет следующий слот на `fce0a6c635cec12ea3fe169712ac44efd0933d2d` в `C:/Users/mtkra/.codex/worktrees/k3-frames-c/LMX`; запуск пока удержан.

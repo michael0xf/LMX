@@ -1,13 +1,14 @@
 """Call frames keep their own places, including when the owner is already active."""
 
 from pathlib import Path
+import os
 import sys
 import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from flow import Cell, Context, Place, State, Value, _Analysis, _concrete_cell, _number_table, _sym_cell, validate_entry
+from flow import Cell, Context, MEMO_REPORT, Place, State, Value, _Analysis, _concrete_cell, _number_table, _sym_cell, validate_entry
 from compiler import Backend
 from model import analyze, resolve
 from numeric import NumericABI
@@ -286,6 +287,45 @@ class CallFrameOwnership(unittest.TestCase):
         self.assertIn("lm_lazy_activation(", body)
         self.assertNotIn("lm_prepare_" + backend.name(outer) + "(e)", body)
         self.assertNotIn("lm_seed_" + backend.name(outer) + "(e", body)
+
+    def test_frame_storage_requires_proof_and_excludes_addressed_places(self):
+        fixtures = Path(__file__).parent / "fixtures"
+        for filename, validated, expected_stack in (
+            ("call_frame_allocation_scale.lm2", True, True),
+            ("call_frame_allocation_scale.lm2", False, False),
+            ("call_frame_allocation_escape.lm2", True, False),
+        ):
+            with self.subTest(filename=filename, validated=validated):
+                fixture = fixtures / filename
+                program = analyze([(str(fixture), fixture.read_text(encoding="utf-8"))], abi=ABI,
+                                  entry="probe\\run", target_os="linux")
+                root = program.roots[0]
+                entry = resolve(root, "probe\\run", program)
+                worker = resolve(root, "probe\\Outer\\Worker", program)
+                method = resolve(root, "probe\\Outer\\Worker\\run", program)
+                if validated:
+                    validate_entry(program, entry)
+                backend = Backend(program, ABI)
+                code = backend.compile(entry, [])
+                self.assertEqual(backend.stack_safe(worker), expected_stack)
+                prepare = function_body(code, "prepare_" + backend.name(method))
+                storage = "&local->frame" if expected_stack else "NULL"
+                self.assertIn("lm_prepare_" + backend.name(worker) + "(e, " + storage + ")", prepare)
+
+    def test_memo_replay_verifies_distinct_alias_targets(self):
+        fixture = Path(__file__).parent / "fixtures" / "call_frame_memo_alias.lm2"
+        source = fixture.read_text(encoding="utf-8")
+        reports = []
+        for enabled in ("0", "1"):
+            with patch.dict(os.environ, {"LMX_BOOTSTRAP_FLOW_MEMO": enabled,
+                                         "LMX_BOOTSTRAP_FLOW_MEMO_VERIFY": "1"}):
+                program = analyze([(str(fixture), source)], abi=ABI, entry="probe\\run", target_os="linux")
+                entry = resolve(program.roots[0], "probe\\run", program)
+                validate_entry(program, entry)
+                reports.append(dict(MEMO_REPORT))
+        self.assertEqual(reports[0]["mismatches"], 0)
+        self.assertEqual(reports[1]["mismatches"], 0)
+        self.assertGreater(reports[1]["verified"], 0)
 
 
 if __name__ == "__main__":

@@ -226,6 +226,27 @@ class BootstrapTests(unittest.TestCase):
     def test_returned_frame_address_keeps_its_original_place(self):
         self.native([FIXTURES / "call_frame_returned_address.lm2"], {}, exit_code=5)
 
+    def test_returned_code_local_address_keeps_its_original_place(self):
+        self.native([FIXTURES / "call_frame_returned_code_local.lm2"], {}, exit_code=8)
+
+    def test_local_and_addressed_frames_use_distinct_storage(self):
+        counts = {}
+        for name in ("call_frame_allocation_scale", "call_frame_allocation_escape"):
+            source = (FIXTURES / (name + ".lm2")).read_text(encoding="utf-8")
+            for iterations in (10, 2000):
+                with self.subTest(name=name, iterations=iterations):
+                    written = self.work / (name + str(iterations) + ".lm2")
+                    written.write_text(source.replace("index < 100000", f"index < {iterations}"), encoding="utf-8")
+                    output = self.work / (name + str(iterations) + ".c")
+                    self.require_success(self.translate([written], output), "LMX to C translation")
+                    executable = self.work / (name + str(iterations))
+                    self.require_success(self.run_process([self.gcc, "-std=c99", output, "-o", executable]), "C compilation")
+                    result = self.run_process([executable])
+                    self.require_success(result, "native execution")
+                    counts[name, iterations] = int(result.stdout.strip())
+        self.assertEqual(counts["call_frame_allocation_scale", 10], counts["call_frame_allocation_scale", 2000])
+        self.assertGreater(counts["call_frame_allocation_escape", 2000], counts["call_frame_allocation_escape", 10])
+
     def test_callback_uses_the_same_lazy_fact_protocol(self):
         self.native([FIXTURES / "call_frame_callback_lazy.lm2"], {}, exit_code=0, libraries=["-pthread"])
 
@@ -253,6 +274,9 @@ class BootstrapTests(unittest.TestCase):
     def test_alias_write_after_publish_preserves_the_callees_copy(self):
         # @x demands a pending default, so a pending-F alias cannot arise in source.
         self.native([FIXTURES / "call_frame_alias.lm2"], {}, exit_code=0)
+
+    def test_replayed_call_keeps_distinct_alias_targets(self):
+        self.native([FIXTURES / "call_frame_memo_alias.lm2"], {}, exit_code=10)
 
     def test_more_than_a_word_of_formals_and_complete_call(self):
         source = self.work / "many_formals.lm2"

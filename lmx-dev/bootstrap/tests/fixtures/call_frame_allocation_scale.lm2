@@ -1,0 +1,29 @@
+include: "<stdio.h>"
+
+probe:
+    Outer:
+        base :int 1
+        Maker:
+            return: int
+            make:
+                return: base + 1
+        Worker:
+            value :int Maker\make()
+            return: int
+            run:
+                return: value
+        return: int
+        run:
+            before :size_t c.lmx_allocations()
+            index :int 0
+            while: index < 100000
+                value :int Worker\run()
+                if: value != 2
+                    return: 1
+                index += 1
+            difference :size_t c.lmx_allocations() - before
+            c.printf("%zu\n", difference)
+            return: 0
+    return: int
+    run:
+        return: Outer\run()

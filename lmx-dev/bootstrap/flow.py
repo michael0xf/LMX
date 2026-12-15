@@ -1639,6 +1639,7 @@ def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = N
     complete = False
     try:
         analysis.call(entry, [], Context(entry), state)
+        program.frame_proof_entries.add(entry)
         complete = True
     finally:
         MEMO_REPORT.clear()

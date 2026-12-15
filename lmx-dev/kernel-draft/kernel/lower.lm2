@@ -1499,6 +1499,12 @@ Lower:
                 count := Expression\walk_index_to_size_t\roots(grouping list)
             if: count < 1U || count > 2U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
+            # a TYPE Frame is a declaration group, and its list is read as its items, not as a NAME and an initializer: the one local this writer knows is a single
+            # bare NAME (`int: a`); a group of several names or one with a value (`int: a := 1`) is written when the lowerer reads declarations from the graph (D2),
+            # and until then is refused rather than written as `a :int b`. Only the declaration whose TYPE is written as a path, NAME and one initializer, has two roots
+            row :@BindingList (grouping\binding\lists + list)
+            if: row\class = Binding\classes\grouped && (count != 1U || Expression\walk_node_to_int\form(grouping Expression\walk_index_number_to_size_t\root(grouping list 0U)) != Expression\forms\operand)
+                return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
             if: count = 2U
                 prepared :int LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 1U) indent 0)
                 if: prepared != 0

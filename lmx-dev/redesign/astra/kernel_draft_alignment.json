@@ -773,7 +773,7 @@
       "target": "lmx-dev/kernel-draft/tests/graph_dump.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/graph_dump.lm2",
       "previousActiveSha256": "e0bc5388bb3324cdee614b37224667e7221b3f0b7374a709675304be43792811",
-      "sha256": "4d45f65c7e88f4d89866b70bc64831a60e6a5cde0596322d8956ca57110c2093"
+      "sha256": "00e493578d1a46d0dae49027d1c6f418b5fc7c4e68c70a0ea8d775aa71ccff93"
     },
     {
       "target": "lmx-dev/kernel-draft/tests/graph_tables.lm2",
@@ -2056,7 +2056,7 @@
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/graph_dump.lm2",
       "activeSource": "lmx-dev/kernel-3/tests/graph_dump.lm2",
       "previousActiveSha256": "5ea97ceb577f08b72565f90cc9f70c3f62bbdbc8c96ff090b854a15fcef98813",
-      "sha256": "4d45f65c7e88f4d89866b70bc64831a60e6a5cde0596322d8956ca57110c2093"
+      "sha256": "00e493578d1a46d0dae49027d1c6f418b5fc7c4e68c70a0ea8d775aa71ccff93"
     },
     {
       "target": "lmx-dev/redesign/astra/kernel-draft/tests/graph_tables.lm2",

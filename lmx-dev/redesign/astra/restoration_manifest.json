@@ -9330,8 +9330,8 @@
     "archiveSha256Mismatches": 0,
     "archiveGitDiffPaths": 0,
     "activeComparedWithArchive": {
-      "changed": 888,
-      "byte_identical": 277
+      "changed": 909,
+      "byte_identical": 256
     },
     "runtimeStatus": "NOT_INFERRED_FROM_SOURCE_RESTORATION"
   }

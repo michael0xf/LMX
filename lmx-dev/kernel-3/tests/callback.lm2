@@ -108,6 +108,44 @@ CallbackCheck:
                 return: 19
             return: 0
         ---
+    # two arenas with one canonical key and two distinct native rows (one entry per arena), a nested packet made by the inner
+    # owner and an outer packet that holds it as its argument: the outer is entered synchronously and gives 23
+    nested:
+        canonical :@KernelArena
+        return: int
+        run:
+            first :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            second :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: first = 0 || second = 0
+                return: 1
+            outer_owner :@KernelLmx Thread\arena_graph_limit\create(first Graph\arena_parent_count\create(first 0 0U) 1000U)
+            inner_owner :@KernelLmx Thread\arena_graph_limit\create(second Graph\arena_parent_count\create(second 0 0U) 1000U)
+            if: outer_owner = 0 || inner_owner = 0
+                return: 2
+            outer_target :@Callback\Entry @(probe\outer)
+            inner_target :@Callback\Entry @(probe\inner)
+            if: Lowered\arena_key_pointer_to_int\row(first canonical\root (cast: (@) outer_target)) != 0 || Lowered\arena_key_pointer_to_int\row(second canonical\root (cast: (@) inner_target)) != 0
+                return: 4
+            Thread\item\make_current(inner_owner)
+            inner :@KernelLmx Callback\maker\make(second inner_target inner_owner)
+            if: inner = 0
+                return: 5
+            Thread\item\make_current(outer_owner)
+            outer :@KernelLmx Callback\maker\make(first outer_target (cast: (@) inner))
+            if: outer = 0
+                return: 6
+            Thread\item\make_current(0)
+            if: Callback\packet\enter(outer) != 0 || Callback\packet\read(outer) != 23 || Thread\ref_lmx\current() != 0
+                return: 7
+            if: Callback\packet\release(outer) != 0 || Callback\packet\release(inner) != 0
+                return: 8
+            if: ThreadMail\arena_item\close(first outer_owner) != 0 || ThreadMail\arena_item\close(second inner_owner) != 0
+                return: 9
+            Arena\arena\release(first)
+            Arena\arena\release(second)
+            return: 0
+        ---
+    ---
     check:
         return: int
         run:
@@ -143,11 +181,14 @@ CallbackCheck:
             Thread\item\make_current(previous)
             other_closed :int ThreadMail\arena_item\close(other_arena other)
             owner_closed :int ThreadMail\arena_item\close(arena owner)
+            nested_outcome :int nested\run(canonical)
             Arena\arena\release(other_arena)
             Arena\arena\release(arena)
             Arena\arena\release(canonical)
             if: outcome != 0
                 return: outcome
+            if: nested_outcome != 0
+                return: 40 + nested_outcome
             if: other_closed != 0 || owner_closed != 0
                 return: 20
             Platform\text\line("kernel callback: PASS")

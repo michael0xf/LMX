@@ -1,0 +1,138 @@
+# Observe the real parser, L1Graph, L1EmitFn and L1Unit results separately.
+# The text is not replaced by an artificially constructed graph.
+DefinitionCollisionLayers:
+    return: int
+    run:
+        canonical :@KernelArena Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 101
+        arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 102
+        thread :@KernelLmx Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 103
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 104
+        previous :@KernelLmx Thread\ref_lmx\current()
+        Thread\item\make_current(thread)
+        result :int DefinitionCollisionLayers\arena_to_int\check(arena)
+        Thread\item\make_current(previous)
+        if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 105
+        return: result
+    ---
+    arena_to_int:
+        arena :@KernelArena
+        return: int
+        check:
+            result :int 0
+            if: DefinitionCollisionLayers\arena_label_source_mode_to_int\probe(arena "one valid method" "Plain:\n    run:\n        return\n" 2) != 0
+                result := 1
+            if: DefinitionCollisionLayers\arena_label_source_mode_to_int\probe(arena "two identical groups" "Plain:\n    run:\n        return\nPlain:\n    run:\n        return\n" 1) != 0
+                result := 1
+            if: DefinitionCollisionLayers\arena_label_source_mode_to_int\probe(arena "two methods in one group" "Plain:\n    run:\n        return\n    run:\n        return\n" 0) != 0
+                result := 1
+            if: DefinitionCollisionLayers\arena_label_source_mode_to_int\probe(arena "two exports" "external:\n    same:\n        return\nexternal:\n    same:\n        return\n" 1) != 0
+                result := 1
+            if: DefinitionCollisionLayers\arena_label_source_mode_to_int\probe(arena "static and export" "Plain:\n    run:\n        return\nexternal:\n    l_Plain_run_8db7e2e8404d060e:\n        return\n" 1) != 0
+                result := 1
+            return: result
+    ---
+    arena_label_source_mode_to_int:
+        arena :@KernelArena
+        @char: label source
+        mode :int
+        return: int
+        probe:
+            Platform\text\line(label)
+            parsed :@P0Document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: parsed = 0
+                Platform\text\line("parser: no document")
+                return: 1
+            code :int parsed\code
+            Platform\text_code\line("parser code", code)
+            if: code != 0 && parsed\message != 0
+                Platform\text\line(parsed\message)
+            Parser\document\close(parsed)
+            if: code != 0
+                return: 0
+            body :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+            if: body = 0
+                Platform\text\line("L1Graph: no graph after parser acceptance")
+                return: 0
+            Platform\text\line("L1Graph: accepted")
+            if: L1Graph\slots\count(body) = 0U || (mode = 1 && L1Graph\slots\count(body) < 2U)
+                Platform\text\line("L1Graph: fewer groups than source")
+                return: 0
+            first_group_cell :@@ L1Graph\slot_at\address(body 0U)
+            if: first_group_cell = 0 || first_group_cell@ = 0
+                return: 2
+            first_group :@KernelLmx first_group_cell@
+            if: L1Graph\slots\count(first_group) = 0U || (mode = 0 && L1Graph\slots\count(first_group) < 2U)
+                Platform\text\line("L1Graph: fewer methods than source")
+                return: 0
+            first_cell :@@ L1Graph\slot_at\address(first_group 0U)
+            if: first_cell = 0 || first_cell@ = 0
+                return: 3
+            work :@BindingWork (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: work = 0
+                return: 4
+            status :int 0
+            if: Binding\work_method\add(work (cast: (@KernelLmx) first_cell@)) < 0
+                status := 5
+            if: status = 0 && mode != 2
+                second_group :@KernelLmx first_group
+                second_index :size_t 1U
+                if: mode = 1
+                    second_group_cell :@@ L1Graph\slot_at\address(body 1U)
+                    if: second_group_cell = 0 || second_group_cell@ = 0
+                        status := 6
+                    else:
+                        second_group := second_group_cell@
+                        second_index := 0U
+                if: status = 0
+                    if: L1Graph\slots\count(second_group) <= second_index
+                        status := 7
+                    else:
+                        second_cell :@@ L1Graph\slot_at\address(second_group second_index)
+                        if: second_cell = 0 || second_cell@ = 0
+                            status := 7
+                        else:
+                            if: Binding\work_method\add(work (cast: (@KernelLmx) second_cell@)) < 0
+                                status := 8
+            if: status = 0
+                detail :@char 0
+                culprit :@KernelLmx 0
+                emitted :@char L1EmitFn\unit_text(arena := arena, unit_body := body, work := work, refused_rule := @detail, refused_node := @culprit)
+                if: emitted = 0
+                    Platform\text\line("L1EmitFn: refused")
+                    if: detail != 0
+                        Platform\text\line(detail)
+                else:
+                    Platform\text\line("L1EmitFn: accepted")
+                    Memory\address\free(emitted)
+                declarations :@KernelLmx L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+                if: declarations = 0
+                    status := 9
+                else:
+                    detail := 0
+                    culprit := 0
+                    complete :@char L1Unit\write(arena := arena, declarations := declarations, methods := body, source := "probe.lm2", work := work, refused_rule := @detail, refused_node := @culprit)
+                    if: complete = 0
+                        Platform\text\line("L1Unit: refused")
+                        if: detail != 0
+                            Platform\text\line(detail)
+                    else:
+                        Platform\text\line("L1Unit: accepted")
+                        Memory\address\free(complete)
+            if: work\items != 0
+                Memory\address\free(work\items)
+            Memory\address\free(work)
+            return: status

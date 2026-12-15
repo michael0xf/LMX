@@ -726,3 +726,38 @@ LowerCall:
                 at := at + 1U
             return: 0
     ---
+    # A generated type name is the fixed role prefix followed by the same C name of the target path used by L1CName.
+    # Frame and FrameMeta use the DATA owner as target; Storage uses the method. This chooses no source name and does
+    # not decide C-name collisions: a duplicate with a literal user TYPE must be refused when the unit is checked.
+    # A nonzero result is discarded by the caller; the prefix and name are staged together, so out never holds a partial name.
+    arena_target_text_prefix_to_int:
+        arena :@KernelArena
+        target :@KernelLmx
+        out :@LowerText
+        prefix :@char
+        return: int
+        generated:
+            if: out\failed != 0
+                return: 1
+            path :@LowerText LowerOut\to_ref_text\new()
+            if: path = 0
+                return: 1
+            found :int LowerCall\arena_lmx_to_int\path(arena target path)
+            if: found != 0
+                LowerOut\text_to_int\release(path)
+                return: found
+            name :@char L1CName\name(path := path\bytes, path_count := path\used)
+            if: name = 0
+                LowerOut\text_to_int\release(path)
+                return: 1
+            path\used := 0U
+            path\bytes[0] := 0
+            wrote :int LowerOut\text_word_to_int\add(path prefix)
+            if: wrote = 0
+                wrote := LowerOut\text_word_to_int\add(path name)
+            if: wrote = 0
+                wrote := LowerOut\text_bytes_count_to_int\add(out path\bytes path\used)
+            Memory\address\free(name)
+            LowerOut\text_to_int\release(path)
+            return: wrote
+    ---

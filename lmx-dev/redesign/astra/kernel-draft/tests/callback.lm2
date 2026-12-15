@@ -153,6 +153,47 @@ CallbackCheck:
             return: 0
         ---
     ---
+    # An armed sync packet (its OS thread has not run it) refuses the release of its arena before any change: the context is kept and
+    # the status comes back. Once the packet is no longer armed the same release succeeds and clears the context.
+    release_refusal:
+        return: int
+        run:
+            canonical :@KernelArena Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            arena :@KernelArena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                Arena\arena\release(canonical)
+                return: 2
+            graph :@KernelLmx Graph\arena_parent_count\create(arena 0 0U)
+            owner :@KernelLmx Thread\arena_graph_limit\create(arena graph 1000U)
+            if: owner = 0
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 3
+            if: Thread\arena_item\open_context(arena owner) != 0 || arena\context = 0
+                ThreadMail\arena_item\close(arena owner)
+                Arena\arena\release(arena)
+                Arena\arena\release(canonical)
+                return: 4
+            context :@KernelContext arena\context
+            c.lmx_callback_arm(context\packet)
+            refuse_status :int Arena\arena\release_attached(arena)
+            kept :int 0
+            if: arena\context = context
+                kept := 1
+            c.lmx_callback_disarm(context\packet)
+            released :int Arena\arena\release_attached(arena)
+            ThreadMail\arena_item\close(arena owner)
+            Arena\arena\release(arena)
+            Arena\arena\release(canonical)
+            if: refuse_status != 1 || kept = 0
+                return: 5
+            if: released != 0 || arena\context != 0
+                return: 6
+            return: 0
+        ---
+    ---
     check:
         return: int
         run:
@@ -189,6 +230,7 @@ CallbackCheck:
             other_closed :int ThreadMail\arena_item\close(other_arena other)
             owner_closed :int ThreadMail\arena_item\close(arena owner)
             nested_outcome :int nested\run(canonical)
+            release_outcome :int release_refusal\run()
             Arena\arena\release(other_arena)
             Arena\arena\release(arena)
             Arena\arena\release(canonical)
@@ -196,6 +238,8 @@ CallbackCheck:
                 return: outcome
             if: nested_outcome != 0
                 return: 40 + nested_outcome
+            if: release_outcome != 0
+                return: 60 + release_outcome
             if: other_closed != 0 || owner_closed != 0
                 return: 20
             Platform\text\line("kernel callback: PASS")

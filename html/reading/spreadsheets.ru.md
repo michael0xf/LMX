@@ -96,7 +96,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_row(sheet)
 
 Ненулевой результат сообщает, что доступна следующая row. Параметры пропуска пустых cells выбирают заранее: они влияют на сохранение column positions.
 
-Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_row](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103993).
+Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_row](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103780).
 
 <a id="reading-figure-4"></a>
 
@@ -116,7 +116,7 @@ document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(sheet amount)
 
 После проверки успеха amount получает 12. Прикладной смысл — количество, номер или часть даты — задаётся schema таблицы, а не самим integer type.
 
-Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103991).
+Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103590).
 
 <a id="reading-figure-5"></a>
 
@@ -141,7 +141,7 @@ document\sheet\xlsxio\xlsxioread_free(text)
 
 String освобождается после использования. Освобождение не выполняют для неуспешного чтения, а borrowed pointers на characters не сохраняют дольше строки.
 
-Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103992) · [document\\sheet\\xlsxio\\xlsxioread\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103977).
+Пример и операции: [document\\sheet\\xlsxio\\xlsxioread\_sheet\_next\_cell\_string](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103605) · [document\\sheet\\xlsxio\\xlsxioread\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-103726).
 
 <a id="reading-figure-6"></a>
 

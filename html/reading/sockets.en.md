@@ -610,7 +610,7 @@ net\enet\enet_host_service(host event 0)
 
 A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work.
 
-Example and operations: [net\\enet\\enet\_host\_service](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9403).
+Example and operations: [net\\enet\\enet\_host\_service](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8748).
 
 <a id="reading-figure-4"></a>
 
@@ -630,7 +630,7 @@ net\enet\enet_packet_create(payload 4 0)
 
 A checked non-null result is a packet. The library defines this message boundary; an arbitrary TCP stream does not inherit it.
 
-Example and operations: [net\\enet\\enet\_packet\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9413).
+Example and operations: [net\\enet\\enet\_packet\_create](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8665).
 
 <a id="reading-figure-5"></a>
 
@@ -654,7 +654,7 @@ net\enet\enet_peer_send(peer 0 packet)
 
 On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue.
 
-Example and operations: [net\\enet\\enet\_peer\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-9432).
+Example and operations: [net\\enet\\enet\_peer\_send](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-8895).
 
 <a id="reading-figure-6"></a>
 

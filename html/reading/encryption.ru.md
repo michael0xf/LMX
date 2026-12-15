@@ -165,7 +165,7 @@ crypto\monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size p
 
 Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.
 
-Пример и операции: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26586).
+Пример и операции: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26156).
 
 <a id="reading-figure-4"></a>
 
@@ -185,7 +185,7 @@ crypto\monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size 
 
 Return value 0 означает успешную проверку. При неуспехе application отвергает результат и не использует plaintext как данные message.
 
-Пример и операции: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26588).
+Пример и операции: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25959).
 
 <a id="reading-figure-5"></a>
 
@@ -209,7 +209,7 @@ crypto\monocypher\crypto_wipe(key 32)
 
 Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.
 
-Пример и операции: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-26635).
+Пример и операции: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-25697).
 
 <a id="reading-figure-6"></a>
 

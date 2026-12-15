@@ -328,7 +328,7 @@ document\json\cjson\ParseWithLength(input input_size)
 
 Check the returned root first. A successful parse builds a JSON tree; application rules such as the allowed moons range are checked separately.
 
-Example and operations: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64127).
+Example and operations: [document\\json\\cjson\\ParseWithLength](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63533).
 
 <a id="reading-figure-4"></a>
 
@@ -349,7 +349,7 @@ document\json\cjson\IsNumber(item)
 
 Case-sensitive lookup distinguishes moons from Moons. A found member still needs checking: the string "2", the number 2 and a missing member are different states.
 
-Example and operations: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64110) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64120) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63086).
+Example and operations: [document\\json\\cjson\\GetObjectItemCaseSensitive](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63491) · [document\\json\\cjson\\IsNumber](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63205) · [document\\json\\cjson\\cJSON](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63086).
 
 <a id="reading-figure-5"></a>
 
@@ -373,7 +373,7 @@ document\json\cjson\Delete(root)
 
 Deleting root releases the children it owns. Item becomes invalid afterwards; do not delete it separately as a second owner.
 
-Example and operations: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64096).
+Example and operations: [document\\json\\cjson\\Delete](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-63931).
 
 <a id="reading-figure-6"></a>
 

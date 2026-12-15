@@ -892,7 +892,7 @@ text\utf8\utf8valid(accent)
 
 Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов.
 
-Пример и операции: [text\\utf8\\utf8valid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-12141).
+Пример и операции: [text\\utf8\\utf8valid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11801).
 
 <a id="reading-figure-4"></a>
 
@@ -912,7 +912,7 @@ text\utf8\utf8len(accent)
 
 Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent.
 
-Пример и операции: [text\\utf8\\utf8len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-12119).
+Пример и операции: [text\\utf8\\utf8len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11821).
 
 <a id="reading-figure-5"></a>
 
@@ -936,7 +936,7 @@ text\utf8\utf8size(accent)
 
 Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme.
 
-Пример и операции: [text\\utf8\\utf8size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-12135).
+Пример и операции: [text\\utf8\\utf8size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-11827).
 
 <a id="reading-figure-6"></a>
 

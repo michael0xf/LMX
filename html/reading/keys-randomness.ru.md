@@ -105,7 +105,7 @@ random\libsodium\randombytes_buf(key 32)
 
 Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.
 
-Пример и операции: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-585).
+Пример и операции: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-496).
 
 <a id="reading-figure-4"></a>
 
@@ -125,7 +125,7 @@ random\libsodium\randombytes_uniform(6)
 
 Возможны 0, 1, 2, 3, 4, 5; граница 6 исключена. Для привычной игральной кости application затем прибавляет 1.
 
-Пример и операции: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-593).
+Пример и операции: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-473).
 
 <a id="reading-figure-5"></a>
 
@@ -149,7 +149,7 @@ crypto\libsodium\memzero(key 32)
 
 Очищается выбранная область. Временные copies и logs не исчезают от этого вызова; удобнее не создавать лишних copies secret material.
 
-Пример и операции: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9860).
+Пример и операции: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-6236).
 
 <a id="reading-figure-6"></a>
 

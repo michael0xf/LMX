@@ -669,6 +669,12 @@ def prose_without_fences(text):
     return "".join(prose)
 
 
+def markdown_link_label(label):
+    """Match adapter routes against labels that reading pages escape with md_text."""
+    # build_reading_pages.md_text escapes \ ` * _ [ ] < > !
+    return re.sub(r"\\([\\`*_\[\]<>!])", r"\1", label.strip("` "))
+
+
 def reader_bindings(catalogue, index):
     """Resolve handwritten LM2 bodies while retaining the native admission ledger."""
     sys.path.insert(0, str(catalogue / "tools"))
@@ -765,7 +771,7 @@ def adapter_source_links(base, refresh=False):
                 continue
             label, href, old_anchor = match.groups()
             source = local_document(href, relative_page, base, reader=True)
-            label = label.strip("` ")
+            label = markdown_link_label(label)
             paired = re.fullmatch(r"(?:LMX adapter|Адаптер LMX): ([^/:]+\.lm2):([0-9]+)", label)
             if paired:
                 number = int(paired[2])
@@ -815,6 +821,16 @@ def adapter_source_links(base, refresh=False):
                     kind = "source_only_links"
             elif (source, label) in named:
                 anchor = prefix + str(named[source, label])
+            elif source is not None and label == source.name:
+                # Reading pages deep-link into an adapter file by its basename.
+                if source not in sources:
+                    sources[source] = (ROOT / source).read_text(encoding="utf-8").splitlines()
+                number = int(old_anchor[len(prefix):])
+                if not 1 <= number <= len(sources[source]):
+                    errors.append(f"{relative_page}: adapter file link out of range [{label}]({href}#{old_anchor})")
+                    continue
+                result["paired_adapter_links"] += 1
+                continue
             else:
                 kind = "library_links"
                 paragraph = text[text.rfind("\n\n", 0, match.start()) + 2:match.start()]
@@ -834,6 +850,15 @@ def adapter_source_links(base, refresh=False):
                     target, anchor = source_only_libraries[source, component]
                     kind = "source_only_links"
                 else:
+                    # Type/data cards: final path segment must match "Name:" at the anchor.
+                    leaf = label.rsplit("\\", 1)[-1] + ":"
+                    number = int(old_anchor[len(prefix):]) if source is not None else 0
+                    if source is not None and source not in sources:
+                        sources[source] = (ROOT / source).read_text(encoding="utf-8").splitlines()
+                    if (source is not None and 1 <= number <= len(sources[source])
+                            and sources[source][number - 1].strip() == leaf):
+                        result["library_links"] += 1
+                        continue
                     errors.append(f"{relative_page}: cannot identify adapter link [{label}]({href})")
                     continue
             target = method_help_document(target, language)

@@ -155,7 +155,7 @@ math\linear\linmath\vec3_scale(step direction 2.0)
 
 Это geometric illustration normalization, без языковой embedding model.
 
-Пример и операции: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru#line-13) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25681) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26166) · [math\\linear\\linmath\\vec3\_scale](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20642).
+Пример и операции: [linmath-unit-direction.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-unit-direction.lm3&lang=ru#line-13) · [math\\linear\\linmath\\vec3\_sub](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33557) · [math\\linear\\vec3\_len](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33735) · [math\\linear\\linmath\\vec3\_norm](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33504) · [math\\linear\\linmath\\vec3\_scale](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-33517).
 
 <a id="reading-figure-6"></a>
 

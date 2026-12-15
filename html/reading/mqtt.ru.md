@@ -410,7 +410,7 @@ net\mqtt\coremqtt\MQTT_GetPacketId(context)
 
 Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.
 
-Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_GetPacketId](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29196).
+Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_GetPacketId](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28959).
 
 <a id="reading-figure-4"></a>
 
@@ -430,7 +430,7 @@ net\mqtt\coremqtt\MQTT_Publish(context info packet_id properties)
 
 Проверяется status. Четвёртый аргумент относится к MQTT 5 properties в текущем adapter; payload и topic имеют явные длины внутри info.
 
-Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_Publish](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29212).
+Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_Publish](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-27521).
 
 <a id="reading-figure-5"></a>
 
@@ -454,7 +454,7 @@ net\mqtt\coremqtt\MQTT_ProcessLoop(context)
 
 Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.
 
-Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_ProcessLoop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-29211).
+Пример и операции: [net\\mqtt\\coremqtt\\MQTT\_ProcessLoop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-28943).
 
 <a id="reading-figure-6"></a>
 

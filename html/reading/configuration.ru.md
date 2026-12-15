@@ -354,7 +354,7 @@ document\config\tomlc99\toml_key_exists(settings name)
 
 Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию.
 
-Пример и операции: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24207).
+Пример и операции: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23897).
 
 <a id="reading-figure-4"></a>
 
@@ -374,7 +374,7 @@ document\config\tomlc99\toml_int_in(settings name)
 
 Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно.
 
-Пример и операции: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24206).
+Пример и операции: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23872).
 
 <a id="reading-figure-5"></a>
 
@@ -398,7 +398,7 @@ document\config\tomlc99\toml_string_in(settings name)
 
 Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования.
 
-Пример и операции: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24221).
+Пример и операции: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23879).
 
 <a id="reading-figure-6"></a>
 

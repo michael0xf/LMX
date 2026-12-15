@@ -230,7 +230,7 @@ net\dns\cares\ares_inet_pton(family text address)
 
 Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.
 
-Пример и операции: [net\\dns\\cares\\ares\_inet\_pton](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7687).
+Пример и операции: [net\\dns\\cares\\ares\_inet\_pton](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5960).
 
 <a id="reading-figure-4"></a>
 
@@ -250,7 +250,7 @@ net\dns\cares\ares_inet_ntop(family address text 64)
 
 Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.
 
-Пример и операции: [net\\dns\\cares\\ares\_inet\_ntop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7686).
+Пример и операции: [net\\dns\\cares\\ares\_inet\_ntop](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-5978).
 
 <a id="reading-figure-5"></a>
 
@@ -274,7 +274,7 @@ net\dns\cares\ares_getaddrinfo(channel node service hints callback context)
 
 Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.
 
-Пример и операции: [net\\dns\\cares\\ares\_getaddrinfo](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-7682).
+Пример и операции: [net\\dns\\cares\\ares\_getaddrinfo](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-6132).
 
 <a id="reading-figure-6"></a>
 

@@ -209,7 +209,7 @@ Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
 
 log1p and expm1 work with a change on the order of 10⁻¹².
 
-Example and operations: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en#line-7) · [math\\log1p](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-406) · [math\\expm1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-321) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+Example and operations: [cephes-small-relative-change.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcephes-small-relative-change.lm3&lang=en#line-7) · [math\\log1p](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-406) · [math\\expm1](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-321) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
 
 <a id="reading-figure-4"></a>
 
@@ -271,7 +271,7 @@ Standard\assert(math\fabs(turned[2]) < 1e-6)
 
 1.570796… radians is a quarter turn, or 90°.
 
-Example and operations: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18111) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+Example and operations: [linmath-quaternion-turn.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Flinmath-quaternion-turn.lm3&lang=en#line-11) · [math\\linear\\linmath\\quat\_rotate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33369) · [math\\linear\\quat\_mul\_vec3](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-33483) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
 
 <a id="reading-figure-6"></a>
 

@@ -248,7 +248,7 @@ net\modbus\nanomodbus\nmbs_read_holding_registers(device 10 2 registers)
 
 Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings.
 
-Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26979).
+Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_read\_holding\_registers](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26698).
 
 <a id="reading-figure-4"></a>
 
@@ -268,7 +268,7 @@ net\modbus\nanomodbus\nmbs_write_single_register(device 10 8)
 
 Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства.
 
-Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26996).
+Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_write\_single\_register](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26595).
 
 <a id="reading-figure-5"></a>
 
@@ -292,7 +292,7 @@ net\modbus\nanomodbus\nmbs_set_read_timeout(device 1000)
 
 1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status.
 
-Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26990).
+Пример и операции: [net\\modbus\\nanomodbus\\nmbs\_set\_read\_timeout](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-26474).
 
 <a id="reading-figure-6"></a>
 

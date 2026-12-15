@@ -368,7 +368,7 @@ code\jit\sljit\sljit_get_compiler_error(compiler)
 
 The return code reports the generator’s error state. It is neither the generated function’s result nor proof that its algorithm is correct.
 
-Example and operations: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2479).
+Example and operations: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2008).
 
 <a id="reading-figure-4"></a>
 
@@ -388,7 +388,7 @@ code\jit\sljit\sljit_get_generated_code_size(compiler)
 
 The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures.
 
-Example and operations: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2485).
+Example and operations: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2032).
 
 <a id="reading-figure-5"></a>
 
@@ -412,7 +412,7 @@ code\jit\sljit\sljit_free_compiler(compiler)
 
 The call releases the compiler. The generated code buffer has its own lifetime and matching release operation; releasing the workspace does not replace it.
 
-Example and operations: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2475).
+Example and operations: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1933).
 
 <a id="reading-figure-6"></a>
 

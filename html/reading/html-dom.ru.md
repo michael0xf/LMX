@@ -825,7 +825,7 @@ document\markup\gumbo\gumbo_parse(source)
 
 В дереве у ul будут два li siblings, соседних elements. Отсутствие отдельных `</li>` здесь не означает вложение Europa внутрь Io.
 
-Пример и операции: [document\\markup\\gumbo\\gumbo\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68048).
+Пример и операции: [document\\markup\\gumbo\\gumbo\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67904).
 
 <a id="reading-figure-4"></a>
 
@@ -845,7 +845,7 @@ document\markup\gumbo\gumbo_tag_enum(name)
 
 Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве.
 
-Пример и операции: [document\\markup\\gumbo\\gumbo\_tag\_enum](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68052).
+Пример и операции: [document\\markup\\gumbo\\gumbo\_tag\_enum](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67915).
 
 <a id="reading-figure-5"></a>
 
@@ -869,7 +869,7 @@ document\markup\gumbo\gumbo_destroy_output(options output)
 
 После уничтожения output сохранённые pointers на nodes недействительны. HTML parser не является browser: этот вызов не завершает CSS layout или JavaScript execution.
 
-Пример и операции: [document\\markup\\gumbo\\gumbo\_destroy\_output](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68044).
+Пример и операции: [document\\markup\\gumbo\\gumbo\_destroy\_output](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67970).
 
 <a id="reading-figure-6"></a>
 

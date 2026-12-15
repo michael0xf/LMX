@@ -1090,7 +1090,7 @@ hash\xxhash_modern\XXH32(data 3 0)
 
 XXH32 выдаёт 32-bit hash. Совпавший hash помогает найти кандидата, но после него keys всё равно сравнивают полностью.
 
-Пример и операции: [hash\\xxhash\_modern\\XXH32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3120).
+Пример и операции: [hash\\xxhash\_modern\\XXH32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1427).
 
 <a id="reading-figure-4"></a>
 
@@ -1110,7 +1110,7 @@ hash\xxhash_modern\XXH32_reset(state 0)
 
 Reset начинает новый hash, а не добавляет bytes к предыдущему. Его код возврата проверяют до update.
 
-Пример и операции: [hash\\xxhash\_modern\\XXH32\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3131).
+Пример и операции: [hash\\xxhash\_modern\\XXH32\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1605).
 
 <a id="reading-figure-5"></a>
 
@@ -1136,7 +1136,7 @@ hash\xxhash_modern\XXH32_digest(state)
 
 После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его.
 
-Пример и операции: [hash\\xxhash\_modern\\XXH32\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3132) · [hash\\xxhash\_modern\\XXH32\_digest](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-3125).
+Пример и операции: [hash\\xxhash\_modern\\XXH32\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1621) · [hash\\xxhash\_modern\\XXH32\_digest](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2773).
 
 <a id="reading-figure-6"></a>
 

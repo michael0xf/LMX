@@ -255,7 +255,7 @@ archive\microtar\mtar_write_file_header(tar name 5)
 
 The header records the name and payload length. The number 5 describes file contents, not the complete archive size.
 
-Example and operations: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8257).
+Example and operations: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8122).
 
 <a id="reading-figure-4"></a>
 
@@ -275,7 +275,7 @@ archive\microtar\mtar_write_data(tar payload 5)
 
 On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello.
 
-Example and operations: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8255).
+Example and operations: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8136).
 
 <a id="reading-figure-5"></a>
 
@@ -299,7 +299,7 @@ archive\microtar\mtar_finalize(tar)
 
 Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps.
 
-Example and operations: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8246).
+Example and operations: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8201).
 
 <a id="reading-figure-6"></a>
 

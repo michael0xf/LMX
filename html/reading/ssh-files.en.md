@@ -332,7 +332,7 @@ net\ssh\libssh2\sftp_read(handle buffer 1024)
 
 A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API.
 
-Example and operations: [net\\ssh\\libssh2\\sftp\_read](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31648).
+Example and operations: [net\\ssh\\libssh2\\sftp\_read](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30770).
 
 <a id="reading-figure-4"></a>
 
@@ -352,7 +352,7 @@ net\ssh\libssh2\sftp_write(handle data size)
 
 A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write.
 
-Example and operations: [net\\ssh\\libssh2\\sftp\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31660).
+Example and operations: [net\\ssh\\libssh2\\sftp\_write](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-30712).
 
 <a id="reading-figure-5"></a>
 
@@ -376,7 +376,7 @@ net\ssh\libssh2\sftp_close_handle(handle)
 
 Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage.
 
-Example and operations: [net\\ssh\\libssh2\\sftp\_close\_handle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31637).
+Example and operations: [net\\ssh\\libssh2\\sftp\_close\_handle](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-31287).
 
 <a id="reading-figure-6"></a>
 

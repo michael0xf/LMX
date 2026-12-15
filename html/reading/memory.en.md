@@ -226,7 +226,7 @@ os\memory\tlsf\tlsf_malloc(pool 64)
 
 The result is a pointer, or null when space is unavailable. Check it before writing an object; the backing buffer must outlive the block.
 
-Example and operations: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5773).
+Example and operations: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5603).
 
 <a id="reading-figure-4"></a>
 
@@ -246,7 +246,7 @@ os\memory\tlsf\tlsf_block_size(block)
 
 The allocator may round the size. This number describes the allocated block; it does not tell how many meaningful elements the program has written.
 
-Example and operations: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5763).
+Example and operations: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5684).
 
 <a id="reading-figure-5"></a>
 
@@ -270,7 +270,7 @@ os\memory\tlsf\tlsf_free(pool block)
 
 After this call, the old pointer no longer permits reads or writes. A variable may still contain the address: releasing memory does not erase every copy.
 
-Example and operations: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5771).
+Example and operations: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5558).
 
 <a id="reading-figure-6"></a>
 

@@ -222,7 +222,7 @@ os\memory\tlsf\tlsf_malloc(pool 64)
 
 Результат — pointer или null при нехватке места. До проверки результата нельзя записывать объект; backing buffer должен жить дольше блока.
 
-Пример и операции: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5773).
+Пример и операции: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5603).
 
 <a id="reading-figure-4"></a>
 
@@ -242,7 +242,7 @@ os\memory\tlsf\tlsf_block_size(block)
 
 Allocator может округлять размер. Полученное число описывает выделенный блок; оно не сообщает, сколько осмысленных элементов программа уже записала.
 
-Пример и операции: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5763).
+Пример и операции: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5684).
 
 <a id="reading-figure-5"></a>
 
@@ -266,7 +266,7 @@ os\memory\tlsf\tlsf_free(pool block)
 
 После вызова прежний pointer больше не разрешает чтение или запись. Внешняя переменная может всё ещё хранить адрес: освобождение не стирает все его копии.
 
-Пример и операции: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5771).
+Пример и операции: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5558).
 
 <a id="reading-figure-6"></a>
 

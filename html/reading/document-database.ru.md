@@ -640,7 +640,7 @@ db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter op
 
 Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно.
 
-Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_collection\_find\_with\_opts](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-14249).
+Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_collection\_find\_with\_opts](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-5786).
 
 <a id="reading-figure-4"></a>
 
@@ -660,7 +660,7 @@ db\document\mongo_c_driver\mongoc_cursor_next(cursor document_out)
 
 True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy.
 
-Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_next](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-14285).
+Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_next](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-6077).
 
 <a id="reading-figure-5"></a>
 
@@ -684,7 +684,7 @@ db\document\mongo_c_driver\mongoc_cursor_error(cursor error)
 
 Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью.
 
-Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-14275).
+Пример и операции: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-6034).
 
 <a id="reading-figure-6"></a>
 

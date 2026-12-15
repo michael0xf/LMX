@@ -97,7 +97,7 @@ document\markup\md4c\md_html(source 6 output_callback userdata 0 0)
 
 MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.
 
-Пример и операции: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68141).
+Пример и операции: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68106).
 
 <a id="reading-figure-4"></a>
 
@@ -117,7 +117,7 @@ document\markup\md4c\md_html(source 8 output_callback userdata 0 0)
 
 Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.
 
-Пример и операции: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68141).
+Пример и операции: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68106).
 
 <a id="reading-figure-5"></a>
 
@@ -141,7 +141,7 @@ document\markup\md4c\md_parse(source source_size parser userdata)
 
 Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить.
 
-Пример и операции: [document\\markup\\md4c\\md\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68142).
+Пример и операции: [document\\markup\\md4c\\md\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68126).
 
 <a id="reading-figure-6"></a>
 

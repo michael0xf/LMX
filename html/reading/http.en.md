@@ -294,7 +294,7 @@ net\curl\curl_easy_init()
 
 A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing.
 
-Example and operations: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3555).
+Example and operations: [net\\curl\\curl\_easy\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3004).
 
 <a id="reading-figure-4"></a>
 
@@ -314,7 +314,7 @@ net\curl\curl_easy_perform(transfer)
 
 This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately.
 
-Example and operations: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3561).
+Example and operations: [net\\curl\\curl\_easy\_perform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3079).
 
 <a id="reading-figure-5"></a>
 
@@ -338,7 +338,7 @@ net\curl\curl_easy_cleanup(transfer)
 
 Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract.
 
-Example and operations: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3551).
+Example and operations: [net\\curl\\curl\_easy\_cleanup](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3104).
 
 <a id="reading-figure-6"></a>
 

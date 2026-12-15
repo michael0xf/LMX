@@ -251,7 +251,7 @@ archive\microtar\mtar_write_file_header(tar name 5)
 
 Header сохраняет имя и длину payload. Значение 5 относится к содержимому файла, а не ко всему размеру archive.
 
-Пример и операции: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8257).
+Пример и операции: [archive\\microtar\\mtar\_write\_file\_header](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8122).
 
 <a id="reading-figure-4"></a>
 
@@ -271,7 +271,7 @@ archive\microtar\mtar_write_data(tar payload 5)
 
 После успеха записано ровно заявленное содержимое. Tar дополняет запись до границы block; padding не является частью извлекаемого hello.
 
-Пример и операции: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8255).
+Пример и операции: [archive\\microtar\\mtar\_write\_data](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8136).
 
 <a id="reading-figure-5"></a>
 
@@ -295,7 +295,7 @@ archive\microtar\mtar_finalize(tar)
 
 Finalize добавляет завершающие blocks. Затем проверяют результат и отдельно закрывают handle; формирование конца archive и освобождение ресурса — разные шаги.
 
-Пример и операции: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8246).
+Пример и операции: [archive\\microtar\\mtar\_finalize](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8201).
 
 <a id="reading-figure-6"></a>
 

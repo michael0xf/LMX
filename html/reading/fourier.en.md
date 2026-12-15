@@ -2559,7 +2559,7 @@ while: i < 8
 
 Dividing by eight compensates for this KissFFT round-trip scaling.
 
-Example and operations: [kissfft-real-tone.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en#line-25) · [math\\transform\\kiss\_fftri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39186) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-326).
+Example and operations: [kissfft-real-tone.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fkissfft-real-tone.lm3&lang=en#line-25) · [math\\transform\\kiss\_fftri](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-39186) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
 
 <a id="reading-figure-5"></a>
 

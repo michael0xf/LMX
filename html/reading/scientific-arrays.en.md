@@ -110,7 +110,7 @@ document\netcdf\netcdf\nc_inq_varid(file_id name variable_out)
 
 Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention.
 
-Example and operations: [document\\netcdf\\netcdf\\nc\_inq\_varid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78470).
+Example and operations: [document\\netcdf\\netcdf\\nc\_inq\_varid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70887).
 
 <a id="reading-figure-4"></a>
 
@@ -130,7 +130,7 @@ document\netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output
 
 This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.
 
-Example and operations: [document\\netcdf\\netcdf\\nc\_get\_vara\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78358).
+Example and operations: [document\\netcdf\\netcdf\\nc\_get\_vara\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74020).
 
 <a id="reading-figure-5"></a>
 
@@ -154,7 +154,7 @@ document\netcdf\netcdf\nc_close(file_id)
 
 After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot.
 
-Example and operations: [document\\netcdf\\netcdf\\nc\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-78271).
+Example and operations: [document\\netcdf\\netcdf\\nc\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69762).
 
 <a id="reading-figure-6"></a>
 

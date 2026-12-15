@@ -1094,7 +1094,7 @@ hash\xxhash_modern\XXH32(data 3 0)
 
 XXH32 produces a 32-bit hash. A matching hash locates a candidate, but complete keys still need comparison.
 
-Example and operations: [hash\\xxhash\_modern\\XXH32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3120).
+Example and operations: [hash\\xxhash\_modern\\XXH32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-1427).
 
 <a id="reading-figure-4"></a>
 
@@ -1114,7 +1114,7 @@ hash\xxhash_modern\XXH32_reset(state 0)
 
 Reset starts a new hash instead of appending bytes to the previous one. Check its result before updating.
 
-Example and operations: [hash\\xxhash\_modern\\XXH32\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3131).
+Example and operations: [hash\\xxhash\_modern\\XXH32\_reset](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-1605).
 
 <a id="reading-figure-5"></a>
 
@@ -1140,7 +1140,7 @@ hash\xxhash_modern\XXH32_digest(state)
 
 After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does.
 
-Example and operations: [hash\\xxhash\_modern\\XXH32\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3132) · [hash\\xxhash\_modern\\XXH32\_digest](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-3125).
+Example and operations: [hash\\xxhash\_modern\\XXH32\_update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-1621) · [hash\\xxhash\_modern\\XXH32\_digest](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-2773).
 
 <a id="reading-figure-6"></a>
 

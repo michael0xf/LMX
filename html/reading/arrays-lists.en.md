@@ -726,7 +726,7 @@ text\search\libdivsufsort\divsufsort(text suffixes 6)
 
 On success, suffixes contains 5, 3, 1, 0, 4, 2: suffix positions in lexicographic order. Check the return code first.
 
-Example and operations: [text\\search\\libdivsufsort\\divsufsort](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9221).
+Example and operations: [text\\search\\libdivsufsort\\divsufsort](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8931).
 
 <a id="reading-figure-4"></a>
 
@@ -746,7 +746,7 @@ text\search\libdivsufsort\sufcheck(text suffixes 6 0)
 
 This checks the index against the text and its suffix ordering. Editing text does not automatically update the old index.
 
-Example and operations: [text\\search\\libdivsufsort\\sufcheck](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9231).
+Example and operations: [text\\search\\libdivsufsort\\sufcheck](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-8899).
 
 <a id="reading-figure-5"></a>
 
@@ -770,7 +770,7 @@ text\search\libdivsufsort\sa_search(text 6 pattern 3 suffixes 6 left)
 
 Two matching suffixes are adjacent in the index: ana and anana. Their original positions are 3 and 1; index order differs from text order.
 
-Example and operations: [text\\search\\libdivsufsort\\sa\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9227).
+Example and operations: [text\\search\\libdivsufsort\\sa\_search](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9141).
 
 <a id="reading-figure-6"></a>
 

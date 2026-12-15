@@ -644,7 +644,7 @@ db\document\mongo_c_driver\mongoc_collection_find_with_opts(collection filter op
 
 The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully.
 
-Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_collection\_find\_with\_opts](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-14249).
+Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_collection\_find\_with\_opts](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-5786).
 
 <a id="reading-figure-4"></a>
 
@@ -664,7 +664,7 @@ db\document\mongo_c_driver\mongoc_cursor_next(cursor document_out)
 
 True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy.
 
-Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_next](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-14285).
+Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_next](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6077).
 
 <a id="reading-figure-5"></a>
 
@@ -688,7 +688,7 @@ db\document\mongo_c_driver\mongoc_cursor_error(cursor error)
 
 No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed.
 
-Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-14275).
+Example and operations: [db\\document\\mongo\_c\_driver\\mongoc\_cursor\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-6034).
 
 <a id="reading-figure-6"></a>
 

@@ -350,7 +350,7 @@ os\thread\cute_sync\cute_unlock(mutex)
 
 These are the boundaries of a critical section, code protected by the lock. An empty pair changes nothing; every participant must follow the same protocol.
 
-Example and operations: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11042) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11063).
+Example and operations: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10743) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10755).
 
 <a id="reading-figure-4"></a>
 
@@ -370,7 +370,7 @@ os\thread\cute_sync\cute_atomic_add(counter 1)
 
 The call returns the old value 7 while counter becomes 8. This atomic operation is indivisible but does not include updating another variable in the same transaction.
 
-Example and operations: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11031).
+Example and operations: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10613).
 
 <a id="reading-figure-5"></a>
 
@@ -394,7 +394,7 @@ os\thread\cute_sync\cute_semaphore_post(available)
 
 A successful post returns 1 and adds a permit; 0 reports failure. The consumer separately calls wait to take a permit or wait; a coordinated protocol manages queue data.
 
-Example and operations: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11049).
+Example and operations: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10809).
 
 <a id="reading-figure-6"></a>
 

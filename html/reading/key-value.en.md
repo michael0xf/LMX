@@ -435,7 +435,7 @@ db\redis\hiredis\redisCommandArgv(connection 2 argv lengths)
 
 Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use.
 
-Example and operations: [db\\redis\\hiredis\\redisCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20376).
+Example and operations: [db\\redis\\hiredis\\redisCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18091).
 
 <a id="reading-figure-4"></a>
 
@@ -456,7 +456,7 @@ db\redis\hiredis\redisAppendCommandArgv(connection 2 second_argv second_lengths)
 
 After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction.
 
-Example and operations: [db\\redis\\hiredis\\redisAppendCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20351).
+Example and operations: [db\\redis\\hiredis\\redisAppendCommandArgv](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18076).
 
 <a id="reading-figure-5"></a>
 
@@ -480,7 +480,7 @@ db\redis\hiredis\redisGetReply(connection reply_out)
 
 On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use.
 
-Example and operations: [db\\redis\\hiredis\\redisGetReply](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-20403).
+Example and operations: [db\\redis\\hiredis\\redisGetReply](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-18171).
 
 <a id="reading-figure-6"></a>
 

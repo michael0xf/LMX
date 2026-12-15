@@ -169,7 +169,7 @@ crypto\monocypher\crypto_aead_lock(ciphertext tag key nonce header header_size p
 
 The call produces ciphertext and an authentication tag. The header is not encrypted, but altering it is detected when verifying the message.
 
-Example and operations: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26586).
+Example and operations: [crypto\\monocypher\\crypto\_aead\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26156).
 
 <a id="reading-figure-4"></a>
 
@@ -189,7 +189,7 @@ crypto\monocypher\crypto_aead_unlock(plaintext tag key nonce header header_size 
 
 A return value of 0 means verification succeeded. Otherwise reject the result rather than using plaintext as message data.
 
-Example and operations: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26588).
+Example and operations: [crypto\\monocypher\\crypto\_aead\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25959).
 
 <a id="reading-figure-5"></a>
 
@@ -213,7 +213,7 @@ crypto\monocypher\crypto_wipe(key 32)
 
 Wipe clears the specified buffer. Other key copies, if any, need their own lifetime management; clearing one region does not find them automatically.
 
-Example and operations: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26635).
+Example and operations: [crypto\\monocypher\\crypto\_wipe](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25697).
 
 <a id="reading-figure-6"></a>
 

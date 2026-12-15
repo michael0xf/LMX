@@ -666,7 +666,7 @@ document\pdf\pdfgen\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)
 
 Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream.
 
-Example and operations: [document\\pdf\\pdfgen\\pdf\_add\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97784).
+Example and operations: [document\\pdf\\pdfgen\\pdf\_add\_text](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97315).
 
 <a id="reading-figure-4"></a>
 
@@ -686,7 +686,7 @@ document\pdf\pdfgen\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)
 
 This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40.
 
-Example and operations: [document\\pdf\\pdfgen\\pdf\_add\_line](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97779).
+Example and operations: [document\\pdf\\pdfgen\\pdf\_add\_line](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97531).
 
 <a id="reading-figure-5"></a>
 
@@ -710,7 +710,7 @@ document\pdf\pdfgen\pdf_save(pdf filename)
 
 Check the save result. Successful file writing does not replace font, reading-order or print checks; release the document separately afterwards.
 
-Example and operations: [document\\pdf\\pdfgen\\pdf\_save](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97794).
+Example and operations: [document\\pdf\\pdfgen\\pdf\_save](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-97214).
 
 <a id="reading-figure-6"></a>
 

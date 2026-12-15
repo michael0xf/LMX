@@ -155,7 +155,7 @@ crypto\libsodium\crypto_auth(tag message length auth_key)
 
 Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.
 
-Пример и операции: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9219).
+Пример и операции: [crypto\\libsodium\\crypto\_auth](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-4082).
 
 <a id="reading-figure-4"></a>
 
@@ -175,7 +175,7 @@ crypto\libsodium\crypto_auth_verify(tag message length auth_key)
 
 0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.
 
-Пример и операции: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9251).
+Пример и операции: [crypto\\libsodium\\crypto\_auth\_verify](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-2478).
 
 <a id="reading-figure-5"></a>
 
@@ -199,7 +199,7 @@ crypto\libsodium\crypto_generichash(digest 32 message length hash_key 32)
 
 Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.
 
-Пример и операции: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-9384).
+Пример и операции: [crypto\\libsodium\\crypto\_generichash](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-5585).
 
 <a id="reading-figure-6"></a>
 

@@ -109,7 +109,7 @@ document\markup\ezxml\ezxml_child(root child_name)
 
 Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.
 
-Пример и операции: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67805).
+Пример и операции: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67649).
 
 <a id="reading-figure-4"></a>
 
@@ -129,7 +129,7 @@ document\markup\ezxml\ezxml_attr(moon attribute_name)
 
 Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.
 
-Пример и операции: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67804).
+Пример и операции: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67637).
 
 <a id="reading-figure-5"></a>
 
@@ -153,7 +153,7 @@ document\markup\ezxml\ezxml_error(root)
 
 Diagnostic объясняет проблему разбора. Пустая diagnostic string означает отсутствие parser error, но не подтверждает schema или бизнес-правила.
 
-Пример и операции: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67807).
+Пример и операции: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67593).
 
 <a id="reading-figure-6"></a>
 

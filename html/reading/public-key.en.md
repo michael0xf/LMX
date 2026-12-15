@@ -165,7 +165,7 @@ crypto\libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
 
 The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed.
 
-Example and operations: [crypto\\libsodium\\crypto\_sign\_seed\_keypair](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9755).
+Example and operations: [crypto\\libsodium\\crypto\_sign\_seed\_keypair](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4729).
 
 <a id="reading-figure-4"></a>
 
@@ -185,7 +185,7 @@ crypto\libsodium\crypto_sign_detached(signature signature_size message length se
 
 A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted.
 
-Example and operations: [crypto\\libsodium\\crypto\_sign\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9722).
+Example and operations: [crypto\\libsodium\\crypto\_sign\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5289).
 
 <a id="reading-figure-5"></a>
 
@@ -209,7 +209,7 @@ crypto\libsodium\crypto_sign_verify_detached(signature message length public_key
 
 0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy.
 
-Example and operations: [crypto\\libsodium\\crypto\_sign\_verify\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-9759).
+Example and operations: [crypto\\libsodium\\crypto\_sign\_verify\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2520).
 
 <a id="reading-figure-6"></a>
 

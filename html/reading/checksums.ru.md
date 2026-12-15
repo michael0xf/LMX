@@ -240,7 +240,7 @@ archive\zlib\adler32(1 data 4)
 
 Результат — checksum этих четырёх bytes. Продолжение получает этот результат как первый аргумент и следующие bytes как второй.
 
-Пример и операции: [archive\\zlib\\adler32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13380).
+Пример и операции: [archive\\zlib\\adler32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12433).
 
 <a id="reading-figure-4"></a>
 
@@ -260,7 +260,7 @@ archive\zlib\crc32(0 data 4)
 
 Здесь initial value отличается от Adler-32. Algorithm и параметры — часть checksum contract; одинаковая длина результата не делает algorithms взаимозаменяемыми.
 
-Пример и операции: [archive\\zlib\\crc32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13390).
+Пример и операции: [archive\\zlib\\crc32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12448).
 
 <a id="reading-figure-5"></a>
 
@@ -284,7 +284,7 @@ archive\zlib\crc32_combine(first_crc second_crc 2)
 
 Итог равен CRC-32 последовательности MOON. Нужны порядок частей и длина второй: простое XOR двух checksums не выполняет эту задачу.
 
-Пример и операции: [archive\\zlib\\crc32\_combine](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-13391).
+Пример и операции: [archive\\zlib\\crc32\_combine](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-12524).
 
 <a id="reading-figure-6"></a>
 

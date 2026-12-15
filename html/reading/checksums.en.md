@@ -244,7 +244,7 @@ archive\zlib\adler32(1 data 4)
 
 The result is the checksum of these four bytes. To continue, pass that result as the first argument and the next bytes as the second.
 
-Example and operations: [archive\\zlib\\adler32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13380).
+Example and operations: [archive\\zlib\\adler32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12433).
 
 <a id="reading-figure-4"></a>
 
@@ -264,7 +264,7 @@ archive\zlib\crc32(0 data 4)
 
 Its initial value differs from Adler-32. Algorithm and parameters belong to the checksum contract; equal result width does not make algorithms interchangeable.
 
-Example and operations: [archive\\zlib\\crc32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13390).
+Example and operations: [archive\\zlib\\crc32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12448).
 
 <a id="reading-figure-5"></a>
 
@@ -288,7 +288,7 @@ archive\zlib\crc32_combine(first_crc second_crc 2)
 
 The result equals CRC-32 of MOON. Part order and the second part’s length matter; simply XORing the two checksums does not perform this operation.
 
-Example and operations: [archive\\zlib\\crc32\_combine](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-13391).
+Example and operations: [archive\\zlib\\crc32\_combine](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12524).
 
 <a id="reading-figure-6"></a>
 

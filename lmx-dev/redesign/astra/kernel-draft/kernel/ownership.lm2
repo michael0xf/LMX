@@ -51,6 +51,9 @@ Ownership:
             @KernelRootFields:
                 into := (cast: (@KernelRootFields) destination\root\storage)
                 from := (cast: (@KernelRootFields) source\root\storage)
+            # before the chains are joined: an incoming spelling the accepting arena already names is replaced by its record, so one
+            # spelling record per text stays and a name compares by address (name_identity: attached fields)
+            Names\chain_attach\rewrite(destination into\names from\names)
             destination_source\append_chains(into\names from\names)
             destination_source\append_chains(into\native from\native)
             destination_source\append_reserves(into\reserves from\reserves)

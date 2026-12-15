@@ -52,6 +52,7 @@ CASES = {
     "names": "NamesCheck\\run",
     "conversions": "ConversionCheck\\run",
     "lexer": "LexerCheck\\run",
+    "literal_typed": "LiteralTypedCheck\\run",
     "parser_output": "ParserOutputCheck\\run",
     "parser_borrowed": "ParserOutputCheck\\borrowed_case\\run",
     "p0_right_tail": "P0RightTailCheck\\run",

@@ -57,6 +57,9 @@ Binding:
         args :int 5
         # the list of a declaration that is ONE cell: its first cell is the head of the TYPE, :T, and the cells after it are the value
         declared :int 6
+        # the body of a declaration group, `int: a b := 1`: a list whose expressions, as the general grouping cuts the stream of its atoms (an operation takes its
+        # immediate neighbours: a, (b := 1)), are its items, each a NAME it declares, bare or given a value after :=
+        grouped :int 7
     ---
     # what a Frame's head is, by its word
     receivers:
@@ -634,6 +637,12 @@ Binding:
                 walk\refusal\rule := "B6"
                 walk\refusal\slot := slot
                 return: 1
+            # a field of a declaration group that begins an expression of it declares the NAME it is: one that is no word, and no Structure of its own that a comma
+            # ended, declares nothing (B6); `int: x 5` is the NAME x and the item 5
+            if: top\class = Binding\classes\grouped && top\prev != Operand\class\operation && kind != Printer\field\atom && kind != Printer\field\group
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
             # the first cell of a declaration that is ONE cell is the head of its TYPE, :T: it is no word of the program, and the TYPE it names is told as that of a
             # TYPE Frame is
             if: top\class = Binding\classes\declared && top\count = 1U
@@ -715,6 +724,11 @@ Binding:
         word:
             arena :@KernelArena walk\arena
             name :@KernelLmx Names\arena_slot\lookup(arena slot)
+            # an atom that begins an expression of a declaration group is the NAME it declares, bound where it stands
+            if: top\class = Binding\classes\grouped && top\prev != Operand\class\operation
+                at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+                if: Binding\walk_container_at_coded_to_int\declares(walk top\list at walk\coded) = 1
+                    return: item()
             if: top\class = Binding\classes\declaring && top\count = 1U
                 return: named()
             # a receiver that reads its arguments as they come, written bare, is no reference
@@ -1028,6 +1042,37 @@ Binding:
             if: outcome != 0
                 return: outcome
             return: absent()
+        # a TYPE: the Frame is a declaration group, one name or several, each bare or given a value (`int: a b c := 1` is a, b, (c := 1) by the general grouping
+        # of the expressions, `a b c + e f g h` being a b (c + e) f g h: an operation takes its immediate neighbours only). Its body is read as a list of class grouped, whose NAMEs are bound where they stand (item). The
+        # Frame itself is logged as the declaration it is, at its own slot, as a TYPE Frame always was: the writers of L1 ask the log whether a cell is one (a door
+        # TYPE is no system TYPE). A TYPE with no argument names nothing: B6
+        named_group:
+            arena :@KernelArena walk\arena
+            body :@KernelLmx (cast: (@KernelLmx) slot@)
+            if: Binding\arena_list_at_to_size_t\after(arena body 0U) >= length(body)
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
+            walk\kind := Binding\denotes\variable
+            walk\place := Binding\stands\input
+            if: walk\coded != 0
+                walk\place := Binding\stands\local
+            walk\slot := slot
+            walk\container := top\list
+            if: Binding\walk_slot_int_to_int\bound(walk slot Binding\nouns\declaration) = 0
+                return: -1
+            Binding\walk_top_list_to_int\push(walk top body Binding\classes\grouped 0 Binding\openings\frame)
+            walk\push_yields := 0
+            return: 0
+        # the NAME of an item of a declaration group, an atom that begins an expression of its list: bound at the atom like a record, and a value for the
+        # grouping, which makes of it the operand of the := that may follow
+        item:
+            arena :@KernelArena walk\arena
+            at :size_t Binding\arena_list_slot_to_size_t\index(arena top\list slot)
+            outcome :int Binding\walk_container_at_to_int\declare(walk top\list at)
+            if: outcome != 0
+                return: outcome
+            return: value()
         # a group: a Structure of its own, an expression that a comma ends, the fields of which are read as those of the list it is in, a
         # group among the actuals of a call being one of them
         grouped:
@@ -1035,6 +1080,9 @@ Binding:
             class :int Binding\classes\plain
             if: top\class = Binding\classes\actuals
                 class := Binding\classes\actuals
+            # an item of a declaration group that a comma ended is a Structure of its own, read as the group is: its first field is its NAME
+            if: top\class = Binding\classes\grouped && top\prev != Operand\class\operation
+                class := Binding\classes\grouped
             # the group that ends a free square whose first field is a sign holds the arguments of the operation the square names
             if: top\squared = 1 && top\operating = 1 && top\count = 2U && Binding\arena_list_at_to_size_t\after(arena top\list top\next) >= length(top\list)
                 class := Binding\classes\args
@@ -1133,7 +1181,7 @@ Binding:
             if: top\members != 0 && Printer\arena_name_word\equals(arena head "required") != 0
                 return: absent()
             if: top\members != 0 && receiver = Binding\receivers\structure && Operand\arena_data_name_to_int\computed(arena top\list head) != 0
-                return: declaring()
+                return: named_group()
             if: top\members != 0 && receiver = Binding\receivers\structure
                 # in the role of DATA a Structure of the program stays data, and its name is of the portable form (S9)
                 if: Printer\arena_name\composite(arena head) = 0 && Binding\arena_name_to_int\portable(arena head) = 0
@@ -1142,7 +1190,7 @@ Binding:
                     return: 1
                 return: absent()
             if: receiver = Binding\receivers\declaring
-                return: declaring()
+                return: named_group()
             if: receiver = Binding\receivers\modifier
                 return: modifying()
             if: receiver = Binding\receivers\platform
@@ -1664,6 +1712,14 @@ Binding:
                 sign :size_t Binding\arena_list_at_to_size_t\after(arena container at + 1U)
                 if: sign + 1U < length(container) && Printer\arena_place\field(arena slots + sign) = Printer\field\atom && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + sign) "::") != 0
                     return: 3
+                # a NAME of a declaration group: an atom that begins an expression of the list of a group
+                if: Binding\walk_container_to_lmx\group_head(walk container) != 0 && Binding\walk_container_at_item_to_int\start(walk container at) != 0
+                    return: 1
+                return: 0
+            # an item of a declaration group that a comma ended, a Structure of its own, holds a NAME: like a modifier, its body declares
+            if: kind = Printer\field\group
+                if: Binding\walk_container_to_lmx\group_head(walk container) != 0 && Binding\walk_container_at_item_to_int\start(walk container at) != 0
+                    return: 4
                 return: 0
             if: kind != Printer\field\frame
                 return: 0
@@ -1674,6 +1730,9 @@ Binding:
             if: receiver = Binding\receivers\plain
                 return: 0
             if: receiver = Binding\receivers\modifier
+                return: 4
+            # a TYPE written as a group declares the NAMEs of its body, which a scan of it reaches as it does those of a modifier
+            if: Binding\walk_container_at_item_to_int\grouping(walk container at) != 0
                 return: 4
             if: Binding\walk_container_at_to_int\typed(walk container at) != 0
                 return: 1
@@ -1769,6 +1828,78 @@ Binding:
             if: name >= length(body)
                 return: 0
             return: Names\arena_slot\lookup(arena (cast: (@@) body\storage) + name)
+    ---
+    walk_container_at_item_to_int:
+        walk :@BindingWalk
+        container :@KernelLmx
+        at :size_t
+        return: int
+        # whether the Frame at at of container is a declaration group: its head is a TYPE, or it names a descriptor variable of the DATA it stands in
+        grouping:
+            arena :@KernelArena walk\arena
+            place :@@ ((cast: (@@) container\storage) + at)
+            if: Printer\arena_place\field(arena place) != Printer\field\frame
+                return: 0
+            head :@KernelLmx Names\arena_slot\lookup(arena place)
+            if: head = 0
+                return: 0
+            if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                return: 1
+            if: at != 0U && Operand\arena_data_name_to_int\computed(arena container head) != 0
+                return: 1
+            return: 0
+        # whether the field at at of container begins an expression of it. This is the general grouping of the expressions (Expression), not a rule of declarations:
+        # a stream of atoms is cut into expressions, an operation takes its immediate neighbours only (the author: «"+" съедает только непосредственных
+        # соседей»), so `a b c + e f g h` is a b (c + e) f g h; a value after a value begins the next expression and a sign leaves the field after it to the
+        # expression it is in. `int: a b c := 1` is a, b, (c := 1) for the same reason, and `int: a := 1 c b := 3` is (a := 1), c, (b := 3)
+        start:
+            arena :@KernelArena walk\arena
+            slots :@@ (cast: (@@) container\storage)
+            prev :int Operand\class\absent
+            i :size_t 0U
+            while: i < at && i < length(container)
+                if: Binding\arena_place_to_int\skipped(arena slots + i) = 0
+                    prev := Operand\class\value
+                    if: Printer\arena_place\field(arena slots + i) = Printer\field\atom && Printer\arena_place\operator(arena slots + i) != 0
+                        prev := Operand\class\operation
+                i := i + 1U
+            if: prev = Operand\class\operation
+                return: 0
+            return: 1
+    ---
+    walk_container_to_lmx:
+        walk :@BindingWalk
+        container :@KernelLmx
+        return: @KernelLmx
+        # the head of the TYPE of the declaration group that container is the body of: the name of its Frame where that is a TYPE (or names a descriptor variable
+        # of the DATA it stands in), or, for a Structure of its own that begins an expression of such a body (an item that a comma ended), that of the body it
+        # stands in; 0 where container is neither
+        group_head:
+            arena :@KernelArena walk\arena
+            if: container = 0
+                return: 0
+            here :@KernelLmx container
+            head :@KernelLmx Names\arena_address\lookup(arena here)
+            if: head = 0
+                up :@KernelLmx here\parent
+                if: up = 0
+                    return: 0
+                slots :@@ (cast: (@@) up\storage)
+                i :size_t 0U
+                while: i < length(up) && (cast: (@KernelLmx) slots[i]) != here
+                    i := i + 1U
+                if: i >= length(up) || Binding\walk_container_at_item_to_int\start(walk up i) = 0
+                    return: 0
+                here := up
+                head := Names\arena_address\lookup(arena here)
+                if: head = 0
+                    return: 0
+            if: Binding\walk_name_to_int\receiver(walk head) = Binding\receivers\declaring
+                return: head
+            outer :@KernelLmx here\parent
+            if: outer != 0 && Operand\arena_data_name_to_int\computed(arena outer head) != 0
+                return: head
+            return: 0
     ---
     walk_container_from_past_to_int:
         walk :@BindingWalk
@@ -2133,14 +2264,17 @@ Binding:
             field :int Printer\arena_place\field(arena slot)
             if: field = Printer\field\record
                 return: Binding\walk_type_to_int\shape(walk Records\value\type_of((cast: (@byte) slot@)))
-            if: field != Printer\field\frame && field != Printer\field\declaration
+            if: field != Printer\field\frame && field != Printer\field\declaration && field != Printer\field\atom
                 return: 0
             head :@KernelLmx 0
+            if: field = Printer\field\atom
+                # the NAME of a declaration group is declared with the TYPE the group is headed by
+                head := Binding\walk_container_to_lmx\group_head(walk walk\container)
             if: field = Printer\field\declaration
                 # the head of the TYPE of a declaration of ONE cell, the colon taken off, by the shared reader
                 declared_name :@KernelLmx 0
                 head := Builder\arena_place_declared_to_ref_lmx\head(arena slot @declared_name)
-            else:
+            if: field = Printer\field\frame
                 # a TYPE written as a path, @Name\Name: x, is no TYPE that its Frame names alone: path reads it
                 if: walk\container != 0
                     at :size_t Binding\arena_list_slot_to_size_t\index(arena walk\container slot)

@@ -1,6 +1,6 @@
 == input 63 72 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
         return: x
@@ -10,7 +10,7 @@ name x -> variable input 0 0
 probe:
     return: int
     run:
-        int: y 2
+        y :int 2
         return: y
 declaration y :int 2 -> variable local 0 1 0
 name y -> variable local 0 1 0
@@ -19,28 +19,28 @@ probe:
     return: int
     run:
         return: y
-        int: y 2
+        y :int 2
 refused B1 0 1 0 0
 == data_after_method 71 80 0
 probe:
     return: int
     run:
         return: later
-    int: later 5
+    later :int 5
 declaration later :int 5 -> variable input 0 2
 name later -> variable input 0 2
 == data_forward 80 17 0
 probe:
-    int: a b + 1
-    int: b 2
+    a :int b + 1
+    b :int 2
     return: int
     run:
         return: a
 refused B1 0 0 1
 == data_backward 80 140 0
 probe:
-    int: a 1
-    int: b a + 1
+    a :int 1
+    b :int a + 1
     return: int
     run:
         return: b
@@ -50,10 +50,10 @@ name a -> variable input 0 0
 name b -> variable input 0 1
 == shadow 80 119 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
-        int: x 2
+        x :int 2
         return: x
 declaration x :int 1 -> variable input 0 0
 declaration x :int 2 -> variable local 0 2 0
@@ -62,13 +62,13 @@ name x -> variable local 0 2 0
 probe:
     return: int
     run:
-        int: x 1
-        int: x 2
+        x :int 1
+        x :int 2
         return: x
 refused B4 0 1 1
 == module_before 74 26 0
 Other:
-    int: k 1
+    k :int 1
 probe:
     return: int
     run:
@@ -80,7 +80,7 @@ probe:
     run:
         return: Later
 Later:
-    int: k 1
+    k :int 1
 name Later -> structure 1
 == type_word 60 40 0
 probe:
@@ -93,7 +93,7 @@ name int -> type
 probe:
     return: int
     run:
-        int: r 0
+        r :int 0
         r := c.errno
 declaration r :int 0 -> variable local 0 1 0
 name r -> variable local 0 1 0
@@ -116,7 +116,7 @@ call sizeof: -> system
 name Rec -> type 0 0
 == modifier 79 85 0
 probe:
-    const: int: limit 10
+    const: limit :int 10
     return: int
     run:
         return: limit
@@ -124,8 +124,8 @@ declaration limit :int 10 -> variable input 0 0 0
 name limit -> variable input 0 0 0
 == duplicate_data 76 19 0
 probe:
-    int: x 1
-    int: x 2
+    x :int 1
+    x :int 2
     return: int
     run:
         return: x
@@ -133,7 +133,7 @@ refused B5 0 3 0 0
 == member_structure_bare_in_code 111 19 0
 probe:
     s:
-        int: f 1
+        f :int 1
         f:
             return: int
     return: int
@@ -145,14 +145,14 @@ probe:
     return: int
     run:
         if: 1
-            int: z 1
+            z :int 1
         return: z
 refused B1 0 1 1 0
 == block_outer 85 76 0
 probe:
     return: int
     run:
-        int: z 1
+        z :int 1
         if: 1
             return: z
 declaration z :int 1 -> variable local 0 1 0
@@ -163,15 +163,15 @@ probe:
     run:
         if: 1
             return: z
-        int: z 1
+        z :int 1
 refused B1 0 1 0 1 0 0
 == shadow_block 106 129 0
 probe:
     return: int
     run:
-        int: x 1
+        x :int 1
         if: 1
-            int: x 2
+            x :int 2
             return: x
 declaration x :int 1 -> variable local 0 1 0
 declaration x :int 2 -> variable local 0 1 1 1 0
@@ -180,7 +180,7 @@ name x -> variable local 0 1 1 1 0
 probe:
     return: int
     run:
-        const: int: y 3
+        const: y :int 3
         return: y
 declaration y :int 3 -> variable local 0 1 0 0
 name y -> variable local 0 1 0 0
@@ -195,14 +195,14 @@ call sizeof: -> system
 name Pair -> type 0 0
 == group_variable 96 34 0
 Outer:
-    int: shared 1
+    shared :int 1
     probe:
         return: int
         run:
             return: shared
 name shared -> variable group 0 0
 == module_variable 59 28 0
-int: g 7
+g :int 7
 probe:
     return: int
     run:
@@ -215,7 +215,7 @@ Calls:
     Body:
         int: m
 probe:
-    int: x 1
+    x :int 1
     @Calls\Host: entry
     return: int
     run:
@@ -230,10 +230,10 @@ name @x -> variable input 1 0
 name entry -> variable input 1 3
 == pointer_word 82 146 0
 probe:
-    int: x 1
+    x :int 1
     return: int
     run:
-        @int: p @x
+        p :@int @x
         return: p
 declaration x :int 1 -> variable input 0 0
 declaration @int: -> variable local 0 2 0
@@ -241,8 +241,8 @@ name @x -> variable input 0 0
 name p -> variable local 0 2 0
 == labels 141 186 0
 probe:
-    int: p 1
-    int: q 2
+    p :int 1
+    q :int 2
     f:
         int: a
         int: b
@@ -263,7 +263,7 @@ layout:
 probe:
     return: int
     run:
-        c.timespec: spec sys\c\zero(c.timespec)
+        spec :c.timespec sys\c\zero(c.timespec)
         spec\tv_sec := 1
         return: 0
 declaration c.timespec: -> variable local 1 1 0
@@ -273,7 +273,7 @@ name spec -> variable local 1 1 0
 name tv_sec -> variable field 0 0 1
 == label 105 112 0
 probe:
-    int: p 1
+    p :int 1
     f:
         int: a
         return: int
@@ -286,7 +286,7 @@ name p -> variable input 0 0
 == path_structure 84 59 0
 probe:
     inner:
-        int: a 1
+        a :int 1
     return: int
     run:
         return: inner\a
@@ -356,7 +356,7 @@ probe:
 refused B2 1 2 0 2
 == path_scalar 72 19 0
 probe:
-    int: d 1
+    d :int 1
     return: int
     run:
         return: d\anything
@@ -523,7 +523,7 @@ probe:
             return: int
         f:
             return: int
-    int: k 1
+    k :int 1
     return: int
     run:
         return: s\[k]f
@@ -534,14 +534,14 @@ name k -> variable input 0 1
 == path_occurrence_structure_beyond 236 19 0
 probe:
     D:
-        int: field 10
-        int: a 100
-        int: field 20
-        int: field 30
-        int: b 200
-        int: field 40
-        int: field 50
-        int: field 60
+        field :int 10
+        a :int 100
+        field :int 20
+        field :int 30
+        b :int 200
+        field :int 40
+        field :int 50
+        field :int 60
     return: int
     run:
         return: D\[6]field
@@ -587,7 +587,7 @@ probe:
             default:
                 ms:
                     return: int
-    int: v 1
+    v :int 1
     return: int
     run:
         sys\changeParent(v v)
@@ -643,7 +643,7 @@ probe:
             return: int
     return: int
     run:
-        int: x 0
+        x :int 0
         g\h(1)
         x := g\h()
 declaration x :int 0 -> variable local 0 2 0
@@ -677,7 +677,7 @@ probe:
 refused B1 0 1 0
 == call_number 58 17 0
 probe:
-    int: v 5
+    v :int 5
     return: int
     run:
         v(1)
@@ -729,7 +729,7 @@ probe:
     @Rec: fields
     return: int
     run:
-        @lmx: held (cast: (@lmx) \fields\entries)
+        held :@lmx (cast: (@lmx) \fields\entries)
 declaration @Rec: -> variable input 1 0
 declaration @lmx: -> variable local 1 2 0
 call cast: -> system
@@ -740,7 +740,7 @@ name entries -> variable field 0 0 0
 probe:
     return: int
     run:
-        @lmx: held (cast: (@lmx) \nothere\entries)
+        held :@lmx (cast: (@lmx) \nothere\entries)
 refused B1 0 1 0 1 0 2
 == outside_call 47 17 0
 probe:
@@ -766,9 +766,9 @@ probe:
     run:
         os:
             win:
-                int: z 1
+                z :int 1
             default:
-                int: z 2
+                z :int 2
         return: z
 os -> branch 0 1 0 0
 declaration z :int 1 -> variable local 0 1 0 0 0
@@ -779,9 +779,9 @@ probe:
     run:
         os:
             win:
-                int: z 1
+                z :int 1
             default:
-                int: z 2
+                z :int 2
         return: z
 os -> branch 0 1 0 1
 declaration z :int 2 -> variable local 0 1 0 1 0
@@ -792,7 +792,7 @@ probe:
     run:
         os:
             win:
-                int: z 1
+                z :int 1
             default:
                 nothere(1)
         return: z
@@ -813,7 +813,7 @@ probe:
     run:
         os:
             win:
-                int: z 1
+                z :int 1
 refused B8 0 1 0
 == os_repeated 128 19 3
 probe:
@@ -821,9 +821,9 @@ probe:
     run:
         os:
             win:
-                int: z 1
+                z :int 1
             win:
-                int: z 2
+                z :int 2
 refused B8 0 1 0 1
 win== os_bare_branch 106 19 3
 probe:
@@ -831,7 +831,7 @@ probe:
     run:
         os:
             win:
-                int: z 1
+                z :int 1
             default
 refused B8 0 1 0 1
 win== os_member 214 64 3
@@ -879,7 +879,7 @@ call add: -> method 0 0 3 formals a b returns
 == formals_modifier 137 66 0
 probe:
     adder:
-        const: int: a 1
+        const: a :int 1
         int: b
         add:
             return: a
@@ -936,8 +936,8 @@ alias Fun -> type 0 7
 alias Pair -> type 0 12
 == self_in_data 82 137 0
 probe:
-    int: v probe\w
-    int: w 2
+    v :int probe\w
+    w :int 2
     return: int
     run:
         return: 0
@@ -1038,7 +1038,7 @@ call add: -> variable field 0 3 0 formals a b returns
 probe:
     return: int
     run:
-        int: a 0
+        a :int 0
         return: a[1]
 declaration a :int 0 -> variable local 0 1 0
 index a[] -> variable local 0 1 0
@@ -1050,7 +1050,7 @@ probe:
 refused B1 0 1 0 0
 == head_square_word 63 116 0
 probe:
-    int: k 3
+    k :int 3
     return: int
     run:
         [k]int: z
@@ -1071,7 +1071,7 @@ probe:
 refused B1 0 1 0
 == head_square_group 69 122 0
 probe:
-    int: k 3
+    k :int 3
     return: int
     run:
         [(k + 1)]int: z
@@ -1080,7 +1080,7 @@ name k -> variable input 0 0
 declaration [(k + 1)]int: -> variable local 0 2 0
 == head_square_two_axes 66 119 0
 probe:
-    int: k 3
+    k :int 3
     return: int
     run:
         [k][2]int: z
@@ -1104,7 +1104,7 @@ frame lo: -> method 0 0
 declaration [lo()]int: -> variable local 0 2 0
 == head_square_in_data 79 114 0
 probe:
-    int: k 3
+    k :int 3
     [k]int: arr
     return: int
     run:
@@ -1115,7 +1115,7 @@ declaration [k]int: -> variable input 0 1
 == head_square_forward 79 15 0
 probe:
     [k]int: arr
-    int: k 3
+    k :int 3
     return: int
     run:
         return: 0
@@ -1126,7 +1126,7 @@ probe:
         return: int
     return: int
     run:
-        int: v 0
+        v :int 0
         return: v[lo(): 2]
 declaration v :int 0 -> variable local 0 2 0
 index v[] -> variable local 0 2 0
@@ -1135,14 +1135,14 @@ frame lo: -> method 0 0
 probe:
     return: int
     run:
-        int: v 0
+        v :int 0
         return: v[nothere(): 2]
 refused B1 0 1 1 0 0
 == frame_value_head 94 221 0
 probe:
-    int: a 1
-    int: b 2
-    int: v 3
+    a :int 1
+    b :int 2
+    v :int 3
     return: int
     run:
         return: v[a:b]
@@ -1154,8 +1154,8 @@ frame a: -> variable input 0 0
 name b -> variable input 0 1
 == square_operation_sign_frame 87 144 0
 probe:
-    int: a 1
-    int: b 2
+    a :int 1
+    b :int 2
     return: int
     run:
         return: a [*: 1:0] b
@@ -1165,9 +1165,9 @@ name a -> variable input 0 0
 name b -> variable input 0 1
 == square_operation_settings 117 220 0
 probe:
-    int: a 1
-    int: b 2
-    int: min 3
+    a :int 1
+    b :int 2
+    min :int 3
     return: int
     run:
         return: a [+: 1:0; reduce := min] b
@@ -1179,8 +1179,8 @@ name min -> variable input 0 2
 name b -> variable input 0 1
 == square_operation_group 87 144 0
 probe:
-    int: a 1
-    int: b 2
+    a :int 1
+    b :int 2
     return: int
     run:
         return: a [*(1:0)] b
@@ -1190,7 +1190,7 @@ name a -> variable input 0 0
 name b -> variable input 0 1
 == square_operation_as_extent 70 18 0
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
         [*: 1:0]int: z a
@@ -1279,7 +1279,7 @@ Percent:
     operatorPriority: "+"
     int: last
     addPercent:
-        int: n 1
+        n :int 1
 probe:
     return: int
     run:
@@ -1302,10 +1302,10 @@ declaration right :int -> variable input 0 2
 name plus -> structure 0 4
 == declaration_initializer_deref 81 144 0
 probe:
-    int: q 5
+    q :int 5
     return: int
     run:
-        int: z \q
+        z :int \q
         return: z
 declaration q :int 5 -> variable input 0 0
 declaration int: -> variable local 0 2 0
@@ -1315,7 +1315,7 @@ name z -> variable local 0 2 0
 probe:
     return: int
     run:
-        int: test 1
+        test :int 1
         return: test
 declaration test :int 1 -> variable local 0 1 0
 name test -> variable local 0 1 0
@@ -1325,10 +1325,10 @@ API:
     Host:
         int: b
 probe:
-    int: v 1
+    v :int 1
     return: int
     run:
-        int: z (cast: (@API\Host) \v)
+        z :int (cast: (@API\Host) \v)
 declaration v :int 1 -> variable input 1 0
 declaration int: -> variable local 1 2 0
 call cast: -> system
@@ -1359,13 +1359,13 @@ API:
 probe:
     return: int
     run:
-        @int: p (cast: (@API) 0)
+        p :@int (cast: (@API) 0)
 declaration @int: -> variable local 1 1 0
 call cast: -> system
 name @API -> type 0
 == if_args 85 101 0
 probe:
-    int: a 1
+    a :int 1
     return: int
     run:
         if: a = 1
@@ -1400,10 +1400,10 @@ layout:
 probe:
     return: int
     run:
-        c.timespec: spec sys\c\zero(c.timespec)
-        size_t: width sizeof(c.timespec)
-        size_t: bound sys\alignof(c.timespec)
-        size_t: value sys\c\zero(c.timespec)
+        spec :c.timespec sys\c\zero(c.timespec)
+        width :size_t sizeof(c.timespec)
+        bound :size_t sys\alignof(c.timespec)
+        value :size_t sys\c\zero(c.timespec)
         return: 0
 declaration c.timespec: -> variable local 1 1 0
 name sys -> system
@@ -1419,7 +1419,7 @@ name sys -> system
 name c.timespec -> type 0 0
 == sys_first_argument_is_a_type 185 188 0
 Rec:
-    int: m 1
+    m :int 1
 probe:
     return: int
     run:
@@ -1441,7 +1441,7 @@ call sizeof: -> system
 name Rec -> type 0
 == sys_callback_second_argument_is_a_value 91 120 0
 probe:
-    int: v 1
+    v :int 1
     return: int
     run:
         sys\c\callback(v v)
@@ -1644,7 +1644,7 @@ call length: -> system
 name values -> variable local 1 1 0
 == sys_dotted_first_argument_is_a_type 185 241 0
 Rec:
-    int: m 1
+    m :int 1
 probe:
     return: int
     run:
@@ -1673,9 +1673,9 @@ probe:
     return: int
     run:
         c.timespec: spec sys.c\zero(c.timespec)
-        size_t: width sizeof(c.timespec)
-        size_t: bound sys.alignof(c.timespec)
-        size_t: value sys.c\zero(c.timespec)
+        width :size_t sizeof(c.timespec)
+        bound :size_t sys.alignof(c.timespec)
+        value :size_t sys.c\zero(c.timespec)
         return: 0
 declaration c.timespec: -> variable local 1 1 0
 name sys.c -> system 1 1 0 1
@@ -1703,3 +1703,152 @@ probe:
         sys.c\typo(1)
         return: 0
 refused B2 0 1 2
+== group_data_bare 84 12 0
+probe:
+    int: p q
+    return: int
+    run:
+        n :int p + q
+        return: 0
+PLACEHOLDER
+== group_data_values 95 12 0
+probe:
+    int: p := 1, q := 2
+    return: int
+    run:
+        n :int p + q
+        return: 0
+PLACEHOLDER
+== group_code_values 105 12 0
+probe:
+    return: int
+    run:
+        size_t: a := 1, b := 2
+        n :size_t a + b
+        return: 0
+PLACEHOLDER
+== group_code_bare_then_value 99 12 0
+probe:
+    return: int
+    run:
+        int: a b c := 1
+        n :int a + b + c
+        return: 0
+PLACEHOLDER
+== group_computed_chain 125 12 0
+probe:
+    int: base := 2
+    return: int
+    run:
+        int: a := base + 1, b := a + 1
+        n :int b
+        return: 0
+PLACEHOLDER
+== group_flat_two_values 98 12 0
+probe:
+    return: int
+    run:
+        int: a := 1 b := a + 1
+        n :int b
+        return: 0
+PLACEHOLDER
+== group_neighbours_only 104 12 0
+probe:
+    return: int
+    run:
+        int: a := 1 c b := 3
+        n :int a + c + b
+        return: 0
+PLACEHOLDER
+== group_one_name 91 12 0
+probe:
+    return: int
+    run:
+        int: x := 5
+        n :int x + 1
+        return: 0
+PLACEHOLDER
+== group_flat_value_refused 67 12 0
+probe:
+    return: int
+    run:
+        int: x 5
+        return: 0
+PLACEHOLDER
+== group_duplicate_code 67 12 0
+probe:
+    return: int
+    run:
+        int: a a
+        return: 0
+PLACEHOLDER
+== group_use_before_place 87 12 0
+probe:
+    return: int
+    run:
+        n :int a
+        int: a := 1
+        return: 0
+PLACEHOLDER
+== group_unknown_word_in_value 76 12 0
+probe:
+    return: int
+    run:
+        int: a := missing
+        return: 0
+PLACEHOLDER
+== group_pointer_bare 88 12 0
+probe:
+    return: int
+    run:
+        @char: p q
+        n :@char p
+        return: 0
+PLACEHOLDER
+== group_parenthesised_items 102 12 0
+probe:
+    return: int
+    run:
+        int: (a := 1) (b := 2)
+        n :int a + b
+        return: 0
+PLACEHOLDER
+== group_item_is_a_call 68 12 0
+probe:
+    return: int
+    run:
+        int: f(x)
+        return: 0
+PLACEHOLDER
+== group_value_in_parentheses 93 12 0
+probe:
+    return: int
+    run:
+        int: a := (1 + 2)
+        n :int a
+        return: 0
+PLACEHOLDER
+== group_left_side_not_a_name 87 12 0
+probe:
+    b :int 1
+    return: int
+    run:
+        int: a + b := 1
+        return: 0
+PLACEHOLDER
+== group_empty 63 12 0
+probe:
+    return: int
+    run:
+        int:
+        return: 0
+PLACEHOLDER
+== group_after_a_group_in_data 103 12 0
+probe:
+    int: p := 1
+    int: q := p + 1
+    return: int
+    run:
+        n :int q
+        return: 0
+PLACEHOLDER

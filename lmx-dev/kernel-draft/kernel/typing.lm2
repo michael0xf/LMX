@@ -637,13 +637,14 @@ Typing:
                 made\type := written
                 return: 0
             head :@KernelLmx 0
+            if: field = Printer\field\atom
+                # the NAME of a declaration group is of the TYPE the group is headed by
+                head := Binding\walk_container_to_lmx\group_head(binding container)
             if: field = Printer\field\declaration
                 # the TYPE of a declaration of ONE cell is the head of its first cell, the colon taken off, by the shared reader; the name of the cell is the variable's
                 spelled_name :@KernelLmx 0
                 head := Builder\arena_place_declared_to_ref_lmx\head(arena slot @spelled_name)
-            else:
-                if: field != Printer\field\frame
-                    return: 0
+            if: field = Printer\field\frame
                 head := Names\arena_slot\lookup(arena slot)
             if: head = 0
                 return: 0

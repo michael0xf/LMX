@@ -72,6 +72,60 @@ NameIdentityCheck:
             if: Ownership\arena\release(parent) != 0
                 return: 30
             return: 0
+    # Attach keeps one spelling record per text: after two children named "name" join the accepting arena, it holds one self-row for
+    # the text, both fields compare equal by address with intern(parent, "name"), and a collection keeps both names found by address.
+    check_attached_once:
+        return: int
+        canonical :@KernelArena
+        body:
+            parent :@KernelArena arena_plain\plain(canonical)
+            child_a :@KernelArena arena_plain\plain(canonical)
+            child_b :@KernelArena arena_plain\plain(canonical)
+            if: parent = 0 || child_a = 0 || child_b = 0
+                return: 81
+            data_a :@KernelLmx Graph\arena_parent_count\create(child_a 0 2U)
+            data_b :@KernelLmx Graph\arena_parent_count\create(child_b 0 2U)
+            if: data_a = 0 || data_b = 0
+                return: 82
+            slots_a :@@ (cast: (@@) data_a\storage)
+            slots_b :@@ (cast: (@@) data_b\storage)
+            if: Names\arena_slot_bytes_count\bind(child_a @slots_a[0] "name" 4U) != 0 || Names\arena_slot_bytes_count\bind(child_b @slots_b[0] "name" 4U) != 0
+                return: 83
+            if: Ownership\destination_source_to_int\attach(parent child_a) != 0 || Ownership\destination_source_to_int\attach(parent child_b) != 0
+                return: 84
+            name_p :@KernelLmx Names\arena_bytes_count\intern(parent "name" 4U)
+            if: name_p = 0
+                return: 85
+            roots :@KernelRootFields (cast: (@KernelRootFields) parent\root\storage)
+            size_t: selves := 0U
+            row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
+            while: row != 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                value :@KernelLmx (cast: (@KernelLmx) fields\value)
+                if: value != 0 && (fields\key)@ = (cast: (@) value) && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(parent)
+                    if: length(value) = 4U && Memory\left_right_count\compare(value\storage "name" 4U) = 0
+                        selves += 1U
+                row := (cast: (@KernelLmx) (fields\next)@)
+            if: selves != 1U
+                return: 86
+            if: Names\arena_slot\lookup(parent @slots_a[0]) != name_p || Names\arena_slot\lookup(parent @slots_b[0]) != name_p
+                return: 87
+            if: Names\arena_structure_name_index\field(parent data_b name_p 0U) != @slots_b[0]
+                return: 88
+            @KernelLmx:
+                token_a := ExecutionRoots\arena_value\retain(parent, (cast: (@byte) data_a))
+                token_b := ExecutionRoots\arena_value\retain(parent, (cast: (@byte) data_b))
+            if: token_a = 0 || token_b = 0
+                return: 89
+            if: Collection\arena_thread\collect(parent 0) != 0
+                return: 90
+            if: Names\arena_slot\lookup(parent @slots_a[0]) != name_p || Names\arena_slot\lookup(parent @slots_b[0]) != name_p || Names\arena_bytes_count\intern(parent "name" 4U) != name_p
+                return: 91
+            if: ExecutionRoots\arena_token\release(parent token_a) != 0 || ExecutionRoots\arena_token\release(parent token_b) != 0
+                return: 92
+            if: Ownership\arena\release(parent) != 0
+                return: 93
+            return: 0
     check_attached_dense:
         return: int
         canonical :@KernelArena
@@ -166,12 +220,14 @@ NameIdentityCheck:
         second :int check_attached_fields\body(canonical)
         third :int check_attached_dense\body(canonical)
         fourth :int check_collected\body(canonical)
+        fifth :int check_attached_once\body(canonical)
         if: Ownership\arena\release(canonical) != 0
             return: 2
         Platform\text_code\line("name_identity: independent" first)
         Platform\text_code\line("name_identity: attached fields" second)
         Platform\text_code\line("name_identity: attached dense element" third)
         Platform\text_code\line("name_identity: collection keeps names" fourth)
+        Platform\text_code\line("name_identity: attached once per text" fifth)
         if: first != 0
             return: first
         if: second != 0
@@ -180,5 +236,7 @@ NameIdentityCheck:
             return: third
         if: fourth != 0
             return: fourth
+        if: fifth != 0
+            return: fifth
         Platform\text\line("name_identity: PASS")
         return: 0

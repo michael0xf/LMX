@@ -55,15 +55,9 @@ Names:
             if: arena = 0 || arena\root = 0 || (bytes = 0 && count != 0U)
                 return: 0
             roots :@KernelRootFields (cast: (@KernelRootFields) arena\root\storage)
-            row :@KernelLmx (cast: (@KernelLmx) (roots\names)@)
-            while: row != 0
-                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
-                existing :@KernelLmx (cast: (@KernelLmx) fields\value)
-                if: existing != 0 && Records\value\type_of((cast: (@byte) existing)) = Types\arena_to_ref_lmx\characters(arena)
-                    if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
-                        return: existing
-                    ---
-                row := (cast: (@KernelLmx) (fields\next)@)
+            found :@KernelLmx Names\chain_spelling\find(arena roots\names bytes count)
+            if: found != 0
+                return: found
             spelling :@KernelLmx Records\arena_description_parent_count\create(arena Types\arena_to_ref_lmx\characters(arena) arena\root count)
             if: spelling = 0
                 return: 0
@@ -73,6 +67,57 @@ Names:
             if: Names\arena_address_record\bind(arena spelling spelling) != 0
                 return: 0
             return: spelling
+    ---
+    # The names chain of an arena: its rows, one self-row for each spelling it names. chain_spelling finds the spelling of a text
+    # in a chain without changing it; chain_attach keeps one spelling record per text when a chain joins another one.
+    chain_spelling:
+        arena :@KernelArena
+        head :@@
+        bytes :@char
+        count :size_t
+        return: @KernelLmx
+        find:
+            if: arena = 0 || head = 0 || (bytes = 0 && count != 0U)
+                return: 0
+            row :@KernelLmx (cast: (@KernelLmx) head@)
+            while: row != 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                existing :@KernelLmx (cast: (@KernelLmx) fields\value)
+                if: existing != 0 && Records\value\type_of((cast: (@byte) existing)) = Types\arena_to_ref_lmx\characters(arena)
+                    if: length(existing) = count && (count = 0U || Memory\left_right_count\compare(existing\storage bytes count) = 0)
+                        return: existing
+                    ---
+                row := (cast: (@KernelLmx) (fields\next)@)
+            return: 0
+    ---
+    # Attach keeps one spelling record per text. An incoming spelling whose text the accepting chain already holds is replaced by
+    # that record in every incoming row that names it as a value, and its self-row is released. The accepting chain is only read, so
+    # nothing here can fail part way. One pass over the incoming rows: iterative, the cost is the rows that are attached.
+    chain_attach:
+        arena :@KernelArena
+        target :@@
+        source :@@
+        return: int
+        rewrite:
+            if: arena = 0 || target = 0 || source = 0
+                return: 1
+            previous :@@ source
+            row :@KernelLmx (cast: (@KernelLmx) source@)
+            while: row != 0
+                fields :@KernelAssociationFields (cast: (@KernelAssociationFields) row\storage)
+                next :@KernelLmx (cast: (@KernelLmx) (fields\next)@)
+                value :@KernelLmx (cast: (@KernelLmx) fields\value)
+                existing :@KernelLmx 0
+                if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                    existing := Names\chain_spelling\find(arena target (cast: (@char) value\storage) length(value))
+                if: existing != 0 && existing != value && (fields\key)@ = (cast: (@) value)
+                    previous@ := next
+                else:
+                    if: existing != 0 && existing != value
+                        fields\value := existing
+                    previous := fields\next
+                row := next
+            return: 0
     ---
     arena:
         arena :@KernelArena

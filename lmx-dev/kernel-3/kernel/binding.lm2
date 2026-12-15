@@ -1040,7 +1040,9 @@ Binding:
                 return: absent()
             if: Printer\arena_name\composite(arena type_head) != 0
                 walk\head_squares := type_head
-                walk\head_opener := top\opener
+                # the squares stand in the cell of the head, the first of the list that holds them, and the Builder bound that cell to the head Structure they belong to: the
+                # lookup of a word in one bridges from that cell, as it does from the Frame whose head holds the square (the opener is a field of the list that holds the squares)
+                walk\head_opener := slot
                 return: absent()
             if: Binding\walk_name_to_int\receiver(walk type_head) = Binding\receivers\declaring
                 return: absent()

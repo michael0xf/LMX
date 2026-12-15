@@ -59,6 +59,8 @@ Ownership:
             # spelling record per text stays and a name compares by address (name_identity: attached fields)
             Names\chain_attach\rewrite(destination into\names from\names)
             destination_source\append_chains(into\names from\names)
+            # the rows of the source joined the relation behind its tables: they are made again from the rows when next used
+            Names\arena_to_int\forget(destination)
             destination_source\append_chains(into\native from\native)
             destination_source\append_reserves(into\reserves from\reserves)
             # the preflight above checked the sync packet of the source: the packet's done state only rises, so this release does not refuse

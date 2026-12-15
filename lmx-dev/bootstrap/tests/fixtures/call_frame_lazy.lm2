@@ -1,0 +1,87 @@
+probe:
+    Checker:
+        hits :int 0
+        Mark:
+            return: int
+            make:
+                hits += 1
+                return: 7
+        Worker:
+            x :int Mark\make()
+            flag :int 0
+            return: int
+            leaf:
+                return: x
+            both:
+                value :int leaf()
+                return: value + x
+            typed:
+                selected :@Signature @(probe\Checker\Worker\leaf)
+                value :int selected()
+                return: value + x
+            never:
+                return: 0
+            write:
+                x := 5
+                return: x
+            address:
+                pointer :@int @x
+                return: pointer@
+            branch:
+                if: flag != 0
+                    ignored :int x
+                return: x
+            both_arms:
+                if: flag != 0
+                    left :int x
+                else:
+                    right :int x
+                return: x
+            loop:
+                index :int 0
+                while: index < flag
+                    if: index = 1
+                        value :int x
+                    index += 1
+                return: 0
+        Signature :: @Worker
+        return: int
+        run:
+            first :int Worker\never()
+            if: hits != 0
+                return: 1
+            second :int Worker\write()
+            if: hits != 0 || second != 5
+                return: 2
+            third :int Worker\both()
+            if: hits != 1 || third != 14
+                return: 3
+            hits := 0
+            fourth :int Worker\address()
+            if: hits != 1 || fourth != 7
+                return: 4
+            hits := 0
+            fifth :int Worker\branch(flag := 0)
+            sixth :int Worker\branch(flag := 1)
+            if: hits != 2 || fifth != 7 || sixth != 7
+                return: 5
+            hits := 0
+            seventh :int Worker\both_arms(flag := 0)
+            eighth :int Worker\both_arms(flag := 1)
+            if: hits != 2 || seventh != 7 || eighth != 7
+                return: 6
+            hits := 0
+            ninth :int Worker\loop(flag := 0)
+            if: hits != 0 || ninth != 0
+                return: 7
+            tenth :int Worker\loop(flag := 3)
+            if: hits != 1 || tenth != 0
+                return: 8
+            hits := 0
+            eleventh :int Worker\typed()
+            if: hits != 1 || eleventh != 14
+                return: 9
+            return: first
+    return: int
+    run:
+        return: Checker\run()

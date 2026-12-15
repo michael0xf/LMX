@@ -147,9 +147,9 @@ class M1CallNodeOrder(unittest.TestCase):
         validate_entry(program, entry)
         backend = Backend(program, ABI)
         c_text = backend.compile(entry, [])
-        call_g = "call_" + backend.name(model.resolve(program.roots[0], "P\\Actions\\g", program)) + "("
-        call_f = "call_" + backend.name(model.resolve(program.roots[0], "P\\Actions\\f", program)) + "("
-        call_receiver = "call_" + backend.name(model.resolve(program.roots[0], "P\\Receiver\\run", program)) + "("
+        call_g = "invoke_complete_" + backend.name(model.resolve(program.roots[0], "P\\Actions\\g", program)) + "("
+        call_f = "invoke_complete_" + backend.name(model.resolve(program.roots[0], "P\\Actions\\f", program)) + "("
+        call_receiver = "invoke_complete_" + backend.name(model.resolve(program.roots[0], "P\\Receiver\\run", program)) + "("
         entry_body = body(c_text, "body_" + backend.name(entry))
         self.assertEqual(entry_body.count(call_g), 1)
         self.assertNotIn(call_f, entry_body)

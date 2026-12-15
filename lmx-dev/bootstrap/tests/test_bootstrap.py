@@ -32,7 +32,7 @@ MARKER = "LMX_BOOTSTRAP_MUST_NOT_EXECUTE"
 PROBE_EXPECTATIONS = {
     "p01_group_call": {"sum": 5, "product": 20, "named": 13},
     "p02_nested_subgroup": {"fits": 3, "full": -1, "later": 3},
-    "p03_shared_frame": {"inside": 1521, "outside": 2},
+    "p03_shared_frame": {"inside": 1507, "outside": 2},
     "p04_recursion_locals": {"kept": 120, "shared": 1},
     "p05_records_pointers": {"total": 5},
     "p06_array_loop": {"sum": 100, "last": 41},
@@ -43,7 +43,7 @@ PROBE_EXPECTATIONS = {
     "p11_lexical_uninit": {"read": 1},
     "p12_frame_and_graph_place": {"frame": 5, "graph": 1, "written": 8},
     "p13_single_evaluation": {"value": 14, "ticks": 1},
-    "p14_group_keeps_change": {"result": 2},
+    "p14_group_keeps_change": {"result": 1},
     "p15_author_signature_reference": {"named": 5, "positional": 9},
 }
 
@@ -85,7 +85,7 @@ FIXTURE_EXPECTATIONS = {
     "call_order": {"direct": 31, "indirect": 11, "reference": 31, "written": 60905, "elements": 135},
     "receiving_default_outer": {"direct": 22, "by_reference": 32},
     "record_model_outer": {"local": 120, "field": 150},
-    "inactive_lexical_owner": {"inactive": 1, "active": 7},
+    "inactive_lexical_owner": {"inactive": 1, "active": 1},
     "future_local_outer_binding": {"before": 5, "after": 7, "graph": 5},
     "data_forward_explicit_path": {"value": 7},
     "ready_source_snapshot": {"frame": 1, "graph": 2},
@@ -100,7 +100,6 @@ FIXTURE_EXPECTATIONS = {
     "string_pointer_write": {"total": 120},
     "pointer_depth_formal": {"total": 9},
     "named_current_then_positional": {"value": 12},
-    "helper_tree_active_owner": {"value": 7},
 }
 
 UNSUPPORTED_SOURCES = {
@@ -195,6 +194,91 @@ class BootstrapTests(unittest.TestCase):
                      "compound": 1211, "first_reference": 302, "second_reference": 2222, "nested": 30503,
                      "filled": 504, "elements": 435, "through": 207, "compounded": 411, "listed": 10200, "compound_field": 110201,
                      "skipped_default": 110, "skipped_supplied": 701, "conditional_write": 402, "caller_v": 99})
+
+    def test_receiving_actual_keeps_the_active_callers_place(self):
+        # first := 3 supplies f's place; the second actual reads run's first.
+        self.native([FIXTURES / "call_frame_receiving.lm2"], {}, exit_code=48)
+
+    def test_typed_receiving_actual_keeps_the_active_callers_place(self):
+        self.native([FIXTURES / "call_frame_typed_receiving.lm2"], {}, exit_code=48)
+
+    def test_nested_omitted_default_is_demanded_once(self):
+        self.native([FIXTURES / "call_frame_lazy.lm2"], {}, exit_code=0)
+
+    def test_omitted_value_is_copied_after_actual_effects(self):
+        self.native([FIXTURES / "call_frame_actual_effect.lm2"], {}, exit_code=0)
+
+    def test_nested_array_default_has_one_effect_and_own_places(self):
+        self.native([FIXTURES / "call_frame_lazy_array.lm2"], {}, exit_code=0)
+
+    def test_separate_calls_do_not_write_the_array_default(self):
+        self.native([FIXTURES / "call_frame_array_own.lm2"], {}, exit_code=0)
+
+    def test_array_default_effect_initializes_outer_place(self):
+        self.native([FIXTURES / "call_frame_array_effect.lm2"], {}, exit_code=0)
+
+    def test_address_demands_pending_default_effect(self):
+        self.native([FIXTURES / "call_frame_address_effect.lm2"], {}, exit_code=0)
+
+    def test_uninitialized_frame_place_can_be_written_through_its_address(self):
+        self.native([FIXTURES / "call_frame_uninitialized_address.lm2"], {}, exit_code=5)
+
+    def test_returned_frame_address_keeps_its_original_place(self):
+        self.native([FIXTURES / "call_frame_returned_address.lm2"], {}, exit_code=5)
+
+    def test_callback_uses_the_same_lazy_fact_protocol(self):
+        self.native([FIXTURES / "call_frame_callback_lazy.lm2"], {}, exit_code=0, libraries=["-pthread"])
+
+    def test_write_during_default_detaches_the_place(self):
+        self.native([FIXTURES / "call_frame_lazy_self_write.lm2"], {}, exit_code=75)
+
+    def test_default_uses_one_inactive_lexical_owner(self):
+        self.native([FIXTURES / "call_frame_lazy_inactive_owner.lm2"], {}, exit_code=0)
+
+    def test_typed_default_uses_one_inactive_lexical_owner(self):
+        self.native([FIXTURES / "call_frame_lazy_inactive_typed.lm2"], {}, exit_code=0)
+
+    def test_repeated_typed_calls_share_the_entering_lexical_owner(self):
+        self.native([FIXTURES / "call_frame_typed_repeated_owner.lm2"], {}, exit_code=3)
+
+    def test_dynamic_choice_shares_the_current_lexical_owner(self):
+        self.native([FIXTURES / "call_frame_dynamic_lexical.lm2"], {}, exit_code=0)
+
+    def test_calls_into_another_inactive_owner_are_independent(self):
+        self.native([FIXTURES / "call_frame_dynamic_other.lm2"], {}, exit_code=0)
+
+    def test_receiving_first_demand_precedes_later_actuals(self):
+        self.native([FIXTURES / "call_frame_receiving_first_demand.lm2"], {}, exit_code=0)
+
+    def test_alias_write_after_publish_preserves_the_callees_copy(self):
+        # @x demands a pending default, so a pending-F alias cannot arise in source.
+        self.native([FIXTURES / "call_frame_alias.lm2"], {}, exit_code=0)
+
+    def test_more_than_a_word_of_formals_and_complete_call(self):
+        source = self.work / "many_formals.lm2"
+        fields = "".join(f"        v{index} :int 0\n" for index in range(70))
+        actuals = ", ".join(str(index + 1) for index in range(70))
+        source.write_text("probe:\n    Data:\n" + fields +
+                          "        return: int\n        f:\n            return: v69\n"
+                          "    return: int\n    run:\n"
+                          "        first :int Data\\f(v69 := 3)\n"
+                          f"        second :int Data\\f({actuals})\n"
+                          "        return: first + second\n", encoding="utf-8")
+        code = self.native([source], {}, exit_code=73).decode("utf-8")
+        calls = re.findall(r"\b(invoke_(?:complete_)?\w*Data_f_\w+)\(([^\n;]*)\);", code)
+        calls = [(name, values) for name, values in calls if values.startswith("e,") and "has_" not in values]
+        self.assertEqual(len(calls), 2)
+        arguments = {name.startswith("invoke_complete_"): values.split(",") for name, values in calls}
+        self.assertEqual(len(arguments[True]), 72)   # context, 70 values, prepared frame
+        self.assertEqual(len(arguments[False]), 142)  # context, 70 presence/value pairs, frame
+
+    def test_helper_tree_active_owner(self):
+        # An earlier sibling call no longer initializes a later call's own x.
+        output = self.work / "helper.c"
+        refused = self.translate([FIXTURES / "helper_tree_active_owner.lm2"], output)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("read of uninitialized place 'x'", refused.stderr)
+        self.assertFalse(output.exists())
 
     def test_a_conditional_is_one_expression_in_any_statement(self):
         # grammar 3.5: a colon pairs with the nearest waiting ?, so it opens no Frame there

@@ -49,15 +49,20 @@ class Cell:
     origin: Scope | None = None
     value: Value = field(default_factory=Value)
     bindings: dict[Scope, tuple[str, int]] | None = None
+    # Direct reference to one deferred fact, never another frame's cell.
+    deferred_source: Place | None = None
+    maybe_ready: bool = False
+    unresolved_source: bool = False
 
 
 @dataclass
 class State:
     active: dict[Scope, int] = field(default_factory=dict)
     cells: dict[Place, Cell] = field(default_factory=dict)
+    fallbacks: dict[Scope, int] = field(default_factory=dict)
 
     def fork(self) -> State:
-        return State(dict(self.active), dict(self.cells))
+        return State(dict(self.active), dict(self.cells), dict(self.fallbacks))
 
 
 @dataclass
@@ -130,6 +135,7 @@ class _Recorder:
     owners: dict = field(default_factory=dict)
     snapshot: dict = field(default_factory=dict)
     active_snapshot: dict = field(default_factory=dict)
+    fallback_snapshot: dict = field(default_factory=dict)
     recursions: int = 0  # the recursive calls counted when it began
     shape: tuple = ()    # the lexical bindings of its context, owner and kind
 
@@ -157,7 +163,8 @@ class _Memo:
 
 
 def _number_table(state: State, context: Context) -> dict:
-    table = {number: ("act", owner) for owner, number in state.active.items()}
+    table = {number: ("act", owner, "fallback" if state.fallbacks.get(owner) == number else "data")
+             for owner, number in state.active.items()}
     table[context.invocation] = ("self",)
     for owner, (space, number) in context.bindings.items():
         if space == "fallback":
@@ -195,7 +202,9 @@ def _sym_cell(cell: Cell, table: dict, serial0=None, serial_end=None) -> tuple:
     if cell.bindings is not None:
         bindings = frozenset((owner, (space, _sym_number(number, table, serial0, serial_end)))
                              for owner, (space, number) in cell.bindings.items())
-    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings)
+    fact = None if cell.deferred_source is None else _sym_place(cell.deferred_source, table, serial0, serial_end)
+    return (cell.ready, cell.pending, cell.origin, _sym_value(cell.value, table, serial0, serial_end), bindings,
+            fact, cell.maybe_ready, cell.unresolved_source)
 
 
 def _has_new(symbol) -> bool:
@@ -213,6 +222,9 @@ def _concrete_number(symbol, state: State, context: Context, base):
     if kind == "act":
         number = state.active.get(symbol[1])
         if number is None:
+            raise _NoMatch()
+        space = "fallback" if state.fallbacks.get(symbol[1]) == number else "data"
+        if len(symbol) > 2 and symbol[2] != space:
             raise _NoMatch()
         return number
     if kind == "self":
@@ -247,12 +259,14 @@ def _concrete_value(symbol, state: State, context: Context, base) -> Value:
 
 
 def _concrete_cell(symbol, state: State, context: Context, base) -> Cell:
-    ready, pending, origin, value, bindings = symbol
+    ready, pending, origin, value, bindings, fact, maybe_ready, unresolved_source = symbol
     concrete_bindings = None
     if bindings is not None:
         concrete_bindings = {owner: (space, _concrete_number(number, state, context, base))
                              for owner, (space, number) in bindings}
-    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings)
+    deferred = None if fact is None else _concrete_place(fact, state, context, base)
+    return Cell(ready, pending, origin, _concrete_value(value, state, context, base), concrete_bindings,
+                deferred, maybe_ready, unresolved_source)
 
 
 def _unwrap(expr: Expr) -> Expr:
@@ -308,6 +322,7 @@ class _Analysis:
         self.calls: list[tuple] = []
         self.call_positions: dict[tuple, list[int]] = {}
         self.contexts: list[Context] = []
+        self.preparing: list[set[Place]] = []
         self.initializing: set[Place] = set()
         self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
         self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
@@ -387,6 +402,7 @@ class _Analysis:
     def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
                          key=key, depth=len(self.calls), snapshot=dict(state.cells), active_snapshot=dict(state.active),
+                         fallback_snapshot=dict(state.fallbacks),
                          recursions=self.recursions, shape=self._shape(context))
 
     def _target_bit(self, target: Scope) -> int:
@@ -526,6 +542,9 @@ class _Analysis:
 
     def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
         self.memo_stats["regions"] += 1
+        if recorder.fallback_snapshot != state.fallbacks:
+            self.memo_stats["invalid"] += 1
+            return
         if recorder.callbacks != self.callback_touches:
             self.memo_stats["invalid"] += 1
             return
@@ -583,14 +602,15 @@ class _Analysis:
     def _memo_verify(self, target: Scope, shadow: State, shadow_returned: Value, shadow_exits: bool,
                      state: State, returned: Value, had_exits: bool) -> None:
         self.memo_stats["verified"] += 1
-        left = State(dict(state.active), dict(state.cells))
-        right = State(dict(shadow.active), dict(shadow.cells))
+        left = State(dict(state.active), dict(state.cells), dict(state.fallbacks))
+        right = State(dict(shadow.active), dict(shadow.cells), dict(shadow.fallbacks))
         self.retire(left, returned, touch=False)
         self.retire(right, shadow_returned, touch=False)
         parts = {
             "exits": had_exits == shadow_exits,
             "returned": returned == shadow_returned,
             "active": left.active == right.active,
+            "fallbacks": left.fallbacks == right.fallbacks,
             "cells": left.cells == right.cells,
         }
         if all(parts.values()):
@@ -638,15 +658,15 @@ class _Analysis:
                 self.callback_hits += 1
             return
         self.callback_pending.add(key)
-        previous = self.calls, self.contexts, self.initializing
-        self.calls, self.contexts, self.initializing = [], [], set()
+        previous = self.calls, self.contexts, self.initializing, self.preparing
+        self.calls, self.contexts, self.initializing, self.preparing = [], [], set(), []
         try:
             if len(method_parameters(target)) == 1:   # else the compiler refuses the callback
                 self.call(target, [(0, actual, actual.token)], Context(target), State(),
                           supplied=[Value(type=argument.type)])
             self.callback_complete.add(key)
         finally:
-            self.calls, self.contexts, self.initializing = previous
+            self.calls, self.contexts, self.initializing, self.preparing = previous
             self.callback_pending.remove(key)
 
     def native_leaf_inputs(self, target: Scope) -> set[Field] | None:
@@ -789,7 +809,11 @@ class _Analysis:
         owner = scope.parent if scope.is_method else scope
         while owner is not None:
             self._touch_owner(owner, state)
-            bindings[owner] = ("data", state.active[owner]) if owner in state.active else ("fallback", self.fresh())
+            if owner in state.active:
+                space = "fallback" if state.fallbacks.get(owner) == state.active[owner] else "data"
+                bindings[owner] = (space, state.active[owner])
+            else:
+                bindings[owner] = ("fallback", self.fresh())
             owner = owner.parent
         return Context(scope, self.fresh(), [{}] if scope.is_method else [], bindings)
 
@@ -814,12 +838,18 @@ class _Analysis:
                 continue
             if place.space == "data" and state.active.get(place.field.scope) != place.activation:
                 continue
-            shape = (place_shape(place), cell.ready, cell.pending is not None, value_shape(cell.value))
+            fact = state.cells.get(cell.deferred_source) if cell.deferred_source is not None else None
+            fact_shape = (() if fact is None else
+                          (place_shape(cell.deferred_source), fact.ready, fact.maybe_ready,
+                           fact.pending is not None, value_shape(fact.value)))
+            shape = (place_shape(place), cell.ready, cell.maybe_ready, cell.unresolved_source,
+                     cell.pending is not None, fact_shape, value_shape(cell.value))
             bit = self.shape_bits.get(shape)
             if bit is None:
                 bit = self.shape_bits[shape] = 1 << len(self.shape_bits)
             shapes |= bit
-        return (target, shapes)
+        spaces = frozenset(owner for owner, number in state.fallbacks.items() if state.active.get(owner) == number)
+        return (target, shapes, spaces)
 
     def graph_place(self, item: Field) -> Place:
         return Place("graph", item)
@@ -840,6 +870,7 @@ class _Analysis:
                  or place.space == "data" and state.active.get(place.field.scope) == place.activation
                  or place.space == "local" and place.activation in invocations
                  or (place.field.scope, place.space, place.activation) in bindings]
+        roots.extend(place for frame in self.preparing for place in frame)
         if isinstance(returned.target, Place):
             roots.append(returned.target)
         live = set()
@@ -855,6 +886,8 @@ class _Analysis:
                 continue
             if isinstance(cell.value.target, Place):
                 roots.append(cell.value.target)
+            if cell.deferred_source is not None:
+                roots.append(cell.deferred_source)
             for owner, (space, activation) in (cell.bindings or {}).items():
                 if bound is None:
                     bound = {}
@@ -887,6 +920,13 @@ class _Analysis:
             # A new activation sees a terminal source value as it exists now.
             # The early return above preserves an already-active DATA place.
             cell = Cell(True, value=Value(source.value.target, item.type))
+        elif item.type.kind == "array" and item.init is not None and place.space in {"data", "fallback"}:
+            # The descriptor is an own place, but an initializer can have
+            # effects and must be analyzed when that value is demanded.
+            fact = Place("fact", item, place.activation, place.parent)
+            self._touch(fact, state)
+            state.cells[fact] = Cell(False, item.init, item.scope, Value(type=item.type))
+            cell = Cell(deferred_source=fact)
         elif item.type.kind == "array":
             # An Array place owns its descriptor; an Array actual copies into
             # it. An explicit pointer to Array separately transports an alias.
@@ -897,7 +937,13 @@ class _Analysis:
                                                and not string_pointer_record(item.type, item.init)):
             cell = Cell(True, value=Value(type=item.type))
         elif item.init is not None and not graph:
-            cell = Cell(False, item.init, item.scope, Value(type=item.type))
+            if place.space in {"data", "fallback"}:
+                fact = Place("fact", item, place.activation, place.parent)
+                self._touch(fact, state)
+                state.cells[fact] = Cell(False, item.init, item.scope, Value(type=item.type))
+                cell = Cell(deferred_source=fact)
+            else:
+                cell = Cell(False, item.init, item.scope, Value(type=item.type))
         elif item.init is not None and item.type.kind == "pointer":
             # An address initializer can be resolved without evaluating code.
             candidate = _unwrap(item.init)
@@ -921,14 +967,60 @@ class _Analysis:
 
     def read(self, place: Place, context: Context, state: State, expr: Expr) -> Value:
         cell = self.cell(place, state)
+        if cell.unresolved_source:
+            raise BootstrapError("branch-dependent deferred input has no proven source", expr.token)
+        if cell.maybe_ready:
+            # Only the pending arm demands the initializer. Meet its effects
+            # with the already-ready arm before recording the place as ready.
+            pending_state = state.fork()
+            pending_state.cells[place] = replace(cell, maybe_ready=False)
+            pending_value = self.read(place, context, pending_state, expr)
+            merged = self.meet([state, pending_state])
+            self.overwrite(state, merged)
+            target = cell.value.target if cell.value.target == pending_value.target else None
+            value = Value(target, place.field.type)
+            state.cells[place] = Cell(True, value=value)
+            return value
+        if not cell.ready and cell.deferred_source is not None:
+            fact = cell.deferred_source
+            fact_cell = state.cells.get(fact)
+            if fact_cell is None or fact.space != "fact" or fact_cell.deferred_source is not None:
+                raise BootstrapError("demanded inherited deferred input needs a proven source", expr.token)
+            value = self.read(fact, context, state, expr)
+            updated = state.cells.get(place)
+            if updated is not None and updated.ready and updated.deferred_source is None:
+                return updated.value
+            target = place if place.field.type.kind == "array" else value.target
+            cell = Cell(True, origin=cell.origin, value=Value(target, place.field.type))
+            state.cells[place] = cell
         if not cell.ready and cell.pending is not None:
             if place in self.initializing:
                 raise BootstrapError("cyclic demanded initializer in the bootstrap closure", expr.token)
             self.initializing.add(place)
+            saved_owners = {}
             try:
                 origin = Context(cell.origin or context.scope, bindings=cell.bindings or context.bindings)
+                if place.space == "fact":
+                    for owner, (space, activation) in origin.bindings.items():
+                        self._touch_owner(owner, state)
+                        saved_owners[owner] = (state.active.get(owner), state.fallbacks.get(owner))
+                        state.active[owner] = activation
+                        if space == "fallback":
+                            state.fallbacks[owner] = activation
+                        else:
+                            state.fallbacks.pop(owner, None)
                 value = self.expression(cell.pending, origin, state)
             finally:
+                for owner, (previous, previous_fallback) in saved_owners.items():
+                    self._touch_owner(owner, state)
+                    if previous is None:
+                        state.active.pop(owner, None)
+                    else:
+                        state.active[owner] = previous
+                    if previous_fallback is None:
+                        state.fallbacks.pop(owner, None)
+                    else:
+                        state.fallbacks[owner] = previous_fallback
                 self.initializing.remove(place)
             cell = Cell(True, origin=cell.origin, value=Value(value.target, place.field.type))
             state.cells[place] = cell
@@ -954,6 +1046,11 @@ class _Analysis:
         space, activation = context.bindings[item.scope]
         place = Place(space, item, activation)
         cell = self.cell(place, state)
+        if cell.deferred_source is not None:
+            fact = state.cells.get(cell.deferred_source)
+            if fact is not None and fact.bindings is None:
+                self._touch(cell.deferred_source, state)
+                state.cells[cell.deferred_source] = replace(fact, bindings=context.bindings)
         if cell.pending is not None and cell.bindings is None:
             state.cells[place] = replace(cell, bindings=context.bindings)
         return place
@@ -968,9 +1065,18 @@ class _Analysis:
         if place is None:
             return None
         cell = self.cell(place, state)
+        if cell.deferred_source is not None:
+            fact = state.cells.get(cell.deferred_source)
+            if fact is not None and fact.bindings is None:
+                bindings = self.context(place.field.scope, state).bindings
+                bindings[place.field.scope] = ("data", place.activation)
+                self._touch(cell.deferred_source, state)
+                state.cells[cell.deferred_source] = replace(fact, bindings=bindings)
         if cell.pending is not None and cell.bindings is None:
             # a computed default reads the names of the receiving call, as in bare()
-            state.cells[place] = replace(cell, bindings=self.context(place.field.scope, state).bindings)
+            bindings = self.context(place.field.scope, state).bindings
+            bindings[place.field.scope] = ("data", place.activation)
+            state.cells[place] = replace(cell, bindings=bindings)
         if bare(expr) is root:
             return place
         return self.location(expr, replace(context, rooted=(root, place)), state)
@@ -1035,7 +1141,8 @@ class _Analysis:
             raise BootstrapError("an absent source-graph value has no payload to write", expr.token)
         target = destination if destination.field.type.kind == "array" else value.target
         state.cells[destination] = replace(cell, ready=True, pending=None,
-                                           value=Value(target, destination.field.type), bindings=None)
+                                           value=Value(target, destination.field.type), bindings=None,
+                                           deferred_source=None, maybe_ready=False, unresolved_source=False)
 
     def stored(self, expr: Expr):
         """The stored analysis, or None inside a form the analysis refuses without entering it: the compiler refuses."""
@@ -1068,6 +1175,9 @@ class _Analysis:
                 if isinstance(where, Scope):
                     return Value(where, Type("pointer", target=Type("record", target=where)))
                 if isinstance(where, Place):
+                    cell = self.cell(where, state)
+                    if cell.deferred_source is not None or cell.unresolved_source:
+                        self.read(where, context, state, expr)
                     return Value(where, Type("pointer", target=where.field.type))
                 return Value()
             if expr.value == "\\":
@@ -1219,18 +1329,32 @@ class _Analysis:
         returned = Value()
         cached = False
         created_places: set[Place] = set()
-        created: list[Scope] = []
+        created: dict[Scope, tuple[int | None, int | None, int]] = {}
+        created_fallbacks: dict[Scope, int] = {}
+        prepared_cells: dict[Place, Cell] = {}
+        prepared_bindings: dict[Scope, dict[Scope, tuple[str, int]]] = {}
         for owner in ([target.parent] if target.parent is not None else []):
             self._touch_owner(owner, state)
-            if owner not in state.active:
-                state.active[owner] = self.fresh()
-                created.append(owner)
-                for item in owner.fields.values():
-                    place = Place("data", item, state.active[owner])
-                    created_places.add(place)
-                    self.cell(place, state)
+            previous = state.active.get(owner)
+            previous_fallback = state.fallbacks.get(owner)
+            activation = self.fresh()
+            created[owner] = (previous, previous_fallback, activation)
+            bindings = None
+            for item in owner.fields.values():
+                place = Place("data", item, activation)
+                created_places.add(place)
+                prepared_cells[place] = self.cell(place, state)
+                fact_place = prepared_cells[place].deferred_source
+                if fact_place is not None:
+                    if bindings is None:
+                        bindings = self.context(owner, state).bindings
+                        bindings[owner] = ("data", activation)
+                        prepared_bindings[owner] = bindings
+                    self._touch(fact_place, state)
+                    state.cells[fact_place] = replace(state.cells[fact_place], bindings=bindings)
+        self.preparing.append(created_places)
         try:
-            places = {parameter.name: Place("data", parameter, state.active[parameter.scope])
+            places = {parameter.name: Place("data", parameter, created[parameter.scope][2])
                       for parameter in method_parameters(target)}
             bound = []
             for index, (parameter, expression) in enumerate(mapping):
@@ -1242,11 +1366,49 @@ class _Analysis:
                 if message:
                     raise BootstrapError(message, expression.token)
                 bound.append((parameter, value, expression))
-            # the places take their values only after every actual is evaluated
+            # The source is sampled after all actuals. A receiving actual has
+            # already written the unpublished place and is never overwritten.
+            supplied_parameters = {parameter for parameter, _, _ in bound}
+            for owner, (previous, previous_fallback, activation) in created.items():
+                if previous is not None:
+                    for item in owner.fields.values():
+                        place = Place("data", item, activation)
+                        if item in supplied_parameters or state.cells.get(place) is not prepared_cells[place]:
+                            continue
+                        source_space = "fallback" if previous_fallback == previous else "data"
+                        source = Place(source_space, item, previous)
+                        source_cell = self.cell(source, state)
+                        if source_cell.ready:
+                            value_target = place if item.type.kind == "array" else source_cell.value.target
+                            state.cells[place] = Cell(True, value=Value(value_target, item.type))
+                        elif source_cell.unresolved_source:
+                            state.cells[place] = Cell(unresolved_source=True)
+                        elif source_cell.deferred_source is not None:
+                            state.cells[place] = Cell(value=source_cell.value,
+                                                      deferred_source=source_cell.deferred_source,
+                                                      maybe_ready=source_cell.maybe_ready)
+                        elif source_cell.pending is not None:
+                            raise BootstrapError("inherited initializer has no proven deferred fact", item.node.tokens[0])
+                state.active[owner] = activation
+                state.fallbacks.pop(owner, None)
+            for bindings in prepared_bindings.values():
+                for owner, (space, activation) in bindings.items():
+                    if space == "fallback" and owner not in state.active:
+                        self._touch_owner(owner, state)
+                        state.active[owner] = activation
+                        state.fallbacks[owner] = activation
+                        created_fallbacks[owner] = activation
+            # Ordinary actual values bind only after every actual is evaluated.
             for parameter, value, expression in bound:
                 self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)
+            for owner, (space, activation) in context.bindings.items():
+                if space == "fallback" and owner not in state.active:
+                    self._touch_owner(owner, state)
+                    state.active[owner] = activation
+                    state.fallbacks[owner] = activation
+                    created_fallbacks[owner] = activation
             bit = self._target_bit(target)
             self.collected |= bit
             leaf_inputs = self.native_leaf_inputs(target)
@@ -1282,7 +1444,7 @@ class _Analysis:
                         if had_exits and cacheable and returned.target is None:
                             self.leaf_summaries[target] = returned
                         return returned
-                    shadow_state = State(dict(state.active), dict(state.cells))
+                    shadow_state = State(dict(state.active), dict(state.cells), dict(state.fallbacks))
                     shadow_returned, shadow_exits = self._memo_apply(match, context, shadow_state, advance=False)
                     shadow = (shadow_state, shadow_returned, shadow_exits)
             recorder = self._memo_begin(target, context, state, call_state) if recording else None
@@ -1326,9 +1488,21 @@ class _Analysis:
                     self._close_region()
             return returned
         finally:
-            for owner in created:
+            self.preparing.pop()
+            for owner in created_fallbacks:
                 self._touch_owner(owner, state)
                 state.active.pop(owner, None)
+                state.fallbacks.pop(owner, None)
+            for owner, (previous, previous_fallback, _) in created.items():
+                self._touch_owner(owner, state)
+                if previous is None:
+                    state.active.pop(owner, None)
+                else:
+                    state.active[owner] = previous
+                if previous_fallback is None:
+                    state.fallbacks.pop(owner, None)
+                else:
+                    state.fallbacks[owner] = previous_fallback
             if cached:
                 for place in created_places:
                     state.cells.pop(place, None)
@@ -1408,10 +1582,13 @@ class _Analysis:
         if len(states) == 1:
             return states[0].fork()
         first, *others = states
-        if all(state.active == first.active and state.cells == first.cells for state in others):
+        if all(state.active == first.active and state.cells == first.cells and state.fallbacks == first.fallbacks for state in others):
             return first.fork()
-        result = State({scope: frame for scope, frame in first.active.items()
-                        if all(state.active.get(scope) == frame for state in others)}, dict(first.cells))
+        active = {scope: frame for scope, frame in first.active.items()
+                  if all(state.active.get(scope) == frame for state in others)}
+        fallbacks = {scope: frame for scope, frame in first.fallbacks.items()
+                     if active.get(scope) == frame and all(state.fallbacks.get(scope) == frame for state in others)}
+        result = State(active, dict(first.cells), fallbacks)
         # only the cells that some state does not hold as the same objects are met; the others stay as in the first
         held = set(zip(map(id, first.cells), map(id, first.cells.values())))
         kept = held
@@ -1428,17 +1605,25 @@ class _Analysis:
             if all(cell is cells[0] for cell in cells):
                 continue
             ready = all(cell.ready for cell in cells)
-            pending = next((cell.pending for cell in cells if not cell.ready), None)
-            if any(not cell.ready and cell.pending is None for cell in cells):
+            not_ready = [cell for cell in cells if not cell.ready]
+            pending = next((cell.pending for cell in not_ready if cell.pending is not None), None)
+            if any(cell.pending is None and cell.deferred_source is None for cell in not_ready):
                 pending = None
+            sources = {cell.deferred_source for cell in not_ready if cell.deferred_source is not None}
+            missing = any(cell.pending is None and cell.deferred_source is None for cell in not_ready)
+            unresolved = any(cell.unresolved_source for cell in cells) or len(sources) > 1
+            source = next(iter(sources)) if len(sources) == 1 and not missing and not unresolved else None
+            maybe = (not ready and not missing and not unresolved and (pending is not None or source is not None)
+                     and any(cell.ready or cell.maybe_ready for cell in cells))
             value = cells[0].value if all(cell.value == cells[0].value for cell in cells) else Value(type=key.field.type)
             origin_cell = next((cell for cell in cells if not cell.ready and cell.pending is not None), cells[0])
-            result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings)
+            result.cells[key] = Cell(ready, pending, origin_cell.origin, value, None if ready else origin_cell.bindings,
+                                     source, maybe, unresolved)
         return result
 
     @staticmethod
     def overwrite(target: State, source: State) -> None:
-        target.active, target.cells = source.active, source.cells
+        target.active, target.cells, target.fallbacks = source.active, source.cells, source.fallbacks
 
 
 def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = None) -> None:

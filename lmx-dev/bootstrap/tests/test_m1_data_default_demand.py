@@ -68,8 +68,8 @@ class M1DataDefaultDemand(unittest.TestCase):
         fill = "fill_" + b.name(worker) + "_" + b.field_name(field)
         body = function_body(self.c_text, "body_" + b.name(self.worker))
         fill_body = function_body(self.c_text, fill)
-        mark = "call_" + b.name(self.mark) + "("
-        default = "call_" + b.name(self.default) + "("
+        mark = "invoke_complete_" + b.name(self.mark) + "("
+        default = "invoke_complete_" + b.name(self.default) + "("
         self.assertEqual(body.count(mark), 1)
         self.assertNotIn(default, body)
         self.assertEqual(fill_body.count(default), 1)
@@ -80,13 +80,15 @@ class M1DataDefaultDemand(unittest.TestCase):
 
     def test_four_calls_distinguish_omitted_and_supplied_zero(self):
         body = function_body(self.c_text, "body_" + self.backend.name(self.entry))
-        worker_call = re.escape("call_" + self.backend.name(self.worker))
-        calls = re.findall(worker_call + r"\(e,\s*([01]),\s*[^,]+,\s*([01]),", body)
-        self.assertEqual(calls, [("0", "1"), ("0", "1"), ("1", "1"), ("1", "1")])
+        worker_call = re.escape("invoke_" + self.backend.name(self.worker))
+        calls = re.findall(worker_call + r"\(e,\s*([01]),\s*([^,]+),\s*([01]),", body)
+        self.assertEqual([(a, b) for a, _, b in calls], [("0", "1"), ("0", "1")])
+        complete = re.escape("invoke_complete_" + self.backend.name(self.worker))
+        supplied = re.findall(complete + r"\(e,\s*(v_\d+),\s*(v_\d+),", body)
+        self.assertEqual(len(supplied), 2)
         # Both supplied calls pass a real zero value with the presence bit set.
-        self.assertEqual(len(re.findall(r"int\s+(v_\d+)\s*=\s*0;\s*int\s+v_\d+\s*=\s*[01];"
-                                       r"\s*v_\d+\s*=\s*" + worker_call
-                                       + r"\(e,\s*1,\s*\1,\s*1,", body)), 2)
+        zeros = set(re.findall(r"int\s+(v_\d+)\s*=\s*0;", body))
+        self.assertTrue(all(value in zeros for value, _ in supplied))
 
 
 if __name__ == "__main__":

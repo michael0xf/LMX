@@ -139,7 +139,7 @@ class QualifiedHeads(unittest.TestCase):
         validate_entry(program, run)
         backend = Backend(program, program.abi)
         code = backend.compile(run, [], capture_graph=True)
-        self.assertIn(f'call_{backend.name(target)}(e', code)
+        self.assertIn(f'invoke_complete_{backend.name(target)}(e', code)
 
     def test_qualified_builtin_spelling_is_not_a_bare_builtin(self):
         sources = [('a.lm2', 'A:\n    int :: @A\\host\n    host:\n        @int: value\n        return: int\n'),

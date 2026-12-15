@@ -1,0 +1,40 @@
+probe:
+    count :int 0
+    Counter:
+        return: int
+        make:
+            count += 1
+            return: 9
+    Outer:
+        x :int 1
+        z :int Counter\make()
+        return: int
+        peek:
+            return: x
+        Helper:
+            return: int
+            run:
+                x := 7
+                return: x
+        Signature :: @Helper
+        helper :@Signature @(Helper\run)
+        Worker:
+            y :int helper() + x
+            return: int
+            read:
+                value :int y
+                if: x != 7
+                    return: 1
+                observed :int probe\Outer\peek()
+                if: observed != 7
+                    return: 2
+                return: value
+    return: int
+    run:
+        before :int Outer\x
+        first :int Outer\Worker\read()
+        second :int Outer\Worker\read()
+        after :int Outer\x
+        if: first != 14 || second != 14 || before != 1 || after != 1 || count != 0
+            return: 1
+        return: 0

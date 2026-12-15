@@ -39,6 +39,7 @@ typedef struct LmChunk {
 typedef struct LmMessage { LmChunk *first; LmChunk *last; } LmMessage;
 typedef struct LmActivation {
     const Lmx *owner;
+    unsigned char lazy;
 } LmActivation;
 #ifndef LM_CELLS
 #define LM_CELLS 1      /* a program writes the number of its DATA owners before this */
@@ -663,8 +664,44 @@ static void lmx_callback_release(LmxCallback *packet) {
 #endif
 
 /* the frame a name is read or written in: none when its owner neither runs nor is bound */
-static LmActivation *lm_data(LmActivation *frame) {
+typedef struct LmLazyActivation {
+    LmActivation base;
+    LmActivation *materialized;
+    LmActivation *(*prepare)(LmContext *);
+    void (*seed)(LmContext *, LmActivation *, LmActivation *, LmActivation *const *, unsigned);
+    unsigned depth;
+    LmActivation *outer[];
+} LmLazyActivation;
+
+static LmActivation *lm_lazy_activation(LmContext *context, const Lmx *owner,
+                                         LmActivation *(*prepare)(LmContext *),
+                                         void (*seed)(LmContext *, LmActivation *, LmActivation *, LmActivation *const *, unsigned),
+                                         LmActivation *const *outer, unsigned depth) {
+    size_t bytes;
+    if ((size_t)depth > (SIZE_MAX - sizeof(LmLazyActivation)) / sizeof(LmActivation *))
+        lm_fail("lexical activation size overflow");
+    bytes = sizeof(LmLazyActivation) + (size_t)depth * sizeof(LmActivation *);
+    LmLazyActivation *lazy = (LmLazyActivation *)lm_backing(context, bytes, LM_ALIGN(LmLazyActivation), NULL);
+    memset(lazy, 0, bytes);
+    lazy->base.owner = owner;
+    lazy->base.lazy = 1;
+    lazy->prepare = prepare;
+    lazy->seed = seed;
+    lazy->depth = depth;
+    if (depth) memcpy(lazy->outer, outer, (size_t)depth * sizeof(LmActivation *));
+    return &lazy->base;
+}
+
+static LmActivation *lm_data(LmContext *context, LmActivation *frame) {
     if (!frame) lm_fail("inactive lexical DATA");
+    if (frame->lazy) {
+        LmLazyActivation *lazy = (LmLazyActivation *)frame;
+        if (!lazy->materialized) {
+            lazy->materialized = lazy->prepare(context);
+            lazy->seed(context, lazy->materialized, NULL, lazy->outer, lazy->depth);
+        }
+        return lazy->materialized;
+    }
     return frame;
 }
 

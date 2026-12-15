@@ -34,13 +34,23 @@ Callback:
             return: item
         ---
     ---
+    # the record of a packet, or 0 where the item is no packet record: the one check of the packet's storage and length
+    packet_to_ref_CallbackFields:
+        packet :@KernelLmx
+        return: @CallbackFields
+        fields:
+            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+                return: 0
+            return: (cast: (@CallbackFields) packet\storage)
+        ---
+    ---
     packet:
         packet :@KernelLmx
         return: int
         enter:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
                 return: 1
-            fields :@CallbackFields (cast: (@CallbackFields) packet\storage)
             callee :@Entry (cast: (@Entry) (fields\entry)@)
             owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
             if: callee = 0 || Thread\item_to_ref_ThreadFields\fields(owner) = 0
@@ -53,16 +63,16 @@ Callback:
             return: 0
         ---
         read:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
                 return: 1
-            fields :@CallbackFields (cast: (@CallbackFields) packet\storage)
             return: Memory\flag\load(fields\status)
         ---
         # Call only with the actual packet obtained from its native carrier and while its owner is current.
         publish_sync:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
                 return: 1
-            fields :@CallbackFields (cast: (@CallbackFields) packet\storage)
             owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
             if: owner = 0 || owner != Thread\ref_lmx\current()
                 return: 1
@@ -79,9 +89,9 @@ Callback:
             return: 0
         ---
         release:
-            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+            fields :@CallbackFields packet_to_ref_CallbackFields\fields(packet)
+            if: fields = 0
                 return: 1
-            fields :@CallbackFields (cast: (@CallbackFields) packet\storage)
             owner :@KernelLmx (cast: (@KernelLmx) (fields\owner)@)
             thread :@ThreadFields Thread\item_to_ref_ThreadFields\fields(owner)
             arena :@KernelArena Thread\item_to_ref_KernelArena\arena(owner)

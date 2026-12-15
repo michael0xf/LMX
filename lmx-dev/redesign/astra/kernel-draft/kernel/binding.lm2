@@ -1186,6 +1186,13 @@ Binding:
             # a Frame headed by a sign in a free square names an operation with arguments
             if: top\squared = 1 && Binding\arena_name_to_int\operation_sign(arena head) != 0
                 return: operating()
+            # a Frame whose head is an operator sign is no call: its group is the OPERAND, an expression read as a plain list of the Frame
+            # (@(Clock\ticks), -(a + b), !(x)); the actuals classes apply only to Frames whose head names something callable
+            if: Binding\arena_name_to_int\operation_sign(arena head) != 0
+                body :@KernelLmx (cast: (@KernelLmx) slot@)
+                Binding\walk_top_list_to_int\push(walk top body Binding\classes\plain 0 Binding\openings\frame)
+                walk\push_yields := 0
+                return: 0
             # a dotted system word called in CODE, sys.NAME(...), is the step sys\NAME of the language, read as that step is (dotted)
             if: top\members = 0 && Binding\arena_name_to_int\system_tail(arena head) != 0
                 return: dotted()

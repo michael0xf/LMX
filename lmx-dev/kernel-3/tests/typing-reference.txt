@@ -8918,7 +8918,7 @@ probe:
     run:
         [int]int: z
 refused E15 1 22 0
-== counted_rank_equals_repeated 612 147
+== counted_rank_equals_repeated 612 166
 Rec:
     m :int 1
     wide :long 2L
@@ -8964,13 +8964,15 @@ list code
   [](2)int:<[][]int>
   [][]int:<[][]int>
 list head
+list head
+  2<int>
 list frame [](2)int
   a<[][]int>
 list head
 list head
 list frame [][]int
   a2<[][]int>
-== counted_depth_equals_repeated 609 103
+== counted_depth_equals_repeated 609 122
 Rec:
     m :int 1
     wide :long 2L
@@ -9015,11 +9017,13 @@ probe:
 list code
   @(2)int:<@@int>
   @@int:<@@int>
+list head
+  2<int>
 list frame @(2)int
   b<@@int>
 list frame @@int
   b2<@@int>
-== counted_rank_depth_baseless_equals_repeated 613 149
+== counted_rank_depth_baseless_equals_repeated 613 187
 Rec:
     m :int 1
     wide :long 2L
@@ -9065,13 +9069,17 @@ list code
   [](2)@(3):<[][]@@@>
   [][]@@@:<[][]@@@>
 list head
+list head
+  2<int>
+list head
+  3<int>
 list frame [](2)@(3)
   c<[][]@@@>
 list head
 list head
 list frame [][]@@@
   c2<[][]@@@>
-== counted_square_depth_equals_repeated 616 171
+== counted_square_depth_equals_repeated 616 190
 Rec:
     m :int 1
     wide :long 2L
@@ -9118,13 +9126,15 @@ list code
   [2]@@@int:<[2]@@@int>
 list head
   2<int>
+list head
+  3<int>
 list frame [2]@(3)int
   d<[2]@@@int>
 list head
   2<int>
 list frame [2]@@@int
   d2<[2]@@@int>
-== counted_rank_marker 592 76
+== counted_rank_marker 592 98
 Rec:
     m :int 1
     wide :long 2L
@@ -9168,9 +9178,11 @@ probe:
 list code
   [](n)int:<[](n)int>
 list head
+list head
+  n<size_t>
 list frame [](n)int
   v<[](n)int>
-== counted_depth_marker 591 62
+== counted_depth_marker 591 84
 Rec:
     m :int 1
     wide :long 2L
@@ -9213,9 +9225,11 @@ probe:
         @(n)int: v
 list code
   @(n)int:<@(n)int>
+list head
+  n<size_t>
 list frame @(n)int
   v<@(n)int>
-== counted_rank_depth_marker 596 92
+== counted_rank_depth_marker 596 133
 Rec:
     m :int 1
     wide :long 2L
@@ -9255,13 +9269,17 @@ probe:
             return: 0
     return: int
     run:
-        [](n)@(m)int: v
+        [](n)@(b)int: v
 list code
-  [](n)@(m)int:<[](n)@(m)int>
+  [](n)@(b)int:<[](n)@(b)int>
 list head
-list frame [](n)@(m)int
-  v<[](n)@(m)int>
-== counted_square_depth_marker 594 96
+list head
+  n<size_t>
+list head
+  b<int>
+list frame [](n)@(b)int
+  v<[](n)@(b)int>
+== counted_square_depth_marker 594 115
 Rec:
     m :int 1
     wide :long 2L
@@ -9306,9 +9324,11 @@ list code
   [n]@(a)int:<[n]@(a)int>
 list head
   n<size_t>
+list head
+  a<int>
 list frame [n]@(a)int
   v<[n]@(a)int>
-== counted_depth_rank_marker 596 92
+== counted_depth_rank_marker 596 130
 Rec:
     m :int 1
     wide :long 2L
@@ -9352,9 +9372,13 @@ probe:
 list code
   @(a)[](b)int:<@(a)[](b)int>
 list head
+  a<int>
+list head
+list head
+  b<int>
 list frame @(a)[](b)int
   v<@(a)[](b)int>
-== counted_sizes_marker 594 84
+== counted_sizes_marker 594 108
 Rec:
     m :int 1
     wide :long 2L
@@ -9398,9 +9422,11 @@ probe:
 list code
   [](arr)int:<[](arr)int>
 list head
+list head
+  arr<[4]int>
 list frame [](arr)int
   v<[](arr)int>
-== counted_mixed_rank_depth_marker 596 92
+== counted_mixed_rank_depth_marker 596 133
 Rec:
     m :int 1
     wide :long 2L
@@ -9444,8 +9470,311 @@ probe:
 list code
   [](2)@(n)int:<[](2)@(n)int>
 list head
+list head
+  2<int>
+list head
+  n<size_t>
 list frame [](2)@(n)int
   v<[](2)@(n)int>
+== counted_depth_expression 595 113
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(a + 1)int: v
+list code
+  @(a + 1)int:<@(a + 1)int>
+list head
+  (+ a<int> 1<int>)<int>
+list frame @(a + 1)int
+  v<@(a + 1)int>
+== refuse_count_depth_a_pointer 591 19
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(p)int: z
+refused E21 1 22 0
+== refuse_count_rank_a_structure 592 19
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](q)int: z
+refused E21 1 22 0
+== refuse_count_depth_an_array 593 19
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(arr)int: z
+refused E21 1 22 0
+== refuse_count_division_by_zero 595 19
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(1 / 0)int: z
+refused E18 1 22 0
+== refuse_count_rank_floating 594 19
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        [](1.5)int: z
+refused E20 1 22 0
+== refuse_count_unknown_word 592 18
+Rec:
+    m :int 1
+    wide :long 2L
+probe:
+    a :int 1
+    b :int 2
+    u :uint 3U
+    ul :ulong 5UL
+    n :size_t 6U
+    ch :char 'a'
+    k :uchar 7
+    h :ushort 8
+    r :double 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    x32 :uint32_t 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        m :int 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @(zz)int: z
+refused B1 1 22 0
 == word_generic_infix 203 52
 Actions:
     lmx: Kind

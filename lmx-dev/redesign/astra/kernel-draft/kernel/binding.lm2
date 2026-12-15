@@ -407,9 +407,9 @@ Binding:
                     return: outcome
                 if: walk\push_list = 0
                     Binding\walk_row_index_to_int\logged(walk top index)
-                # the list the field opened is read after the squares of its head: it goes first onto the stack, and the squares over it,
-                # the last of them first, so that they are read in the order they are written (their rows in the log are made when each is
-                # first read, in the order of the graph)
+                # the list the field opened is read after the squares and the count groups of its head: it goes first onto the stack, and
+                # they over it, the last of them first, so that they are read in the order they are written (their rows in the log are made
+                # when each is first read, in the order of the graph)
                 if: walk\push_list != 0
                     if: Binding\walk_pushed_to_int\frame(walk slot here walk\push_list walk\push_class walk\push_members walk\push_opening walk\push_typing walk\push_squared walk\push_yields walk\push_member) != 0
                         return: -1
@@ -421,6 +421,11 @@ Binding:
                         held :@@ ((cast: (@@) head\storage) + piece)
                         if: Printer\arena_place_square\square(arena held) != 0
                             if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@KernelLmx) held@) Binding\classes\plain 0 Binding\openings\head 0 1 1 0) != 0
+                                return: -1
+                        # a count group, `@(n)` or the one after `[]`, is an expression of the head as a square is (the book, 12.1.2: the expressions in a head
+                        # and their lexical bindings stay): the same lexical bridge, the same rows, but it is no free square, so it is not read as one
+                        if: Printer\arena_place\field(arena held) = Printer\field\group
+                            if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@KernelLmx) held@) Binding\classes\plain 0 Binding\openings\head 0 0 1 0) != 0
                                 return: -1
             return: 0
     ---
@@ -1042,7 +1047,7 @@ Binding:
         # the head of the TYPE of a declaration of ONE cell, the first field of its list. The TYPE is read by the rule of the head of a TYPE Frame: a head written
         # as a TYPE is the TYPE (a base TYPE of the language, a pointer series or a prefix before any word, a door, the record an L1 text declares), whatever stands
         # in it; any other word names a Structure of the program, and is looked up as every word is (B1 where it is declared nowhere, B9 outside the first build).
-        # The squares a head holds are read as any square is, in the list that holds the cell
+        # The squares and the count groups a head holds are read as any square is, in the list that holds the cell
         headed:
             arena :@KernelArena walk\arena
             declared_name :@KernelLmx 0
@@ -1190,8 +1195,8 @@ Binding:
                     walk\refusal\rule := "E14"
                     walk\refusal\slot := slot
                     return: 1
-                # the squares of a head are read as any square is, in the list that holds the Frame, where the Frame stands; what the place
-                # asks of them (one value) is checked after
+                # the squares and the count groups of a head are read as any square is, in the list that holds the Frame, where the Frame stands;
+                # what the place asks of them (one value) is checked after
                 walk\head_squares := head
                 walk\head_opener := slot
             # a Frame headed by a sign in a free square names an operation with arguments

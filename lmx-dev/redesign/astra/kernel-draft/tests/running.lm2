@@ -215,6 +215,9 @@ RunningCheck:
         work :@KernelLmx RunningWork\arena_entry\start(arena @(RunningCheck\argument\run))
         if: work = 0 || RunningWork\item\join(work) != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
             return: 17
+        # probe (c) of K3-ITEM3-NATIVE: a repeated join changes nothing; it gives 0 and the result stays 23
+        if: RunningWork\item\join(work) != 0 || RunningWork\item\result(work) != 23
+            return: 98
         # the loop: each start and join gives back every arena it made, so the arenas counted on the starter return to their value before the loop
         arenas_before :size_t Thread\count\value\run(5)
         looped :uint 0U
